@@ -46,10 +46,13 @@ def build(m, root, lex):
     els = m['elements']
     ends = _end_lines(root, els)
     owners = {}  # termine -> elementi che lo definiscono
+    parts = set()  # termini che sono solo parti (attributi, ingressi) di qualche elemento
     for t in m['terms']:
         # Un termine dichiarato (concetto, azione…) porta alla dichiarazione, non agli attributi omonimi.
         decl = {d['owner'] for d in t['definedBy'] if d['class'] not in PARTS}
         owners[t['text']] = sorted(decl or {d['owner'] for d in t['definedBy']})
+        if not decl:
+            parts.add(t['text'])
 
     elements = {}
     for e in els:
@@ -72,12 +75,21 @@ def build(m, root, lex):
 
     edges = {}
     for e in els:
+        # Gli elementi che `e` nomina per dichiarazione: servono a capire di chi è una parte omonima.
+        named = set()
+        for ref in e.get('refs', []):
+            if ref['term'] in terms and ref['term'] not in parts:
+                named.update(_targets(owners.get(ref['term'], []), ref['in'], elements, e['class']))
         for ref in e.get('refs', []):
             if ref['term'] not in terms:
                 continue
             terms[ref['term']]['usedAt'].append({'element': e['id'], 'file': e['file'], 'line': ref['line'],
                                                  'in': ref['in']})
-            for target in _targets(owners.get(ref['term'], []), ref['in'], elements):
+            cands = owners.get(ref['term'], [])
+            if ref['term'] in parts and len(cands) > 1:
+                # `Nome` è di più concetti: è quello di `e`, se ne ha uno; altrimenti di quelli che `e` nomina.
+                cands = [e['id']] if e['id'] in cands else ([c for c in cands if c in named] or cands)
+            for target in _targets(cands, ref['in'], elements, e['class']):
                 if target != e['id']:
                     edge = edges.setdefault((e['id'], target), {'in': set(), 'lines': set()})
                     edge['in'].add(ref['in'])
@@ -101,12 +113,28 @@ def build(m, root, lex):
     }
 
 
-def _targets(candidates, clause, elements):
+SCREEN_SOURCES = {'Screen', 'Path', 'Window'}
+SCREEN_CLAUSES = {'steps', 'appliesTo'}
+
+
+def _targets(candidates, clause, elements, source=None):
     """Gli elementi a cui porta un termine definito più volte (ERR09 lo lascia al contesto): prima quelli
     del programma; nelle clausole degli attori gli attori, altrove gli altri."""
     cands = [c for c in candidates if c in elements]
-    if clause not in MODULE_CLAUSES:
-        cands = [c for c in cands if elements[c]['class'] != 'Module'] or cands
+    modules = [c for c in cands if elements[c]['class'] == 'Module']
+    if clause in MODULE_CLAUSES:
+        cands = modules or cands
+    else:
+        cands = [c for c in cands if c not in modules] or cands
+    if len(cands) > 1:
+        # Una schermata con il nome di un concetto: ci si arriva solo da schermate, percorsi e finestre.
+        screens = [c for c in cands if elements[c]['class'] == 'Screen']
+        if screens and len(screens) < len(cands):
+            if source in SCREEN_SOURCES and clause in SCREEN_CLAUSES:
+                cands = screens
+            elif not (source in SCREEN_SOURCES and clause == 'allows'):
+                # in `Permette:` restano entrambi: `andare a X` e `eseguire X` non si distinguono qui
+                cands = [c for c in cands if c not in screens]
     if len(cands) > 1:
         prog = [c for c in cands if elements[c]['area'] == 'program']
         cands = prog or cands

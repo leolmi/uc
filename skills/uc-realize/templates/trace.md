@@ -1,6 +1,7 @@
 # Tracciabilità
 
-Una riga per ogni elemento dell'indice del programma (`uc.py index`), nello stesso ordine.
+Una riga per ogni elemento di `uc.py index <progetto> --md`, nel suo ordine (programma e
+moduli compresi, layout e profili no).
 I percorsi sono relativi alla radice della release.
 
 | Elemento | Realizzato in | Provato da |

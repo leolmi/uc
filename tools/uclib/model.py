@@ -275,7 +275,10 @@ def rejection(text):
 
 def parse_attribute(text):
     a = {'text': text}
-    rest = text.strip().rstrip('.')
+    body, msg = rejection(text)
+    if msg is not None:
+        a['rejectionMessage'] = msg
+    rest = body.strip().rstrip('.')
     m = F['article'].match(rest)
     card = '1'
     if m:

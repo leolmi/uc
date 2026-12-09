@@ -204,6 +204,13 @@ Clausole di un concetto:
 **Unicità.** `unico` = nessun altro elemento dello stesso concetto ha lo stesso valore.
 `unico per Socio` = unico tra gli elementi con lo stesso Socio.
 
+**Valori non validi.** Tipo, lunghezza, formato, obbligatorietà e unicità di un attributo
+valgono sempre, come i vincoli: un'azione che darebbe a un attributo un valore non valido è
+rifiutata, senza effetti (§6.1). Il messaggio si può dare sull'attributo, in fondo alla riga:
+`- un Nome (testo), unico, altrimenti "Esiste già una sala con questo nome."`. Se manca, il
+testo lo sceglie la realizzazione, nella lingua dell'interfaccia, e deve dire quale attributo
+e perché (manca, troppo lungo, formato sbagliato, già usato).
+
 **Valori assegnati dal sistema.** `assegnato dal sistema` indica che il valore non è fornito
 da chi crea l'elemento: `- un Numero (testo), unico, assegnato dal sistema, formato "P-AAAA-NNNNN"`.
 Il programma deve dire **come** il valore viene assegnato, con una regola
@@ -348,6 +355,10 @@ Restituisce: il Prestito creato.
 Semantica fissata dal linguaggio:
 
 - **Atomicità**: gli effetti avvengono tutti o nessuno.
+- **Ingressi non validi**: prima delle precondizioni si controlla che gli ingressi ci siano
+  e siano validi per tipo, lunghezza e formato (§4.1, Valori non validi); l'unicità si
+  controlla con i vincoli, dopo gli effetti. Negli esempi un rifiuto di questo genere senza
+  messaggio nel programma si scrive `Allora: rifiutata.`
 - **Ordine dei rifiuti**: se più precondizioni falliscono, vale il messaggio della **prima**
   nell'ordine in cui sono scritte.
 - **Vincoli**: dopo gli effetti, tutti i vincoli devono essere veri; altrimenti l'azione è
@@ -437,7 +448,11 @@ Un'interrogazione che mostra gli stessi dati di un'altra, per ogni elemento, lo 
 dell'elenco).
 
 Ogni interrogazione che restituisce un elenco **deve** dichiarare un ordinamento oppure
-`senza ordine garantito`.
+`senza ordine garantito`. Fra elementi che l'ordinamento dichiarato lascia alla pari vale
+l'ordine di creazione, dal meno recente.
+
+Senza `Per ognuno:` l'interrogazione restituisce, di ogni elemento, tutti gli attributi del
+concetto, nell'ordine in cui sono dichiarati.
 
 ## 7. Interazione
 
@@ -523,9 +538,23 @@ la pagina, l'ordinamento scelto) e fino a quando, perché è un comportamento os
 `Ricorda: il testo di ricerca, finché l'utente resta collegato.`
 
 `Permette:` elenca azioni, interrogazioni e passaggi ad altre schermate (`andare a …`);
-una voce può essere limitata a un attore (`(solo un Bibliotecario)`). Che cosa accade a
-un'azione le cui condizioni (`Quando:`) non sono vere — nascosta o mostrata come non
-disponibile — lo dice una convenzione di progetto obbligatoria.
+una voce può essere limitata a un attore (`(solo un Bibliotecario)`).
+
+Semantica fissata dal linguaggio:
+
+- **Chi non può mai**: una voce che l'attore non può eseguire per il suo ruolo (non è fra
+  quelli di `Chi:`, o la voce è limitata a un altro attore) per lui non c'è.
+- **Chi non può ora**: un'azione che l'attore non può eseguire per lo stato dei dati — una
+  condizione di `Quando:` non vera, o un `Chi:` che dipende dall'elemento (`il Dipendente
+  della Prenotazione`) — è nascosta o mostrata come non disponibile: lo dice una convenzione
+  di progetto obbligatoria.
+- **Scelta di un elemento**: quando un'azione o un'interrogazione chiede un elemento di un
+  concetto e la voce non lo fissa (`con il Socio già scelto`, `per ciascun Prestito`),
+  l'attore lo sceglie fra quelli che può vedere (`Vede:`), ognuno indicato con ciò che lo
+  identifica (`Identificato da:`) e in quell'ordine.
+- **Risultati aggiornati**: ciò che la schermata mostra corrisponde sempre ai dati dopo
+  l'ultima azione eseguita da lì. Il risultato di un'interrogazione con parametri si mostra
+  da quando i parametri sono stati dati.
 
 Ogni attore deve avere una schermata iniziale, e ogni schermata deve essere raggiungibile
 da quella (WRN08).
@@ -1000,6 +1029,12 @@ obbligatorie senza le quali il programma è incompleto (ERR12). Elenco iniziale:
 | Azioni non eseguibili nelle schermate | il programma ha schermate |
 | Lingue dell'interfaccia | i testi si mostrano in più lingue |
 | Uscita con modifiche non salvate | il programma ha schermate che modificano dati |
+
+Significato fissato dal linguaggio:
+
+- **Fuso orario**: un `momento` è un istante; si inserisce e si mostra nel fuso di progetto.
+- **Uscita con modifiche non salvate**: sono "modifiche non salvate" i dati inseriti in una
+  schermata e non ancora inviati con un'azione.
 
 Convenzioni facoltative, che si dichiarano solo se servono:
 

@@ -301,17 +301,6 @@
      ]
     },
     {
-     "element": "Concept:Copia",
-     "in": [
-      "effects",
-      "example"
-     ],
-     "lines": [
-      137,
-      147
-     ]
-    },
-    {
      "element": "Concept:Prestito",
      "in": [
       "note"
@@ -407,17 +396,6 @@
       167,
       171,
       172
-     ]
-    },
-    {
-     "element": "Concept:Socio",
-     "in": [
-      "effects",
-      "example"
-     ],
-     "lines": [
-      157,
-      164
      ]
     }
    ],
@@ -537,17 +515,6 @@
       113,
       115,
       116
-     ]
-    },
-    {
-     "element": "Concept:Socio",
-     "in": [
-      "effects",
-      "example"
-     ],
-     "lines": [
-      106,
-      113
      ]
     }
    ],
@@ -678,15 +645,6 @@
      "lines": [
       51
      ]
-    },
-    {
-     "element": "Screen:Prestiti scaduti",
-     "in": [
-      "when"
-     ],
-     "lines": [
-      51
-     ]
     }
    ],
    "usedBy": [
@@ -766,17 +724,6 @@
      ]
     },
     {
-     "element": "Concept:Socio",
-     "in": [
-      "effects",
-      "example"
-     ],
-     "lines": [
-      114,
-      127
-     ]
-    },
-    {
      "element": "Procedure:Calcola multa",
      "in": [
       "effects"
@@ -821,17 +768,6 @@
       103,
       116,
       121
-     ]
-    },
-    {
-     "element": "Concept:Copia",
-     "in": [
-      "effects",
-      "example"
-     ],
-     "lines": [
-      112,
-      119
      ]
     },
     {
@@ -909,17 +845,6 @@
       140,
       141
      ]
-    },
-    {
-     "element": "Concept:Socio",
-     "in": [
-      "effects",
-      "example"
-     ],
-     "lines": [
-      131,
-      138
-     ]
     }
    ],
    "usedBy": [
@@ -957,17 +882,6 @@
       78,
       91,
       96
-     ]
-    },
-    {
-     "element": "Concept:Copia",
-     "in": [
-      "effects",
-      "example"
-     ],
-     "lines": [
-      87,
-      94
      ]
     },
     {
@@ -1315,15 +1229,6 @@
      "lines": [
       37
      ]
-    },
-    {
-     "element": "Screen:Catalogo",
-     "in": [
-      "sees"
-     ],
-     "lines": [
-      37
-     ]
     }
    ],
    "usedBy": [
@@ -1391,15 +1296,6 @@
       24,
       30
      ]
-    },
-    {
-     "element": "Concept:Socio",
-     "in": [
-      "attributes"
-     ],
-     "lines": [
-      31
-     ]
     }
    ],
    "usedBy": [
@@ -1424,17 +1320,6 @@
      ],
      "lines": [
       67
-     ]
-    },
-    {
-     "element": "Action:Cessa socio",
-     "in": [
-      "effects",
-      "example"
-     ],
-     "lines": [
-      137,
-      147
      ]
     },
     {
@@ -1516,17 +1401,6 @@
      ]
     },
     {
-     "element": "Action:Riattiva socio",
-     "in": [
-      "effects",
-      "example"
-     ],
-     "lines": [
-      112,
-      119
-     ]
-    },
-    {
      "element": "Action:Rientro da riparazione",
      "in": [
       "effects",
@@ -1543,17 +1417,6 @@
       138,
       140,
       141
-     ]
-    },
-    {
-     "element": "Action:Sospendi socio",
-     "in": [
-      "effects",
-      "example"
-     ],
-     "lines": [
-      87,
-      94
      ]
     },
     {
@@ -1579,15 +1442,6 @@
       13,
       28,
       29
-     ]
-    },
-    {
-     "element": "Concept:Socio",
-     "in": [
-      "attributes"
-     ],
-     "lines": [
-      16
      ]
     },
     {
@@ -1642,15 +1496,6 @@
      ]
     },
     {
-     "element": "Query:Elenco soci",
-     "in": [
-      "forEach"
-     ],
-     "lines": [
-      166
-     ]
-    },
-    {
      "element": "Query:I miei prestiti",
      "in": [
       "forEach"
@@ -1677,15 +1522,6 @@
      "lines": [
       70,
       74
-     ]
-    },
-    {
-     "element": "Screen:Scheda socio",
-     "in": [
-      "shows"
-     ],
-     "lines": [
-      42
      ]
     },
     {
@@ -1727,15 +1563,6 @@
      ],
      "lines": [
       17,
-      22
-     ]
-    },
-    {
-     "element": "Concept:Socio",
-     "in": [
-      "rules"
-     ],
-     "lines": [
       22
      ]
     }
@@ -2021,15 +1848,6 @@
      ]
     },
     {
-     "element": "Module:Interazione",
-     "in": [
-      "uses"
-     ],
-     "lines": [
-      7
-     ]
-    },
-    {
      "element": "Module:Prestiti",
      "in": [
       "description"
@@ -2070,11 +1888,9 @@
     {
      "element": "Program:Biblioteca",
      "in": [
-      "guarantees",
-      "modules"
+      "guarantees"
      ],
      "lines": [
-      33,
       61
      ]
     },
@@ -2157,17 +1973,7 @@
     "Stato",
     "Telefono"
    ],
-   "uses": [
-    {
-     "element": "Concept:Copia",
-     "in": [
-      "attributes"
-     ],
-     "lines": [
-      16
-     ]
-    }
-   ],
+   "uses": [],
    "usedBy": [
     {
      "element": "Action:Cessa socio",
@@ -2186,17 +1992,6 @@
       147,
       149,
       150
-     ]
-    },
-    {
-     "element": "Action:Dismetti copia",
-     "in": [
-      "effects",
-      "example"
-     ],
-     "lines": [
-      157,
-      164
      ]
     },
     {
@@ -2221,17 +2016,6 @@
       67,
       69,
       71
-     ]
-    },
-    {
-     "element": "Action:Manda in riparazione",
-     "in": [
-      "effects",
-      "example"
-     ],
-     "lines": [
-      106,
-      113
      ]
     },
     {
@@ -2262,17 +2046,6 @@
      ]
     },
     {
-     "element": "Action:Restituisci copia",
-     "in": [
-      "effects",
-      "example"
-     ],
-     "lines": [
-      114,
-      127
-     ]
-    },
-    {
      "element": "Action:Riattiva socio",
      "in": [
       "effects",
@@ -2289,17 +2062,6 @@
       119,
       121,
       122
-     ]
-    },
-    {
-     "element": "Action:Rientro da riparazione",
-     "in": [
-      "effects",
-      "example"
-     ],
-     "lines": [
-      131,
-      138
      ]
     },
     {
@@ -2331,24 +2093,6 @@
      ]
     },
     {
-     "element": "Concept:Copia",
-     "in": [
-      "attributes"
-     ],
-     "lines": [
-      31
-     ]
-    },
-    {
-     "element": "Concept:Libro",
-     "in": [
-      "rules"
-     ],
-     "lines": [
-      22
-     ]
-    },
-    {
      "element": "Concept:Prestito",
      "in": [
       "attributes",
@@ -2363,33 +2107,6 @@
       24,
       33,
       37
-     ]
-    },
-    {
-     "element": "Module:Catalogo",
-     "in": [
-      "uses"
-     ],
-     "lines": [
-      5
-     ]
-    },
-    {
-     "element": "Module:Interazione",
-     "in": [
-      "uses"
-     ],
-     "lines": [
-      7
-     ]
-    },
-    {
-     "element": "Module:Prestiti",
-     "in": [
-      "uses"
-     ],
-     "lines": [
-      5
      ]
     },
     {
@@ -2418,11 +2135,9 @@
     {
      "element": "Program:Biblioteca",
      "in": [
-      "guarantees",
-      "modules"
+      "guarantees"
      ],
      "lines": [
-      31,
       62
      ]
     },
@@ -2496,15 +2211,6 @@
      ],
      "lines": [
       84
-     ]
-    },
-    {
-     "element": "Screen:Scheda libro",
-     "in": [
-      "shows"
-     ],
-     "lines": [
-      70
      ]
     },
     {
@@ -2698,15 +2404,6 @@
    ],
    "uses": [
     {
-     "element": "Concept:Socio",
-     "in": [
-      "uses"
-     ],
-     "lines": [
-      5
-     ]
-    },
-    {
      "element": "Module:Soci",
      "in": [
       "uses"
@@ -2760,24 +2457,6 @@
    ],
    "uses": [
     {
-     "element": "Concept:Prestito",
-     "in": [
-      "uses"
-     ],
-     "lines": [
-      7
-     ]
-    },
-    {
-     "element": "Concept:Socio",
-     "in": [
-      "uses"
-     ],
-     "lines": [
-      7
-     ]
-    },
-    {
      "element": "Module:Catalogo",
      "in": [
       "uses"
@@ -2797,24 +2476,6 @@
     },
     {
      "element": "Module:Soci",
-     "in": [
-      "uses"
-     ],
-     "lines": [
-      7
-     ]
-    },
-    {
-     "element": "Query:Catalogo",
-     "in": [
-      "uses"
-     ],
-     "lines": [
-      7
-     ]
-    },
-    {
-     "element": "Screen:Catalogo",
      "in": [
       "uses"
      ],
@@ -2858,15 +2519,6 @@
      ]
     },
     {
-     "element": "Concept:Socio",
-     "in": [
-      "uses"
-     ],
-     "lines": [
-      5
-     ]
-    },
-    {
      "element": "Module:Catalogo",
      "in": [
       "uses"
@@ -2886,24 +2538,6 @@
     },
     {
      "element": "Module:Soci",
-     "in": [
-      "uses"
-     ],
-     "lines": [
-      5
-     ]
-    },
-    {
-     "element": "Query:Catalogo",
-     "in": [
-      "uses"
-     ],
-     "lines": [
-      5
-     ]
-    },
-    {
-     "element": "Screen:Catalogo",
      "in": [
       "uses"
      ],
@@ -3238,22 +2872,18 @@
     {
      "element": "Concept:Prestito",
      "in": [
-      "guarantees",
-      "modules"
+      "guarantees"
      ],
      "lines": [
-      33,
       61
      ]
     },
     {
      "element": "Concept:Socio",
      "in": [
-      "guarantees",
-      "modules"
+      "guarantees"
      ],
      "lines": [
-      31,
       62
      ]
     },
@@ -3300,24 +2930,6 @@
      ],
      "lines": [
       31
-     ]
-    },
-    {
-     "element": "Query:Catalogo",
-     "in": [
-      "modules"
-     ],
-     "lines": [
-      32
-     ]
-    },
-    {
-     "element": "Screen:Catalogo",
-     "in": [
-      "modules"
-     ],
-     "lines": [
-      32
      ]
     }
    ],
@@ -3421,15 +3033,6 @@
      "lines": [
       192
      ]
-    },
-    {
-     "element": "Screen:Catalogo",
-     "in": [
-      "example"
-     ],
-     "lines": [
-      192
-     ]
     }
    ],
    "usedBy": [
@@ -3440,33 +3043,6 @@
      ],
      "lines": [
       37
-     ]
-    },
-    {
-     "element": "Module:Interazione",
-     "in": [
-      "uses"
-     ],
-     "lines": [
-      7
-     ]
-    },
-    {
-     "element": "Module:Prestiti",
-     "in": [
-      "uses"
-     ],
-     "lines": [
-      5
-     ]
-    },
-    {
-     "element": "Program:Biblioteca",
-     "in": [
-      "modules"
-     ],
-     "lines": [
-      32
      ]
     },
     {
@@ -3497,15 +3073,6 @@
      "lines": [
       95
      ]
-    },
-    {
-     "element": "Window:Elenco",
-     "in": [
-      "appliesTo"
-     ],
-     "lines": [
-      3
-     ]
     }
    ]
   },
@@ -3529,15 +3096,6 @@
      ],
      "lines": [
       156
-     ]
-    },
-    {
-     "element": "Concept:Copia",
-     "in": [
-      "forEach"
-     ],
-     "lines": [
-      166
      ]
     },
     {
@@ -3575,15 +3133,6 @@
      "lines": [
       29,
       32
-     ]
-    },
-    {
-     "element": "Window:Elenco",
-     "in": [
-      "appliesTo"
-     ],
-     "lines": [
-      3
      ]
     }
    ]
@@ -3661,15 +3210,6 @@
      "lines": [
       92
      ]
-    },
-    {
-     "element": "Window:Elenco",
-     "in": [
-      "appliesTo"
-     ],
-     "lines": [
-      3
-     ]
     }
    ]
   },
@@ -3734,15 +3274,6 @@
       197,
       199
      ]
-    },
-    {
-     "element": "Screen:Prestiti scaduti",
-     "in": [
-      "lists"
-     ],
-     "lines": [
-      196
-     ]
     }
    ],
    "usedBy": [
@@ -3791,15 +3322,6 @@
      ],
      "lines": [
       33
-     ]
-    },
-    {
-     "element": "Window:Elenco",
-     "in": [
-      "appliesTo"
-     ],
-     "lines": [
-      3
      ]
     }
    ]
@@ -3934,11 +3456,9 @@
     {
      "element": "Screen:Prestiti scaduti",
      "in": [
-      "allows",
-      "shows"
+      "allows"
      ],
      "lines": [
-      17,
       22
      ]
     }
@@ -4031,51 +3551,6 @@
     }
    ],
    "usedBy": [
-    {
-     "element": "Actor:Socio",
-     "in": [
-      "sees"
-     ],
-     "lines": [
-      37
-     ]
-    },
-    {
-     "element": "Module:Interazione",
-     "in": [
-      "uses"
-     ],
-     "lines": [
-      7
-     ]
-    },
-    {
-     "element": "Module:Prestiti",
-     "in": [
-      "uses"
-     ],
-     "lines": [
-      5
-     ]
-    },
-    {
-     "element": "Program:Biblioteca",
-     "in": [
-      "modules"
-     ],
-     "lines": [
-      32
-     ]
-    },
-    {
-     "element": "Query:Catalogo",
-     "in": [
-      "example"
-     ],
-     "lines": [
-      192
-     ]
-    },
     {
      "element": "Screen:Banco",
      "in": [
@@ -4312,50 +3787,12 @@
    ],
    "usedBy": [
     {
-     "element": "Action:Presta copia",
-     "in": [
-      "when"
-     ],
-     "lines": [
-      51
-     ]
-    },
-    {
-     "element": "Query:Prestiti scaduti",
-     "in": [
-      "lists"
-     ],
-     "lines": [
-      196
-     ]
-    },
-    {
      "element": "Screen:Banco",
      "in": [
-      "allows",
-      "shows"
+      "allows"
      ],
      "lines": [
-      17,
       22
-     ]
-    },
-    {
-     "element": "Screen:Scheda socio",
-     "in": [
-      "shows"
-     ],
-     "lines": [
-      44
-     ]
-    },
-    {
-     "element": "Window:Banco",
-     "in": [
-      "arrangement"
-     ],
-     "lines": [
-      33
      ]
     },
     {
@@ -4451,15 +3888,6 @@
       70,
       73
      ]
-    },
-    {
-     "element": "Concept:Socio",
-     "in": [
-      "shows"
-     ],
-     "lines": [
-      70
-     ]
     }
    ],
    "usedBy": [
@@ -4552,15 +3980,6 @@
      ]
     },
     {
-     "element": "Concept:Copia",
-     "in": [
-      "shows"
-     ],
-     "lines": [
-      42
-     ]
-    },
-    {
      "element": "Concept:Prestito",
      "in": [
       "allows",
@@ -4588,15 +4007,6 @@
     },
     {
      "element": "Query:Prestiti scaduti",
-     "in": [
-      "shows"
-     ],
-     "lines": [
-      44
-     ]
-    },
-    {
-     "element": "Screen:Prestiti scaduti",
      "in": [
       "shows"
      ],
@@ -4703,15 +4113,6 @@
      "lines": [
       29
      ]
-    },
-    {
-     "element": "Screen:Prestiti scaduti",
-     "in": [
-      "arrangement"
-     ],
-     "lines": [
-      33
-     ]
     }
    ],
    "usedBy": [],
@@ -4730,42 +4131,6 @@
     "Elenco"
    ],
    "uses": [
-    {
-     "element": "Query:Catalogo",
-     "in": [
-      "appliesTo"
-     ],
-     "lines": [
-      3
-     ]
-    },
-    {
-     "element": "Query:Elenco soci",
-     "in": [
-      "appliesTo"
-     ],
-     "lines": [
-      3
-     ]
-    },
-    {
-     "element": "Query:I miei prestiti",
-     "in": [
-      "appliesTo"
-     ],
-     "lines": [
-      3
-     ]
-    },
-    {
-     "element": "Query:Prestiti scaduti",
-     "in": [
-      "appliesTo"
-     ],
-     "lines": [
-      3
-     ]
-    },
     {
      "element": "Screen:Catalogo",
      "in": [

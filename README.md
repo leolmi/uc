@@ -15,8 +15,7 @@ qualunque sia la tecnologia scelta.
 
 Fase di definizione (linguaggio 0.1). Ci sono gli strumenti deterministici del nucleo
 ([tools](tools/README.md): parser, controllo, indice, diff semantico) e un plugin per Claude Code
-con le skill per creare, mantenere, estrarre e realizzare un progetto UC. Manca ancora
-l'evoluzione puntuale di una release quando il programma cambia (`uc-evolve`).
+con le skill per creare, mantenere, estrarre, realizzare ed evolvere un progetto UC.
 
 ## Installazione (Claude Code)
 
@@ -48,6 +47,8 @@ esegue il controllo e riporta all'AI gli errori di quel file.
 - [uc-new](skills/uc-new/SKILL.md) — creare un progetto UC da zero, intervistando l'utente.
 - [uc-realize](skills/uc-realize/SKILL.md) — realizzare una release: codice, test derivati dagli
   esempi e la cartella `.uc/` con impronta, decisioni e tracciabilità.
+- [uc-evolve](skills/uc-evolve/SKILL.md) — portare in una release le modifiche al programma, in
+  modo puntuale: differenza semantica, solo il codice tracciato, migrazione dei dati.
 - [uc-extraction](skills/uc-extraction/SKILL.md) — estrazione ripetibile di un programma UC da
   un software esistente: script di inventario deterministici e regole di corrispondenza,
   nomenclatura, forme canoniche e ordinamento.

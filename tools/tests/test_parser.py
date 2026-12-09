@@ -53,6 +53,11 @@ class LexiconTest(unittest.TestCase):
         self.assertEqual(model.value_of('ValueType', 'quantità in kg'), 'quantity')
         self.assertIsNone(model.value_of('ValueType', 'indirizzo email'))
 
+    def test_attribute_rejection_message(self):
+        a = model.parse_attribute('un Nome (testo), unico, altrimenti "Esiste già, con questo nome."')
+        self.assertEqual(a['rejectionMessage'], 'Esiste già, con questo nome.')
+        self.assertEqual((a['name'], a['unique'], a.get('qualifiers')), ('Nome', True, None))
+
     def test_forms_come_from_lexicon(self):
         lex = copy.deepcopy(lexicon.load('italiano'))
         lex['values']['Effect']['create'] = ['makes']

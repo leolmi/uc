@@ -191,6 +191,10 @@
      "property": "unique"
     },
     {
+     "text": ", altrimenti \"…\"",
+     "property": "rejectionMessage"
+    },
+    {
      "text": "assegnato dal sistema",
      "property": "assignedBySystem"
     },

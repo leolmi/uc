@@ -201,6 +201,7 @@ Una voce di `Ha:`.
 | `type` | `(tipo)` o il termine stesso | 1 | → ValueType, Concept, Value | se il nome è un concetto, il tipo si omette |
 | `cardinality` | `un`, `facoltativo`, `al più un`, `uno o più`, `zero o più`, `da N a M` | 1 | cardinalità | obbligatorio salvo `facoltativo` |
 | `unique` | `unico`, `unico per X` | 0..1 | sì / → Attribute | ambito dell'unicità |
+| `rejectionMessage` | `, altrimenti "…"` in fondo alla riga | 0..1 | testo | messaggio per un valore non valido (03 §4.1) |
 | `assignedBySystem` | `assegnato dal sistema` | 0..1 | sì/no | richiede una regola di assegnazione o un'attesa (WRN07) |
 | `format` | `formato "…"` | 0..1 | testo | |
 | `partOf` | `che fanno parte del X` | 0..1 | sì/no | composizione: si elimina con il contenitore |
@@ -325,7 +326,7 @@ nessuna azione.
 
 | Valore | Parola chiave (it) | Note |
 |---|---|---|
-| `otherwise` | `altrimenti` | introduce il messaggio di rifiuto, anche nei vincoli |
+| `otherwise` | `altrimenti` | introduce il messaggio di rifiuto, anche nei vincoli e negli attributi |
 
 ### Effect — effetto (astratta)
 

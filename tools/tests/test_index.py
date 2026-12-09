@@ -60,6 +60,19 @@ class IndexTest(unittest.TestCase):
         concept_used_by = {u['element'] for u in self.ix['elements']['Concept:Socio']['usedBy']}
         self.assertLess(len(used_by), len(concept_used_by))
 
+    def test_same_name_is_resolved_by_context(self):
+        uses = lambda i: [u['element'] for u in self.ix['elements'][i]['uses']]  # noqa: E731
+        # Un attributo omonimo (`Stato` di Copia e di Socio) è quello del concetto che l'azione nomina.
+        self.assertNotIn('Concept:Socio', uses('Action:Dismetti copia'))
+        self.assertNotIn('Concept:Copia', uses('Concept:Socio'))
+        # Un modulo si raggiunge solo da `Usa:` e `Moduli:`, e da lì solo il modulo.
+        self.assertNotIn('Concept:Socio', uses('Module:Prestiti'))
+        self.assertIn('Module:Soci', uses('Module:Prestiti'))
+        # Una schermata omonima di un'interrogazione: da `Permette:` restano entrambe, da un'azione no.
+        self.assertIn('Screen:Catalogo', uses('Screen:Banco'))
+        self.assertNotIn('Screen:Prestiti scaduti', uses('Action:Presta copia'))
+        self.assertEqual([u for u in uses('Window:Elenco') if u.startswith('Query:')], [])
+
     def test_terms(self):
         titolo = self.ix['terms']['Titolo']
         self.assertEqual(titolo['definedBy'][0]['element'], 'Concept:Libro')

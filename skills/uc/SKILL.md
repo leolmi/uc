@@ -88,4 +88,4 @@ rigenera il software: la differenza semantica fra la versione realizzata e quell
 (`diff`) dice quali elementi sono cambiati e quali vanno rivisti; da lì si ricava la modifica
 puntuale al codice della release. La versione realizzata è il modello salvato nella release:
 `<uc> diff <release>/.uc/program.model.json <progetto> --md`. Per realizzare una release
-usare `uc-realize`.
+usare `uc-realize`; per portarvi le modifiche del programma, `uc-evolve`.

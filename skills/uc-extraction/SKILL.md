@@ -4,9 +4,11 @@ description: >-
   Estrae un programma UC (Uman-Code) da un software esistente di cui si hanno i sorgenti, in modo
   ripetibile: inventari deterministici con script, poi interpretazione guidata da regole fisse di
   corrispondenza, nomenclatura e forme canoniche di frase, con decisioni congelate, registro dei
-  comportamenti incerti, tracciabilità e copertura. Usare quando si chiede di "tradurre in UC",
-  "estrarre il programma UC", "fare l'estrazione UC" di un progetto, o di riprendere/riallineare
-  un'estrazione esistente (cartella <nome>.uc).
+  comportamenti incerti, tracciabilità e copertura, e un consolidamento a passi che si corregge
+  da solo fino a un programma senza difetti, senza interazione. Usare quando si chiede di
+  "tradurre in UC", "estrarre il programma UC", "fare l'estrazione UC" di un progetto, di
+  riprendere/riallineare un'estrazione esistente (cartella <nome>.uc), o di "consolidare
+  l'estrazione".
 ---
 
 # Estrazione UC
@@ -81,10 +83,61 @@ Cartelle: originale `<radice>` (sola lettura), programma `<radice>.uc` (vedi `do
 9. **Esempi** dai test esistenti, dalle prove in esecuzione e da casi costruiti per coprire
    ogni regola e ogni rifiuto.
 10. **Formattazione**: applicare le forme canoniche e l'ordinamento a tutti i file `.uc.md`.
-11. **Controllo**: `python -I "${CLAUDE_PLUGIN_ROOT}/tools/uc.py" check <radice>.uc`. Gli errori si
-    correggono; gli avvisi si correggono o si motivano nel registro.
+11. **Consolidamento**: il ciclo descritto più sotto, fino all'esito `clean` e a una rilettura
+    senza difetti. È la condizione per dire che l'estrazione è finita.
 12. **Diario** (`journal.md`): che cosa si è deciso in questo passo e quali regole della skill
     sono nate o cambiate.
+
+## Consolidamento
+
+Porta il programma estratto a una forma **senza difetti e completa**, a passi successivi che
+si correggono da soli, **senza interazione con l'utente**: in un'estrazione ogni risposta è
+nell'originale. Si può lanciare anche da solo su un'estrazione già fatta ("consolida
+l'estrazione").
+
+Regole di correzione: `rules/consolidation.md` (K-01…K-09). Strumento:
+`python -I <skill>/scripts/consolidate.py <radice>.uc`, che esegue il controllo, toglie gli
+avvisi motivati, salva il passo in `extraction/consolidation/pass-NN.json`, lo confronta con
+il precedente e dà l'esito.
+
+| Esito | Significa | Che cosa si fa |
+|---|---|---|
+| `continue` | ci sono difetti e l'ultimo passo ne ha tolti | un altro passo |
+| `clean` | nessun errore, nessun avviso non motivato | si passa alla rilettura (fase B) |
+| `regressed` | difetti in più, o un elemento sparito | si guarda che cosa il passo ha rotto e lo si ripara prima di ogni altra cosa (K-02) |
+| `stalled` | due passi senza progresso | i difetti rimasti si trattano uno per uno con K-03, K-04 o K-07: non si riprova la stessa correzione |
+| `limit` | troppi passi | ci si ferma e si scrive il rapporto con ciò che resta |
+
+**Fase A — difetti che lo strumento vede.** Si ripete:
+1. eseguire `consolidate.py` e leggere l'elenco "Da correggere";
+2. correggere **per codice**, dal più numeroso, ogni difetto con la sua regola di K-05,
+   tornando alla fonte (K-01); un codice per volta, così la stessa causa si corregge nello
+   stesso modo dappertutto;
+3. aggiornare tracciabilità, glossario, registro e decisioni per ciò che si è toccato;
+4. tornare a 1.
+
+**Fase B — difetti che lo strumento non vede.** Con l'esito `clean`:
+1. un **lettore separato** rilegge il programma (K-09) e scrive i difetti in
+   `extraction/consolidation/review-NN.md`;
+2. si correggono con le stesse regole, poi di nuovo la fase A fino a `clean`;
+3. si ripete con un lettore nuovo, finché una rilettura non trova nulla.
+
+**Fase C — completezza.** A rilettura pulita si verifica, e si corregge ciò che manca:
+- `coverage.md` non ha voci *da esaminare*;
+- ogni elemento dell'indice (`uc.py index`) ha una riga in `traceability.md`;
+- ogni azione ha l'esempio del caso normale e di ogni rifiuto (K-08);
+- ogni voce del registro ha una decisione, anche solo "lasciata com'è nell'originale";
+- il profilo `as-is` e il layout `original` citano la versione del programma.
+Se la fase C cambia il programma, si riparte dalla fase A.
+
+**Chiusura.** `extraction/consolidation/report.md`: i passi con i loro numeri (dai file
+`pass-NN.json`, non a memoria), le decisioni prese dalla skill (autore `skill` in
+`decisions.md`), gli avvisi motivati, le voci aperte nel registro, le lacune del linguaggio
+(K-07), e ciò che un umano dovrebbe rivedere per primo. Poi il diario.
+
+Durante il consolidamento non ci si ferma mai per chiedere: dove serve una scelta la prende
+la regola (K-03), e la scelta resta scritta e rivedibile. Valgono tutti i principi di
+ripetibilità; in più, **il programma può solo diventare più preciso, mai più povero** (K-02).
 
 ## Fonti aggiuntive
 
@@ -104,7 +157,8 @@ richieste che possono cambiarne lo stato, in `additional-sources/<nome>/response
 
 ## Quando manca una regola
 
-1. Fermarsi e descrivere il caso all'utente con le alternative.
+1. Fermarsi e descrivere il caso all'utente con le alternative. (Nel consolidamento non ci si
+   ferma: vale K-03, e il caso va nel rapporto finale come regola mancante.)
 2. Registrare la scelta in `extraction/decisions.md` del progetto (vale per quel progetto).
 3. Se la scelta vale in generale, aggiungerla al file giusto in `rules/` o `guides/` della
    skill, con un esempio **generico** (mai dati del progetto analizzato), e annotarlo nel diario.
@@ -124,6 +178,7 @@ differenza è una regola mancante o ambigua nella skill.
 | `rules/naming.md` | Come si scelgono i termini |
 | `rules/canonical-forms.md` | L'unica forma ammessa per ogni tipo di frase |
 | `rules/ordering.md` | Ordine di moduli, dichiarazioni, clausole, elenchi |
+| `rules/consolidation.md` | Come si corregge ogni difetto senza chiedere all'utente |
 | `guides/*.md` | Dove trovare ogni strato in una tecnologia, e le sue insidie |
 | `templates/*.md` | Modelli dei file di `extraction/` e del diario |
-| `scripts/*.py` | Inventari deterministici (solo libreria standard di Python); `run_inventories.py` li esegue tutti |
+| `scripts/*.py` | Inventari deterministici (solo libreria standard di Python); `run_inventories.py` li esegue tutti. `consolidate.py` misura un passo di consolidamento e ne dà l'esito |

@@ -23,7 +23,9 @@ Nomi di file e cartelle in inglese; il testo nella lingua del programma.
 │   ├── decisions.md          decisioni congelate, riusate da ogni estrazione ripetuta
 │   ├── register.md           comportamenti incerti
 │   ├── traceability.md       elemento UC → punti dell'originale
-│   └── coverage.md           voci degli inventari → elemento UC / accidentale / da esaminare
+│   ├── coverage.md           voci degli inventari → elemento UC / accidentale / da esaminare
+│   └── consolidation/        passi (pass-NN.json), riletture (review-NN.md), avvisi motivati
+│                             (accepted.md), rapporto finale (report.md)
 ├── verification/             test a scatola nera, validi su ogni release
 └── journal.md                cronologia dei passi e delle decisioni
 ```

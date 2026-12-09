@@ -13,7 +13,20 @@ qualunque sia la tecnologia scelta.
 
 ## Stato
 
-Fase di definizione. Nessuna implementazione: solo documentazione, idee, dubbi e proposte.
+Fase di definizione (linguaggio 0.1). Ci sono gli strumenti deterministici del nucleo
+([tools](tools/README.md): parser, controllo, indice, diff semantico) e un plugin per Claude Code
+con le skill per creare, mantenere, estrarre e realizzare un progetto UC. Manca ancora
+l'evoluzione puntuale di una release quando il programma cambia (`uc-evolve`).
+
+## Installazione (Claude Code)
+
+```
+/plugin marketplace add leolmi/uc
+/plugin install uc@uman-code
+```
+
+Serve Python 3 (solo libreria standard). Dopo ogni scrittura di un file `.uc.md` il plugin
+esegue il controllo e riporta all'AI gli errori di quel file.
 
 ## Documentazione
 
@@ -30,6 +43,11 @@ Fase di definizione. Nessuna implementazione: solo documentazione, idee, dubbi e
 
 ## Skill
 
+- [uc](skills/uc/SKILL.md) — lavorare in un progetto UC: orientarsi con l'indice, modificare,
+  controllare, vedere la differenza semantica.
+- [uc-new](skills/uc-new/SKILL.md) — creare un progetto UC da zero, intervistando l'utente.
+- [uc-realize](skills/uc-realize/SKILL.md) — realizzare una release: codice, test derivati dagli
+  esempi e la cartella `.uc/` con impronta, decisioni e tracciabilità.
 - [uc-extraction](skills/uc-extraction/SKILL.md) — estrazione ripetibile di un programma UC da
   un software esistente: script di inventario deterministici e regole di corrispondenza,
   nomenclatura, forme canoniche e ordinamento.

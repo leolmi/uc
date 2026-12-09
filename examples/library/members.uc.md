@@ -146,6 +146,11 @@ Dato: un Socio "Mario Rossi" sospeso.
 Quando: un Bibliotecario esegue Cessa socio con Socio "Mario Rossi".
 Allora: lo Stato del Socio "Mario Rossi" è cessato.
 
+### Socio già cessato
+Dato: un Socio "Mario Rossi" cessato.
+Quando: un Bibliotecario esegue Cessa socio con Socio "Mario Rossi".
+Allora: rifiutata con "Il socio è già cessato."
+
 # Interrogazione: Elenco soci
 
 Chi: un Bibliotecario.

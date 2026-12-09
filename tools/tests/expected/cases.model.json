@@ -1,0 +1,891 @@
+{
+ "project": "cases",
+ "language": "italiano",
+ "lexicon": "it",
+ "files": [
+  {
+   "file": "rooms.uc.md",
+   "area": "program",
+   "preamble": 0
+  },
+  {
+   "file": "uc.md",
+   "area": "program",
+   "preamble": 0
+  }
+ ],
+ "program": {
+  "name": "Prenotazioni",
+  "file": "uc.md",
+  "line": 1,
+  "version": "0.1",
+  "ucVersion": "0.1",
+  "language": "italiano",
+  "intent": "Prova del parser: tabelle di casi e riuso dello stato negli esempi.",
+  "outOfScope": [],
+  "modules": [
+   {
+    "name": "Sale",
+    "file": "rooms.uc.md",
+    "summary": "le sale e le loro prenotazioni.",
+    "line": 14
+   }
+  ],
+  "knownLayouts": [],
+  "knownProfiles": [],
+  "conventions": [
+   {
+    "kind": "timeZone",
+    "label": "Fuso orario",
+    "value": "Europe/Rome",
+    "line": 19
+   }
+  ],
+  "guarantees": []
+ },
+ "elements": [
+  {
+   "id": "Module:Sale",
+   "class": "Module",
+   "name": "Sale",
+   "file": "rooms.uc.md",
+   "line": 1,
+   "area": "program",
+   "module": "Sale",
+   "description": "Le sale riunioni e le prenotazioni.",
+   "clauses": {},
+   "refs": []
+  },
+  {
+   "id": "Concept:Sala",
+   "class": "Concept",
+   "name": "Sala",
+   "file": "rooms.uc.md",
+   "line": 5,
+   "area": "program",
+   "module": "Sale",
+   "clauses": {
+    "attributes": [
+     {
+      "line": 7,
+      "items": [
+       {
+        "line": 8,
+        "text": "un Nome (testo), unico"
+       },
+       {
+        "line": 9,
+        "text": "una Capienza (numero intero)"
+       }
+      ],
+      "label": "Ha:"
+     }
+    ],
+    "identifiedBy": [
+     {
+      "line": 11,
+      "text": "Nome.",
+      "label": "Identificato da:"
+     }
+    ]
+   },
+   "attributes": [
+    {
+     "name": "Nome",
+     "type": "testo",
+     "valueType": "text",
+     "unique": true,
+     "cardinality": "1",
+     "line": 8
+    },
+    {
+     "name": "Capienza",
+     "type": "numero intero",
+     "valueType": "integer",
+     "cardinality": "1",
+     "line": 9
+    }
+   ],
+   "identifiedBy": [
+    "Nome"
+   ],
+   "refs": [
+    {
+     "term": "Nome",
+     "line": 8,
+     "in": "attributes"
+    },
+    {
+     "term": "Capienza",
+     "line": 9,
+     "in": "attributes"
+    },
+    {
+     "term": "Nome",
+     "line": 11,
+     "in": "identifiedBy"
+    }
+   ]
+  },
+  {
+   "id": "Concept:Prenotazione",
+   "class": "Concept",
+   "name": "Prenotazione",
+   "file": "rooms.uc.md",
+   "line": 13,
+   "area": "program",
+   "module": "Sale",
+   "clauses": {
+    "attributes": [
+     {
+      "line": 15,
+      "items": [
+       {
+        "line": 16,
+        "text": "una Sala"
+       },
+       {
+        "line": 17,
+        "text": "un Inizio (momento)"
+       },
+       {
+        "line": 18,
+        "text": "una Fine (momento)"
+       },
+       {
+        "line": 19,
+        "text": "un Numero di persone (numero intero)"
+       }
+      ],
+      "label": "Ha:"
+     }
+    ],
+    "rules": [
+     {
+      "line": 21,
+      "items": [
+       {
+        "line": 22,
+        "text": "La Durata di una Prenotazione è la Fine meno l'Inizio."
+       },
+       {
+        "line": 23,
+        "text": "Una Prenotazione è lunga quando la Durata è più di 4 ore."
+       },
+       {
+        "line": 24,
+        "text": "La Fine di una Prenotazione deve essere dopo l'Inizio, altrimenti \"La fine deve seguire l'inizio.\""
+       },
+       {
+        "line": 25,
+        "text": "Il Numero di persone di una Prenotazione non può superare la Capienza della Sala, altrimenti \"La sala è troppo piccola.\""
+       }
+      ],
+      "label": "Regole:"
+     }
+    ]
+   },
+   "attributes": [
+    {
+     "name": "Sala",
+     "cardinality": "1",
+     "line": 16
+    },
+    {
+     "name": "Inizio",
+     "type": "momento",
+     "valueType": "instant",
+     "cardinality": "1",
+     "line": 17
+    },
+    {
+     "name": "Fine",
+     "type": "momento",
+     "valueType": "instant",
+     "cardinality": "1",
+     "line": 18
+    },
+    {
+     "name": "Numero di persone",
+     "type": "numero intero",
+     "valueType": "integer",
+     "cardinality": "1",
+     "line": 19
+    }
+   ],
+   "rules": [
+    {
+     "text": "La Durata di una Prenotazione è la Fine meno l'Inizio.",
+     "kind": "Derivation",
+     "line": 22
+    },
+    {
+     "text": "Una Prenotazione è lunga quando la Durata è più di 4 ore.",
+     "kind": "NamedCondition",
+     "subject": "Prenotazione",
+     "term": "lunga",
+     "condition": "la Durata è più di 4 ore.",
+     "line": 23
+    },
+    {
+     "text": "La Fine di una Prenotazione deve essere dopo l'Inizio, altrimenti \"La fine deve seguire l'inizio.\"",
+     "rejectionMessage": "La fine deve seguire l'inizio.",
+     "kind": "Constraint",
+     "constraintKind": "invariant",
+     "line": 24
+    },
+    {
+     "text": "Il Numero di persone di una Prenotazione non può superare la Capienza della Sala, altrimenti \"La sala è troppo piccola.\"",
+     "rejectionMessage": "La sala è troppo piccola.",
+     "kind": "Constraint",
+     "constraintKind": "invariant",
+     "line": 25
+    }
+   ],
+   "refs": [
+    {
+     "term": "Sala",
+     "line": 16,
+     "in": "attributes"
+    },
+    {
+     "term": "Inizio",
+     "line": 17,
+     "in": "attributes"
+    },
+    {
+     "term": "Fine",
+     "line": 18,
+     "in": "attributes"
+    },
+    {
+     "term": "Numero di persone",
+     "line": 19,
+     "in": "attributes"
+    },
+    {
+     "term": "Durata",
+     "line": 22,
+     "in": "rules"
+    },
+    {
+     "term": "Prenotazione",
+     "line": 22,
+     "in": "rules"
+    },
+    {
+     "term": "Fine",
+     "line": 22,
+     "in": "rules"
+    },
+    {
+     "term": "Inizio",
+     "line": 22,
+     "in": "rules"
+    },
+    {
+     "term": "Prenotazione",
+     "line": 23,
+     "in": "rules"
+    },
+    {
+     "term": "Durata",
+     "line": 23,
+     "in": "rules"
+    },
+    {
+     "term": "Fine",
+     "line": 24,
+     "in": "rules"
+    },
+    {
+     "term": "Prenotazione",
+     "line": 24,
+     "in": "rules"
+    },
+    {
+     "term": "Inizio",
+     "line": 24,
+     "in": "rules"
+    },
+    {
+     "term": "Numero di persone",
+     "line": 25,
+     "in": "rules"
+    },
+    {
+     "term": "Prenotazione",
+     "line": 25,
+     "in": "rules"
+    },
+    {
+     "term": "Capienza",
+     "line": 25,
+     "in": "rules"
+    },
+    {
+     "term": "Sala",
+     "line": 25,
+     "in": "rules"
+    }
+   ]
+  },
+  {
+   "id": "Actor:Impiegato",
+   "class": "Actor",
+   "name": "Impiegato",
+   "file": "rooms.uc.md",
+   "line": 28,
+   "area": "program",
+   "module": "Sale",
+   "description": "Chi prenota le sale.",
+   "clauses": {},
+   "refs": []
+  },
+  {
+   "id": "Action:Prenota sala",
+   "class": "Action",
+   "name": "Prenota sala",
+   "file": "rooms.uc.md",
+   "line": 32,
+   "area": "program",
+   "module": "Sale",
+   "clauses": {
+    "who": [
+     {
+      "line": 34,
+      "text": "un Impiegato.",
+      "label": "Chi:"
+     }
+    ],
+    "requires": [
+     {
+      "line": 36,
+      "items": [
+       {
+        "line": 37,
+        "text": "una Sala"
+       },
+       {
+        "line": 38,
+        "text": "un Inizio (momento)"
+       },
+       {
+        "line": 39,
+        "text": "una Fine (momento)"
+       },
+       {
+        "line": 40,
+        "text": "un Numero di persone (numero intero)"
+       }
+      ],
+      "label": "Richiede:"
+     }
+    ],
+    "effects": [
+     {
+      "line": 42,
+      "items": [
+       {
+        "line": 43,
+        "text": "si crea una Prenotazione con i dati richiesti"
+       }
+      ],
+      "label": "Effetto:"
+     }
+    ],
+    "returns": [
+     {
+      "line": 45,
+      "text": "la Prenotazione creata.",
+      "label": "Restituisce:"
+     }
+    ]
+   },
+   "who": [
+    {
+     "text": "un Impiegato.",
+     "line": 34,
+     "actor": "Impiegato"
+    }
+   ],
+   "preconditions": [],
+   "effects": [
+    {
+     "text": "si crea una Prenotazione con i dati richiesti",
+     "kind": "Create",
+     "subject": "Prenotazione con i dati richiesti",
+     "line": 43
+    }
+   ],
+   "examples": [
+    {
+     "name": "Sala piccola",
+     "line": 49,
+     "given": [
+      {
+       "line": 51,
+       "text": "una Sala \"Blu\" con Capienza 4"
+      }
+     ],
+     "when": "un Impiegato esegue Prenota sala con Sala \"Blu\", Inizio 2026-05-04 10:00, Fine 2026-05-04 11:00 e Numero di persone 3.",
+     "executes": "Prenota sala",
+     "then": [
+      {
+       "line": 54,
+       "text": "esiste una Prenotazione della Sala \"Blu\"."
+      }
+     ]
+    },
+    {
+     "name": "Persone e orari",
+     "line": 56,
+     "givenFrom": "Sala piccola",
+     "given": [],
+     "when": "un Impiegato esegue Prenota sala con Sala \"Blu\", Inizio 2026-05-04 10:00, Fine <Fine> e Numero di persone <Persone>.",
+     "executes": "Prenota sala",
+     "table": {
+      "line": 61,
+      "header": [
+       "Fine",
+       "Persone",
+       "Allora"
+      ],
+      "rows": [
+       [
+        "2026-05-04 11:00",
+        "4",
+        "esiste una Prenotazione della Sala \"Blu\""
+       ],
+       [
+        "2026-05-04 11:00",
+        "5",
+        "rifiutata con \"La sala è troppo piccola.\""
+       ],
+       [
+        "2026-05-04 09:00",
+        "2",
+        "rifiutata con \"La fine deve seguire l'inizio.\""
+       ]
+      ]
+     },
+     "tableKind": "cases",
+     "placeholders": [
+      "Fine",
+      "Persone"
+     ]
+    },
+    {
+     "name": "Sala piena di un'altra",
+     "line": 67,
+     "givenFrom": "Sala piccola",
+     "given": [
+      {
+       "line": 69,
+       "text": "una Sala \"Rossa\" con Capienza 10"
+      }
+     ],
+     "when": "un Impiegato esegue Prenota sala con Sala \"Rossa\", Inizio 2026-05-04 10:00, Fine 2026-05-04 11:00 e Numero di persone 8.",
+     "executes": "Prenota sala",
+     "then": [
+      {
+       "line": 72,
+       "text": "esiste una Prenotazione della Sala \"Rossa\"."
+      }
+     ]
+    }
+   ],
+   "refs": [
+    {
+     "term": "Impiegato",
+     "line": 34,
+     "in": "who"
+    },
+    {
+     "term": "Sala",
+     "line": 37,
+     "in": "requires"
+    },
+    {
+     "term": "Inizio",
+     "line": 38,
+     "in": "requires"
+    },
+    {
+     "term": "Fine",
+     "line": 39,
+     "in": "requires"
+    },
+    {
+     "term": "Numero di persone",
+     "line": 40,
+     "in": "requires"
+    },
+    {
+     "term": "Prenotazione",
+     "line": 43,
+     "in": "effects"
+    },
+    {
+     "term": "Prenotazione",
+     "line": 45,
+     "in": "returns"
+    },
+    {
+     "term": "Sala",
+     "line": 51,
+     "in": "example"
+    },
+    {
+     "term": "Capienza",
+     "line": 51,
+     "in": "example"
+    },
+    {
+     "term": "Impiegato",
+     "line": 49,
+     "in": "example"
+    },
+    {
+     "term": "Prenota sala",
+     "line": 49,
+     "in": "example"
+    },
+    {
+     "term": "Sala",
+     "line": 49,
+     "in": "example"
+    },
+    {
+     "term": "Inizio",
+     "line": 49,
+     "in": "example"
+    },
+    {
+     "term": "Fine",
+     "line": 49,
+     "in": "example"
+    },
+    {
+     "term": "Numero di persone",
+     "line": 49,
+     "in": "example"
+    },
+    {
+     "term": "Prenotazione",
+     "line": 54,
+     "in": "example"
+    },
+    {
+     "term": "Sala",
+     "line": 54,
+     "in": "example"
+    },
+    {
+     "term": "Impiegato",
+     "line": 56,
+     "in": "example"
+    },
+    {
+     "term": "Prenota sala",
+     "line": 56,
+     "in": "example"
+    },
+    {
+     "term": "Sala",
+     "line": 56,
+     "in": "example"
+    },
+    {
+     "term": "Inizio",
+     "line": 56,
+     "in": "example"
+    },
+    {
+     "term": "Fine",
+     "line": 56,
+     "in": "example"
+    },
+    {
+     "term": "Numero di persone",
+     "line": 56,
+     "in": "example"
+    },
+    {
+     "term": "Sala",
+     "line": 69,
+     "in": "example"
+    },
+    {
+     "term": "Capienza",
+     "line": 69,
+     "in": "example"
+    },
+    {
+     "term": "Impiegato",
+     "line": 67,
+     "in": "example"
+    },
+    {
+     "term": "Prenota sala",
+     "line": 67,
+     "in": "example"
+    },
+    {
+     "term": "Sala",
+     "line": 67,
+     "in": "example"
+    },
+    {
+     "term": "Inizio",
+     "line": 67,
+     "in": "example"
+    },
+    {
+     "term": "Fine",
+     "line": 67,
+     "in": "example"
+    },
+    {
+     "term": "Numero di persone",
+     "line": 67,
+     "in": "example"
+    },
+    {
+     "term": "Prenotazione",
+     "line": 72,
+     "in": "example"
+    },
+    {
+     "term": "Sala",
+     "line": 72,
+     "in": "example"
+    }
+   ]
+  },
+  {
+   "id": "Program:Prenotazioni",
+   "class": "Program",
+   "name": "Prenotazioni",
+   "file": "uc.md",
+   "line": 1,
+   "area": "program",
+   "module": null,
+   "other": [
+    {
+     "section": "Intento",
+     "line": 9,
+     "text": "Prova del parser: tabelle di casi e riuso dello stato negli esempi."
+    }
+   ],
+   "clauses": {
+    "version": [
+     {
+      "line": 3,
+      "text": "0.1",
+      "label": "Versione:"
+     }
+    ],
+    "ucVersion": [
+     {
+      "line": 4,
+      "text": "0.1",
+      "label": "Versione UC:"
+     }
+    ],
+    "language": [
+     {
+      "line": 5,
+      "text": "italiano",
+      "label": "Lingua:"
+     }
+    ],
+    "modules": [
+     {
+      "line": 13,
+      "items": [
+       {
+        "line": 14,
+        "text": "Sale (`rooms.uc.md`) — le sale e le loro prenotazioni."
+       }
+      ],
+      "label": "Moduli:",
+      "section": "Lettura"
+     }
+    ],
+    "conventions": [
+     {
+      "line": 18,
+      "items": [
+       {
+        "line": 19,
+        "text": "Fuso orario: Europe/Rome"
+       }
+      ],
+      "label": "Convenzioni:",
+      "section": "Regole di progetto"
+     }
+    ]
+   },
+   "refs": [
+    {
+     "term": "Sala",
+     "line": 14,
+     "in": "modules"
+    }
+   ]
+  }
+ ],
+ "terms": [
+  {
+   "text": "Capienza",
+   "definedBy": [
+    {
+     "class": "Attribute",
+     "owner": "Concept:Sala",
+     "file": "rooms.uc.md",
+     "line": 9
+    }
+   ]
+  },
+  {
+   "text": "Durata",
+   "definedBy": [
+    {
+     "class": "Attribute",
+     "owner": "Concept:Prenotazione",
+     "file": "rooms.uc.md",
+     "line": 22,
+     "derived": true
+    }
+   ]
+  },
+  {
+   "text": "Fine",
+   "definedBy": [
+    {
+     "class": "Attribute",
+     "owner": "Concept:Prenotazione",
+     "file": "rooms.uc.md",
+     "line": 18
+    },
+    {
+     "class": "Input",
+     "owner": "Action:Prenota sala",
+     "file": "rooms.uc.md",
+     "line": 39,
+     "scope": "Action:Prenota sala"
+    }
+   ]
+  },
+  {
+   "text": "Impiegato",
+   "definedBy": [
+    {
+     "class": "Actor",
+     "owner": "Actor:Impiegato",
+     "file": "rooms.uc.md",
+     "line": 28
+    }
+   ]
+  },
+  {
+   "text": "Inizio",
+   "definedBy": [
+    {
+     "class": "Attribute",
+     "owner": "Concept:Prenotazione",
+     "file": "rooms.uc.md",
+     "line": 17
+    },
+    {
+     "class": "Input",
+     "owner": "Action:Prenota sala",
+     "file": "rooms.uc.md",
+     "line": 38,
+     "scope": "Action:Prenota sala"
+    }
+   ]
+  },
+  {
+   "text": "Nome",
+   "definedBy": [
+    {
+     "class": "Attribute",
+     "owner": "Concept:Sala",
+     "file": "rooms.uc.md",
+     "line": 8
+    }
+   ]
+  },
+  {
+   "text": "Numero di persone",
+   "definedBy": [
+    {
+     "class": "Attribute",
+     "owner": "Concept:Prenotazione",
+     "file": "rooms.uc.md",
+     "line": 19
+    },
+    {
+     "class": "Input",
+     "owner": "Action:Prenota sala",
+     "file": "rooms.uc.md",
+     "line": 40,
+     "scope": "Action:Prenota sala"
+    }
+   ]
+  },
+  {
+   "text": "Prenota sala",
+   "definedBy": [
+    {
+     "class": "Action",
+     "owner": "Action:Prenota sala",
+     "file": "rooms.uc.md",
+     "line": 32
+    }
+   ]
+  },
+  {
+   "text": "Prenotazione",
+   "definedBy": [
+    {
+     "class": "Concept",
+     "owner": "Concept:Prenotazione",
+     "file": "rooms.uc.md",
+     "line": 13
+    },
+    {
+     "class": "Program",
+     "owner": "Program:Prenotazioni",
+     "file": "uc.md",
+     "line": 1
+    }
+   ]
+  },
+  {
+   "text": "Sala",
+   "definedBy": [
+    {
+     "class": "Module",
+     "owner": "Module:Sale",
+     "file": "rooms.uc.md",
+     "line": 1
+    },
+    {
+     "class": "Concept",
+     "owner": "Concept:Sala",
+     "file": "rooms.uc.md",
+     "line": 5
+    },
+    {
+     "class": "Attribute",
+     "owner": "Concept:Prenotazione",
+     "file": "rooms.uc.md",
+     "line": 16
+    }
+   ]
+  }
+ ]
+}

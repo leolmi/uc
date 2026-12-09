@@ -78,6 +78,7 @@ Ogni nome del dominio (concetti, attributi, stati, azioni, attori…) è un **te
 | Percentuale | numero + `%` | `22%` |
 | Data | formato ISO | `2026-03-10` |
 | Ora | `hh:mm` + fuso se non c'è un fuso di progetto | `08:00`, `08:00 (Europe/Rome)` |
+| Momento | data e ora, con le stesse regole per il fuso | `2026-03-10 09:00`, `2026-03-10 09:00 (Europe/Rome)` |
 | Sì/No | `sì`, `no` | |
 | Valore di scelta | parola minuscola dichiarata tra le scelte | `disponibile` |
 
@@ -99,7 +100,24 @@ Elenco iniziale (italiano):
   `il maggiore tra`, `il primo`, `l'ultimo`
 - **procedimenti**: `sia`, `per ogni`, `finché`, `restituisci`, `ripeti`
 
-### 2.4 Espressioni matematiche
+### 2.4 Periodi
+
+Due momenti (o due date) formano un **periodo**, scritto `dal X al Y`: comincia a X e finisce
+a Y, **con Y escluso**. Il linguaggio fissa tre confronti, validi ovunque si scrive una
+condizione:
+
+| Forma | Vale quando |
+|---|---|
+| `il periodo dal A al B si sovrappone al periodo dal C al D` | A è prima di D e C è prima di B |
+| `il periodo dal A al B contiene il periodo dal C al D` | A non è dopo C e D non è dopo B |
+| `il M è nel periodo dal A al B` | M non è prima di A ed è prima di B |
+
+Poiché la fine è esclusa, un periodo che finisce alle 10:00 e uno che comincia alle 10:00
+non si sovrappongono. Quando un concetto ha due attributi che fanno da inizio e da fine, una
+derivazione dà un nome al suo periodo (`Il Periodo di una Prenotazione è il periodo
+dall'Inizio alla Fine.`) e poi si scrive `il Periodo di P si sovrappone al Periodo di Q`.
+
+### 2.5 Espressioni matematiche
 
 Le formule semplici si possono scrivere con i simboli `+ − × ÷ =` e le parentesi:
 
@@ -157,7 +175,7 @@ Ha:
 - zero o più Copie
 
 Regole:
-- Il numero di Copie disponibili di un Libro è il numero delle sue Copie con Stato disponibile.
+- Il numero di Copie disponibili di un Libro è il numero delle Copie del Libro con Stato disponibile.
 ```
 
 Clausole di un concetto:
@@ -190,7 +208,7 @@ Clausole di un concetto:
 da chi crea l'elemento: `- un Numero (testo), unico, assegnato dal sistema, formato "P-AAAA-NNNNN"`.
 Il programma deve dire **come** il valore viene assegnato, con una regola
 (`Il Numero di tessera di un nuovo Socio è il successivo al più alto già assegnato; il primo
-è "T-00001".`); altrimenti è una lacuna (AVV07). Un formato non deve porre limiti che
+è "T-00001".`); altrimenti è una lacuna (WRN07). Un formato non deve porre limiti che
 dipendono dalla scala: `"T-" e un numero progressivo di almeno 5 cifre`, non `"T-NNNNN"`,
 che si esaurirebbe a 99.999 soci.
 
@@ -336,6 +354,10 @@ Semantica fissata dal linguaggio:
   rifiutata con il messaggio del vincolo.
 - **Riferimenti**: dentro un'azione, `il Socio` indica il Socio richiesto in ingresso.
   Se ci sono due ingressi dello stesso tipo, vanno nominati (`un Socio, detto Cedente`).
+- **Chi esegue**: `il <Attore> che esegue` indica l'elemento che corrisponde all'attore che
+  sta eseguendo l'azione o l'interrogazione (`si crea una Prenotazione con Dipendente il
+  Dipendente che esegue`). L'attore deve avere `È:` (§7.1): senza, non corrisponde a nessun
+  dato.
 
 ### 6.2 Reazione
 
@@ -410,6 +432,10 @@ Per ognuno:
 
 Clausole: `Chi:`, `Riceve:` (parametri, facoltativo), `Elenca:`, `Ordinati per:`, `Per ognuno:`.
 
+Un'interrogazione che mostra gli stessi dati di un'altra, per ogni elemento, lo dice con
+`Per ognuno: come <Interrogazione>.` (per esempio lo storico di un elemento, che ha le colonne
+dell'elenco).
+
 Ogni interrogazione che restituisce un elenco **deve** dichiarare un ordinamento oppure
 `senza ordine garantito`.
 
@@ -427,6 +453,23 @@ Vede:
 - il Catalogo
 - solo i propri Prestiti
 ```
+
+Un attore senza `È:` è solo un ruolo: il programma non ne conserva nessun dato. Per usarlo
+come dato (`- un Dipendente` fra gli attributi di un concetto, `il Dipendente che esegue`)
+serve un concetto, e l'attore lo indica con `È:`; usare come dato un attore senza concetto è
+un errore (ERR17).
+
+Un attore può **estenderne** un altro:
+
+```markdown
+# Attore: Responsabile
+
+È un: Dipendente.                ← può tutto ciò che può un Dipendente, e vede ciò che vede
+```
+
+Dove `Chi:` o `Per:` nominano un Dipendente vale anche il Responsabile; ciò che è scritto per
+il solo Responsabile non vale per il Dipendente. Se l'attore esteso ha `È:`, vale anche per
+chi lo estende.
 
 Gli attori possono essere persone o **sistemi esterni** che chiamano il nostro.
 `Chi:` nelle azioni è la fonte di verità dei permessi; `Vede:` regola la visibilità dei dati.
@@ -458,8 +501,23 @@ Clausole: `Per:` (attori), `Riguarda:` (l'elemento su cui la schermata è aperta
 `Iniziale: sì` (la prima schermata che l'attore vede), `Mostra:`, `Permette:`, `Ricorda:`
 (facoltativo).
 
-Una voce di `Permette:` può chiedere una **conferma** prima di eseguire, con il testo da
-mostrare: `- Cessa socio, con conferma "Cessare la tessera di {Nome} {Cognome}?"`.
+Una voce di `Permette:` può chiedere una **conferma** prima di eseguire, in tre forme:
+- con un testo fisso: `- Cessa socio, con conferma "Cessare la tessera di {Nome} {Cognome}?"`;
+- solo in certi casi, con la condizione dopo il testo: `…, con conferma "…" se <condizione>`;
+- con gli **avvisi** che valgono: `…, con conferma degli avvisi:` seguita da un elenco rientrato
+  di voci `"testo", se <condizione>`; la conferma si chiede solo se almeno un avviso vale, e
+  mostra quelli che valgono, nell'ordine dell'elenco.
+
+```markdown
+Permette:
+- Modifica libro, con conferma degli avvisi:
+  - "Il Codice ISBN non sarà più modificabile.", se si indica ora il Codice ISBN
+  - "Le Copie in prestito restano al Socio.", se il Libro diventa non prestabile
+```
+
+Le scelte offerte sono conferma e rinuncia, con i testi della lingua dell'interfaccia; se
+contano testi precisi si aggiungono in fondo alla riga della voce (con gli avvisi, prima dei due
+punti): `, con le scelte "ok" e "annulla"`.
 `Ricorda:` dice che cosa la schermata conserva da una visita all'altra (il testo di ricerca,
 la pagina, l'ordinamento scelto) e fino a quando, perché è un comportamento osservabile:
 `Ricorda: il testo di ricerca, finché l'utente resta collegato.`
@@ -470,7 +528,7 @@ un'azione le cui condizioni (`Quando:`) non sono vere — nascosta o mostrata co
 disponibile — lo dice una convenzione di progetto obbligatoria.
 
 Ogni attore deve avere una schermata iniziale, e ogni schermata deve essere raggiungibile
-da quella (AVV08).
+da quella (WRN08).
 
 ### 7.3 Servizio esposto
 
@@ -596,7 +654,7 @@ Regole:
 - niente componenti né librerie: "tabella", non il nome di un componente; la scelta dei
   componenti sta nella `.uc/` della release;
 - niente pixel: proporzioni e rapporti; colori e caratteri stanno nello Stile;
-- ogni schermata del programma ricade in almeno una Finestra di ogni layout (AVV09);
+- ogni schermata del programma ricade in almeno una Finestra di ogni layout (WRN09);
 - i **materiali** sono di riferimento, non normativi: i dettagli veri si trattano nella
   release. Un dettaglio deciso in una release può essere riportato nel layout (promosso),
   e da quel momento vale per tutte le release che usano il layout.
@@ -700,7 +758,7 @@ Significato:
   (`Effetto: si chiede al Servizio titoli di …`); se il sistema rifiuta, l'azione non ha
   effetto e l'utente vede il motivo restituito;
 - un valore `assegnato dal sistema` di un concetto custodito lo assegna il sistema esterno:
-  basta un'attesa al posto della regola di assegnazione (AVV07 non si applica).
+  basta un'attesa al posto della regola di assegnazione (WRN07 non si applica).
 
 Quando il programma si allarga e prende su di sé la custodia del concetto (dubbio B19), si
 toglie `Custodito da:`, le attese diventano vincoli o regole di assegnazione, e gli effetti
@@ -734,7 +792,11 @@ Quando: un Bibliotecario esegue Presta copia con Socio "Anna Bianchi" e Copia "C
 Allora: rifiutata con "Il socio ha raggiunto il limite di prestiti."
 ```
 
-Per i calcoli, gli esempi possono essere tabelle:
+**Tabella di calcolo.** Per i calcoli, un esempio può essere solo una tabella, senza `Dato:`
+né `Quando:`: le colonne sono gli ingressi e l'ultima è il valore calcolato.
+
+**Tabella di risultato.** Dopo `Allora:` una tabella è l'elenco atteso, per esempio il
+risultato di un'interrogazione, nell'ordine dichiarato.
 
 ```markdown
 ### Multe
@@ -745,6 +807,38 @@ Per i calcoli, gli esempi possono essere tabelle:
 | 39                | 19,50 € |
 | 40                | 20,00 € |
 | 100               | 20,00 € |
+```
+
+**Tabella di casi.** Quando più esempi differiscono solo per alcuni valori si scrivono una
+volta: `Dato:` e `Quando:` contengono segnaposto `<Nome della colonna>`, e la tabella che segue
+ha una riga per caso; la colonna `Allora` dà l'esito. Ogni riga è un esempio a sé, con il suo
+mondo chiuso.
+
+```markdown
+### Limite dei prestiti
+Dato:
+- un Socio "Anna Bianchi" attivo con <Prestiti attivi> Prestiti attivi non scaduti
+- una Copia "C-002" disponibile
+Quando: un Bibliotecario esegue Presta copia con Socio "Anna Bianchi" e Copia "C-002".
+
+| Prestiti attivi | Allora |
+|----------------:|--------|
+| 4               | esiste un Prestito di "Anna Bianchi" per "C-002" |
+| 5               | rifiutata con "Il socio ha raggiunto il limite di prestiti." |
+```
+
+Un segnaposto può stare anche in una cella `Allora` (`rifiutata con "… <Nome> …"`). Una cella
+vuota toglie dal caso la parte della frase che contiene il segnaposto: per un ingresso,
+l'ingresso non è dato.
+
+**Riuso dello stato.** `Dato: come in "<nome di un altro esempio>".` riprende tutto lo stato di
+quell'esempio; con `Dato: come in "<nome>", e inoltre:` seguito da un elenco lo si estende.
+L'esempio citato sta nello stesso modulo; i nomi degli esempi sono unici nel modulo.
+
+```markdown
+### Rinnovo di un prestito scaduto
+Dato: come in "Prestito normale", e inoltre:
+- oggi è 2026-04-12
 ```
 
 Negli esempi, il testo tra virgolette dopo un concetto (`un Socio "Mario Rossi"`) è
@@ -867,6 +961,7 @@ Convenzioni:
 - Testi senza lunghezza dichiarata: al più 200 caratteri
 - Confronto testi: senza distinguere maiuscole e minuscole; spazi iniziali e finali ignorati
 - Azioni non eseguibili nelle schermate: mostrate come non disponibili
+- Uscita con modifiche non salvate: si chiede conferma prima di perderle
 
 Garanzie:
 - Nessuna azione confermata va persa.
@@ -905,6 +1000,12 @@ obbligatorie senza le quali il programma è incompleto (ERR12). Elenco iniziale:
 | Azioni non eseguibili nelle schermate | il programma ha schermate |
 | Lingue dell'interfaccia | i testi si mostrano in più lingue |
 | Uscita con modifiche non salvate | il programma ha schermate che modificano dati |
+
+Convenzioni facoltative, che si dichiarano solo se servono:
+
+| Convenzione | Dice |
+|---|---|
+| Comandi sempre disponibili | i comandi e i passaggi raggiungibili da ogni schermata (con eventuali eccezioni), e che cosa si vede sempre; valgono come voci di `Permette:` e `Mostra:` di ogni schermata, anche per WRN08 |
 
 ### 11.2 Moduli
 
@@ -962,20 +1063,24 @@ Il controllo del programma tratta come **errori**:
 | ERR12 | **Convenzione obbligatoria mancante**. |
 | ERR13 | **File non citato in `uc.md`**, o modulo elencato senza file. |
 | ERR14 | **Dipendenze circolari** tra moduli. |
+| ERR15 | **Tabella di casi incoerente**: un segnaposto senza colonna, una colonna non usata, o manca la colonna `Allora`. |
+| ERR16 | **Esempio citato non trovato**: `come in "…"` che non trova un esempio del modulo, o che lo trova per più nomi uguali o in un ciclo. |
+| ERR17 | **Attore usato come dato** senza un concetto: l'attributo o l'ingresso nomina un attore che non ha `È:`. |
 
 E come **avvisi**:
 
 | Codice | Regola |
 |---|---|
-| AVV01 | Azione senza esempi. |
-| AVV02 | Precondizione senza messaggio di rifiuto. |
-| AVV03 | Stato irraggiungibile o stato da cui non si esce senza essere finale. |
-| AVV04 | Concetto che nessuna azione crea (salvo che sia custodito da un sistema esterno). |
-| AVV05 | Proprietà non dimostrata e non coperta da esempi. |
-| AVV06 | Descrizione in prosa che sembra contenere una regola (verbi come "deve", "non può"). |
-| AVV07 | Valore `assegnato dal sistema` senza regola di assegnazione (o senza attesa, se il concetto è custodito da un sistema esterno). |
-| AVV08 | Attore senza schermata iniziale, o schermata non raggiungibile. |
-| AVV09 | Schermata che non ricade in nessuna Finestra di un layout. |
+| WRN01 | Azione senza esempi. |
+| WRN02 | Precondizione o vincolo senza messaggio di rifiuto. |
+| WRN03 | Stato irraggiungibile o stato da cui non si esce senza essere finale. |
+| WRN04 | Concetto che nessuna azione crea (salvo che sia custodito da un sistema esterno). |
+| WRN05 | Proprietà non dimostrata e non coperta da esempi. |
+| WRN06 | Descrizione in prosa che sembra contenere una regola (verbi come "deve", "non può"). |
+| WRN07 | Valore `assegnato dal sistema` senza regola di assegnazione (o senza attesa, se il concetto è custodito da un sistema esterno). |
+| WRN08 | Attore senza schermata iniziale, o schermata non raggiungibile. |
+| WRN09 | Schermata che non ricade in nessuna Finestra di un layout. |
+| WRN10 | Rifiuto che nessun esempio mostra: il messaggio di una precondizione dell'azione non compare in nessun `rifiutata con "…"` dei suoi esempi. |
 
 ## 13. Profilo di realizzazione
 

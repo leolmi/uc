@@ -1,0 +1,12 @@
+{
+  "name": "uman-code",
+  "description": "UC (Uman-Code): linguaggio, strumenti e skill.",
+  "owner": { "name": "leolmi" },
+  "plugins": [
+    {
+      "name": "uc",
+      "source": "./",
+      "description": "Skill e strumenti per creare, mantenere ed estrarre un progetto UC."
+    }
+  ]
+}

@@ -1,0 +1,8770 @@
+{
+ "project": "library",
+ "language": "italiano",
+ "program": {
+  "name": "Biblioteca",
+  "version": "1.0"
+ },
+ "groups": [
+  {
+   "kind": "program",
+   "name": "Biblioteca",
+   "files": [
+    "uc.md"
+   ],
+   "summary": "",
+   "elements": [
+    "Program:Biblioteca"
+   ]
+  },
+  {
+   "kind": "module",
+   "name": "Soci",
+   "files": [
+    "members.uc.md"
+   ],
+   "summary": "chi usa la biblioteca, i soci e il personale.",
+   "elements": [
+    "Module:Soci",
+    "Concept:Socio",
+    "Actor:Bibliotecario",
+    "Actor:Socio",
+    "Action:Iscrivi socio",
+    "Action:Sospendi socio",
+    "Action:Riattiva socio",
+    "Action:Cessa socio",
+    "Query:Elenco soci"
+   ]
+  },
+  {
+   "kind": "module",
+   "name": "Catalogo",
+   "files": [
+    "catalog.uc.md"
+   ],
+   "summary": "i libri e le loro copie fisiche, con lo stato di ogni copia.",
+   "elements": [
+    "Module:Catalogo",
+    "Concept:Libro",
+    "Concept:Copia",
+    "Action:Aggiungi libro",
+    "Action:Aggiungi copia",
+    "Action:Manda in riparazione",
+    "Action:Rientro da riparazione",
+    "Action:Dismetti copia",
+    "Query:Catalogo",
+    "ExposedService:Disponibilità libro"
+   ]
+  },
+  {
+   "kind": "module",
+   "name": "Prestiti",
+   "files": [
+    "loans.uc.md"
+   ],
+   "summary": "prestiti, restituzioni, multe, promemoria. È il cuore del programma.",
+   "elements": [
+    "Module:Prestiti",
+    "Concept:Prestito",
+    "Action:Presta copia",
+    "Action:Restituisci copia",
+    "Procedure:Calcola multa",
+    "Reaction:Promemoria di scadenza",
+    "Message:Promemoria scadenza",
+    "Query:Prestiti scaduti",
+    "Query:I miei prestiti"
+   ]
+  },
+  {
+   "kind": "module",
+   "name": "Sistemi esterni",
+   "files": [
+    "external.uc.md"
+   ],
+   "summary": "la posta elettronica.",
+   "elements": [
+    "Module:Sistemi esterni",
+    "ExternalSystem:Posta"
+   ]
+  },
+  {
+   "kind": "module",
+   "name": "Interazione",
+   "files": [
+    "interaction.uc.md"
+   ],
+   "summary": "le schermate di bibliotecari e soci.",
+   "elements": [
+    "Module:Interazione",
+    "Screen:Banco",
+    "Screen:Elenco soci",
+    "Screen:Scheda socio",
+    "Screen:Catalogo",
+    "Screen:Scheda libro",
+    "Screen:Prestiti scaduti",
+    "Screen:I miei prestiti"
+   ]
+  },
+  {
+   "kind": "layout",
+   "name": "classic",
+   "files": [
+    "layouts/classic/layout.uc.md",
+    "layouts/classic/style.uc.md",
+    "layouts/classic/windows.uc.md"
+   ],
+   "summary": "",
+   "elements": [
+    "Layout:Classico",
+    "Style:Classico",
+    "Window:Elenco",
+    "Window:Scheda",
+    "Window:Banco"
+   ]
+  },
+  {
+   "kind": "profiles",
+   "name": "profiles",
+   "files": [
+    "profiles/national-network.profile.uc.md",
+    "profiles/neighborhood.profile.uc.md"
+   ],
+   "summary": "",
+   "elements": [
+    "Profile:Rete nazionale delle biblioteche",
+    "Profile:Biblioteca di quartiere"
+   ]
+  }
+ ],
+ "elements": {
+  "Action:Aggiungi copia": {
+   "class": "Action",
+   "name": "Aggiungi copia",
+   "file": "catalog.uc.md",
+   "line": 75,
+   "endLine": 93,
+   "area": "program",
+   "module": "Catalogo",
+   "summary": "",
+   "defines": [
+    "Aggiungi copia"
+   ],
+   "uses": [
+    {
+     "element": "Actor:Bibliotecario",
+     "in": [
+      "example",
+      "who"
+     ],
+     "lines": [
+      77,
+      89
+     ]
+    },
+    {
+     "element": "Concept:Copia",
+     "in": [
+      "effects",
+      "example",
+      "returns"
+     ],
+     "lines": [
+      83,
+      85,
+      91,
+      93
+     ]
+    },
+    {
+     "element": "Concept:Libro",
+     "in": [
+      "effects",
+      "example",
+      "requires"
+     ],
+     "lines": [
+      80,
+      83,
+      89,
+      91,
+      93
+     ]
+    }
+   ],
+   "usedBy": [
+    {
+     "element": "Screen:Scheda libro",
+     "in": [
+      "allows"
+     ],
+     "lines": [
+      73
+     ]
+    }
+   ]
+  },
+  "Action:Aggiungi libro": {
+   "class": "Action",
+   "name": "Aggiungi libro",
+   "file": "catalog.uc.md",
+   "line": 42,
+   "endLine": 73,
+   "area": "program",
+   "module": "Catalogo",
+   "summary": "",
+   "defines": [
+    "Aggiungi libro"
+   ],
+   "uses": [
+    {
+     "element": "Actor:Bibliotecario",
+     "in": [
+      "example",
+      "who"
+     ],
+     "lines": [
+      44,
+      63,
+      69
+     ]
+    },
+    {
+     "element": "Concept:Copia",
+     "in": [
+      "example"
+     ],
+     "lines": [
+      67
+     ]
+    },
+    {
+     "element": "Concept:Libro",
+     "in": [
+      "effects",
+      "example",
+      "requires",
+      "returns",
+      "when"
+     ],
+     "lines": [
+      47,
+      48,
+      49,
+      50,
+      51,
+      54,
+      57,
+      59,
+      63,
+      64,
+      67,
+      69,
+      70
+     ]
+    }
+   ],
+   "usedBy": [
+    {
+     "element": "Screen:Catalogo",
+     "in": [
+      "allows"
+     ],
+     "lines": [
+      61
+     ]
+    }
+   ]
+  },
+  "Action:Cessa socio": {
+   "class": "Action",
+   "name": "Cessa socio",
+   "file": "members.uc.md",
+   "line": 126,
+   "endLine": 152,
+   "area": "program",
+   "module": "Soci",
+   "summary": "",
+   "defines": [
+    "Cessa socio"
+   ],
+   "uses": [
+    {
+     "element": "Actor:Bibliotecario",
+     "in": [
+      "example",
+      "who"
+     ],
+     "lines": [
+      128,
+      144,
+      149
+     ]
+    },
+    {
+     "element": "Concept:Copia",
+     "in": [
+      "effects",
+      "example"
+     ],
+     "lines": [
+      137,
+      147
+     ]
+    },
+    {
+     "element": "Concept:Prestito",
+     "in": [
+      "note"
+     ],
+     "lines": [
+      139
+     ]
+    },
+    {
+     "element": "Concept:Socio",
+     "in": [
+      "effects",
+      "example",
+      "requires",
+      "when"
+     ],
+     "lines": [
+      131,
+      134,
+      137,
+      144,
+      145,
+      147,
+      149,
+      150
+     ]
+    }
+   ],
+   "usedBy": [
+    {
+     "element": "Concept:Prestito",
+     "in": [
+      "example"
+     ],
+     "lines": [
+      33
+     ]
+    },
+    {
+     "element": "Screen:Scheda socio",
+     "in": [
+      "allows"
+     ],
+     "lines": [
+      49
+     ]
+    }
+   ]
+  },
+  "Action:Dismetti copia": {
+   "class": "Action",
+   "name": "Dismetti copia",
+   "file": "catalog.uc.md",
+   "line": 145,
+   "endLine": 174,
+   "area": "program",
+   "module": "Catalogo",
+   "summary": "",
+   "defines": [
+    "Dismetti copia"
+   ],
+   "uses": [
+    {
+     "element": "Actor:Bibliotecario",
+     "in": [
+      "example",
+      "who"
+     ],
+     "lines": [
+      147,
+      161,
+      166,
+      171
+     ]
+    },
+    {
+     "element": "Concept:Copia",
+     "in": [
+      "effects",
+      "example",
+      "requires",
+      "when"
+     ],
+     "lines": [
+      150,
+      153,
+      154,
+      157,
+      161,
+      162,
+      164,
+      166,
+      167,
+      171,
+      172
+     ]
+    },
+    {
+     "element": "Concept:Socio",
+     "in": [
+      "effects",
+      "example"
+     ],
+     "lines": [
+      157,
+      164
+     ]
+    }
+   ],
+   "usedBy": [
+    {
+     "element": "Screen:Scheda libro",
+     "in": [
+      "allows"
+     ],
+     "lines": [
+      74
+     ]
+    }
+   ]
+  },
+  "Action:Iscrivi socio": {
+   "class": "Action",
+   "name": "Iscrivi socio",
+   "file": "members.uc.md",
+   "line": 40,
+   "endLine": 74,
+   "area": "program",
+   "module": "Soci",
+   "summary": "",
+   "defines": [
+    "Iscrivi socio"
+   ],
+   "uses": [
+    {
+     "element": "Actor:Bibliotecario",
+     "in": [
+      "example",
+      "who"
+     ],
+     "lines": [
+      42,
+      60,
+      69
+     ]
+    },
+    {
+     "element": "Concept:Socio",
+     "in": [
+      "effects",
+      "example",
+      "requires",
+      "returns",
+      "when"
+     ],
+     "lines": [
+      45,
+      46,
+      47,
+      48,
+      51,
+      54,
+      56,
+      60,
+      63,
+      67,
+      69,
+      71
+     ]
+    }
+   ],
+   "usedBy": [
+    {
+     "element": "Screen:Elenco soci",
+     "in": [
+      "allows"
+     ],
+     "lines": [
+      33
+     ]
+    }
+   ]
+  },
+  "Action:Manda in riparazione": {
+   "class": "Action",
+   "name": "Manda in riparazione",
+   "file": "catalog.uc.md",
+   "line": 95,
+   "endLine": 118,
+   "area": "program",
+   "module": "Catalogo",
+   "summary": "",
+   "defines": [
+    "Manda in riparazione"
+   ],
+   "uses": [
+    {
+     "element": "Actor:Bibliotecario",
+     "in": [
+      "example",
+      "who"
+     ],
+     "lines": [
+      97,
+      110,
+      115
+     ]
+    },
+    {
+     "element": "Concept:Copia",
+     "in": [
+      "effects",
+      "example",
+      "requires",
+      "when"
+     ],
+     "lines": [
+      100,
+      103,
+      106,
+      110,
+      111,
+      113,
+      115,
+      116
+     ]
+    },
+    {
+     "element": "Concept:Socio",
+     "in": [
+      "effects",
+      "example"
+     ],
+     "lines": [
+      106,
+      113
+     ]
+    }
+   ],
+   "usedBy": [
+    {
+     "element": "Screen:Scheda libro",
+     "in": [
+      "allows"
+     ],
+     "lines": [
+      74
+     ]
+    }
+   ]
+  },
+  "Action:Presta copia": {
+   "class": "Action",
+   "name": "Presta copia",
+   "file": "loans.uc.md",
+   "line": 41,
+   "endLine": 99,
+   "area": "program",
+   "module": "Prestiti",
+   "summary": "",
+   "defines": [
+    "Presta copia"
+   ],
+   "uses": [
+    {
+     "element": "Actor:Bibliotecario",
+     "in": [
+      "example",
+      "who"
+     ],
+     "lines": [
+      43,
+      62,
+      72,
+      79,
+      86,
+      94
+     ]
+    },
+    {
+     "element": "Concept:Copia",
+     "in": [
+      "effects",
+      "example",
+      "requires",
+      "when"
+     ],
+     "lines": [
+      47,
+      52,
+      55,
+      56,
+      62,
+      66,
+      70,
+      72,
+      75,
+      79,
+      82,
+      86,
+      90,
+      94,
+      97
+     ]
+    },
+    {
+     "element": "Concept:Libro",
+     "in": [
+      "example"
+     ],
+     "lines": [
+      66
+     ]
+    },
+    {
+     "element": "Concept:Prestito",
+     "in": [
+      "effects",
+      "example",
+      "returns"
+     ],
+     "lines": [
+      55,
+      58,
+      65,
+      69,
+      74,
+      89,
+      96
+     ]
+    },
+    {
+     "element": "Concept:Socio",
+     "in": [
+      "effects",
+      "example",
+      "requires",
+      "when"
+     ],
+     "lines": [
+      46,
+      50,
+      51,
+      55,
+      56,
+      62,
+      65,
+      70,
+      72,
+      74,
+      79,
+      81,
+      86,
+      89,
+      94,
+      96
+     ]
+    },
+    {
+     "element": "Query:Prestiti scaduti",
+     "in": [
+      "when"
+     ],
+     "lines": [
+      51
+     ]
+    },
+    {
+     "element": "Screen:Prestiti scaduti",
+     "in": [
+      "when"
+     ],
+     "lines": [
+      51
+     ]
+    }
+   ],
+   "usedBy": [
+    {
+     "element": "Screen:Scheda socio",
+     "in": [
+      "allows"
+     ],
+     "lines": [
+      47
+     ]
+    }
+   ]
+  },
+  "Action:Restituisci copia": {
+   "class": "Action",
+   "name": "Restituisci copia",
+   "file": "loans.uc.md",
+   "line": 101,
+   "endLine": 142,
+   "area": "program",
+   "module": "Prestiti",
+   "summary": "",
+   "defines": [
+    "Restituisci copia"
+   ],
+   "uses": [
+    {
+     "element": "Actor:Bibliotecario",
+     "in": [
+      "example",
+      "who"
+     ],
+     "lines": [
+      103,
+      120,
+      129,
+      138
+     ]
+    },
+    {
+     "element": "Concept:Copia",
+     "in": [
+      "effects",
+      "example"
+     ],
+     "lines": [
+      114,
+      127
+     ]
+    },
+    {
+     "element": "Concept:Prestito",
+     "in": [
+      "effects",
+      "example",
+      "requires",
+      "returns",
+      "when"
+     ],
+     "lines": [
+      106,
+      109,
+      112,
+      113,
+      114,
+      116,
+      120,
+      122,
+      126,
+      129,
+      131,
+      135,
+      136,
+      138,
+      140
+     ]
+    },
+    {
+     "element": "Concept:Socio",
+     "in": [
+      "effects",
+      "example"
+     ],
+     "lines": [
+      114,
+      127
+     ]
+    },
+    {
+     "element": "Procedure:Calcola multa",
+     "in": [
+      "effects"
+     ],
+     "lines": [
+      113
+     ]
+    }
+   ],
+   "usedBy": [
+    {
+     "element": "Screen:Scheda socio",
+     "in": [
+      "allows"
+     ],
+     "lines": [
+      48
+     ]
+    }
+   ]
+  },
+  "Action:Riattiva socio": {
+   "class": "Action",
+   "name": "Riattiva socio",
+   "file": "members.uc.md",
+   "line": 101,
+   "endLine": 124,
+   "area": "program",
+   "module": "Soci",
+   "summary": "",
+   "defines": [
+    "Riattiva socio"
+   ],
+   "uses": [
+    {
+     "element": "Actor:Bibliotecario",
+     "in": [
+      "example",
+      "who"
+     ],
+     "lines": [
+      103,
+      116,
+      121
+     ]
+    },
+    {
+     "element": "Concept:Copia",
+     "in": [
+      "effects",
+      "example"
+     ],
+     "lines": [
+      112,
+      119
+     ]
+    },
+    {
+     "element": "Concept:Socio",
+     "in": [
+      "effects",
+      "example",
+      "requires",
+      "when"
+     ],
+     "lines": [
+      106,
+      109,
+      112,
+      116,
+      117,
+      119,
+      121,
+      122
+     ]
+    }
+   ],
+   "usedBy": [
+    {
+     "element": "Screen:Scheda socio",
+     "in": [
+      "allows"
+     ],
+     "lines": [
+      49
+     ]
+    }
+   ]
+  },
+  "Action:Rientro da riparazione": {
+   "class": "Action",
+   "name": "Rientro da riparazione",
+   "file": "catalog.uc.md",
+   "line": 120,
+   "endLine": 143,
+   "area": "program",
+   "module": "Catalogo",
+   "summary": "",
+   "defines": [
+    "Rientro da riparazione"
+   ],
+   "uses": [
+    {
+     "element": "Actor:Bibliotecario",
+     "in": [
+      "example",
+      "who"
+     ],
+     "lines": [
+      122,
+      135,
+      140
+     ]
+    },
+    {
+     "element": "Concept:Copia",
+     "in": [
+      "effects",
+      "example",
+      "requires",
+      "when"
+     ],
+     "lines": [
+      125,
+      128,
+      131,
+      135,
+      136,
+      138,
+      140,
+      141
+     ]
+    },
+    {
+     "element": "Concept:Socio",
+     "in": [
+      "effects",
+      "example"
+     ],
+     "lines": [
+      131,
+      138
+     ]
+    }
+   ],
+   "usedBy": [
+    {
+     "element": "Screen:Scheda libro",
+     "in": [
+      "allows"
+     ],
+     "lines": [
+      74
+     ]
+    }
+   ]
+  },
+  "Action:Sospendi socio": {
+   "class": "Action",
+   "name": "Sospendi socio",
+   "file": "members.uc.md",
+   "line": 76,
+   "endLine": 99,
+   "area": "program",
+   "module": "Soci",
+   "summary": "",
+   "defines": [
+    "Sospendi socio"
+   ],
+   "uses": [
+    {
+     "element": "Actor:Bibliotecario",
+     "in": [
+      "example",
+      "who"
+     ],
+     "lines": [
+      78,
+      91,
+      96
+     ]
+    },
+    {
+     "element": "Concept:Copia",
+     "in": [
+      "effects",
+      "example"
+     ],
+     "lines": [
+      87,
+      94
+     ]
+    },
+    {
+     "element": "Concept:Socio",
+     "in": [
+      "effects",
+      "example",
+      "requires",
+      "when"
+     ],
+     "lines": [
+      81,
+      84,
+      87,
+      91,
+      92,
+      94,
+      96,
+      97
+     ]
+    }
+   ],
+   "usedBy": [
+    {
+     "element": "Screen:Scheda socio",
+     "in": [
+      "allows"
+     ],
+     "lines": [
+      49
+     ]
+    }
+   ]
+  },
+  "Actor:Bibliotecario": {
+   "class": "Actor",
+   "name": "Bibliotecario",
+   "file": "members.uc.md",
+   "line": 28,
+   "endLine": 30,
+   "area": "program",
+   "module": "Soci",
+   "summary": "Personale della biblioteca.",
+   "defines": [
+    "Bibliotecario"
+   ],
+   "uses": [],
+   "usedBy": [
+    {
+     "element": "Action:Aggiungi copia",
+     "in": [
+      "example",
+      "who"
+     ],
+     "lines": [
+      77,
+      89
+     ]
+    },
+    {
+     "element": "Action:Aggiungi libro",
+     "in": [
+      "example",
+      "who"
+     ],
+     "lines": [
+      44,
+      63,
+      69
+     ]
+    },
+    {
+     "element": "Action:Cessa socio",
+     "in": [
+      "example",
+      "who"
+     ],
+     "lines": [
+      128,
+      144,
+      149
+     ]
+    },
+    {
+     "element": "Action:Dismetti copia",
+     "in": [
+      "example",
+      "who"
+     ],
+     "lines": [
+      147,
+      161,
+      166,
+      171
+     ]
+    },
+    {
+     "element": "Action:Iscrivi socio",
+     "in": [
+      "example",
+      "who"
+     ],
+     "lines": [
+      42,
+      60,
+      69
+     ]
+    },
+    {
+     "element": "Action:Manda in riparazione",
+     "in": [
+      "example",
+      "who"
+     ],
+     "lines": [
+      97,
+      110,
+      115
+     ]
+    },
+    {
+     "element": "Action:Presta copia",
+     "in": [
+      "example",
+      "who"
+     ],
+     "lines": [
+      43,
+      62,
+      72,
+      79,
+      86,
+      94
+     ]
+    },
+    {
+     "element": "Action:Restituisci copia",
+     "in": [
+      "example",
+      "who"
+     ],
+     "lines": [
+      103,
+      120,
+      129,
+      138
+     ]
+    },
+    {
+     "element": "Action:Riattiva socio",
+     "in": [
+      "example",
+      "who"
+     ],
+     "lines": [
+      103,
+      116,
+      121
+     ]
+    },
+    {
+     "element": "Action:Rientro da riparazione",
+     "in": [
+      "example",
+      "who"
+     ],
+     "lines": [
+      122,
+      135,
+      140
+     ]
+    },
+    {
+     "element": "Action:Sospendi socio",
+     "in": [
+      "example",
+      "who"
+     ],
+     "lines": [
+      78,
+      91,
+      96
+     ]
+    },
+    {
+     "element": "Concept:Prestito",
+     "in": [
+      "example"
+     ],
+     "lines": [
+      33
+     ]
+    },
+    {
+     "element": "Profile:Biblioteca di quartiere",
+     "in": [
+      "users"
+     ],
+     "lines": [
+      6
+     ]
+    },
+    {
+     "element": "Profile:Rete nazionale delle biblioteche",
+     "in": [
+      "constraints",
+      "users"
+     ],
+     "lines": [
+      6,
+      20
+     ]
+    },
+    {
+     "element": "Query:Catalogo",
+     "in": [
+      "who"
+     ],
+     "lines": [
+      178
+     ]
+    },
+    {
+     "element": "Query:Elenco soci",
+     "in": [
+      "who"
+     ],
+     "lines": [
+      156
+     ]
+    },
+    {
+     "element": "Query:Prestiti scaduti",
+     "in": [
+      "who"
+     ],
+     "lines": [
+      194
+     ]
+    },
+    {
+     "element": "Screen:Banco",
+     "in": [
+      "for"
+     ],
+     "lines": [
+      13
+     ]
+    },
+    {
+     "element": "Screen:Catalogo",
+     "in": [
+      "allows",
+      "for"
+     ],
+     "lines": [
+      53,
+      60,
+      61
+     ]
+    },
+    {
+     "element": "Screen:Elenco soci",
+     "in": [
+      "for"
+     ],
+     "lines": [
+      26
+     ]
+    },
+    {
+     "element": "Screen:Prestiti scaduti",
+     "in": [
+      "for"
+     ],
+     "lines": [
+      78
+     ]
+    },
+    {
+     "element": "Screen:Scheda libro",
+     "in": [
+      "for"
+     ],
+     "lines": [
+      65
+     ]
+    },
+    {
+     "element": "Screen:Scheda socio",
+     "in": [
+      "for"
+     ],
+     "lines": [
+      38
+     ]
+    },
+    {
+     "element": "Style:Classico",
+     "in": [
+      "density"
+     ],
+     "lines": [
+      14
+     ]
+    }
+   ]
+  },
+  "Actor:Socio": {
+   "class": "Actor",
+   "name": "Socio",
+   "file": "members.uc.md",
+   "line": 32,
+   "endLine": 38,
+   "area": "program",
+   "module": "Soci",
+   "summary": "",
+   "defines": [
+    "Socio"
+   ],
+   "uses": [
+    {
+     "element": "Concept:Prestito",
+     "in": [
+      "sees"
+     ],
+     "lines": [
+      38
+     ]
+    },
+    {
+     "element": "Concept:Socio",
+     "in": [
+      "is"
+     ],
+     "lines": [
+      34
+     ]
+    },
+    {
+     "element": "Query:Catalogo",
+     "in": [
+      "sees"
+     ],
+     "lines": [
+      37
+     ]
+    },
+    {
+     "element": "Screen:Catalogo",
+     "in": [
+      "sees"
+     ],
+     "lines": [
+      37
+     ]
+    }
+   ],
+   "usedBy": [
+    {
+     "element": "Query:Catalogo",
+     "in": [
+      "who"
+     ],
+     "lines": [
+      178
+     ]
+    },
+    {
+     "element": "Query:I miei prestiti",
+     "in": [
+      "who"
+     ],
+     "lines": [
+      206
+     ]
+    },
+    {
+     "element": "Screen:Catalogo",
+     "in": [
+      "for"
+     ],
+     "lines": [
+      53
+     ]
+    },
+    {
+     "element": "Screen:I miei prestiti",
+     "in": [
+      "for"
+     ],
+     "lines": [
+      88
+     ]
+    }
+   ]
+  },
+  "Concept:Copia": {
+   "class": "Concept",
+   "name": "Copia",
+   "file": "catalog.uc.md",
+   "line": 24,
+   "endLine": 40,
+   "area": "program",
+   "module": "Catalogo",
+   "summary": "Un esemplare fisico di un Libro, con la sua etichetta sul dorso.",
+   "defines": [
+    "Codice inventario",
+    "Copia",
+    "Libro",
+    "Stato"
+   ],
+   "uses": [
+    {
+     "element": "Concept:Libro",
+     "in": [
+      "attributes",
+      "description"
+     ],
+     "lines": [
+      24,
+      30
+     ]
+    },
+    {
+     "element": "Concept:Socio",
+     "in": [
+      "attributes"
+     ],
+     "lines": [
+      31
+     ]
+    }
+   ],
+   "usedBy": [
+    {
+     "element": "Action:Aggiungi copia",
+     "in": [
+      "effects",
+      "example",
+      "returns"
+     ],
+     "lines": [
+      83,
+      85,
+      91,
+      93
+     ]
+    },
+    {
+     "element": "Action:Aggiungi libro",
+     "in": [
+      "example"
+     ],
+     "lines": [
+      67
+     ]
+    },
+    {
+     "element": "Action:Cessa socio",
+     "in": [
+      "effects",
+      "example"
+     ],
+     "lines": [
+      137,
+      147
+     ]
+    },
+    {
+     "element": "Action:Dismetti copia",
+     "in": [
+      "effects",
+      "example",
+      "requires",
+      "when"
+     ],
+     "lines": [
+      150,
+      153,
+      154,
+      157,
+      161,
+      162,
+      164,
+      166,
+      167,
+      171,
+      172
+     ]
+    },
+    {
+     "element": "Action:Manda in riparazione",
+     "in": [
+      "effects",
+      "example",
+      "requires",
+      "when"
+     ],
+     "lines": [
+      100,
+      103,
+      106,
+      110,
+      111,
+      113,
+      115,
+      116
+     ]
+    },
+    {
+     "element": "Action:Presta copia",
+     "in": [
+      "effects",
+      "example",
+      "requires",
+      "when"
+     ],
+     "lines": [
+      47,
+      52,
+      55,
+      56,
+      62,
+      66,
+      70,
+      72,
+      75,
+      79,
+      82,
+      86,
+      90,
+      94,
+      97
+     ]
+    },
+    {
+     "element": "Action:Restituisci copia",
+     "in": [
+      "effects",
+      "example"
+     ],
+     "lines": [
+      114,
+      127
+     ]
+    },
+    {
+     "element": "Action:Riattiva socio",
+     "in": [
+      "effects",
+      "example"
+     ],
+     "lines": [
+      112,
+      119
+     ]
+    },
+    {
+     "element": "Action:Rientro da riparazione",
+     "in": [
+      "effects",
+      "example",
+      "requires",
+      "when"
+     ],
+     "lines": [
+      125,
+      128,
+      131,
+      135,
+      136,
+      138,
+      140,
+      141
+     ]
+    },
+    {
+     "element": "Action:Sospendi socio",
+     "in": [
+      "effects",
+      "example"
+     ],
+     "lines": [
+      87,
+      94
+     ]
+    },
+    {
+     "element": "Concept:Libro",
+     "in": [
+      "attributes",
+      "rules"
+     ],
+     "lines": [
+      17,
+      22
+     ]
+    },
+    {
+     "element": "Concept:Prestito",
+     "in": [
+      "attributes",
+      "description",
+      "properties"
+     ],
+     "lines": [
+      7,
+      13,
+      28,
+      29
+     ]
+    },
+    {
+     "element": "Concept:Socio",
+     "in": [
+      "attributes"
+     ],
+     "lines": [
+      16
+     ]
+    },
+    {
+     "element": "ExposedService:Disponibilità libro",
+     "in": [
+      "example",
+      "responds"
+     ],
+     "lines": [
+      209,
+      214
+     ]
+    },
+    {
+     "element": "Profile:Biblioteca di quartiere",
+     "in": [
+      "data"
+     ],
+     "lines": [
+      9
+     ]
+    },
+    {
+     "element": "Profile:Rete nazionale delle biblioteche",
+     "in": [
+      "data"
+     ],
+     "lines": [
+      10
+     ]
+    },
+    {
+     "element": "Program:Biblioteca",
+     "in": [
+      "guarantees"
+     ],
+     "lines": [
+      61
+     ]
+    },
+    {
+     "element": "Query:Catalogo",
+     "in": [
+      "example",
+      "forEach"
+     ],
+     "lines": [
+      188,
+      194,
+      195,
+      196
+     ]
+    },
+    {
+     "element": "Query:Elenco soci",
+     "in": [
+      "forEach"
+     ],
+     "lines": [
+      166
+     ]
+    },
+    {
+     "element": "Query:I miei prestiti",
+     "in": [
+      "forEach"
+     ],
+     "lines": [
+      211
+     ]
+    },
+    {
+     "element": "Query:Prestiti scaduti",
+     "in": [
+      "forEach"
+     ],
+     "lines": [
+      200
+     ]
+    },
+    {
+     "element": "Screen:Scheda libro",
+     "in": [
+      "allows",
+      "shows"
+     ],
+     "lines": [
+      70,
+      74
+     ]
+    },
+    {
+     "element": "Screen:Scheda socio",
+     "in": [
+      "shows"
+     ],
+     "lines": [
+      42
+     ]
+    },
+    {
+     "element": "Window:Scheda",
+     "in": [
+      "arrangement"
+     ],
+     "lines": [
+      17
+     ]
+    }
+   ]
+  },
+  "Concept:Libro": {
+   "class": "Concept",
+   "name": "Libro",
+   "file": "catalog.uc.md",
+   "line": 7,
+   "endLine": 22,
+   "area": "program",
+   "module": "Catalogo",
+   "summary": "Un titolo presente nel catalogo, indipendentemente da quante copie fisiche ne esistono.",
+   "defines": [
+    "Anno di pubblicazione",
+    "Autori",
+    "Codice ISBN",
+    "Copia",
+    "Genere",
+    "Libro",
+    "Titolo",
+    "numero di Copie disponibili"
+   ],
+   "uses": [
+    {
+     "element": "Concept:Copia",
+     "in": [
+      "attributes",
+      "rules"
+     ],
+     "lines": [
+      17,
+      22
+     ]
+    },
+    {
+     "element": "Concept:Socio",
+     "in": [
+      "rules"
+     ],
+     "lines": [
+      22
+     ]
+    }
+   ],
+   "usedBy": [
+    {
+     "element": "Action:Aggiungi copia",
+     "in": [
+      "effects",
+      "example",
+      "requires"
+     ],
+     "lines": [
+      80,
+      83,
+      89,
+      91,
+      93
+     ]
+    },
+    {
+     "element": "Action:Aggiungi libro",
+     "in": [
+      "effects",
+      "example",
+      "requires",
+      "returns",
+      "when"
+     ],
+     "lines": [
+      47,
+      48,
+      49,
+      50,
+      51,
+      54,
+      57,
+      59,
+      63,
+      64,
+      67,
+      69,
+      70
+     ]
+    },
+    {
+     "element": "Action:Presta copia",
+     "in": [
+      "example"
+     ],
+     "lines": [
+      66
+     ]
+    },
+    {
+     "element": "Concept:Copia",
+     "in": [
+      "attributes",
+      "description"
+     ],
+     "lines": [
+      24,
+      30
+     ]
+    },
+    {
+     "element": "ExposedService:Disponibilità libro",
+     "in": [
+      "example",
+      "receives",
+      "responds"
+     ],
+     "lines": [
+      208,
+      209,
+      213,
+      214,
+      218,
+      219
+     ]
+    },
+    {
+     "element": "Profile:Biblioteca di quartiere",
+     "in": [
+      "data"
+     ],
+     "lines": [
+      9
+     ]
+    },
+    {
+     "element": "Query:Catalogo",
+     "in": [
+      "example",
+      "forEach",
+      "lists",
+      "orderedBy"
+     ],
+     "lines": [
+      182,
+      184,
+      186,
+      187,
+      194,
+      195,
+      196
+     ]
+    },
+    {
+     "element": "Query:I miei prestiti",
+     "in": [
+      "forEach"
+     ],
+     "lines": [
+      211
+     ]
+    },
+    {
+     "element": "Query:Prestiti scaduti",
+     "in": [
+      "forEach"
+     ],
+     "lines": [
+      200
+     ]
+    },
+    {
+     "element": "Screen:Catalogo",
+     "in": [
+      "allows"
+     ],
+     "lines": [
+      60,
+      61
+     ]
+    },
+    {
+     "element": "Screen:Scheda libro",
+     "in": [
+      "about",
+      "allows",
+      "shows"
+     ],
+     "lines": [
+      66,
+      69,
+      70,
+      73
+     ]
+    }
+   ]
+  },
+  "Concept:Prestito": {
+   "class": "Concept",
+   "name": "Prestito",
+   "file": "loans.uc.md",
+   "line": 7,
+   "endLine": 39,
+   "area": "program",
+   "module": "Prestiti",
+   "summary": "Registra che un Socio ha portato a casa una Copia.",
+   "defines": [
+    "Copia",
+    "Data di inizio",
+    "Data di restituzione",
+    "Data di scadenza",
+    "Multa",
+    "Prestito",
+    "Socio"
+   ],
+   "uses": [
+    {
+     "element": "Action:Cessa socio",
+     "in": [
+      "example"
+     ],
+     "lines": [
+      33
+     ]
+    },
+    {
+     "element": "Actor:Bibliotecario",
+     "in": [
+      "example"
+     ],
+     "lines": [
+      33
+     ]
+    },
+    {
+     "element": "Concept:Copia",
+     "in": [
+      "attributes",
+      "description",
+      "properties"
+     ],
+     "lines": [
+      7,
+      13,
+      28,
+      29
+     ]
+    },
+    {
+     "element": "Concept:Socio",
+     "in": [
+      "attributes",
+      "description",
+      "example",
+      "rules"
+     ],
+     "lines": [
+      7,
+      12,
+      22,
+      24,
+      33,
+      37
+     ]
+    }
+   ],
+   "usedBy": [
+    {
+     "element": "Action:Cessa socio",
+     "in": [
+      "note"
+     ],
+     "lines": [
+      139
+     ]
+    },
+    {
+     "element": "Action:Presta copia",
+     "in": [
+      "effects",
+      "example",
+      "returns"
+     ],
+     "lines": [
+      55,
+      58,
+      65,
+      69,
+      74,
+      89,
+      96
+     ]
+    },
+    {
+     "element": "Action:Restituisci copia",
+     "in": [
+      "effects",
+      "example",
+      "requires",
+      "returns",
+      "when"
+     ],
+     "lines": [
+      106,
+      109,
+      112,
+      113,
+      114,
+      116,
+      120,
+      122,
+      126,
+      129,
+      131,
+      135,
+      136,
+      138,
+      140
+     ]
+    },
+    {
+     "element": "Actor:Socio",
+     "in": [
+      "sees"
+     ],
+     "lines": [
+      38
+     ]
+    },
+    {
+     "element": "Module:Interazione",
+     "in": [
+      "uses"
+     ],
+     "lines": [
+      7
+     ]
+    },
+    {
+     "element": "Module:Prestiti",
+     "in": [
+      "description"
+     ],
+     "lines": [
+      1
+     ]
+    },
+    {
+     "element": "Procedure:Calcola multa",
+     "in": [
+      "receives",
+      "steps"
+     ],
+     "lines": [
+      146,
+      150
+     ]
+    },
+    {
+     "element": "Profile:Biblioteca di quartiere",
+     "in": [
+      "data"
+     ],
+     "lines": [
+      9
+     ]
+    },
+    {
+     "element": "Profile:Rete nazionale delle biblioteche",
+     "in": [
+      "data"
+     ],
+     "lines": [
+      10
+     ]
+    },
+    {
+     "element": "Program:Biblioteca",
+     "in": [
+      "guarantees",
+      "modules"
+     ],
+     "lines": [
+      33,
+      61
+     ]
+    },
+    {
+     "element": "Query:I miei prestiti",
+     "in": [
+      "forEach",
+      "lists",
+      "orderedBy"
+     ],
+     "lines": [
+      208,
+      209,
+      212,
+      213
+     ]
+    },
+    {
+     "element": "Query:Prestiti scaduti",
+     "in": [
+      "forEach",
+      "orderedBy"
+     ],
+     "lines": [
+      197,
+      201
+     ]
+    },
+    {
+     "element": "Reaction:Promemoria di scadenza",
+     "in": [
+      "example",
+      "forEach"
+     ],
+     "lines": [
+      171,
+      178,
+      179,
+      182
+     ]
+    },
+    {
+     "element": "Screen:Prestiti scaduti",
+     "in": [
+      "allows"
+     ],
+     "lines": [
+      84
+     ]
+    },
+    {
+     "element": "Screen:Scheda socio",
+     "in": [
+      "allows",
+      "shows"
+     ],
+     "lines": [
+      43,
+      48
+     ]
+    }
+   ]
+  },
+  "Concept:Socio": {
+   "class": "Concept",
+   "name": "Socio",
+   "file": "members.uc.md",
+   "line": 5,
+   "endLine": 26,
+   "area": "program",
+   "module": "Soci",
+   "summary": "Una persona iscritta alla biblioteca, che può prendere libri in prestito.",
+   "defines": [
+    "Cognome",
+    "Data di iscrizione",
+    "Indirizzo email",
+    "Nome",
+    "Numero di tessera",
+    "Socio",
+    "Stato",
+    "Telefono"
+   ],
+   "uses": [
+    {
+     "element": "Concept:Copia",
+     "in": [
+      "attributes"
+     ],
+     "lines": [
+      16
+     ]
+    }
+   ],
+   "usedBy": [
+    {
+     "element": "Action:Cessa socio",
+     "in": [
+      "effects",
+      "example",
+      "requires",
+      "when"
+     ],
+     "lines": [
+      131,
+      134,
+      137,
+      144,
+      145,
+      147,
+      149,
+      150
+     ]
+    },
+    {
+     "element": "Action:Dismetti copia",
+     "in": [
+      "effects",
+      "example"
+     ],
+     "lines": [
+      157,
+      164
+     ]
+    },
+    {
+     "element": "Action:Iscrivi socio",
+     "in": [
+      "effects",
+      "example",
+      "requires",
+      "returns",
+      "when"
+     ],
+     "lines": [
+      45,
+      46,
+      47,
+      48,
+      51,
+      54,
+      56,
+      60,
+      63,
+      67,
+      69,
+      71
+     ]
+    },
+    {
+     "element": "Action:Manda in riparazione",
+     "in": [
+      "effects",
+      "example"
+     ],
+     "lines": [
+      106,
+      113
+     ]
+    },
+    {
+     "element": "Action:Presta copia",
+     "in": [
+      "effects",
+      "example",
+      "requires",
+      "when"
+     ],
+     "lines": [
+      46,
+      50,
+      51,
+      55,
+      56,
+      62,
+      65,
+      70,
+      72,
+      74,
+      79,
+      81,
+      86,
+      89,
+      94,
+      96
+     ]
+    },
+    {
+     "element": "Action:Restituisci copia",
+     "in": [
+      "effects",
+      "example"
+     ],
+     "lines": [
+      114,
+      127
+     ]
+    },
+    {
+     "element": "Action:Riattiva socio",
+     "in": [
+      "effects",
+      "example",
+      "requires",
+      "when"
+     ],
+     "lines": [
+      106,
+      109,
+      112,
+      116,
+      117,
+      119,
+      121,
+      122
+     ]
+    },
+    {
+     "element": "Action:Rientro da riparazione",
+     "in": [
+      "effects",
+      "example"
+     ],
+     "lines": [
+      131,
+      138
+     ]
+    },
+    {
+     "element": "Action:Sospendi socio",
+     "in": [
+      "effects",
+      "example",
+      "requires",
+      "when"
+     ],
+     "lines": [
+      81,
+      84,
+      87,
+      91,
+      92,
+      94,
+      96,
+      97
+     ]
+    },
+    {
+     "element": "Actor:Socio",
+     "in": [
+      "is"
+     ],
+     "lines": [
+      34
+     ]
+    },
+    {
+     "element": "Concept:Copia",
+     "in": [
+      "attributes"
+     ],
+     "lines": [
+      31
+     ]
+    },
+    {
+     "element": "Concept:Libro",
+     "in": [
+      "rules"
+     ],
+     "lines": [
+      22
+     ]
+    },
+    {
+     "element": "Concept:Prestito",
+     "in": [
+      "attributes",
+      "description",
+      "example",
+      "rules"
+     ],
+     "lines": [
+      7,
+      12,
+      22,
+      24,
+      33,
+      37
+     ]
+    },
+    {
+     "element": "Module:Catalogo",
+     "in": [
+      "uses"
+     ],
+     "lines": [
+      5
+     ]
+    },
+    {
+     "element": "Module:Interazione",
+     "in": [
+      "uses"
+     ],
+     "lines": [
+      7
+     ]
+    },
+    {
+     "element": "Module:Prestiti",
+     "in": [
+      "uses"
+     ],
+     "lines": [
+      5
+     ]
+    },
+    {
+     "element": "Profile:Biblioteca di quartiere",
+     "in": [
+      "constraints",
+      "users"
+     ],
+     "lines": [
+      7,
+      18
+     ]
+    },
+    {
+     "element": "Profile:Rete nazionale delle biblioteche",
+     "in": [
+      "constraints",
+      "users"
+     ],
+     "lines": [
+      7,
+      21,
+      23
+     ]
+    },
+    {
+     "element": "Program:Biblioteca",
+     "in": [
+      "guarantees",
+      "modules"
+     ],
+     "lines": [
+      31,
+      62
+     ]
+    },
+    {
+     "element": "Query:Catalogo",
+     "in": [
+      "example"
+     ],
+     "lines": [
+      192
+     ]
+    },
+    {
+     "element": "Query:Elenco soci",
+     "in": [
+      "forEach",
+      "lists",
+      "orderedBy"
+     ],
+     "lines": [
+      160,
+      162,
+      164,
+      165,
+      166
+     ]
+    },
+    {
+     "element": "Query:I miei prestiti",
+     "in": [
+      "lists"
+     ],
+     "lines": [
+      208
+     ]
+    },
+    {
+     "element": "Query:Prestiti scaduti",
+     "in": [
+      "forEach",
+      "orderedBy"
+     ],
+     "lines": [
+      197,
+      199
+     ]
+    },
+    {
+     "element": "Reaction:Promemoria di scadenza",
+     "in": [
+      "forEach"
+     ],
+     "lines": [
+      171
+     ]
+    },
+    {
+     "element": "Screen:Elenco soci",
+     "in": [
+      "allows"
+     ],
+     "lines": [
+      33,
+      34
+     ]
+    },
+    {
+     "element": "Screen:Prestiti scaduti",
+     "in": [
+      "allows"
+     ],
+     "lines": [
+      84
+     ]
+    },
+    {
+     "element": "Screen:Scheda libro",
+     "in": [
+      "shows"
+     ],
+     "lines": [
+      70
+     ]
+    },
+    {
+     "element": "Screen:Scheda socio",
+     "in": [
+      "about",
+      "allows",
+      "shows"
+     ],
+     "lines": [
+      39,
+      42,
+      43,
+      44,
+      47
+     ]
+    },
+    {
+     "element": "Style:Classico",
+     "in": [
+      "density",
+      "tone"
+     ],
+     "lines": [
+      14,
+      16
+     ]
+    },
+    {
+     "element": "Window:Scheda",
+     "in": [
+      "arrangement"
+     ],
+     "lines": [
+      17
+     ]
+    }
+   ]
+  },
+  "ExposedService:Disponibilità libro": {
+   "class": "ExposedService",
+   "name": "Disponibilità libro",
+   "file": "catalog.uc.md",
+   "line": 205,
+   "endLine": 221,
+   "area": "program",
+   "module": "Catalogo",
+   "summary": "",
+   "defines": [
+    "Disponibilità libro"
+   ],
+   "uses": [
+    {
+     "element": "Concept:Copia",
+     "in": [
+      "example",
+      "responds"
+     ],
+     "lines": [
+      209,
+      214
+     ]
+    },
+    {
+     "element": "Concept:Libro",
+     "in": [
+      "example",
+      "receives",
+      "responds"
+     ],
+     "lines": [
+      208,
+      209,
+      213,
+      214,
+      218,
+      219
+     ]
+    }
+   ],
+   "usedBy": []
+  },
+  "ExternalSystem:Posta": {
+   "class": "ExternalSystem",
+   "name": "Posta",
+   "file": "external.uc.md",
+   "line": 6,
+   "endLine": 13,
+   "area": "program",
+   "module": "Sistemi esterni",
+   "summary": "",
+   "defines": [
+    "Invia messaggio a un indirizzo email",
+    "Posta"
+   ],
+   "uses": [],
+   "usedBy": [
+    {
+     "element": "Profile:Biblioteca di quartiere",
+     "in": [
+      "bindings"
+     ],
+     "lines": [
+      21
+     ]
+    },
+    {
+     "element": "Profile:Rete nazionale delle biblioteche",
+     "in": [
+      "bindings"
+     ],
+     "lines": [
+      29
+     ]
+    },
+    {
+     "element": "Reaction:Promemoria di scadenza",
+     "in": [
+      "forEach"
+     ],
+     "lines": [
+      171
+     ]
+    }
+   ]
+  },
+  "Layout:Classico": {
+   "class": "Layout",
+   "name": "Classico",
+   "file": "layouts/classic/layout.uc.md",
+   "line": 1,
+   "endLine": 11,
+   "area": "layout",
+   "module": null,
+   "summary": "",
+   "defines": [
+    "Classico"
+   ],
+   "uses": [
+    {
+     "element": "Program:Biblioteca",
+     "in": [
+      "program"
+     ],
+     "lines": [
+      3
+     ]
+    }
+   ],
+   "usedBy": [],
+   "layout": "classic"
+  },
+  "Message:Promemoria scadenza": {
+   "class": "Message",
+   "name": "Promemoria scadenza",
+   "file": "loans.uc.md",
+   "line": 185,
+   "endLine": 190,
+   "area": "program",
+   "module": "Prestiti",
+   "summary": "",
+   "defines": [
+    "Promemoria scadenza"
+   ],
+   "uses": [],
+   "usedBy": [
+    {
+     "element": "Reaction:Promemoria di scadenza",
+     "in": [
+      "example",
+      "forEach"
+     ],
+     "lines": [
+      171,
+      182
+     ]
+    }
+   ]
+  },
+  "Module:Catalogo": {
+   "class": "Module",
+   "name": "Catalogo",
+   "file": "catalog.uc.md",
+   "line": 1,
+   "endLine": 5,
+   "area": "program",
+   "module": "Catalogo",
+   "summary": "I libri e le loro copie fisiche.",
+   "defines": [
+    "Catalogo"
+   ],
+   "uses": [
+    {
+     "element": "Concept:Socio",
+     "in": [
+      "uses"
+     ],
+     "lines": [
+      5
+     ]
+    },
+    {
+     "element": "Module:Soci",
+     "in": [
+      "uses"
+     ],
+     "lines": [
+      5
+     ]
+    }
+   ],
+   "usedBy": [
+    {
+     "element": "Module:Interazione",
+     "in": [
+      "uses"
+     ],
+     "lines": [
+      7
+     ]
+    },
+    {
+     "element": "Module:Prestiti",
+     "in": [
+      "uses"
+     ],
+     "lines": [
+      5
+     ]
+    },
+    {
+     "element": "Program:Biblioteca",
+     "in": [
+      "modules"
+     ],
+     "lines": [
+      32
+     ]
+    }
+   ]
+  },
+  "Module:Interazione": {
+   "class": "Module",
+   "name": "Interazione",
+   "file": "interaction.uc.md",
+   "line": 1,
+   "endLine": 7,
+   "area": "program",
+   "module": "Interazione",
+   "summary": "Le schermate con cui bibliotecari e soci usano il sistema.",
+   "defines": [
+    "Interazione"
+   ],
+   "uses": [
+    {
+     "element": "Concept:Prestito",
+     "in": [
+      "uses"
+     ],
+     "lines": [
+      7
+     ]
+    },
+    {
+     "element": "Concept:Socio",
+     "in": [
+      "uses"
+     ],
+     "lines": [
+      7
+     ]
+    },
+    {
+     "element": "Module:Catalogo",
+     "in": [
+      "uses"
+     ],
+     "lines": [
+      7
+     ]
+    },
+    {
+     "element": "Module:Prestiti",
+     "in": [
+      "uses"
+     ],
+     "lines": [
+      7
+     ]
+    },
+    {
+     "element": "Module:Soci",
+     "in": [
+      "uses"
+     ],
+     "lines": [
+      7
+     ]
+    },
+    {
+     "element": "Query:Catalogo",
+     "in": [
+      "uses"
+     ],
+     "lines": [
+      7
+     ]
+    },
+    {
+     "element": "Screen:Catalogo",
+     "in": [
+      "uses"
+     ],
+     "lines": [
+      7
+     ]
+    }
+   ],
+   "usedBy": [
+    {
+     "element": "Program:Biblioteca",
+     "in": [
+      "modules"
+     ],
+     "lines": [
+      35
+     ]
+    }
+   ]
+  },
+  "Module:Prestiti": {
+   "class": "Module",
+   "name": "Prestiti",
+   "file": "loans.uc.md",
+   "line": 1,
+   "endLine": 5,
+   "area": "program",
+   "module": "Prestiti",
+   "summary": "Prestiti, restituzioni, multe e promemoria.",
+   "defines": [
+    "Prestito"
+   ],
+   "uses": [
+    {
+     "element": "Concept:Prestito",
+     "in": [
+      "description"
+     ],
+     "lines": [
+      1
+     ]
+    },
+    {
+     "element": "Concept:Socio",
+     "in": [
+      "uses"
+     ],
+     "lines": [
+      5
+     ]
+    },
+    {
+     "element": "Module:Catalogo",
+     "in": [
+      "uses"
+     ],
+     "lines": [
+      5
+     ]
+    },
+    {
+     "element": "Module:Sistemi esterni",
+     "in": [
+      "uses"
+     ],
+     "lines": [
+      5
+     ]
+    },
+    {
+     "element": "Module:Soci",
+     "in": [
+      "uses"
+     ],
+     "lines": [
+      5
+     ]
+    },
+    {
+     "element": "Query:Catalogo",
+     "in": [
+      "uses"
+     ],
+     "lines": [
+      5
+     ]
+    },
+    {
+     "element": "Screen:Catalogo",
+     "in": [
+      "uses"
+     ],
+     "lines": [
+      5
+     ]
+    }
+   ],
+   "usedBy": [
+    {
+     "element": "Module:Interazione",
+     "in": [
+      "uses"
+     ],
+     "lines": [
+      7
+     ]
+    },
+    {
+     "element": "Program:Biblioteca",
+     "in": [
+      "modules"
+     ],
+     "lines": [
+      33
+     ]
+    }
+   ]
+  },
+  "Module:Sistemi esterni": {
+   "class": "Module",
+   "name": "Sistemi esterni",
+   "file": "external.uc.md",
+   "line": 1,
+   "endLine": 4,
+   "area": "program",
+   "module": "Sistemi esterni",
+   "summary": "I sistemi con cui la biblioteca collabora, descritti per ciò che sanno fare.",
+   "defines": [
+    "Sistemi esterni"
+   ],
+   "uses": [],
+   "usedBy": [
+    {
+     "element": "Module:Prestiti",
+     "in": [
+      "uses"
+     ],
+     "lines": [
+      5
+     ]
+    },
+    {
+     "element": "Program:Biblioteca",
+     "in": [
+      "modules"
+     ],
+     "lines": [
+      34
+     ]
+    }
+   ]
+  },
+  "Module:Soci": {
+   "class": "Module",
+   "name": "Soci",
+   "file": "members.uc.md",
+   "line": 1,
+   "endLine": 3,
+   "area": "program",
+   "module": "Soci",
+   "summary": "I soci iscritti e il personale della biblioteca.",
+   "defines": [
+    "Socio"
+   ],
+   "uses": [],
+   "usedBy": [
+    {
+     "element": "Module:Catalogo",
+     "in": [
+      "uses"
+     ],
+     "lines": [
+      5
+     ]
+    },
+    {
+     "element": "Module:Interazione",
+     "in": [
+      "uses"
+     ],
+     "lines": [
+      7
+     ]
+    },
+    {
+     "element": "Module:Prestiti",
+     "in": [
+      "uses"
+     ],
+     "lines": [
+      5
+     ]
+    },
+    {
+     "element": "Program:Biblioteca",
+     "in": [
+      "modules"
+     ],
+     "lines": [
+      31
+     ]
+    }
+   ]
+  },
+  "Procedure:Calcola multa": {
+   "class": "Procedure",
+   "name": "Calcola multa",
+   "file": "loans.uc.md",
+   "line": 144,
+   "endLine": 164,
+   "area": "program",
+   "module": "Prestiti",
+   "summary": "",
+   "defines": [
+    "Calcola multa",
+    "Ritardo"
+   ],
+   "uses": [
+    {
+     "element": "Concept:Prestito",
+     "in": [
+      "receives",
+      "steps"
+     ],
+     "lines": [
+      146,
+      150
+     ]
+    }
+   ],
+   "usedBy": [
+    {
+     "element": "Action:Restituisci copia",
+     "in": [
+      "effects"
+     ],
+     "lines": [
+      113
+     ]
+    }
+   ]
+  },
+  "Profile:Biblioteca di quartiere": {
+   "class": "Profile",
+   "name": "Biblioteca di quartiere",
+   "file": "profiles/neighborhood.profile.uc.md",
+   "line": 1,
+   "endLine": 28,
+   "area": "profile",
+   "module": null,
+   "summary": "",
+   "defines": [
+    "Biblioteca di quartiere"
+   ],
+   "uses": [
+    {
+     "element": "Actor:Bibliotecario",
+     "in": [
+      "users"
+     ],
+     "lines": [
+      6
+     ]
+    },
+    {
+     "element": "Concept:Copia",
+     "in": [
+      "data"
+     ],
+     "lines": [
+      9
+     ]
+    },
+    {
+     "element": "Concept:Libro",
+     "in": [
+      "data"
+     ],
+     "lines": [
+      9
+     ]
+    },
+    {
+     "element": "Concept:Prestito",
+     "in": [
+      "data"
+     ],
+     "lines": [
+      9
+     ]
+    },
+    {
+     "element": "Concept:Socio",
+     "in": [
+      "constraints",
+      "users"
+     ],
+     "lines": [
+      7,
+      18
+     ]
+    },
+    {
+     "element": "ExternalSystem:Posta",
+     "in": [
+      "bindings"
+     ],
+     "lines": [
+      21
+     ]
+    },
+    {
+     "element": "Program:Biblioteca",
+     "in": [
+      "program"
+     ],
+     "lines": [
+      3
+     ]
+    }
+   ],
+   "usedBy": []
+  },
+  "Profile:Rete nazionale delle biblioteche": {
+   "class": "Profile",
+   "name": "Rete nazionale delle biblioteche",
+   "file": "profiles/national-network.profile.uc.md",
+   "line": 1,
+   "endLine": 42,
+   "area": "profile",
+   "module": null,
+   "summary": "",
+   "defines": [
+    "Rete nazionale delle biblioteche"
+   ],
+   "uses": [
+    {
+     "element": "Actor:Bibliotecario",
+     "in": [
+      "constraints",
+      "users"
+     ],
+     "lines": [
+      6,
+      20
+     ]
+    },
+    {
+     "element": "Concept:Copia",
+     "in": [
+      "data"
+     ],
+     "lines": [
+      10
+     ]
+    },
+    {
+     "element": "Concept:Prestito",
+     "in": [
+      "data"
+     ],
+     "lines": [
+      10
+     ]
+    },
+    {
+     "element": "Concept:Socio",
+     "in": [
+      "constraints",
+      "users"
+     ],
+     "lines": [
+      7,
+      21,
+      23
+     ]
+    },
+    {
+     "element": "ExternalSystem:Posta",
+     "in": [
+      "bindings"
+     ],
+     "lines": [
+      29
+     ]
+    },
+    {
+     "element": "Program:Biblioteca",
+     "in": [
+      "program"
+     ],
+     "lines": [
+      3
+     ]
+    }
+   ],
+   "usedBy": []
+  },
+  "Program:Biblioteca": {
+   "class": "Program",
+   "name": "Biblioteca",
+   "file": "uc.md",
+   "line": 1,
+   "endLine": 62,
+   "area": "program",
+   "module": null,
+   "summary": "",
+   "defines": [
+    "Biblioteca"
+   ],
+   "uses": [
+    {
+     "element": "Concept:Copia",
+     "in": [
+      "guarantees"
+     ],
+     "lines": [
+      61
+     ]
+    },
+    {
+     "element": "Concept:Prestito",
+     "in": [
+      "guarantees",
+      "modules"
+     ],
+     "lines": [
+      33,
+      61
+     ]
+    },
+    {
+     "element": "Concept:Socio",
+     "in": [
+      "guarantees",
+      "modules"
+     ],
+     "lines": [
+      31,
+      62
+     ]
+    },
+    {
+     "element": "Module:Catalogo",
+     "in": [
+      "modules"
+     ],
+     "lines": [
+      32
+     ]
+    },
+    {
+     "element": "Module:Interazione",
+     "in": [
+      "modules"
+     ],
+     "lines": [
+      35
+     ]
+    },
+    {
+     "element": "Module:Prestiti",
+     "in": [
+      "modules"
+     ],
+     "lines": [
+      33
+     ]
+    },
+    {
+     "element": "Module:Sistemi esterni",
+     "in": [
+      "modules"
+     ],
+     "lines": [
+      34
+     ]
+    },
+    {
+     "element": "Module:Soci",
+     "in": [
+      "modules"
+     ],
+     "lines": [
+      31
+     ]
+    },
+    {
+     "element": "Query:Catalogo",
+     "in": [
+      "modules"
+     ],
+     "lines": [
+      32
+     ]
+    },
+    {
+     "element": "Screen:Catalogo",
+     "in": [
+      "modules"
+     ],
+     "lines": [
+      32
+     ]
+    }
+   ],
+   "usedBy": [
+    {
+     "element": "Layout:Classico",
+     "in": [
+      "program"
+     ],
+     "lines": [
+      3
+     ]
+    },
+    {
+     "element": "Profile:Biblioteca di quartiere",
+     "in": [
+      "program"
+     ],
+     "lines": [
+      3
+     ]
+    },
+    {
+     "element": "Profile:Rete nazionale delle biblioteche",
+     "in": [
+      "program"
+     ],
+     "lines": [
+      3
+     ]
+    }
+   ]
+  },
+  "Query:Catalogo": {
+   "class": "Query",
+   "name": "Catalogo",
+   "file": "catalog.uc.md",
+   "line": 176,
+   "endLine": 203,
+   "area": "program",
+   "module": "Catalogo",
+   "summary": "",
+   "defines": [
+    "Catalogo"
+   ],
+   "uses": [
+    {
+     "element": "Actor:Bibliotecario",
+     "in": [
+      "who"
+     ],
+     "lines": [
+      178
+     ]
+    },
+    {
+     "element": "Actor:Socio",
+     "in": [
+      "who"
+     ],
+     "lines": [
+      178
+     ]
+    },
+    {
+     "element": "Concept:Copia",
+     "in": [
+      "example",
+      "forEach"
+     ],
+     "lines": [
+      188,
+      194,
+      195,
+      196
+     ]
+    },
+    {
+     "element": "Concept:Libro",
+     "in": [
+      "example",
+      "forEach",
+      "lists",
+      "orderedBy"
+     ],
+     "lines": [
+      182,
+      184,
+      186,
+      187,
+      194,
+      195,
+      196
+     ]
+    },
+    {
+     "element": "Concept:Socio",
+     "in": [
+      "example"
+     ],
+     "lines": [
+      192
+     ]
+    },
+    {
+     "element": "Screen:Catalogo",
+     "in": [
+      "example"
+     ],
+     "lines": [
+      192
+     ]
+    }
+   ],
+   "usedBy": [
+    {
+     "element": "Actor:Socio",
+     "in": [
+      "sees"
+     ],
+     "lines": [
+      37
+     ]
+    },
+    {
+     "element": "Module:Interazione",
+     "in": [
+      "uses"
+     ],
+     "lines": [
+      7
+     ]
+    },
+    {
+     "element": "Module:Prestiti",
+     "in": [
+      "uses"
+     ],
+     "lines": [
+      5
+     ]
+    },
+    {
+     "element": "Program:Biblioteca",
+     "in": [
+      "modules"
+     ],
+     "lines": [
+      32
+     ]
+    },
+    {
+     "element": "Screen:Banco",
+     "in": [
+      "allows"
+     ],
+     "lines": [
+      21
+     ]
+    },
+    {
+     "element": "Screen:Catalogo",
+     "in": [
+      "allows",
+      "shows"
+     ],
+     "lines": [
+      56,
+      59
+     ]
+    },
+    {
+     "element": "Screen:I miei prestiti",
+     "in": [
+      "allows"
+     ],
+     "lines": [
+      95
+     ]
+    },
+    {
+     "element": "Window:Elenco",
+     "in": [
+      "appliesTo"
+     ],
+     "lines": [
+      3
+     ]
+    }
+   ]
+  },
+  "Query:Elenco soci": {
+   "class": "Query",
+   "name": "Elenco soci",
+   "file": "members.uc.md",
+   "line": 154,
+   "endLine": 166,
+   "area": "program",
+   "module": "Soci",
+   "summary": "",
+   "defines": [
+    "Elenco soci"
+   ],
+   "uses": [
+    {
+     "element": "Actor:Bibliotecario",
+     "in": [
+      "who"
+     ],
+     "lines": [
+      156
+     ]
+    },
+    {
+     "element": "Concept:Copia",
+     "in": [
+      "forEach"
+     ],
+     "lines": [
+      166
+     ]
+    },
+    {
+     "element": "Concept:Socio",
+     "in": [
+      "forEach",
+      "lists",
+      "orderedBy"
+     ],
+     "lines": [
+      160,
+      162,
+      164,
+      165,
+      166
+     ]
+    }
+   ],
+   "usedBy": [
+    {
+     "element": "Screen:Banco",
+     "in": [
+      "allows"
+     ],
+     "lines": [
+      20
+     ]
+    },
+    {
+     "element": "Screen:Elenco soci",
+     "in": [
+      "allows",
+      "shows"
+     ],
+     "lines": [
+      29,
+      32
+     ]
+    },
+    {
+     "element": "Window:Elenco",
+     "in": [
+      "appliesTo"
+     ],
+     "lines": [
+      3
+     ]
+    }
+   ]
+  },
+  "Query:I miei prestiti": {
+   "class": "Query",
+   "name": "I miei prestiti",
+   "file": "loans.uc.md",
+   "line": 204,
+   "endLine": 213,
+   "area": "program",
+   "module": "Prestiti",
+   "summary": "",
+   "defines": [
+    "I miei prestiti"
+   ],
+   "uses": [
+    {
+     "element": "Actor:Socio",
+     "in": [
+      "who"
+     ],
+     "lines": [
+      206
+     ]
+    },
+    {
+     "element": "Concept:Copia",
+     "in": [
+      "forEach"
+     ],
+     "lines": [
+      211
+     ]
+    },
+    {
+     "element": "Concept:Libro",
+     "in": [
+      "forEach"
+     ],
+     "lines": [
+      211
+     ]
+    },
+    {
+     "element": "Concept:Prestito",
+     "in": [
+      "forEach",
+      "lists",
+      "orderedBy"
+     ],
+     "lines": [
+      208,
+      209,
+      212,
+      213
+     ]
+    },
+    {
+     "element": "Concept:Socio",
+     "in": [
+      "lists"
+     ],
+     "lines": [
+      208
+     ]
+    }
+   ],
+   "usedBy": [
+    {
+     "element": "Screen:I miei prestiti",
+     "in": [
+      "shows"
+     ],
+     "lines": [
+      92
+     ]
+    },
+    {
+     "element": "Window:Elenco",
+     "in": [
+      "appliesTo"
+     ],
+     "lines": [
+      3
+     ]
+    }
+   ]
+  },
+  "Query:Prestiti scaduti": {
+   "class": "Query",
+   "name": "Prestiti scaduti",
+   "file": "loans.uc.md",
+   "line": 192,
+   "endLine": 202,
+   "area": "program",
+   "module": "Prestiti",
+   "summary": "",
+   "defines": [
+    "Prestiti scaduti"
+   ],
+   "uses": [
+    {
+     "element": "Actor:Bibliotecario",
+     "in": [
+      "who"
+     ],
+     "lines": [
+      194
+     ]
+    },
+    {
+     "element": "Concept:Copia",
+     "in": [
+      "forEach"
+     ],
+     "lines": [
+      200
+     ]
+    },
+    {
+     "element": "Concept:Libro",
+     "in": [
+      "forEach"
+     ],
+     "lines": [
+      200
+     ]
+    },
+    {
+     "element": "Concept:Prestito",
+     "in": [
+      "forEach",
+      "orderedBy"
+     ],
+     "lines": [
+      197,
+      201
+     ]
+    },
+    {
+     "element": "Concept:Socio",
+     "in": [
+      "forEach",
+      "orderedBy"
+     ],
+     "lines": [
+      197,
+      199
+     ]
+    },
+    {
+     "element": "Screen:Prestiti scaduti",
+     "in": [
+      "lists"
+     ],
+     "lines": [
+      196
+     ]
+    }
+   ],
+   "usedBy": [
+    {
+     "element": "Action:Presta copia",
+     "in": [
+      "when"
+     ],
+     "lines": [
+      51
+     ]
+    },
+    {
+     "element": "Screen:Banco",
+     "in": [
+      "allows",
+      "shows"
+     ],
+     "lines": [
+      17,
+      22
+     ]
+    },
+    {
+     "element": "Screen:Prestiti scaduti",
+     "in": [
+      "shows"
+     ],
+     "lines": [
+      81
+     ]
+    },
+    {
+     "element": "Screen:Scheda socio",
+     "in": [
+      "shows"
+     ],
+     "lines": [
+      44
+     ]
+    },
+    {
+     "element": "Window:Banco",
+     "in": [
+      "arrangement"
+     ],
+     "lines": [
+      33
+     ]
+    },
+    {
+     "element": "Window:Elenco",
+     "in": [
+      "appliesTo"
+     ],
+     "lines": [
+      3
+     ]
+    }
+   ]
+  },
+  "Reaction:Promemoria di scadenza": {
+   "class": "Reaction",
+   "name": "Promemoria di scadenza",
+   "file": "loans.uc.md",
+   "line": 166,
+   "endLine": 183,
+   "area": "program",
+   "module": "Prestiti",
+   "summary": "Ogni giorno alle 08:00.",
+   "defines": [
+    "Promemoria di scadenza"
+   ],
+   "uses": [
+    {
+     "element": "Concept:Prestito",
+     "in": [
+      "example",
+      "forEach"
+     ],
+     "lines": [
+      171,
+      178,
+      179,
+      182
+     ]
+    },
+    {
+     "element": "Concept:Socio",
+     "in": [
+      "forEach"
+     ],
+     "lines": [
+      171
+     ]
+    },
+    {
+     "element": "ExternalSystem:Posta",
+     "in": [
+      "forEach"
+     ],
+     "lines": [
+      171
+     ]
+    },
+    {
+     "element": "Message:Promemoria scadenza",
+     "in": [
+      "example",
+      "forEach"
+     ],
+     "lines": [
+      171,
+      182
+     ]
+    }
+   ],
+   "usedBy": []
+  },
+  "Screen:Banco": {
+   "class": "Screen",
+   "name": "Banco",
+   "file": "interaction.uc.md",
+   "line": 9,
+   "endLine": 22,
+   "area": "program",
+   "module": "Interazione",
+   "summary": "La schermata da cui parte il lavoro del bibliotecario.",
+   "defines": [
+    "Banco"
+   ],
+   "uses": [
+    {
+     "element": "Actor:Bibliotecario",
+     "in": [
+      "for"
+     ],
+     "lines": [
+      13
+     ]
+    },
+    {
+     "element": "Query:Catalogo",
+     "in": [
+      "allows"
+     ],
+     "lines": [
+      21
+     ]
+    },
+    {
+     "element": "Query:Elenco soci",
+     "in": [
+      "allows"
+     ],
+     "lines": [
+      20
+     ]
+    },
+    {
+     "element": "Query:Prestiti scaduti",
+     "in": [
+      "allows",
+      "shows"
+     ],
+     "lines": [
+      17,
+      22
+     ]
+    },
+    {
+     "element": "Screen:Catalogo",
+     "in": [
+      "allows"
+     ],
+     "lines": [
+      21
+     ]
+    },
+    {
+     "element": "Screen:Elenco soci",
+     "in": [
+      "allows"
+     ],
+     "lines": [
+      20
+     ]
+    },
+    {
+     "element": "Screen:Prestiti scaduti",
+     "in": [
+      "allows",
+      "shows"
+     ],
+     "lines": [
+      17,
+      22
+     ]
+    }
+   ],
+   "usedBy": [
+    {
+     "element": "Window:Banco",
+     "in": [
+      "appliesTo"
+     ],
+     "lines": [
+      29
+     ]
+    }
+   ]
+  },
+  "Screen:Catalogo": {
+   "class": "Screen",
+   "name": "Catalogo",
+   "file": "interaction.uc.md",
+   "line": 51,
+   "endLine": 61,
+   "area": "program",
+   "module": "Interazione",
+   "summary": "",
+   "defines": [
+    "Catalogo"
+   ],
+   "uses": [
+    {
+     "element": "Action:Aggiungi libro",
+     "in": [
+      "allows"
+     ],
+     "lines": [
+      61
+     ]
+    },
+    {
+     "element": "Actor:Bibliotecario",
+     "in": [
+      "allows",
+      "for"
+     ],
+     "lines": [
+      53,
+      60,
+      61
+     ]
+    },
+    {
+     "element": "Actor:Socio",
+     "in": [
+      "for"
+     ],
+     "lines": [
+      53
+     ]
+    },
+    {
+     "element": "Concept:Libro",
+     "in": [
+      "allows"
+     ],
+     "lines": [
+      60,
+      61
+     ]
+    },
+    {
+     "element": "Query:Catalogo",
+     "in": [
+      "allows",
+      "shows"
+     ],
+     "lines": [
+      56,
+      59
+     ]
+    },
+    {
+     "element": "Screen:Scheda libro",
+     "in": [
+      "allows"
+     ],
+     "lines": [
+      60,
+      61
+     ]
+    }
+   ],
+   "usedBy": [
+    {
+     "element": "Actor:Socio",
+     "in": [
+      "sees"
+     ],
+     "lines": [
+      37
+     ]
+    },
+    {
+     "element": "Module:Interazione",
+     "in": [
+      "uses"
+     ],
+     "lines": [
+      7
+     ]
+    },
+    {
+     "element": "Module:Prestiti",
+     "in": [
+      "uses"
+     ],
+     "lines": [
+      5
+     ]
+    },
+    {
+     "element": "Program:Biblioteca",
+     "in": [
+      "modules"
+     ],
+     "lines": [
+      32
+     ]
+    },
+    {
+     "element": "Query:Catalogo",
+     "in": [
+      "example"
+     ],
+     "lines": [
+      192
+     ]
+    },
+    {
+     "element": "Screen:Banco",
+     "in": [
+      "allows"
+     ],
+     "lines": [
+      21
+     ]
+    },
+    {
+     "element": "Screen:I miei prestiti",
+     "in": [
+      "allows"
+     ],
+     "lines": [
+      95
+     ]
+    },
+    {
+     "element": "Window:Elenco",
+     "in": [
+      "appliesTo"
+     ],
+     "lines": [
+      3
+     ]
+    }
+   ]
+  },
+  "Screen:Elenco soci": {
+   "class": "Screen",
+   "name": "Elenco soci",
+   "file": "interaction.uc.md",
+   "line": 24,
+   "endLine": 34,
+   "area": "program",
+   "module": "Interazione",
+   "summary": "",
+   "defines": [
+    "Elenco soci"
+   ],
+   "uses": [
+    {
+     "element": "Action:Iscrivi socio",
+     "in": [
+      "allows"
+     ],
+     "lines": [
+      33
+     ]
+    },
+    {
+     "element": "Actor:Bibliotecario",
+     "in": [
+      "for"
+     ],
+     "lines": [
+      26
+     ]
+    },
+    {
+     "element": "Concept:Socio",
+     "in": [
+      "allows"
+     ],
+     "lines": [
+      33,
+      34
+     ]
+    },
+    {
+     "element": "Query:Elenco soci",
+     "in": [
+      "allows",
+      "shows"
+     ],
+     "lines": [
+      29,
+      32
+     ]
+    },
+    {
+     "element": "Screen:Scheda socio",
+     "in": [
+      "allows"
+     ],
+     "lines": [
+      33,
+      34
+     ]
+    }
+   ],
+   "usedBy": [
+    {
+     "element": "Screen:Banco",
+     "in": [
+      "allows"
+     ],
+     "lines": [
+      20
+     ]
+    },
+    {
+     "element": "Window:Elenco",
+     "in": [
+      "appliesTo"
+     ],
+     "lines": [
+      3
+     ]
+    }
+   ]
+  },
+  "Screen:I miei prestiti": {
+   "class": "Screen",
+   "name": "I miei prestiti",
+   "file": "interaction.uc.md",
+   "line": 86,
+   "endLine": 95,
+   "area": "program",
+   "module": "Interazione",
+   "summary": "",
+   "defines": [
+    "I miei prestiti"
+   ],
+   "uses": [
+    {
+     "element": "Actor:Socio",
+     "in": [
+      "for"
+     ],
+     "lines": [
+      88
+     ]
+    },
+    {
+     "element": "Query:Catalogo",
+     "in": [
+      "allows"
+     ],
+     "lines": [
+      95
+     ]
+    },
+    {
+     "element": "Query:I miei prestiti",
+     "in": [
+      "shows"
+     ],
+     "lines": [
+      92
+     ]
+    },
+    {
+     "element": "Screen:Catalogo",
+     "in": [
+      "allows"
+     ],
+     "lines": [
+      95
+     ]
+    }
+   ],
+   "usedBy": [
+    {
+     "element": "Window:Elenco",
+     "in": [
+      "appliesTo"
+     ],
+     "lines": [
+      3
+     ]
+    }
+   ]
+  },
+  "Screen:Prestiti scaduti": {
+   "class": "Screen",
+   "name": "Prestiti scaduti",
+   "file": "interaction.uc.md",
+   "line": 76,
+   "endLine": 84,
+   "area": "program",
+   "module": "Interazione",
+   "summary": "",
+   "defines": [
+    "Prestiti scaduti"
+   ],
+   "uses": [
+    {
+     "element": "Actor:Bibliotecario",
+     "in": [
+      "for"
+     ],
+     "lines": [
+      78
+     ]
+    },
+    {
+     "element": "Concept:Prestito",
+     "in": [
+      "allows"
+     ],
+     "lines": [
+      84
+     ]
+    },
+    {
+     "element": "Concept:Socio",
+     "in": [
+      "allows"
+     ],
+     "lines": [
+      84
+     ]
+    },
+    {
+     "element": "Query:Prestiti scaduti",
+     "in": [
+      "shows"
+     ],
+     "lines": [
+      81
+     ]
+    },
+    {
+     "element": "Screen:Scheda socio",
+     "in": [
+      "allows"
+     ],
+     "lines": [
+      84
+     ]
+    }
+   ],
+   "usedBy": [
+    {
+     "element": "Action:Presta copia",
+     "in": [
+      "when"
+     ],
+     "lines": [
+      51
+     ]
+    },
+    {
+     "element": "Query:Prestiti scaduti",
+     "in": [
+      "lists"
+     ],
+     "lines": [
+      196
+     ]
+    },
+    {
+     "element": "Screen:Banco",
+     "in": [
+      "allows",
+      "shows"
+     ],
+     "lines": [
+      17,
+      22
+     ]
+    },
+    {
+     "element": "Screen:Scheda socio",
+     "in": [
+      "shows"
+     ],
+     "lines": [
+      44
+     ]
+    },
+    {
+     "element": "Window:Banco",
+     "in": [
+      "arrangement"
+     ],
+     "lines": [
+      33
+     ]
+    },
+    {
+     "element": "Window:Elenco",
+     "in": [
+      "appliesTo"
+     ],
+     "lines": [
+      3
+     ]
+    }
+   ]
+  },
+  "Screen:Scheda libro": {
+   "class": "Screen",
+   "name": "Scheda libro",
+   "file": "interaction.uc.md",
+   "line": 63,
+   "endLine": 74,
+   "area": "program",
+   "module": "Interazione",
+   "summary": "",
+   "defines": [
+    "Scheda libro"
+   ],
+   "uses": [
+    {
+     "element": "Action:Aggiungi copia",
+     "in": [
+      "allows"
+     ],
+     "lines": [
+      73
+     ]
+    },
+    {
+     "element": "Action:Dismetti copia",
+     "in": [
+      "allows"
+     ],
+     "lines": [
+      74
+     ]
+    },
+    {
+     "element": "Action:Manda in riparazione",
+     "in": [
+      "allows"
+     ],
+     "lines": [
+      74
+     ]
+    },
+    {
+     "element": "Action:Rientro da riparazione",
+     "in": [
+      "allows"
+     ],
+     "lines": [
+      74
+     ]
+    },
+    {
+     "element": "Actor:Bibliotecario",
+     "in": [
+      "for"
+     ],
+     "lines": [
+      65
+     ]
+    },
+    {
+     "element": "Concept:Copia",
+     "in": [
+      "allows",
+      "shows"
+     ],
+     "lines": [
+      70,
+      74
+     ]
+    },
+    {
+     "element": "Concept:Libro",
+     "in": [
+      "about",
+      "allows",
+      "shows"
+     ],
+     "lines": [
+      66,
+      69,
+      70,
+      73
+     ]
+    },
+    {
+     "element": "Concept:Socio",
+     "in": [
+      "shows"
+     ],
+     "lines": [
+      70
+     ]
+    }
+   ],
+   "usedBy": [
+    {
+     "element": "Screen:Catalogo",
+     "in": [
+      "allows"
+     ],
+     "lines": [
+      60,
+      61
+     ]
+    },
+    {
+     "element": "Window:Scheda",
+     "in": [
+      "appliesTo"
+     ],
+     "lines": [
+      14
+     ]
+    }
+   ]
+  },
+  "Screen:Scheda socio": {
+   "class": "Screen",
+   "name": "Scheda socio",
+   "file": "interaction.uc.md",
+   "line": 36,
+   "endLine": 49,
+   "area": "program",
+   "module": "Interazione",
+   "summary": "",
+   "defines": [
+    "Scheda socio"
+   ],
+   "uses": [
+    {
+     "element": "Action:Cessa socio",
+     "in": [
+      "allows"
+     ],
+     "lines": [
+      49
+     ]
+    },
+    {
+     "element": "Action:Presta copia",
+     "in": [
+      "allows"
+     ],
+     "lines": [
+      47
+     ]
+    },
+    {
+     "element": "Action:Restituisci copia",
+     "in": [
+      "allows"
+     ],
+     "lines": [
+      48
+     ]
+    },
+    {
+     "element": "Action:Riattiva socio",
+     "in": [
+      "allows"
+     ],
+     "lines": [
+      49
+     ]
+    },
+    {
+     "element": "Action:Sospendi socio",
+     "in": [
+      "allows"
+     ],
+     "lines": [
+      49
+     ]
+    },
+    {
+     "element": "Actor:Bibliotecario",
+     "in": [
+      "for"
+     ],
+     "lines": [
+      38
+     ]
+    },
+    {
+     "element": "Concept:Copia",
+     "in": [
+      "shows"
+     ],
+     "lines": [
+      42
+     ]
+    },
+    {
+     "element": "Concept:Prestito",
+     "in": [
+      "allows",
+      "shows"
+     ],
+     "lines": [
+      43,
+      48
+     ]
+    },
+    {
+     "element": "Concept:Socio",
+     "in": [
+      "about",
+      "allows",
+      "shows"
+     ],
+     "lines": [
+      39,
+      42,
+      43,
+      44,
+      47
+     ]
+    },
+    {
+     "element": "Query:Prestiti scaduti",
+     "in": [
+      "shows"
+     ],
+     "lines": [
+      44
+     ]
+    },
+    {
+     "element": "Screen:Prestiti scaduti",
+     "in": [
+      "shows"
+     ],
+     "lines": [
+      44
+     ]
+    }
+   ],
+   "usedBy": [
+    {
+     "element": "Screen:Elenco soci",
+     "in": [
+      "allows"
+     ],
+     "lines": [
+      33,
+      34
+     ]
+    },
+    {
+     "element": "Screen:Prestiti scaduti",
+     "in": [
+      "allows"
+     ],
+     "lines": [
+      84
+     ]
+    },
+    {
+     "element": "Window:Scheda",
+     "in": [
+      "appliesTo"
+     ],
+     "lines": [
+      14
+     ]
+    }
+   ]
+  },
+  "Style:Classico": {
+   "class": "Style",
+   "name": "Classico",
+   "file": "layouts/classic/style.uc.md",
+   "line": 1,
+   "endLine": 17,
+   "area": "layout",
+   "module": null,
+   "summary": "",
+   "defines": [
+    "Classico"
+   ],
+   "uses": [
+    {
+     "element": "Actor:Bibliotecario",
+     "in": [
+      "density"
+     ],
+     "lines": [
+      14
+     ]
+    },
+    {
+     "element": "Concept:Socio",
+     "in": [
+      "density",
+      "tone"
+     ],
+     "lines": [
+      14,
+      16
+     ]
+    }
+   ],
+   "usedBy": [],
+   "layout": "classic"
+  },
+  "Window:Banco": {
+   "class": "Window",
+   "name": "Banco",
+   "file": "layouts/classic/windows.uc.md",
+   "line": 27,
+   "endLine": 35,
+   "area": "layout",
+   "module": null,
+   "summary": "",
+   "defines": [
+    "Banco"
+   ],
+   "uses": [
+    {
+     "element": "Query:Prestiti scaduti",
+     "in": [
+      "arrangement"
+     ],
+     "lines": [
+      33
+     ]
+    },
+    {
+     "element": "Screen:Banco",
+     "in": [
+      "appliesTo"
+     ],
+     "lines": [
+      29
+     ]
+    },
+    {
+     "element": "Screen:Prestiti scaduti",
+     "in": [
+      "arrangement"
+     ],
+     "lines": [
+      33
+     ]
+    }
+   ],
+   "usedBy": [],
+   "layout": "classic"
+  },
+  "Window:Elenco": {
+   "class": "Window",
+   "name": "Elenco",
+   "file": "layouts/classic/windows.uc.md",
+   "line": 1,
+   "endLine": 10,
+   "area": "layout",
+   "module": null,
+   "summary": "",
+   "defines": [
+    "Elenco"
+   ],
+   "uses": [
+    {
+     "element": "Query:Catalogo",
+     "in": [
+      "appliesTo"
+     ],
+     "lines": [
+      3
+     ]
+    },
+    {
+     "element": "Query:Elenco soci",
+     "in": [
+      "appliesTo"
+     ],
+     "lines": [
+      3
+     ]
+    },
+    {
+     "element": "Query:I miei prestiti",
+     "in": [
+      "appliesTo"
+     ],
+     "lines": [
+      3
+     ]
+    },
+    {
+     "element": "Query:Prestiti scaduti",
+     "in": [
+      "appliesTo"
+     ],
+     "lines": [
+      3
+     ]
+    },
+    {
+     "element": "Screen:Catalogo",
+     "in": [
+      "appliesTo"
+     ],
+     "lines": [
+      3
+     ]
+    },
+    {
+     "element": "Screen:Elenco soci",
+     "in": [
+      "appliesTo"
+     ],
+     "lines": [
+      3
+     ]
+    },
+    {
+     "element": "Screen:I miei prestiti",
+     "in": [
+      "appliesTo"
+     ],
+     "lines": [
+      3
+     ]
+    },
+    {
+     "element": "Screen:Prestiti scaduti",
+     "in": [
+      "appliesTo"
+     ],
+     "lines": [
+      3
+     ]
+    }
+   ],
+   "usedBy": [],
+   "layout": "classic"
+  },
+  "Window:Scheda": {
+   "class": "Window",
+   "name": "Scheda",
+   "file": "layouts/classic/windows.uc.md",
+   "line": 12,
+   "endLine": 25,
+   "area": "layout",
+   "module": null,
+   "summary": "",
+   "defines": [
+    "Scheda"
+   ],
+   "uses": [
+    {
+     "element": "Concept:Copia",
+     "in": [
+      "arrangement"
+     ],
+     "lines": [
+      17
+     ]
+    },
+    {
+     "element": "Concept:Socio",
+     "in": [
+      "arrangement"
+     ],
+     "lines": [
+      17
+     ]
+    },
+    {
+     "element": "Screen:Scheda libro",
+     "in": [
+      "appliesTo"
+     ],
+     "lines": [
+      14
+     ]
+    },
+    {
+     "element": "Screen:Scheda socio",
+     "in": [
+      "appliesTo"
+     ],
+     "lines": [
+      14
+     ]
+    }
+   ],
+   "usedBy": [],
+   "layout": "classic"
+  }
+ },
+ "terms": {
+  "Aggiungi copia": {
+   "definedBy": [
+    {
+     "class": "Action",
+     "element": "Action:Aggiungi copia",
+     "file": "catalog.uc.md",
+     "line": 75
+    }
+   ],
+   "usedAt": [
+    {
+     "element": "Action:Aggiungi copia",
+     "file": "catalog.uc.md",
+     "line": 89,
+     "in": "example"
+    },
+    {
+     "element": "Screen:Scheda libro",
+     "file": "interaction.uc.md",
+     "line": 73,
+     "in": "allows"
+    }
+   ]
+  },
+  "Aggiungi libro": {
+   "definedBy": [
+    {
+     "class": "Action",
+     "element": "Action:Aggiungi libro",
+     "file": "catalog.uc.md",
+     "line": 42
+    }
+   ],
+   "usedAt": [
+    {
+     "element": "Action:Aggiungi libro",
+     "file": "catalog.uc.md",
+     "line": 63,
+     "in": "example"
+    },
+    {
+     "element": "Action:Aggiungi libro",
+     "file": "catalog.uc.md",
+     "line": 69,
+     "in": "example"
+    },
+    {
+     "element": "Screen:Catalogo",
+     "file": "interaction.uc.md",
+     "line": 61,
+     "in": "allows"
+    }
+   ]
+  },
+  "Anno di pubblicazione": {
+   "definedBy": [
+    {
+     "class": "Attribute",
+     "element": "Concept:Libro",
+     "file": "catalog.uc.md",
+     "line": 15
+    }
+   ],
+   "usedAt": [
+    {
+     "element": "Concept:Libro",
+     "file": "catalog.uc.md",
+     "line": 15,
+     "in": "attributes"
+    },
+    {
+     "element": "Action:Aggiungi libro",
+     "file": "catalog.uc.md",
+     "line": 50,
+     "in": "requires"
+    },
+    {
+     "element": "Action:Aggiungi libro",
+     "file": "catalog.uc.md",
+     "line": 63,
+     "in": "example"
+    },
+    {
+     "element": "Screen:Scheda libro",
+     "file": "interaction.uc.md",
+     "line": 69,
+     "in": "shows"
+    }
+   ]
+  },
+  "Autori": {
+   "definedBy": [
+    {
+     "class": "Attribute",
+     "element": "Concept:Libro",
+     "file": "catalog.uc.md",
+     "line": 14
+    }
+   ],
+   "usedAt": [
+    {
+     "element": "Concept:Libro",
+     "file": "catalog.uc.md",
+     "line": 14,
+     "in": "attributes"
+    },
+    {
+     "element": "Action:Aggiungi libro",
+     "file": "catalog.uc.md",
+     "line": 49,
+     "in": "requires"
+    },
+    {
+     "element": "Action:Aggiungi libro",
+     "file": "catalog.uc.md",
+     "line": 63,
+     "in": "example"
+    },
+    {
+     "element": "Action:Aggiungi libro",
+     "file": "catalog.uc.md",
+     "line": 69,
+     "in": "example"
+    },
+    {
+     "element": "Query:Catalogo",
+     "file": "catalog.uc.md",
+     "line": 182,
+     "in": "lists"
+    },
+    {
+     "element": "Query:Catalogo",
+     "file": "catalog.uc.md",
+     "line": 187,
+     "in": "forEach"
+    },
+    {
+     "element": "Screen:Scheda libro",
+     "file": "interaction.uc.md",
+     "line": 69,
+     "in": "shows"
+    }
+   ]
+  },
+  "Banco": {
+   "definedBy": [
+    {
+     "class": "Screen",
+     "element": "Screen:Banco",
+     "file": "interaction.uc.md",
+     "line": 9
+    },
+    {
+     "class": "Window",
+     "element": "Window:Banco",
+     "file": "layouts/classic/windows.uc.md",
+     "line": 27
+    }
+   ],
+   "usedAt": [
+    {
+     "element": "Window:Banco",
+     "file": "layouts/classic/windows.uc.md",
+     "line": 29,
+     "in": "appliesTo"
+    }
+   ]
+  },
+  "Biblioteca": {
+   "definedBy": [
+    {
+     "class": "Program",
+     "element": "Program:Biblioteca",
+     "file": "uc.md",
+     "line": 1
+    }
+   ],
+   "usedAt": [
+    {
+     "element": "Layout:Classico",
+     "file": "layouts/classic/layout.uc.md",
+     "line": 3,
+     "in": "program"
+    },
+    {
+     "element": "Profile:Rete nazionale delle biblioteche",
+     "file": "profiles/national-network.profile.uc.md",
+     "line": 3,
+     "in": "program"
+    },
+    {
+     "element": "Profile:Biblioteca di quartiere",
+     "file": "profiles/neighborhood.profile.uc.md",
+     "line": 3,
+     "in": "program"
+    }
+   ]
+  },
+  "Biblioteca di quartiere": {
+   "definedBy": [
+    {
+     "class": "Profile",
+     "element": "Profile:Biblioteca di quartiere",
+     "file": "profiles/neighborhood.profile.uc.md",
+     "line": 1
+    }
+   ],
+   "usedAt": []
+  },
+  "Bibliotecario": {
+   "definedBy": [
+    {
+     "class": "Actor",
+     "element": "Actor:Bibliotecario",
+     "file": "members.uc.md",
+     "line": 28
+    }
+   ],
+   "usedAt": [
+    {
+     "element": "Action:Aggiungi libro",
+     "file": "catalog.uc.md",
+     "line": 44,
+     "in": "who"
+    },
+    {
+     "element": "Action:Aggiungi libro",
+     "file": "catalog.uc.md",
+     "line": 63,
+     "in": "example"
+    },
+    {
+     "element": "Action:Aggiungi libro",
+     "file": "catalog.uc.md",
+     "line": 69,
+     "in": "example"
+    },
+    {
+     "element": "Action:Aggiungi copia",
+     "file": "catalog.uc.md",
+     "line": 77,
+     "in": "who"
+    },
+    {
+     "element": "Action:Aggiungi copia",
+     "file": "catalog.uc.md",
+     "line": 89,
+     "in": "example"
+    },
+    {
+     "element": "Action:Manda in riparazione",
+     "file": "catalog.uc.md",
+     "line": 97,
+     "in": "who"
+    },
+    {
+     "element": "Action:Manda in riparazione",
+     "file": "catalog.uc.md",
+     "line": 110,
+     "in": "example"
+    },
+    {
+     "element": "Action:Manda in riparazione",
+     "file": "catalog.uc.md",
+     "line": 115,
+     "in": "example"
+    },
+    {
+     "element": "Action:Rientro da riparazione",
+     "file": "catalog.uc.md",
+     "line": 122,
+     "in": "who"
+    },
+    {
+     "element": "Action:Rientro da riparazione",
+     "file": "catalog.uc.md",
+     "line": 135,
+     "in": "example"
+    },
+    {
+     "element": "Action:Rientro da riparazione",
+     "file": "catalog.uc.md",
+     "line": 140,
+     "in": "example"
+    },
+    {
+     "element": "Action:Dismetti copia",
+     "file": "catalog.uc.md",
+     "line": 147,
+     "in": "who"
+    },
+    {
+     "element": "Action:Dismetti copia",
+     "file": "catalog.uc.md",
+     "line": 161,
+     "in": "example"
+    },
+    {
+     "element": "Action:Dismetti copia",
+     "file": "catalog.uc.md",
+     "line": 166,
+     "in": "example"
+    },
+    {
+     "element": "Action:Dismetti copia",
+     "file": "catalog.uc.md",
+     "line": 171,
+     "in": "example"
+    },
+    {
+     "element": "Query:Catalogo",
+     "file": "catalog.uc.md",
+     "line": 178,
+     "in": "who"
+    },
+    {
+     "element": "Screen:Banco",
+     "file": "interaction.uc.md",
+     "line": 13,
+     "in": "for"
+    },
+    {
+     "element": "Screen:Elenco soci",
+     "file": "interaction.uc.md",
+     "line": 26,
+     "in": "for"
+    },
+    {
+     "element": "Screen:Scheda socio",
+     "file": "interaction.uc.md",
+     "line": 38,
+     "in": "for"
+    },
+    {
+     "element": "Screen:Catalogo",
+     "file": "interaction.uc.md",
+     "line": 53,
+     "in": "for"
+    },
+    {
+     "element": "Screen:Catalogo",
+     "file": "interaction.uc.md",
+     "line": 60,
+     "in": "allows"
+    },
+    {
+     "element": "Screen:Catalogo",
+     "file": "interaction.uc.md",
+     "line": 61,
+     "in": "allows"
+    },
+    {
+     "element": "Screen:Scheda libro",
+     "file": "interaction.uc.md",
+     "line": 65,
+     "in": "for"
+    },
+    {
+     "element": "Screen:Prestiti scaduti",
+     "file": "interaction.uc.md",
+     "line": 78,
+     "in": "for"
+    },
+    {
+     "element": "Style:Classico",
+     "file": "layouts/classic/style.uc.md",
+     "line": 14,
+     "in": "density"
+    },
+    {
+     "element": "Concept:Prestito",
+     "file": "loans.uc.md",
+     "line": 33,
+     "in": "example"
+    },
+    {
+     "element": "Action:Presta copia",
+     "file": "loans.uc.md",
+     "line": 43,
+     "in": "who"
+    },
+    {
+     "element": "Action:Presta copia",
+     "file": "loans.uc.md",
+     "line": 62,
+     "in": "example"
+    },
+    {
+     "element": "Action:Presta copia",
+     "file": "loans.uc.md",
+     "line": 72,
+     "in": "example"
+    },
+    {
+     "element": "Action:Presta copia",
+     "file": "loans.uc.md",
+     "line": 79,
+     "in": "example"
+    },
+    {
+     "element": "Action:Presta copia",
+     "file": "loans.uc.md",
+     "line": 86,
+     "in": "example"
+    },
+    {
+     "element": "Action:Presta copia",
+     "file": "loans.uc.md",
+     "line": 94,
+     "in": "example"
+    },
+    {
+     "element": "Action:Restituisci copia",
+     "file": "loans.uc.md",
+     "line": 103,
+     "in": "who"
+    },
+    {
+     "element": "Action:Restituisci copia",
+     "file": "loans.uc.md",
+     "line": 120,
+     "in": "example"
+    },
+    {
+     "element": "Action:Restituisci copia",
+     "file": "loans.uc.md",
+     "line": 129,
+     "in": "example"
+    },
+    {
+     "element": "Action:Restituisci copia",
+     "file": "loans.uc.md",
+     "line": 138,
+     "in": "example"
+    },
+    {
+     "element": "Query:Prestiti scaduti",
+     "file": "loans.uc.md",
+     "line": 194,
+     "in": "who"
+    },
+    {
+     "element": "Action:Iscrivi socio",
+     "file": "members.uc.md",
+     "line": 42,
+     "in": "who"
+    },
+    {
+     "element": "Action:Iscrivi socio",
+     "file": "members.uc.md",
+     "line": 60,
+     "in": "example"
+    },
+    {
+     "element": "Action:Iscrivi socio",
+     "file": "members.uc.md",
+     "line": 69,
+     "in": "example"
+    },
+    {
+     "element": "Action:Sospendi socio",
+     "file": "members.uc.md",
+     "line": 78,
+     "in": "who"
+    },
+    {
+     "element": "Action:Sospendi socio",
+     "file": "members.uc.md",
+     "line": 91,
+     "in": "example"
+    },
+    {
+     "element": "Action:Sospendi socio",
+     "file": "members.uc.md",
+     "line": 96,
+     "in": "example"
+    },
+    {
+     "element": "Action:Riattiva socio",
+     "file": "members.uc.md",
+     "line": 103,
+     "in": "who"
+    },
+    {
+     "element": "Action:Riattiva socio",
+     "file": "members.uc.md",
+     "line": 116,
+     "in": "example"
+    },
+    {
+     "element": "Action:Riattiva socio",
+     "file": "members.uc.md",
+     "line": 121,
+     "in": "example"
+    },
+    {
+     "element": "Action:Cessa socio",
+     "file": "members.uc.md",
+     "line": 128,
+     "in": "who"
+    },
+    {
+     "element": "Action:Cessa socio",
+     "file": "members.uc.md",
+     "line": 144,
+     "in": "example"
+    },
+    {
+     "element": "Action:Cessa socio",
+     "file": "members.uc.md",
+     "line": 149,
+     "in": "example"
+    },
+    {
+     "element": "Query:Elenco soci",
+     "file": "members.uc.md",
+     "line": 156,
+     "in": "who"
+    },
+    {
+     "element": "Profile:Rete nazionale delle biblioteche",
+     "file": "profiles/national-network.profile.uc.md",
+     "line": 6,
+     "in": "users"
+    },
+    {
+     "element": "Profile:Rete nazionale delle biblioteche",
+     "file": "profiles/national-network.profile.uc.md",
+     "line": 20,
+     "in": "constraints"
+    },
+    {
+     "element": "Profile:Biblioteca di quartiere",
+     "file": "profiles/neighborhood.profile.uc.md",
+     "line": 6,
+     "in": "users"
+    }
+   ]
+  },
+  "Calcola multa": {
+   "definedBy": [
+    {
+     "class": "Procedure",
+     "element": "Procedure:Calcola multa",
+     "file": "loans.uc.md",
+     "line": 144
+    }
+   ],
+   "usedAt": [
+    {
+     "element": "Action:Restituisci copia",
+     "file": "loans.uc.md",
+     "line": 113,
+     "in": "effects"
+    }
+   ]
+  },
+  "Catalogo": {
+   "definedBy": [
+    {
+     "class": "Module",
+     "element": "Module:Catalogo",
+     "file": "catalog.uc.md",
+     "line": 1
+    },
+    {
+     "class": "Query",
+     "element": "Query:Catalogo",
+     "file": "catalog.uc.md",
+     "line": 176
+    },
+    {
+     "class": "Screen",
+     "element": "Screen:Catalogo",
+     "file": "interaction.uc.md",
+     "line": 51
+    }
+   ],
+   "usedAt": [
+    {
+     "element": "Query:Catalogo",
+     "file": "catalog.uc.md",
+     "line": 192,
+     "in": "example"
+    },
+    {
+     "element": "Module:Interazione",
+     "file": "interaction.uc.md",
+     "line": 7,
+     "in": "uses"
+    },
+    {
+     "element": "Screen:Banco",
+     "file": "interaction.uc.md",
+     "line": 21,
+     "in": "allows"
+    },
+    {
+     "element": "Screen:Catalogo",
+     "file": "interaction.uc.md",
+     "line": 56,
+     "in": "shows"
+    },
+    {
+     "element": "Screen:Catalogo",
+     "file": "interaction.uc.md",
+     "line": 59,
+     "in": "allows"
+    },
+    {
+     "element": "Screen:I miei prestiti",
+     "file": "interaction.uc.md",
+     "line": 95,
+     "in": "allows"
+    },
+    {
+     "element": "Window:Elenco",
+     "file": "layouts/classic/windows.uc.md",
+     "line": 3,
+     "in": "appliesTo"
+    },
+    {
+     "element": "Module:Prestiti",
+     "file": "loans.uc.md",
+     "line": 5,
+     "in": "uses"
+    },
+    {
+     "element": "Actor:Socio",
+     "file": "members.uc.md",
+     "line": 37,
+     "in": "sees"
+    },
+    {
+     "element": "Program:Biblioteca",
+     "file": "uc.md",
+     "line": 32,
+     "in": "modules"
+    }
+   ]
+  },
+  "Cessa socio": {
+   "definedBy": [
+    {
+     "class": "Action",
+     "element": "Action:Cessa socio",
+     "file": "members.uc.md",
+     "line": 126
+    }
+   ],
+   "usedAt": [
+    {
+     "element": "Screen:Scheda socio",
+     "file": "interaction.uc.md",
+     "line": 49,
+     "in": "allows"
+    },
+    {
+     "element": "Concept:Prestito",
+     "file": "loans.uc.md",
+     "line": 33,
+     "in": "example"
+    },
+    {
+     "element": "Action:Cessa socio",
+     "file": "members.uc.md",
+     "line": 144,
+     "in": "example"
+    },
+    {
+     "element": "Action:Cessa socio",
+     "file": "members.uc.md",
+     "line": 149,
+     "in": "example"
+    }
+   ]
+  },
+  "Classico": {
+   "definedBy": [
+    {
+     "class": "Layout",
+     "element": "Layout:Classico",
+     "file": "layouts/classic/layout.uc.md",
+     "line": 1
+    },
+    {
+     "class": "Style",
+     "element": "Style:Classico",
+     "file": "layouts/classic/style.uc.md",
+     "line": 1
+    }
+   ],
+   "usedAt": []
+  },
+  "Codice inventario": {
+   "definedBy": [
+    {
+     "class": "Attribute",
+     "element": "Concept:Copia",
+     "file": "catalog.uc.md",
+     "line": 29
+    },
+    {
+     "class": "Attribute",
+     "element": "Concept:Copia",
+     "file": "catalog.uc.md",
+     "line": 40
+    }
+   ],
+   "usedAt": [
+    {
+     "element": "Concept:Copia",
+     "file": "catalog.uc.md",
+     "line": 29,
+     "in": "attributes"
+    },
+    {
+     "element": "Concept:Copia",
+     "file": "catalog.uc.md",
+     "line": 33,
+     "in": "identifiedBy"
+    },
+    {
+     "element": "Concept:Copia",
+     "file": "catalog.uc.md",
+     "line": 40,
+     "in": "rules"
+    },
+    {
+     "element": "Screen:Scheda libro",
+     "file": "interaction.uc.md",
+     "line": 70,
+     "in": "shows"
+    },
+    {
+     "element": "Screen:Scheda libro",
+     "file": "interaction.uc.md",
+     "line": 70,
+     "in": "shows"
+    }
+   ]
+  },
+  "Codice ISBN": {
+   "definedBy": [
+    {
+     "class": "Attribute",
+     "element": "Concept:Libro",
+     "file": "catalog.uc.md",
+     "line": 12
+    }
+   ],
+   "usedAt": [
+    {
+     "element": "Concept:Libro",
+     "file": "catalog.uc.md",
+     "line": 12,
+     "in": "attributes"
+    },
+    {
+     "element": "Action:Aggiungi libro",
+     "file": "catalog.uc.md",
+     "line": 47,
+     "in": "requires"
+    },
+    {
+     "element": "Action:Aggiungi libro",
+     "file": "catalog.uc.md",
+     "line": 54,
+     "in": "when"
+    },
+    {
+     "element": "Action:Aggiungi libro",
+     "file": "catalog.uc.md",
+     "line": 63,
+     "in": "example"
+    },
+    {
+     "element": "Action:Aggiungi libro",
+     "file": "catalog.uc.md",
+     "line": 69,
+     "in": "example"
+    },
+    {
+     "element": "Action:Aggiungi libro",
+     "file": "catalog.uc.md",
+     "line": 70,
+     "in": "example"
+    },
+    {
+     "element": "ExposedService:Disponibilità libro",
+     "file": "catalog.uc.md",
+     "line": 208,
+     "in": "receives"
+    },
+    {
+     "element": "ExposedService:Disponibilità libro",
+     "file": "catalog.uc.md",
+     "line": 213,
+     "in": "example"
+    },
+    {
+     "element": "ExposedService:Disponibilità libro",
+     "file": "catalog.uc.md",
+     "line": 214,
+     "in": "example"
+    },
+    {
+     "element": "ExposedService:Disponibilità libro",
+     "file": "catalog.uc.md",
+     "line": 218,
+     "in": "example"
+    },
+    {
+     "element": "ExposedService:Disponibilità libro",
+     "file": "catalog.uc.md",
+     "line": 219,
+     "in": "example"
+    },
+    {
+     "element": "Screen:Scheda libro",
+     "file": "interaction.uc.md",
+     "line": 69,
+     "in": "shows"
+    }
+   ]
+  },
+  "Cognome": {
+   "definedBy": [
+    {
+     "class": "Attribute",
+     "element": "Concept:Socio",
+     "file": "members.uc.md",
+     "line": 12
+    }
+   ],
+   "usedAt": [
+    {
+     "element": "Screen:Scheda socio",
+     "file": "interaction.uc.md",
+     "line": 42,
+     "in": "shows"
+    },
+    {
+     "element": "Query:Prestiti scaduti",
+     "file": "loans.uc.md",
+     "line": 197,
+     "in": "orderedBy"
+    },
+    {
+     "element": "Query:Prestiti scaduti",
+     "file": "loans.uc.md",
+     "line": 199,
+     "in": "forEach"
+    },
+    {
+     "element": "Concept:Socio",
+     "file": "members.uc.md",
+     "line": 12,
+     "in": "attributes"
+    },
+    {
+     "element": "Concept:Socio",
+     "file": "members.uc.md",
+     "line": 18,
+     "in": "identifiedBy"
+    },
+    {
+     "element": "Action:Iscrivi socio",
+     "file": "members.uc.md",
+     "line": 46,
+     "in": "requires"
+    },
+    {
+     "element": "Action:Iscrivi socio",
+     "file": "members.uc.md",
+     "line": 60,
+     "in": "example"
+    },
+    {
+     "element": "Action:Iscrivi socio",
+     "file": "members.uc.md",
+     "line": 69,
+     "in": "example"
+    },
+    {
+     "element": "Query:Elenco soci",
+     "file": "members.uc.md",
+     "line": 160,
+     "in": "lists"
+    },
+    {
+     "element": "Query:Elenco soci",
+     "file": "members.uc.md",
+     "line": 162,
+     "in": "orderedBy"
+    },
+    {
+     "element": "Query:Elenco soci",
+     "file": "members.uc.md",
+     "line": 164,
+     "in": "forEach"
+    },
+    {
+     "element": "Program:Biblioteca",
+     "file": "uc.md",
+     "line": 62,
+     "in": "guarantees"
+    }
+   ]
+  },
+  "Copia": {
+   "definedBy": [
+    {
+     "class": "Attribute",
+     "element": "Concept:Libro",
+     "file": "catalog.uc.md",
+     "line": 17
+    },
+    {
+     "class": "Concept",
+     "element": "Concept:Copia",
+     "file": "catalog.uc.md",
+     "line": 24
+    },
+    {
+     "class": "Attribute",
+     "element": "Concept:Prestito",
+     "file": "loans.uc.md",
+     "line": 13
+    }
+   ],
+   "usedAt": [
+    {
+     "element": "Concept:Libro",
+     "file": "catalog.uc.md",
+     "line": 17,
+     "in": "attributes"
+    },
+    {
+     "element": "Concept:Libro",
+     "file": "catalog.uc.md",
+     "line": 22,
+     "in": "rules"
+    },
+    {
+     "element": "Concept:Libro",
+     "file": "catalog.uc.md",
+     "line": 22,
+     "in": "rules"
+    },
+    {
+     "element": "Concept:Copia",
+     "file": "catalog.uc.md",
+     "line": 40,
+     "in": "rules"
+    },
+    {
+     "element": "Action:Aggiungi libro",
+     "file": "catalog.uc.md",
+     "line": 67,
+     "in": "example"
+    },
+    {
+     "element": "Action:Aggiungi copia",
+     "file": "catalog.uc.md",
+     "line": 83,
+     "in": "effects"
+    },
+    {
+     "element": "Action:Aggiungi copia",
+     "file": "catalog.uc.md",
+     "line": 85,
+     "in": "returns"
+    },
+    {
+     "element": "Action:Aggiungi copia",
+     "file": "catalog.uc.md",
+     "line": 91,
+     "in": "example"
+    },
+    {
+     "element": "Action:Aggiungi copia",
+     "file": "catalog.uc.md",
+     "line": 93,
+     "in": "example"
+    },
+    {
+     "element": "Action:Manda in riparazione",
+     "file": "catalog.uc.md",
+     "line": 100,
+     "in": "requires"
+    },
+    {
+     "element": "Action:Manda in riparazione",
+     "file": "catalog.uc.md",
+     "line": 103,
+     "in": "when"
+    },
+    {
+     "element": "Action:Manda in riparazione",
+     "file": "catalog.uc.md",
+     "line": 106,
+     "in": "effects"
+    },
+    {
+     "element": "Action:Manda in riparazione",
+     "file": "catalog.uc.md",
+     "line": 110,
+     "in": "example"
+    },
+    {
+     "element": "Action:Manda in riparazione",
+     "file": "catalog.uc.md",
+     "line": 111,
+     "in": "example"
+    },
+    {
+     "element": "Action:Manda in riparazione",
+     "file": "catalog.uc.md",
+     "line": 113,
+     "in": "example"
+    },
+    {
+     "element": "Action:Manda in riparazione",
+     "file": "catalog.uc.md",
+     "line": 115,
+     "in": "example"
+    },
+    {
+     "element": "Action:Manda in riparazione",
+     "file": "catalog.uc.md",
+     "line": 116,
+     "in": "example"
+    },
+    {
+     "element": "Action:Rientro da riparazione",
+     "file": "catalog.uc.md",
+     "line": 125,
+     "in": "requires"
+    },
+    {
+     "element": "Action:Rientro da riparazione",
+     "file": "catalog.uc.md",
+     "line": 128,
+     "in": "when"
+    },
+    {
+     "element": "Action:Rientro da riparazione",
+     "file": "catalog.uc.md",
+     "line": 131,
+     "in": "effects"
+    },
+    {
+     "element": "Action:Rientro da riparazione",
+     "file": "catalog.uc.md",
+     "line": 135,
+     "in": "example"
+    },
+    {
+     "element": "Action:Rientro da riparazione",
+     "file": "catalog.uc.md",
+     "line": 136,
+     "in": "example"
+    },
+    {
+     "element": "Action:Rientro da riparazione",
+     "file": "catalog.uc.md",
+     "line": 138,
+     "in": "example"
+    },
+    {
+     "element": "Action:Rientro da riparazione",
+     "file": "catalog.uc.md",
+     "line": 140,
+     "in": "example"
+    },
+    {
+     "element": "Action:Rientro da riparazione",
+     "file": "catalog.uc.md",
+     "line": 141,
+     "in": "example"
+    },
+    {
+     "element": "Action:Dismetti copia",
+     "file": "catalog.uc.md",
+     "line": 150,
+     "in": "requires"
+    },
+    {
+     "element": "Action:Dismetti copia",
+     "file": "catalog.uc.md",
+     "line": 153,
+     "in": "when"
+    },
+    {
+     "element": "Action:Dismetti copia",
+     "file": "catalog.uc.md",
+     "line": 154,
+     "in": "when"
+    },
+    {
+     "element": "Action:Dismetti copia",
+     "file": "catalog.uc.md",
+     "line": 157,
+     "in": "effects"
+    },
+    {
+     "element": "Action:Dismetti copia",
+     "file": "catalog.uc.md",
+     "line": 161,
+     "in": "example"
+    },
+    {
+     "element": "Action:Dismetti copia",
+     "file": "catalog.uc.md",
+     "line": 162,
+     "in": "example"
+    },
+    {
+     "element": "Action:Dismetti copia",
+     "file": "catalog.uc.md",
+     "line": 164,
+     "in": "example"
+    },
+    {
+     "element": "Action:Dismetti copia",
+     "file": "catalog.uc.md",
+     "line": 166,
+     "in": "example"
+    },
+    {
+     "element": "Action:Dismetti copia",
+     "file": "catalog.uc.md",
+     "line": 167,
+     "in": "example"
+    },
+    {
+     "element": "Action:Dismetti copia",
+     "file": "catalog.uc.md",
+     "line": 171,
+     "in": "example"
+    },
+    {
+     "element": "Action:Dismetti copia",
+     "file": "catalog.uc.md",
+     "line": 172,
+     "in": "example"
+    },
+    {
+     "element": "Query:Catalogo",
+     "file": "catalog.uc.md",
+     "line": 188,
+     "in": "forEach"
+    },
+    {
+     "element": "Query:Catalogo",
+     "file": "catalog.uc.md",
+     "line": 194,
+     "in": "example"
+    },
+    {
+     "element": "Query:Catalogo",
+     "file": "catalog.uc.md",
+     "line": 195,
+     "in": "example"
+    },
+    {
+     "element": "Query:Catalogo",
+     "file": "catalog.uc.md",
+     "line": 196,
+     "in": "example"
+    },
+    {
+     "element": "ExposedService:Disponibilità libro",
+     "file": "catalog.uc.md",
+     "line": 209,
+     "in": "responds"
+    },
+    {
+     "element": "ExposedService:Disponibilità libro",
+     "file": "catalog.uc.md",
+     "line": 214,
+     "in": "example"
+    },
+    {
+     "element": "ExposedService:Disponibilità libro",
+     "file": "catalog.uc.md",
+     "line": 214,
+     "in": "example"
+    },
+    {
+     "element": "Screen:Scheda libro",
+     "file": "interaction.uc.md",
+     "line": 70,
+     "in": "shows"
+    },
+    {
+     "element": "Screen:Scheda libro",
+     "file": "interaction.uc.md",
+     "line": 74,
+     "in": "allows"
+    },
+    {
+     "element": "Concept:Prestito",
+     "file": "loans.uc.md",
+     "line": 7,
+     "in": "description"
+    },
+    {
+     "element": "Concept:Prestito",
+     "file": "loans.uc.md",
+     "line": 13,
+     "in": "attributes"
+    },
+    {
+     "element": "Concept:Prestito",
+     "file": "loans.uc.md",
+     "line": 28,
+     "in": "properties"
+    },
+    {
+     "element": "Concept:Prestito",
+     "file": "loans.uc.md",
+     "line": 29,
+     "in": "properties"
+    },
+    {
+     "element": "Concept:Prestito",
+     "file": "loans.uc.md",
+     "line": 29,
+     "in": "properties"
+    },
+    {
+     "element": "Action:Presta copia",
+     "file": "loans.uc.md",
+     "line": 47,
+     "in": "requires"
+    },
+    {
+     "element": "Action:Presta copia",
+     "file": "loans.uc.md",
+     "line": 52,
+     "in": "when"
+    },
+    {
+     "element": "Action:Presta copia",
+     "file": "loans.uc.md",
+     "line": 55,
+     "in": "effects"
+    },
+    {
+     "element": "Action:Presta copia",
+     "file": "loans.uc.md",
+     "line": 55,
+     "in": "effects"
+    },
+    {
+     "element": "Action:Presta copia",
+     "file": "loans.uc.md",
+     "line": 56,
+     "in": "effects"
+    },
+    {
+     "element": "Action:Presta copia",
+     "file": "loans.uc.md",
+     "line": 62,
+     "in": "example"
+    },
+    {
+     "element": "Action:Presta copia",
+     "file": "loans.uc.md",
+     "line": 66,
+     "in": "example"
+    },
+    {
+     "element": "Action:Presta copia",
+     "file": "loans.uc.md",
+     "line": 70,
+     "in": "example"
+    },
+    {
+     "element": "Action:Presta copia",
+     "file": "loans.uc.md",
+     "line": 72,
+     "in": "example"
+    },
+    {
+     "element": "Action:Presta copia",
+     "file": "loans.uc.md",
+     "line": 75,
+     "in": "example"
+    },
+    {
+     "element": "Action:Presta copia",
+     "file": "loans.uc.md",
+     "line": 79,
+     "in": "example"
+    },
+    {
+     "element": "Action:Presta copia",
+     "file": "loans.uc.md",
+     "line": 82,
+     "in": "example"
+    },
+    {
+     "element": "Action:Presta copia",
+     "file": "loans.uc.md",
+     "line": 86,
+     "in": "example"
+    },
+    {
+     "element": "Action:Presta copia",
+     "file": "loans.uc.md",
+     "line": 90,
+     "in": "example"
+    },
+    {
+     "element": "Action:Presta copia",
+     "file": "loans.uc.md",
+     "line": 94,
+     "in": "example"
+    },
+    {
+     "element": "Action:Presta copia",
+     "file": "loans.uc.md",
+     "line": 97,
+     "in": "example"
+    },
+    {
+     "element": "Action:Restituisci copia",
+     "file": "loans.uc.md",
+     "line": 114,
+     "in": "effects"
+    },
+    {
+     "element": "Action:Restituisci copia",
+     "file": "loans.uc.md",
+     "line": 127,
+     "in": "example"
+    },
+    {
+     "element": "Query:Prestiti scaduti",
+     "file": "loans.uc.md",
+     "line": 200,
+     "in": "forEach"
+    },
+    {
+     "element": "Query:I miei prestiti",
+     "file": "loans.uc.md",
+     "line": 211,
+     "in": "forEach"
+    },
+    {
+     "element": "Profile:Rete nazionale delle biblioteche",
+     "file": "profiles/national-network.profile.uc.md",
+     "line": 10,
+     "in": "data"
+    },
+    {
+     "element": "Profile:Biblioteca di quartiere",
+     "file": "profiles/neighborhood.profile.uc.md",
+     "line": 9,
+     "in": "data"
+    },
+    {
+     "element": "Program:Biblioteca",
+     "file": "uc.md",
+     "line": 61,
+     "in": "guarantees"
+    }
+   ]
+  },
+  "Data di inizio": {
+   "definedBy": [
+    {
+     "class": "Attribute",
+     "element": "Concept:Prestito",
+     "file": "loans.uc.md",
+     "line": 14
+    }
+   ],
+   "usedAt": [
+    {
+     "element": "Concept:Prestito",
+     "file": "loans.uc.md",
+     "line": 14,
+     "in": "attributes"
+    },
+    {
+     "element": "Concept:Prestito",
+     "file": "loans.uc.md",
+     "line": 19,
+     "in": "rules"
+    },
+    {
+     "element": "Action:Presta copia",
+     "file": "loans.uc.md",
+     "line": 55,
+     "in": "effects"
+    },
+    {
+     "element": "Action:Presta copia",
+     "file": "loans.uc.md",
+     "line": 89,
+     "in": "example"
+    },
+    {
+     "element": "Action:Restituisci copia",
+     "file": "loans.uc.md",
+     "line": 122,
+     "in": "example"
+    },
+    {
+     "element": "Action:Restituisci copia",
+     "file": "loans.uc.md",
+     "line": 131,
+     "in": "example"
+    },
+    {
+     "element": "Reaction:Promemoria di scadenza",
+     "file": "loans.uc.md",
+     "line": 178,
+     "in": "example"
+    },
+    {
+     "element": "Reaction:Promemoria di scadenza",
+     "file": "loans.uc.md",
+     "line": 179,
+     "in": "example"
+    }
+   ]
+  },
+  "Data di iscrizione": {
+   "definedBy": [
+    {
+     "class": "Attribute",
+     "element": "Concept:Socio",
+     "file": "members.uc.md",
+     "line": 15
+    },
+    {
+     "class": "Attribute",
+     "element": "Concept:Socio",
+     "file": "members.uc.md",
+     "line": 26
+    }
+   ],
+   "usedAt": [
+    {
+     "element": "Concept:Socio",
+     "file": "members.uc.md",
+     "line": 15,
+     "in": "attributes"
+    },
+    {
+     "element": "Concept:Socio",
+     "file": "members.uc.md",
+     "line": 26,
+     "in": "rules"
+    },
+    {
+     "element": "Action:Iscrivi socio",
+     "file": "members.uc.md",
+     "line": 54,
+     "in": "effects"
+    },
+    {
+     "element": "Action:Iscrivi socio",
+     "file": "members.uc.md",
+     "line": 67,
+     "in": "example"
+    }
+   ]
+  },
+  "Data di restituzione": {
+   "definedBy": [
+    {
+     "class": "Attribute",
+     "element": "Concept:Prestito",
+     "file": "loans.uc.md",
+     "line": 15
+    }
+   ],
+   "usedAt": [
+    {
+     "element": "Concept:Prestito",
+     "file": "loans.uc.md",
+     "line": 15,
+     "in": "attributes"
+    },
+    {
+     "element": "Concept:Prestito",
+     "file": "loans.uc.md",
+     "line": 20,
+     "in": "rules"
+    },
+    {
+     "element": "Action:Restituisci copia",
+     "file": "loans.uc.md",
+     "line": 112,
+     "in": "effects"
+    },
+    {
+     "element": "Action:Restituisci copia",
+     "file": "loans.uc.md",
+     "line": 140,
+     "in": "example"
+    },
+    {
+     "element": "Procedure:Calcola multa",
+     "file": "loans.uc.md",
+     "line": 150,
+     "in": "steps"
+    }
+   ]
+  },
+  "Data di scadenza": {
+   "definedBy": [
+    {
+     "class": "Attribute",
+     "element": "Concept:Prestito",
+     "file": "loans.uc.md",
+     "line": 19
+    }
+   ],
+   "usedAt": [
+    {
+     "element": "Screen:Scheda socio",
+     "file": "interaction.uc.md",
+     "line": 43,
+     "in": "shows"
+    },
+    {
+     "element": "Concept:Prestito",
+     "file": "loans.uc.md",
+     "line": 19,
+     "in": "rules"
+    },
+    {
+     "element": "Concept:Prestito",
+     "file": "loans.uc.md",
+     "line": 21,
+     "in": "rules"
+    },
+    {
+     "element": "Action:Presta copia",
+     "file": "loans.uc.md",
+     "line": 69,
+     "in": "example"
+    },
+    {
+     "element": "Procedure:Calcola multa",
+     "file": "loans.uc.md",
+     "line": 150,
+     "in": "steps"
+    },
+    {
+     "element": "Reaction:Promemoria di scadenza",
+     "file": "loans.uc.md",
+     "line": 182,
+     "in": "example"
+    },
+    {
+     "element": "Query:Prestiti scaduti",
+     "file": "loans.uc.md",
+     "line": 197,
+     "in": "orderedBy"
+    },
+    {
+     "element": "Query:Prestiti scaduti",
+     "file": "loans.uc.md",
+     "line": 201,
+     "in": "forEach"
+    },
+    {
+     "element": "Query:I miei prestiti",
+     "file": "loans.uc.md",
+     "line": 209,
+     "in": "orderedBy"
+    },
+    {
+     "element": "Query:I miei prestiti",
+     "file": "loans.uc.md",
+     "line": 212,
+     "in": "forEach"
+    }
+   ]
+  },
+  "Dismetti copia": {
+   "definedBy": [
+    {
+     "class": "Action",
+     "element": "Action:Dismetti copia",
+     "file": "catalog.uc.md",
+     "line": 145
+    }
+   ],
+   "usedAt": [
+    {
+     "element": "Action:Dismetti copia",
+     "file": "catalog.uc.md",
+     "line": 161,
+     "in": "example"
+    },
+    {
+     "element": "Action:Dismetti copia",
+     "file": "catalog.uc.md",
+     "line": 166,
+     "in": "example"
+    },
+    {
+     "element": "Action:Dismetti copia",
+     "file": "catalog.uc.md",
+     "line": 171,
+     "in": "example"
+    },
+    {
+     "element": "Screen:Scheda libro",
+     "file": "interaction.uc.md",
+     "line": 74,
+     "in": "allows"
+    }
+   ]
+  },
+  "Disponibilità libro": {
+   "definedBy": [
+    {
+     "class": "ExposedService",
+     "element": "ExposedService:Disponibilità libro",
+     "file": "catalog.uc.md",
+     "line": 205
+    }
+   ],
+   "usedAt": [
+    {
+     "element": "ExposedService:Disponibilità libro",
+     "file": "catalog.uc.md",
+     "line": 213,
+     "in": "example"
+    },
+    {
+     "element": "ExposedService:Disponibilità libro",
+     "file": "catalog.uc.md",
+     "line": 218,
+     "in": "example"
+    }
+   ]
+  },
+  "Elenco": {
+   "definedBy": [
+    {
+     "class": "Window",
+     "element": "Window:Elenco",
+     "file": "layouts/classic/windows.uc.md",
+     "line": 1
+    }
+   ],
+   "usedAt": []
+  },
+  "Elenco soci": {
+   "definedBy": [
+    {
+     "class": "Screen",
+     "element": "Screen:Elenco soci",
+     "file": "interaction.uc.md",
+     "line": 24
+    },
+    {
+     "class": "Query",
+     "element": "Query:Elenco soci",
+     "file": "members.uc.md",
+     "line": 154
+    }
+   ],
+   "usedAt": [
+    {
+     "element": "Screen:Banco",
+     "file": "interaction.uc.md",
+     "line": 20,
+     "in": "allows"
+    },
+    {
+     "element": "Screen:Elenco soci",
+     "file": "interaction.uc.md",
+     "line": 29,
+     "in": "shows"
+    },
+    {
+     "element": "Screen:Elenco soci",
+     "file": "interaction.uc.md",
+     "line": 32,
+     "in": "allows"
+    },
+    {
+     "element": "Window:Elenco",
+     "file": "layouts/classic/windows.uc.md",
+     "line": 3,
+     "in": "appliesTo"
+    }
+   ]
+  },
+  "Genere": {
+   "definedBy": [
+    {
+     "class": "Attribute",
+     "element": "Concept:Libro",
+     "file": "catalog.uc.md",
+     "line": 16
+    }
+   ],
+   "usedAt": [
+    {
+     "element": "Concept:Libro",
+     "file": "catalog.uc.md",
+     "line": 16,
+     "in": "attributes"
+    },
+    {
+     "element": "Action:Aggiungi libro",
+     "file": "catalog.uc.md",
+     "line": 51,
+     "in": "requires"
+    },
+    {
+     "element": "Action:Aggiungi libro",
+     "file": "catalog.uc.md",
+     "line": 63,
+     "in": "example"
+    },
+    {
+     "element": "Action:Aggiungi libro",
+     "file": "catalog.uc.md",
+     "line": 69,
+     "in": "example"
+    },
+    {
+     "element": "Screen:Scheda libro",
+     "file": "interaction.uc.md",
+     "line": 69,
+     "in": "shows"
+    }
+   ]
+  },
+  "I miei prestiti": {
+   "definedBy": [
+    {
+     "class": "Screen",
+     "element": "Screen:I miei prestiti",
+     "file": "interaction.uc.md",
+     "line": 86
+    },
+    {
+     "class": "Query",
+     "element": "Query:I miei prestiti",
+     "file": "loans.uc.md",
+     "line": 204
+    }
+   ],
+   "usedAt": [
+    {
+     "element": "Screen:I miei prestiti",
+     "file": "interaction.uc.md",
+     "line": 92,
+     "in": "shows"
+    },
+    {
+     "element": "Window:Elenco",
+     "file": "layouts/classic/windows.uc.md",
+     "line": 3,
+     "in": "appliesTo"
+    }
+   ]
+  },
+  "Indirizzo email": {
+   "definedBy": [
+    {
+     "class": "Attribute",
+     "element": "Concept:Socio",
+     "file": "members.uc.md",
+     "line": 13
+    }
+   ],
+   "usedAt": [
+    {
+     "element": "Concept:Socio",
+     "file": "members.uc.md",
+     "line": 13,
+     "in": "attributes"
+    },
+    {
+     "element": "Action:Iscrivi socio",
+     "file": "members.uc.md",
+     "line": 47,
+     "in": "requires"
+    },
+    {
+     "element": "Action:Iscrivi socio",
+     "file": "members.uc.md",
+     "line": 51,
+     "in": "when"
+    },
+    {
+     "element": "Action:Iscrivi socio",
+     "file": "members.uc.md",
+     "line": 60,
+     "in": "example"
+    },
+    {
+     "element": "Action:Iscrivi socio",
+     "file": "members.uc.md",
+     "line": 69,
+     "in": "example"
+    },
+    {
+     "element": "Action:Iscrivi socio",
+     "file": "members.uc.md",
+     "line": 71,
+     "in": "example"
+    },
+    {
+     "element": "Program:Biblioteca",
+     "file": "uc.md",
+     "line": 62,
+     "in": "guarantees"
+    }
+   ]
+  },
+  "Interazione": {
+   "definedBy": [
+    {
+     "class": "Module",
+     "element": "Module:Interazione",
+     "file": "interaction.uc.md",
+     "line": 1
+    }
+   ],
+   "usedAt": [
+    {
+     "element": "Program:Biblioteca",
+     "file": "uc.md",
+     "line": 35,
+     "in": "modules"
+    }
+   ]
+  },
+  "Invia messaggio a un indirizzo email": {
+   "definedBy": [
+    {
+     "class": "Capability",
+     "element": "ExternalSystem:Posta",
+     "file": "external.uc.md",
+     "line": 9
+    }
+   ],
+   "usedAt": [
+    {
+     "element": "ExternalSystem:Posta",
+     "file": "external.uc.md",
+     "line": 9,
+     "in": "capabilities"
+    }
+   ]
+  },
+  "Iscrivi socio": {
+   "definedBy": [
+    {
+     "class": "Action",
+     "element": "Action:Iscrivi socio",
+     "file": "members.uc.md",
+     "line": 40
+    }
+   ],
+   "usedAt": [
+    {
+     "element": "Screen:Elenco soci",
+     "file": "interaction.uc.md",
+     "line": 33,
+     "in": "allows"
+    },
+    {
+     "element": "Action:Iscrivi socio",
+     "file": "members.uc.md",
+     "line": 60,
+     "in": "example"
+    },
+    {
+     "element": "Action:Iscrivi socio",
+     "file": "members.uc.md",
+     "line": 69,
+     "in": "example"
+    }
+   ]
+  },
+  "Libro": {
+   "definedBy": [
+    {
+     "class": "Concept",
+     "element": "Concept:Libro",
+     "file": "catalog.uc.md",
+     "line": 7
+    },
+    {
+     "class": "Attribute",
+     "element": "Concept:Copia",
+     "file": "catalog.uc.md",
+     "line": 30
+    }
+   ],
+   "usedAt": [
+    {
+     "element": "Concept:Libro",
+     "file": "catalog.uc.md",
+     "line": 22,
+     "in": "rules"
+    },
+    {
+     "element": "Concept:Libro",
+     "file": "catalog.uc.md",
+     "line": 22,
+     "in": "rules"
+    },
+    {
+     "element": "Concept:Copia",
+     "file": "catalog.uc.md",
+     "line": 24,
+     "in": "description"
+    },
+    {
+     "element": "Concept:Copia",
+     "file": "catalog.uc.md",
+     "line": 30,
+     "in": "attributes"
+    },
+    {
+     "element": "Action:Aggiungi libro",
+     "file": "catalog.uc.md",
+     "line": 54,
+     "in": "when"
+    },
+    {
+     "element": "Action:Aggiungi libro",
+     "file": "catalog.uc.md",
+     "line": 57,
+     "in": "effects"
+    },
+    {
+     "element": "Action:Aggiungi libro",
+     "file": "catalog.uc.md",
+     "line": 59,
+     "in": "returns"
+    },
+    {
+     "element": "Action:Aggiungi libro",
+     "file": "catalog.uc.md",
+     "line": 64,
+     "in": "example"
+    },
+    {
+     "element": "Action:Aggiungi libro",
+     "file": "catalog.uc.md",
+     "line": 67,
+     "in": "example"
+    },
+    {
+     "element": "Action:Aggiungi libro",
+     "file": "catalog.uc.md",
+     "line": 70,
+     "in": "example"
+    },
+    {
+     "element": "Action:Aggiungi copia",
+     "file": "catalog.uc.md",
+     "line": 80,
+     "in": "requires"
+    },
+    {
+     "element": "Action:Aggiungi copia",
+     "file": "catalog.uc.md",
+     "line": 83,
+     "in": "effects"
+    },
+    {
+     "element": "Action:Aggiungi copia",
+     "file": "catalog.uc.md",
+     "line": 83,
+     "in": "effects"
+    },
+    {
+     "element": "Action:Aggiungi copia",
+     "file": "catalog.uc.md",
+     "line": 89,
+     "in": "example"
+    },
+    {
+     "element": "Action:Aggiungi copia",
+     "file": "catalog.uc.md",
+     "line": 91,
+     "in": "example"
+    },
+    {
+     "element": "Action:Aggiungi copia",
+     "file": "catalog.uc.md",
+     "line": 93,
+     "in": "example"
+    },
+    {
+     "element": "Query:Catalogo",
+     "file": "catalog.uc.md",
+     "line": 182,
+     "in": "lists"
+    },
+    {
+     "element": "Query:Catalogo",
+     "file": "catalog.uc.md",
+     "line": 182,
+     "in": "lists"
+    },
+    {
+     "element": "Query:Catalogo",
+     "file": "catalog.uc.md",
+     "line": 194,
+     "in": "example"
+    },
+    {
+     "element": "Query:Catalogo",
+     "file": "catalog.uc.md",
+     "line": 195,
+     "in": "example"
+    },
+    {
+     "element": "Query:Catalogo",
+     "file": "catalog.uc.md",
+     "line": 196,
+     "in": "example"
+    },
+    {
+     "element": "ExposedService:Disponibilità libro",
+     "file": "catalog.uc.md",
+     "line": 209,
+     "in": "responds"
+    },
+    {
+     "element": "ExposedService:Disponibilità libro",
+     "file": "catalog.uc.md",
+     "line": 209,
+     "in": "responds"
+    },
+    {
+     "element": "ExposedService:Disponibilità libro",
+     "file": "catalog.uc.md",
+     "line": 214,
+     "in": "example"
+    },
+    {
+     "element": "ExposedService:Disponibilità libro",
+     "file": "catalog.uc.md",
+     "line": 219,
+     "in": "example"
+    },
+    {
+     "element": "Screen:Catalogo",
+     "file": "interaction.uc.md",
+     "line": 60,
+     "in": "allows"
+    },
+    {
+     "element": "Screen:Catalogo",
+     "file": "interaction.uc.md",
+     "line": 61,
+     "in": "allows"
+    },
+    {
+     "element": "Screen:Scheda libro",
+     "file": "interaction.uc.md",
+     "line": 66,
+     "in": "about"
+    },
+    {
+     "element": "Screen:Scheda libro",
+     "file": "interaction.uc.md",
+     "line": 69,
+     "in": "shows"
+    },
+    {
+     "element": "Screen:Scheda libro",
+     "file": "interaction.uc.md",
+     "line": 70,
+     "in": "shows"
+    },
+    {
+     "element": "Screen:Scheda libro",
+     "file": "interaction.uc.md",
+     "line": 73,
+     "in": "allows"
+    },
+    {
+     "element": "Action:Presta copia",
+     "file": "loans.uc.md",
+     "line": 66,
+     "in": "example"
+    },
+    {
+     "element": "Query:Prestiti scaduti",
+     "file": "loans.uc.md",
+     "line": 200,
+     "in": "forEach"
+    },
+    {
+     "element": "Query:I miei prestiti",
+     "file": "loans.uc.md",
+     "line": 211,
+     "in": "forEach"
+    },
+    {
+     "element": "Profile:Biblioteca di quartiere",
+     "file": "profiles/neighborhood.profile.uc.md",
+     "line": 9,
+     "in": "data"
+    }
+   ]
+  },
+  "Manda in riparazione": {
+   "definedBy": [
+    {
+     "class": "Action",
+     "element": "Action:Manda in riparazione",
+     "file": "catalog.uc.md",
+     "line": 95
+    }
+   ],
+   "usedAt": [
+    {
+     "element": "Action:Manda in riparazione",
+     "file": "catalog.uc.md",
+     "line": 110,
+     "in": "example"
+    },
+    {
+     "element": "Action:Manda in riparazione",
+     "file": "catalog.uc.md",
+     "line": 115,
+     "in": "example"
+    },
+    {
+     "element": "Screen:Scheda libro",
+     "file": "interaction.uc.md",
+     "line": 74,
+     "in": "allows"
+    }
+   ]
+  },
+  "Multa": {
+   "definedBy": [
+    {
+     "class": "Attribute",
+     "element": "Concept:Prestito",
+     "file": "loans.uc.md",
+     "line": 16
+    }
+   ],
+   "usedAt": [
+    {
+     "element": "Concept:Prestito",
+     "file": "loans.uc.md",
+     "line": 16,
+     "in": "attributes"
+    },
+    {
+     "element": "Action:Restituisci copia",
+     "file": "loans.uc.md",
+     "line": 113,
+     "in": "effects"
+    },
+    {
+     "element": "Action:Restituisci copia",
+     "file": "loans.uc.md",
+     "line": 116,
+     "in": "returns"
+    },
+    {
+     "element": "Action:Restituisci copia",
+     "file": "loans.uc.md",
+     "line": 126,
+     "in": "example"
+    },
+    {
+     "element": "Action:Restituisci copia",
+     "file": "loans.uc.md",
+     "line": 135,
+     "in": "example"
+    }
+   ]
+  },
+  "Nome": {
+   "definedBy": [
+    {
+     "class": "Attribute",
+     "element": "Concept:Socio",
+     "file": "members.uc.md",
+     "line": 11
+    }
+   ],
+   "usedAt": [
+    {
+     "element": "Screen:Scheda socio",
+     "file": "interaction.uc.md",
+     "line": 42,
+     "in": "shows"
+    },
+    {
+     "element": "Query:Prestiti scaduti",
+     "file": "loans.uc.md",
+     "line": 199,
+     "in": "forEach"
+    },
+    {
+     "element": "Concept:Socio",
+     "file": "members.uc.md",
+     "line": 11,
+     "in": "attributes"
+    },
+    {
+     "element": "Concept:Socio",
+     "file": "members.uc.md",
+     "line": 18,
+     "in": "identifiedBy"
+    },
+    {
+     "element": "Action:Iscrivi socio",
+     "file": "members.uc.md",
+     "line": 45,
+     "in": "requires"
+    },
+    {
+     "element": "Action:Iscrivi socio",
+     "file": "members.uc.md",
+     "line": 60,
+     "in": "example"
+    },
+    {
+     "element": "Action:Iscrivi socio",
+     "file": "members.uc.md",
+     "line": 69,
+     "in": "example"
+    },
+    {
+     "element": "Query:Elenco soci",
+     "file": "members.uc.md",
+     "line": 162,
+     "in": "orderedBy"
+    },
+    {
+     "element": "Query:Elenco soci",
+     "file": "members.uc.md",
+     "line": 164,
+     "in": "forEach"
+    },
+    {
+     "element": "Program:Biblioteca",
+     "file": "uc.md",
+     "line": 62,
+     "in": "guarantees"
+    }
+   ]
+  },
+  "numero di Copie disponibili": {
+   "definedBy": [
+    {
+     "class": "Attribute",
+     "element": "Concept:Libro",
+     "file": "catalog.uc.md",
+     "line": 22
+    }
+   ],
+   "usedAt": []
+  },
+  "Numero di tessera": {
+   "definedBy": [
+    {
+     "class": "Attribute",
+     "element": "Concept:Socio",
+     "file": "members.uc.md",
+     "line": 10
+    },
+    {
+     "class": "Attribute",
+     "element": "Concept:Socio",
+     "file": "members.uc.md",
+     "line": 25
+    }
+   ],
+   "usedAt": [
+    {
+     "element": "Screen:Scheda socio",
+     "file": "interaction.uc.md",
+     "line": 42,
+     "in": "shows"
+    },
+    {
+     "element": "Concept:Socio",
+     "file": "members.uc.md",
+     "line": 10,
+     "in": "attributes"
+    },
+    {
+     "element": "Concept:Socio",
+     "file": "members.uc.md",
+     "line": 25,
+     "in": "rules"
+    },
+    {
+     "element": "Action:Iscrivi socio",
+     "file": "members.uc.md",
+     "line": 63,
+     "in": "example"
+    },
+    {
+     "element": "Action:Iscrivi socio",
+     "file": "members.uc.md",
+     "line": 67,
+     "in": "example"
+    },
+    {
+     "element": "Query:Elenco soci",
+     "file": "members.uc.md",
+     "line": 160,
+     "in": "lists"
+    },
+    {
+     "element": "Query:Elenco soci",
+     "file": "members.uc.md",
+     "line": 165,
+     "in": "forEach"
+    }
+   ]
+  },
+  "Posta": {
+   "definedBy": [
+    {
+     "class": "ExternalSystem",
+     "element": "ExternalSystem:Posta",
+     "file": "external.uc.md",
+     "line": 6
+    }
+   ],
+   "usedAt": [
+    {
+     "element": "Reaction:Promemoria di scadenza",
+     "file": "loans.uc.md",
+     "line": 171,
+     "in": "forEach"
+    },
+    {
+     "element": "Profile:Rete nazionale delle biblioteche",
+     "file": "profiles/national-network.profile.uc.md",
+     "line": 29,
+     "in": "bindings"
+    },
+    {
+     "element": "Profile:Biblioteca di quartiere",
+     "file": "profiles/neighborhood.profile.uc.md",
+     "line": 21,
+     "in": "bindings"
+    }
+   ]
+  },
+  "Presta copia": {
+   "definedBy": [
+    {
+     "class": "Action",
+     "element": "Action:Presta copia",
+     "file": "loans.uc.md",
+     "line": 41
+    }
+   ],
+   "usedAt": [
+    {
+     "element": "Screen:Scheda socio",
+     "file": "interaction.uc.md",
+     "line": 47,
+     "in": "allows"
+    },
+    {
+     "element": "Action:Presta copia",
+     "file": "loans.uc.md",
+     "line": 62,
+     "in": "example"
+    },
+    {
+     "element": "Action:Presta copia",
+     "file": "loans.uc.md",
+     "line": 72,
+     "in": "example"
+    },
+    {
+     "element": "Action:Presta copia",
+     "file": "loans.uc.md",
+     "line": 79,
+     "in": "example"
+    },
+    {
+     "element": "Action:Presta copia",
+     "file": "loans.uc.md",
+     "line": 86,
+     "in": "example"
+    },
+    {
+     "element": "Action:Presta copia",
+     "file": "loans.uc.md",
+     "line": 94,
+     "in": "example"
+    }
+   ]
+  },
+  "Prestiti scaduti": {
+   "definedBy": [
+    {
+     "class": "Screen",
+     "element": "Screen:Prestiti scaduti",
+     "file": "interaction.uc.md",
+     "line": 76
+    },
+    {
+     "class": "Query",
+     "element": "Query:Prestiti scaduti",
+     "file": "loans.uc.md",
+     "line": 192
+    }
+   ],
+   "usedAt": [
+    {
+     "element": "Screen:Banco",
+     "file": "interaction.uc.md",
+     "line": 17,
+     "in": "shows"
+    },
+    {
+     "element": "Screen:Banco",
+     "file": "interaction.uc.md",
+     "line": 22,
+     "in": "allows"
+    },
+    {
+     "element": "Screen:Scheda socio",
+     "file": "interaction.uc.md",
+     "line": 44,
+     "in": "shows"
+    },
+    {
+     "element": "Screen:Prestiti scaduti",
+     "file": "interaction.uc.md",
+     "line": 81,
+     "in": "shows"
+    },
+    {
+     "element": "Window:Elenco",
+     "file": "layouts/classic/windows.uc.md",
+     "line": 3,
+     "in": "appliesTo"
+    },
+    {
+     "element": "Window:Banco",
+     "file": "layouts/classic/windows.uc.md",
+     "line": 33,
+     "in": "arrangement"
+    },
+    {
+     "element": "Action:Presta copia",
+     "file": "loans.uc.md",
+     "line": 51,
+     "in": "when"
+    },
+    {
+     "element": "Query:Prestiti scaduti",
+     "file": "loans.uc.md",
+     "line": 196,
+     "in": "lists"
+    }
+   ]
+  },
+  "Prestito": {
+   "definedBy": [
+    {
+     "class": "Module",
+     "element": "Module:Prestiti",
+     "file": "loans.uc.md",
+     "line": 1
+    },
+    {
+     "class": "Concept",
+     "element": "Concept:Prestito",
+     "file": "loans.uc.md",
+     "line": 7
+    }
+   ],
+   "usedAt": [
+    {
+     "element": "Module:Interazione",
+     "file": "interaction.uc.md",
+     "line": 7,
+     "in": "uses"
+    },
+    {
+     "element": "Screen:Scheda socio",
+     "file": "interaction.uc.md",
+     "line": 43,
+     "in": "shows"
+    },
+    {
+     "element": "Screen:Scheda socio",
+     "file": "interaction.uc.md",
+     "line": 48,
+     "in": "allows"
+    },
+    {
+     "element": "Screen:Prestiti scaduti",
+     "file": "interaction.uc.md",
+     "line": 84,
+     "in": "allows"
+    },
+    {
+     "element": "Module:Prestiti",
+     "file": "loans.uc.md",
+     "line": 1,
+     "in": "description"
+    },
+    {
+     "element": "Concept:Prestito",
+     "file": "loans.uc.md",
+     "line": 19,
+     "in": "rules"
+    },
+    {
+     "element": "Concept:Prestito",
+     "file": "loans.uc.md",
+     "line": 20,
+     "in": "rules"
+    },
+    {
+     "element": "Concept:Prestito",
+     "file": "loans.uc.md",
+     "line": 21,
+     "in": "rules"
+    },
+    {
+     "element": "Concept:Prestito",
+     "file": "loans.uc.md",
+     "line": 22,
+     "in": "rules"
+    },
+    {
+     "element": "Concept:Prestito",
+     "file": "loans.uc.md",
+     "line": 24,
+     "in": "rules"
+    },
+    {
+     "element": "Concept:Prestito",
+     "file": "loans.uc.md",
+     "line": 28,
+     "in": "properties"
+    },
+    {
+     "element": "Concept:Prestito",
+     "file": "loans.uc.md",
+     "line": 29,
+     "in": "properties"
+    },
+    {
+     "element": "Concept:Prestito",
+     "file": "loans.uc.md",
+     "line": 37,
+     "in": "example"
+    },
+    {
+     "element": "Action:Presta copia",
+     "file": "loans.uc.md",
+     "line": 55,
+     "in": "effects"
+    },
+    {
+     "element": "Action:Presta copia",
+     "file": "loans.uc.md",
+     "line": 58,
+     "in": "returns"
+    },
+    {
+     "element": "Action:Presta copia",
+     "file": "loans.uc.md",
+     "line": 65,
+     "in": "example"
+    },
+    {
+     "element": "Action:Presta copia",
+     "file": "loans.uc.md",
+     "line": 69,
+     "in": "example"
+    },
+    {
+     "element": "Action:Presta copia",
+     "file": "loans.uc.md",
+     "line": 74,
+     "in": "example"
+    },
+    {
+     "element": "Action:Presta copia",
+     "file": "loans.uc.md",
+     "line": 89,
+     "in": "example"
+    },
+    {
+     "element": "Action:Presta copia",
+     "file": "loans.uc.md",
+     "line": 96,
+     "in": "example"
+    },
+    {
+     "element": "Action:Restituisci copia",
+     "file": "loans.uc.md",
+     "line": 106,
+     "in": "requires"
+    },
+    {
+     "element": "Action:Restituisci copia",
+     "file": "loans.uc.md",
+     "line": 109,
+     "in": "when"
+    },
+    {
+     "element": "Action:Restituisci copia",
+     "file": "loans.uc.md",
+     "line": 112,
+     "in": "effects"
+    },
+    {
+     "element": "Action:Restituisci copia",
+     "file": "loans.uc.md",
+     "line": 113,
+     "in": "effects"
+    },
+    {
+     "element": "Action:Restituisci copia",
+     "file": "loans.uc.md",
+     "line": 113,
+     "in": "effects"
+    },
+    {
+     "element": "Action:Restituisci copia",
+     "file": "loans.uc.md",
+     "line": 114,
+     "in": "effects"
+    },
+    {
+     "element": "Action:Restituisci copia",
+     "file": "loans.uc.md",
+     "line": 116,
+     "in": "returns"
+    },
+    {
+     "element": "Action:Restituisci copia",
+     "file": "loans.uc.md",
+     "line": 120,
+     "in": "example"
+    },
+    {
+     "element": "Action:Restituisci copia",
+     "file": "loans.uc.md",
+     "line": 122,
+     "in": "example"
+    },
+    {
+     "element": "Action:Restituisci copia",
+     "file": "loans.uc.md",
+     "line": 126,
+     "in": "example"
+    },
+    {
+     "element": "Action:Restituisci copia",
+     "file": "loans.uc.md",
+     "line": 129,
+     "in": "example"
+    },
+    {
+     "element": "Action:Restituisci copia",
+     "file": "loans.uc.md",
+     "line": 131,
+     "in": "example"
+    },
+    {
+     "element": "Action:Restituisci copia",
+     "file": "loans.uc.md",
+     "line": 135,
+     "in": "example"
+    },
+    {
+     "element": "Action:Restituisci copia",
+     "file": "loans.uc.md",
+     "line": 136,
+     "in": "example"
+    },
+    {
+     "element": "Action:Restituisci copia",
+     "file": "loans.uc.md",
+     "line": 138,
+     "in": "example"
+    },
+    {
+     "element": "Action:Restituisci copia",
+     "file": "loans.uc.md",
+     "line": 140,
+     "in": "example"
+    },
+    {
+     "element": "Procedure:Calcola multa",
+     "file": "loans.uc.md",
+     "line": 146,
+     "in": "receives"
+    },
+    {
+     "element": "Procedure:Calcola multa",
+     "file": "loans.uc.md",
+     "line": 150,
+     "in": "steps"
+    },
+    {
+     "element": "Reaction:Promemoria di scadenza",
+     "file": "loans.uc.md",
+     "line": 171,
+     "in": "forEach"
+    },
+    {
+     "element": "Reaction:Promemoria di scadenza",
+     "file": "loans.uc.md",
+     "line": 178,
+     "in": "example"
+    },
+    {
+     "element": "Reaction:Promemoria di scadenza",
+     "file": "loans.uc.md",
+     "line": 179,
+     "in": "example"
+    },
+    {
+     "element": "Query:I miei prestiti",
+     "file": "loans.uc.md",
+     "line": 208,
+     "in": "lists"
+    },
+    {
+     "element": "Query:I miei prestiti",
+     "file": "loans.uc.md",
+     "line": 213,
+     "in": "forEach"
+    },
+    {
+     "element": "Actor:Socio",
+     "file": "members.uc.md",
+     "line": 38,
+     "in": "sees"
+    },
+    {
+     "element": "Action:Cessa socio",
+     "file": "members.uc.md",
+     "line": 139,
+     "in": "note"
+    },
+    {
+     "element": "Action:Cessa socio",
+     "file": "members.uc.md",
+     "line": 139,
+     "in": "note"
+    },
+    {
+     "element": "Profile:Rete nazionale delle biblioteche",
+     "file": "profiles/national-network.profile.uc.md",
+     "line": 10,
+     "in": "data"
+    },
+    {
+     "element": "Profile:Biblioteca di quartiere",
+     "file": "profiles/neighborhood.profile.uc.md",
+     "line": 9,
+     "in": "data"
+    },
+    {
+     "element": "Program:Biblioteca",
+     "file": "uc.md",
+     "line": 33,
+     "in": "modules"
+    },
+    {
+     "element": "Program:Biblioteca",
+     "file": "uc.md",
+     "line": 61,
+     "in": "guarantees"
+    }
+   ]
+  },
+  "Promemoria di scadenza": {
+   "definedBy": [
+    {
+     "class": "Reaction",
+     "element": "Reaction:Promemoria di scadenza",
+     "file": "loans.uc.md",
+     "line": 166
+    }
+   ],
+   "usedAt": []
+  },
+  "Promemoria scadenza": {
+   "definedBy": [
+    {
+     "class": "Message",
+     "element": "Message:Promemoria scadenza",
+     "file": "loans.uc.md",
+     "line": 185
+    }
+   ],
+   "usedAt": [
+    {
+     "element": "Reaction:Promemoria di scadenza",
+     "file": "loans.uc.md",
+     "line": 171,
+     "in": "forEach"
+    },
+    {
+     "element": "Reaction:Promemoria di scadenza",
+     "file": "loans.uc.md",
+     "line": 182,
+     "in": "example"
+    }
+   ]
+  },
+  "Restituisci copia": {
+   "definedBy": [
+    {
+     "class": "Action",
+     "element": "Action:Restituisci copia",
+     "file": "loans.uc.md",
+     "line": 101
+    }
+   ],
+   "usedAt": [
+    {
+     "element": "Screen:Scheda socio",
+     "file": "interaction.uc.md",
+     "line": 48,
+     "in": "allows"
+    },
+    {
+     "element": "Action:Restituisci copia",
+     "file": "loans.uc.md",
+     "line": 120,
+     "in": "example"
+    },
+    {
+     "element": "Action:Restituisci copia",
+     "file": "loans.uc.md",
+     "line": 129,
+     "in": "example"
+    },
+    {
+     "element": "Action:Restituisci copia",
+     "file": "loans.uc.md",
+     "line": 138,
+     "in": "example"
+    }
+   ]
+  },
+  "Rete nazionale delle biblioteche": {
+   "definedBy": [
+    {
+     "class": "Profile",
+     "element": "Profile:Rete nazionale delle biblioteche",
+     "file": "profiles/national-network.profile.uc.md",
+     "line": 1
+    }
+   ],
+   "usedAt": []
+  },
+  "Riattiva socio": {
+   "definedBy": [
+    {
+     "class": "Action",
+     "element": "Action:Riattiva socio",
+     "file": "members.uc.md",
+     "line": 101
+    }
+   ],
+   "usedAt": [
+    {
+     "element": "Screen:Scheda socio",
+     "file": "interaction.uc.md",
+     "line": 49,
+     "in": "allows"
+    },
+    {
+     "element": "Action:Riattiva socio",
+     "file": "members.uc.md",
+     "line": 116,
+     "in": "example"
+    },
+    {
+     "element": "Action:Riattiva socio",
+     "file": "members.uc.md",
+     "line": 121,
+     "in": "example"
+    }
+   ]
+  },
+  "Rientro da riparazione": {
+   "definedBy": [
+    {
+     "class": "Action",
+     "element": "Action:Rientro da riparazione",
+     "file": "catalog.uc.md",
+     "line": 120
+    }
+   ],
+   "usedAt": [
+    {
+     "element": "Action:Rientro da riparazione",
+     "file": "catalog.uc.md",
+     "line": 135,
+     "in": "example"
+    },
+    {
+     "element": "Action:Rientro da riparazione",
+     "file": "catalog.uc.md",
+     "line": 140,
+     "in": "example"
+    },
+    {
+     "element": "Screen:Scheda libro",
+     "file": "interaction.uc.md",
+     "line": 74,
+     "in": "allows"
+    }
+   ]
+  },
+  "Ritardo": {
+   "definedBy": [
+    {
+     "class": "LocalName",
+     "element": "Procedure:Calcola multa",
+     "file": "loans.uc.md",
+     "line": 150
+    }
+   ],
+   "usedAt": [
+    {
+     "element": "Procedure:Calcola multa",
+     "file": "loans.uc.md",
+     "line": 150,
+     "in": "steps"
+    },
+    {
+     "element": "Procedure:Calcola multa",
+     "file": "loans.uc.md",
+     "line": 151,
+     "in": "steps"
+    },
+    {
+     "element": "Procedure:Calcola multa",
+     "file": "loans.uc.md",
+     "line": 152,
+     "in": "steps"
+    }
+   ]
+  },
+  "Scheda": {
+   "definedBy": [
+    {
+     "class": "Window",
+     "element": "Window:Scheda",
+     "file": "layouts/classic/windows.uc.md",
+     "line": 12
+    }
+   ],
+   "usedAt": []
+  },
+  "Scheda libro": {
+   "definedBy": [
+    {
+     "class": "Screen",
+     "element": "Screen:Scheda libro",
+     "file": "interaction.uc.md",
+     "line": 63
+    }
+   ],
+   "usedAt": [
+    {
+     "element": "Screen:Catalogo",
+     "file": "interaction.uc.md",
+     "line": 60,
+     "in": "allows"
+    },
+    {
+     "element": "Screen:Catalogo",
+     "file": "interaction.uc.md",
+     "line": 61,
+     "in": "allows"
+    },
+    {
+     "element": "Window:Scheda",
+     "file": "layouts/classic/windows.uc.md",
+     "line": 14,
+     "in": "appliesTo"
+    }
+   ]
+  },
+  "Scheda socio": {
+   "definedBy": [
+    {
+     "class": "Screen",
+     "element": "Screen:Scheda socio",
+     "file": "interaction.uc.md",
+     "line": 36
+    }
+   ],
+   "usedAt": [
+    {
+     "element": "Screen:Elenco soci",
+     "file": "interaction.uc.md",
+     "line": 33,
+     "in": "allows"
+    },
+    {
+     "element": "Screen:Elenco soci",
+     "file": "interaction.uc.md",
+     "line": 34,
+     "in": "allows"
+    },
+    {
+     "element": "Screen:Prestiti scaduti",
+     "file": "interaction.uc.md",
+     "line": 84,
+     "in": "allows"
+    },
+    {
+     "element": "Window:Scheda",
+     "file": "layouts/classic/windows.uc.md",
+     "line": 14,
+     "in": "appliesTo"
+    }
+   ]
+  },
+  "Sistemi esterni": {
+   "definedBy": [
+    {
+     "class": "Module",
+     "element": "Module:Sistemi esterni",
+     "file": "external.uc.md",
+     "line": 1
+    }
+   ],
+   "usedAt": [
+    {
+     "element": "Module:Prestiti",
+     "file": "loans.uc.md",
+     "line": 5,
+     "in": "uses"
+    },
+    {
+     "element": "Program:Biblioteca",
+     "file": "uc.md",
+     "line": 34,
+     "in": "modules"
+    }
+   ]
+  },
+  "Socio": {
+   "definedBy": [
+    {
+     "class": "Attribute",
+     "element": "Concept:Prestito",
+     "file": "loans.uc.md",
+     "line": 12
+    },
+    {
+     "class": "Module",
+     "element": "Module:Soci",
+     "file": "members.uc.md",
+     "line": 1
+    },
+    {
+     "class": "Concept",
+     "element": "Concept:Socio",
+     "file": "members.uc.md",
+     "line": 5
+    },
+    {
+     "class": "Actor",
+     "element": "Actor:Socio",
+     "file": "members.uc.md",
+     "line": 32
+    }
+   ],
+   "usedAt": [
+    {
+     "element": "Module:Catalogo",
+     "file": "catalog.uc.md",
+     "line": 5,
+     "in": "uses"
+    },
+    {
+     "element": "Query:Catalogo",
+     "file": "catalog.uc.md",
+     "line": 178,
+     "in": "who"
+    },
+    {
+     "element": "Query:Catalogo",
+     "file": "catalog.uc.md",
+     "line": 192,
+     "in": "example"
+    },
+    {
+     "element": "Module:Interazione",
+     "file": "interaction.uc.md",
+     "line": 7,
+     "in": "uses"
+    },
+    {
+     "element": "Screen:Elenco soci",
+     "file": "interaction.uc.md",
+     "line": 33,
+     "in": "allows"
+    },
+    {
+     "element": "Screen:Elenco soci",
+     "file": "interaction.uc.md",
+     "line": 34,
+     "in": "allows"
+    },
+    {
+     "element": "Screen:Scheda socio",
+     "file": "interaction.uc.md",
+     "line": 39,
+     "in": "about"
+    },
+    {
+     "element": "Screen:Scheda socio",
+     "file": "interaction.uc.md",
+     "line": 42,
+     "in": "shows"
+    },
+    {
+     "element": "Screen:Scheda socio",
+     "file": "interaction.uc.md",
+     "line": 43,
+     "in": "shows"
+    },
+    {
+     "element": "Screen:Scheda socio",
+     "file": "interaction.uc.md",
+     "line": 44,
+     "in": "shows"
+    },
+    {
+     "element": "Screen:Scheda socio",
+     "file": "interaction.uc.md",
+     "line": 47,
+     "in": "allows"
+    },
+    {
+     "element": "Screen:Catalogo",
+     "file": "interaction.uc.md",
+     "line": 53,
+     "in": "for"
+    },
+    {
+     "element": "Screen:Prestiti scaduti",
+     "file": "interaction.uc.md",
+     "line": 84,
+     "in": "allows"
+    },
+    {
+     "element": "Screen:I miei prestiti",
+     "file": "interaction.uc.md",
+     "line": 88,
+     "in": "for"
+    },
+    {
+     "element": "Style:Classico",
+     "file": "layouts/classic/style.uc.md",
+     "line": 14,
+     "in": "density"
+    },
+    {
+     "element": "Style:Classico",
+     "file": "layouts/classic/style.uc.md",
+     "line": 16,
+     "in": "tone"
+    },
+    {
+     "element": "Module:Prestiti",
+     "file": "loans.uc.md",
+     "line": 5,
+     "in": "uses"
+    },
+    {
+     "element": "Concept:Prestito",
+     "file": "loans.uc.md",
+     "line": 7,
+     "in": "description"
+    },
+    {
+     "element": "Concept:Prestito",
+     "file": "loans.uc.md",
+     "line": 12,
+     "in": "attributes"
+    },
+    {
+     "element": "Concept:Prestito",
+     "file": "loans.uc.md",
+     "line": 22,
+     "in": "rules"
+    },
+    {
+     "element": "Concept:Prestito",
+     "file": "loans.uc.md",
+     "line": 24,
+     "in": "rules"
+    },
+    {
+     "element": "Concept:Prestito",
+     "file": "loans.uc.md",
+     "line": 33,
+     "in": "example"
+    },
+    {
+     "element": "Concept:Prestito",
+     "file": "loans.uc.md",
+     "line": 37,
+     "in": "example"
+    },
+    {
+     "element": "Action:Presta copia",
+     "file": "loans.uc.md",
+     "line": 46,
+     "in": "requires"
+    },
+    {
+     "element": "Action:Presta copia",
+     "file": "loans.uc.md",
+     "line": 50,
+     "in": "when"
+    },
+    {
+     "element": "Action:Presta copia",
+     "file": "loans.uc.md",
+     "line": 51,
+     "in": "when"
+    },
+    {
+     "element": "Action:Presta copia",
+     "file": "loans.uc.md",
+     "line": 55,
+     "in": "effects"
+    },
+    {
+     "element": "Action:Presta copia",
+     "file": "loans.uc.md",
+     "line": 55,
+     "in": "effects"
+    },
+    {
+     "element": "Action:Presta copia",
+     "file": "loans.uc.md",
+     "line": 62,
+     "in": "example"
+    },
+    {
+     "element": "Action:Presta copia",
+     "file": "loans.uc.md",
+     "line": 65,
+     "in": "example"
+    },
+    {
+     "element": "Action:Presta copia",
+     "file": "loans.uc.md",
+     "line": 72,
+     "in": "example"
+    },
+    {
+     "element": "Action:Presta copia",
+     "file": "loans.uc.md",
+     "line": 74,
+     "in": "example"
+    },
+    {
+     "element": "Action:Presta copia",
+     "file": "loans.uc.md",
+     "line": 79,
+     "in": "example"
+    },
+    {
+     "element": "Action:Presta copia",
+     "file": "loans.uc.md",
+     "line": 81,
+     "in": "example"
+    },
+    {
+     "element": "Action:Presta copia",
+     "file": "loans.uc.md",
+     "line": 86,
+     "in": "example"
+    },
+    {
+     "element": "Action:Presta copia",
+     "file": "loans.uc.md",
+     "line": 89,
+     "in": "example"
+    },
+    {
+     "element": "Action:Presta copia",
+     "file": "loans.uc.md",
+     "line": 94,
+     "in": "example"
+    },
+    {
+     "element": "Action:Presta copia",
+     "file": "loans.uc.md",
+     "line": 96,
+     "in": "example"
+    },
+    {
+     "element": "Reaction:Promemoria di scadenza",
+     "file": "loans.uc.md",
+     "line": 171,
+     "in": "forEach"
+    },
+    {
+     "element": "Query:Prestiti scaduti",
+     "file": "loans.uc.md",
+     "line": 197,
+     "in": "orderedBy"
+    },
+    {
+     "element": "Query:Prestiti scaduti",
+     "file": "loans.uc.md",
+     "line": 199,
+     "in": "forEach"
+    },
+    {
+     "element": "Query:I miei prestiti",
+     "file": "loans.uc.md",
+     "line": 206,
+     "in": "who"
+    },
+    {
+     "element": "Query:I miei prestiti",
+     "file": "loans.uc.md",
+     "line": 208,
+     "in": "lists"
+    },
+    {
+     "element": "Concept:Socio",
+     "file": "members.uc.md",
+     "line": 25,
+     "in": "rules"
+    },
+    {
+     "element": "Concept:Socio",
+     "file": "members.uc.md",
+     "line": 26,
+     "in": "rules"
+    },
+    {
+     "element": "Actor:Socio",
+     "file": "members.uc.md",
+     "line": 34,
+     "in": "is"
+    },
+    {
+     "element": "Action:Iscrivi socio",
+     "file": "members.uc.md",
+     "line": 51,
+     "in": "when"
+    },
+    {
+     "element": "Action:Iscrivi socio",
+     "file": "members.uc.md",
+     "line": 54,
+     "in": "effects"
+    },
+    {
+     "element": "Action:Iscrivi socio",
+     "file": "members.uc.md",
+     "line": 56,
+     "in": "returns"
+    },
+    {
+     "element": "Action:Iscrivi socio",
+     "file": "members.uc.md",
+     "line": 63,
+     "in": "example"
+    },
+    {
+     "element": "Action:Iscrivi socio",
+     "file": "members.uc.md",
+     "line": 67,
+     "in": "example"
+    },
+    {
+     "element": "Action:Iscrivi socio",
+     "file": "members.uc.md",
+     "line": 71,
+     "in": "example"
+    },
+    {
+     "element": "Action:Sospendi socio",
+     "file": "members.uc.md",
+     "line": 81,
+     "in": "requires"
+    },
+    {
+     "element": "Action:Sospendi socio",
+     "file": "members.uc.md",
+     "line": 84,
+     "in": "when"
+    },
+    {
+     "element": "Action:Sospendi socio",
+     "file": "members.uc.md",
+     "line": 87,
+     "in": "effects"
+    },
+    {
+     "element": "Action:Sospendi socio",
+     "file": "members.uc.md",
+     "line": 91,
+     "in": "example"
+    },
+    {
+     "element": "Action:Sospendi socio",
+     "file": "members.uc.md",
+     "line": 92,
+     "in": "example"
+    },
+    {
+     "element": "Action:Sospendi socio",
+     "file": "members.uc.md",
+     "line": 94,
+     "in": "example"
+    },
+    {
+     "element": "Action:Sospendi socio",
+     "file": "members.uc.md",
+     "line": 96,
+     "in": "example"
+    },
+    {
+     "element": "Action:Sospendi socio",
+     "file": "members.uc.md",
+     "line": 97,
+     "in": "example"
+    },
+    {
+     "element": "Action:Riattiva socio",
+     "file": "members.uc.md",
+     "line": 106,
+     "in": "requires"
+    },
+    {
+     "element": "Action:Riattiva socio",
+     "file": "members.uc.md",
+     "line": 109,
+     "in": "when"
+    },
+    {
+     "element": "Action:Riattiva socio",
+     "file": "members.uc.md",
+     "line": 112,
+     "in": "effects"
+    },
+    {
+     "element": "Action:Riattiva socio",
+     "file": "members.uc.md",
+     "line": 116,
+     "in": "example"
+    },
+    {
+     "element": "Action:Riattiva socio",
+     "file": "members.uc.md",
+     "line": 117,
+     "in": "example"
+    },
+    {
+     "element": "Action:Riattiva socio",
+     "file": "members.uc.md",
+     "line": 119,
+     "in": "example"
+    },
+    {
+     "element": "Action:Riattiva socio",
+     "file": "members.uc.md",
+     "line": 121,
+     "in": "example"
+    },
+    {
+     "element": "Action:Riattiva socio",
+     "file": "members.uc.md",
+     "line": 122,
+     "in": "example"
+    },
+    {
+     "element": "Action:Cessa socio",
+     "file": "members.uc.md",
+     "line": 131,
+     "in": "requires"
+    },
+    {
+     "element": "Action:Cessa socio",
+     "file": "members.uc.md",
+     "line": 134,
+     "in": "when"
+    },
+    {
+     "element": "Action:Cessa socio",
+     "file": "members.uc.md",
+     "line": 137,
+     "in": "effects"
+    },
+    {
+     "element": "Action:Cessa socio",
+     "file": "members.uc.md",
+     "line": 144,
+     "in": "example"
+    },
+    {
+     "element": "Action:Cessa socio",
+     "file": "members.uc.md",
+     "line": 145,
+     "in": "example"
+    },
+    {
+     "element": "Action:Cessa socio",
+     "file": "members.uc.md",
+     "line": 147,
+     "in": "example"
+    },
+    {
+     "element": "Action:Cessa socio",
+     "file": "members.uc.md",
+     "line": 149,
+     "in": "example"
+    },
+    {
+     "element": "Action:Cessa socio",
+     "file": "members.uc.md",
+     "line": 150,
+     "in": "example"
+    },
+    {
+     "element": "Query:Elenco soci",
+     "file": "members.uc.md",
+     "line": 160,
+     "in": "lists"
+    },
+    {
+     "element": "Query:Elenco soci",
+     "file": "members.uc.md",
+     "line": 160,
+     "in": "lists"
+    },
+    {
+     "element": "Profile:Rete nazionale delle biblioteche",
+     "file": "profiles/national-network.profile.uc.md",
+     "line": 7,
+     "in": "users"
+    },
+    {
+     "element": "Profile:Rete nazionale delle biblioteche",
+     "file": "profiles/national-network.profile.uc.md",
+     "line": 21,
+     "in": "constraints"
+    },
+    {
+     "element": "Profile:Rete nazionale delle biblioteche",
+     "file": "profiles/national-network.profile.uc.md",
+     "line": 23,
+     "in": "constraints"
+    },
+    {
+     "element": "Profile:Biblioteca di quartiere",
+     "file": "profiles/neighborhood.profile.uc.md",
+     "line": 7,
+     "in": "users"
+    },
+    {
+     "element": "Profile:Biblioteca di quartiere",
+     "file": "profiles/neighborhood.profile.uc.md",
+     "line": 18,
+     "in": "constraints"
+    },
+    {
+     "element": "Program:Biblioteca",
+     "file": "uc.md",
+     "line": 31,
+     "in": "modules"
+    },
+    {
+     "element": "Program:Biblioteca",
+     "file": "uc.md",
+     "line": 62,
+     "in": "guarantees"
+    }
+   ]
+  },
+  "Sospendi socio": {
+   "definedBy": [
+    {
+     "class": "Action",
+     "element": "Action:Sospendi socio",
+     "file": "members.uc.md",
+     "line": 76
+    }
+   ],
+   "usedAt": [
+    {
+     "element": "Screen:Scheda socio",
+     "file": "interaction.uc.md",
+     "line": 49,
+     "in": "allows"
+    },
+    {
+     "element": "Action:Sospendi socio",
+     "file": "members.uc.md",
+     "line": 91,
+     "in": "example"
+    },
+    {
+     "element": "Action:Sospendi socio",
+     "file": "members.uc.md",
+     "line": 96,
+     "in": "example"
+    }
+   ]
+  },
+  "Stato": {
+   "definedBy": [
+    {
+     "class": "Attribute",
+     "element": "Concept:Copia",
+     "file": "catalog.uc.md",
+     "line": 31
+    },
+    {
+     "class": "Attribute",
+     "element": "Concept:Socio",
+     "file": "members.uc.md",
+     "line": 16
+    }
+   ],
+   "usedAt": [
+    {
+     "element": "Concept:Libro",
+     "file": "catalog.uc.md",
+     "line": 22,
+     "in": "rules"
+    },
+    {
+     "element": "Concept:Copia",
+     "file": "catalog.uc.md",
+     "line": 31,
+     "in": "attributes"
+    },
+    {
+     "element": "Action:Manda in riparazione",
+     "file": "catalog.uc.md",
+     "line": 106,
+     "in": "effects"
+    },
+    {
+     "element": "Action:Manda in riparazione",
+     "file": "catalog.uc.md",
+     "line": 113,
+     "in": "example"
+    },
+    {
+     "element": "Action:Rientro da riparazione",
+     "file": "catalog.uc.md",
+     "line": 131,
+     "in": "effects"
+    },
+    {
+     "element": "Action:Rientro da riparazione",
+     "file": "catalog.uc.md",
+     "line": 138,
+     "in": "example"
+    },
+    {
+     "element": "Action:Dismetti copia",
+     "file": "catalog.uc.md",
+     "line": 157,
+     "in": "effects"
+    },
+    {
+     "element": "Action:Dismetti copia",
+     "file": "catalog.uc.md",
+     "line": 164,
+     "in": "example"
+    },
+    {
+     "element": "Screen:Scheda socio",
+     "file": "interaction.uc.md",
+     "line": 42,
+     "in": "shows"
+    },
+    {
+     "element": "Screen:Scheda libro",
+     "file": "interaction.uc.md",
+     "line": 70,
+     "in": "shows"
+    },
+    {
+     "element": "Window:Scheda",
+     "file": "layouts/classic/windows.uc.md",
+     "line": 17,
+     "in": "arrangement"
+    },
+    {
+     "element": "Action:Presta copia",
+     "file": "loans.uc.md",
+     "line": 56,
+     "in": "effects"
+    },
+    {
+     "element": "Action:Presta copia",
+     "file": "loans.uc.md",
+     "line": 70,
+     "in": "example"
+    },
+    {
+     "element": "Action:Restituisci copia",
+     "file": "loans.uc.md",
+     "line": 114,
+     "in": "effects"
+    },
+    {
+     "element": "Action:Restituisci copia",
+     "file": "loans.uc.md",
+     "line": 127,
+     "in": "example"
+    },
+    {
+     "element": "Concept:Socio",
+     "file": "members.uc.md",
+     "line": 16,
+     "in": "attributes"
+    },
+    {
+     "element": "Action:Sospendi socio",
+     "file": "members.uc.md",
+     "line": 87,
+     "in": "effects"
+    },
+    {
+     "element": "Action:Sospendi socio",
+     "file": "members.uc.md",
+     "line": 94,
+     "in": "example"
+    },
+    {
+     "element": "Action:Riattiva socio",
+     "file": "members.uc.md",
+     "line": 112,
+     "in": "effects"
+    },
+    {
+     "element": "Action:Riattiva socio",
+     "file": "members.uc.md",
+     "line": 119,
+     "in": "example"
+    },
+    {
+     "element": "Action:Cessa socio",
+     "file": "members.uc.md",
+     "line": 137,
+     "in": "effects"
+    },
+    {
+     "element": "Action:Cessa socio",
+     "file": "members.uc.md",
+     "line": 147,
+     "in": "example"
+    },
+    {
+     "element": "Query:Elenco soci",
+     "file": "members.uc.md",
+     "line": 166,
+     "in": "forEach"
+    }
+   ]
+  },
+  "Telefono": {
+   "definedBy": [
+    {
+     "class": "Attribute",
+     "element": "Concept:Socio",
+     "file": "members.uc.md",
+     "line": 14
+    }
+   ],
+   "usedAt": [
+    {
+     "element": "Concept:Socio",
+     "file": "members.uc.md",
+     "line": 14,
+     "in": "attributes"
+    },
+    {
+     "element": "Action:Iscrivi socio",
+     "file": "members.uc.md",
+     "line": 48,
+     "in": "requires"
+    },
+    {
+     "element": "Program:Biblioteca",
+     "file": "uc.md",
+     "line": 62,
+     "in": "guarantees"
+    }
+   ]
+  },
+  "Titolo": {
+   "definedBy": [
+    {
+     "class": "Attribute",
+     "element": "Concept:Libro",
+     "file": "catalog.uc.md",
+     "line": 13
+    }
+   ],
+   "usedAt": [
+    {
+     "element": "Concept:Libro",
+     "file": "catalog.uc.md",
+     "line": 13,
+     "in": "attributes"
+    },
+    {
+     "element": "Concept:Libro",
+     "file": "catalog.uc.md",
+     "line": 19,
+     "in": "identifiedBy"
+    },
+    {
+     "element": "Action:Aggiungi libro",
+     "file": "catalog.uc.md",
+     "line": 48,
+     "in": "requires"
+    },
+    {
+     "element": "Action:Aggiungi libro",
+     "file": "catalog.uc.md",
+     "line": 63,
+     "in": "example"
+    },
+    {
+     "element": "Action:Aggiungi libro",
+     "file": "catalog.uc.md",
+     "line": 69,
+     "in": "example"
+    },
+    {
+     "element": "Query:Catalogo",
+     "file": "catalog.uc.md",
+     "line": 182,
+     "in": "lists"
+    },
+    {
+     "element": "Query:Catalogo",
+     "file": "catalog.uc.md",
+     "line": 184,
+     "in": "orderedBy"
+    },
+    {
+     "element": "Query:Catalogo",
+     "file": "catalog.uc.md",
+     "line": 186,
+     "in": "forEach"
+    },
+    {
+     "element": "Screen:Scheda libro",
+     "file": "interaction.uc.md",
+     "line": 69,
+     "in": "shows"
+    },
+    {
+     "element": "Query:Prestiti scaduti",
+     "file": "loans.uc.md",
+     "line": 200,
+     "in": "forEach"
+    },
+    {
+     "element": "Query:I miei prestiti",
+     "file": "loans.uc.md",
+     "line": 211,
+     "in": "forEach"
+    }
+   ]
+  }
+ }
+}

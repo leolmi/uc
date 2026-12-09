@@ -54,6 +54,7 @@ Convenzioni:
 - Testi senza lunghezza dichiarata: al più 200 caratteri
 - Confronto testi: senza distinguere maiuscole e minuscole; spazi iniziali e finali ignorati
 - Azioni non eseguibili nelle schermate: mostrate come non disponibili
+- Uscita con modifiche non salvate: si chiede conferma prima di perderle
 
 Garanzie:
 - Nessuna azione confermata va persa.

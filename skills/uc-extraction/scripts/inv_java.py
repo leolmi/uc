@@ -19,267 +19,267 @@ import re
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from inv_common import (argomenti, e_test, leggi, parentesi_bilanciate, percorsi, riga_di,  # noqa: E402
-                        scrivi_json, scrivi_testo, senza_commenti_c)
+from inv_common import (parse_args, is_test, read_text, matching_bracket, list_files, line_of,  # noqa: E402
+                        write_json, write_text, strip_c_comments)
 
-RE_ANNOT = re.compile(r"@([A-Za-z_][\w.]*)")
-METODI_HTTP = {"GetMapping": "GET", "PostMapping": "POST", "PutMapping": "PUT",
-               "DeleteMapping": "DELETE", "PatchMapping": "PATCH",
-               "GET": "GET", "POST": "POST", "PUT": "PUT", "DELETE": "DELETE", "PATCH": "PATCH"}
-STEREOTIPI = {"Service", "Component", "Repository", "Configuration", "RestController", "Controller",
-              "Stateless", "Stateful", "Singleton", "ApplicationScoped", "RequestScoped"}
-SICUREZZA = {"PreAuthorize", "PostAuthorize", "Secured", "RolesAllowed", "PermitAll", "DenyAll"}
+RE_ANNOTATION = re.compile(r"@([A-Za-z_][\w.]*)")
+HTTP_METHODS = {"GetMapping": "GET", "PostMapping": "POST", "PutMapping": "PUT",
+                "DeleteMapping": "DELETE", "PatchMapping": "PATCH",
+                "GET": "GET", "POST": "POST", "PUT": "PUT", "DELETE": "DELETE", "PATCH": "PATCH"}
+STEREOTYPES = {"Service", "Component", "Repository", "Configuration", "RestController", "Controller",
+               "Stateless", "Stateful", "Singleton", "ApplicationScoped", "RequestScoped"}
+SECURITY = {"PreAuthorize", "PostAuthorize", "Secured", "RolesAllowed", "PermitAll", "DenyAll"}
 
 
-def annotazioni_prima(testo, pos):
+def annotations_before(text, pos):
     """Annotazioni (nome -> argomenti) immediatamente prima della posizione pos."""
-    risultato = {}
+    result = {}
     i = pos
     while True:
         j = i
-        while j > 0 and testo[j - 1] in " \t\n":
+        while j > 0 and text[j - 1] in " \t\n":
             j -= 1
         if j == 0:
             break
-        if testo[j - 1] == ")":
-            livello, k = 0, j - 1
+        if text[j - 1] == ")":
+            depth, k = 0, j - 1
             while k >= 0:
-                if testo[k] == ")":
-                    livello += 1
-                elif testo[k] == "(":
-                    livello -= 1
-                    if livello == 0:
+                if text[k] == ")":
+                    depth += 1
+                elif text[k] == "(":
+                    depth -= 1
+                    if depth == 0:
                         break
                 k -= 1
-            m = re.search(r"@([A-Za-z_][\w.]*)\s*$", testo[:k])
+            m = re.search(r"@([A-Za-z_][\w.]*)\s*$", text[:k])
             if not m:
                 break
-            risultato[m.group(1).split(".")[-1]] = re.sub(r"\s+", " ", testo[k + 1:j - 1]).strip()
+            result[m.group(1).split(".")[-1]] = re.sub(r"\s+", " ", text[k + 1:j - 1]).strip()
             i = m.start()
         else:
-            m = re.search(r"@([A-Za-z_][\w.]*)\s*$", testo[:j])
+            m = re.search(r"@([A-Za-z_][\w.]*)\s*$", text[:j])
             if not m:
                 break
-            risultato[m.group(1).split(".")[-1]] = ""
+            result[m.group(1).split(".")[-1]] = ""
             i = m.start()
-    return risultato
+    return result
 
 
-def annotazioni_testa(testo):
+def leading_annotations(text):
     """Annotazioni all'inizio di un membro. Restituisce (dizionario, testo restante, scarto)."""
-    risultato = {}
+    result = {}
     i = 0
     while True:
-        while i < len(testo) and testo[i] in " \t\n":
+        while i < len(text) and text[i] in " \t\n":
             i += 1
-        m = re.compile(r"@([A-Za-z_][\w.]*)").match(testo, i)
+        m = re.compile(r"@([A-Za-z_][\w.]*)").match(text, i)
         if not m or m.group(1) == "interface":
             break
-        nome = m.group(1).split(".")[-1]
+        name = m.group(1).split(".")[-1]
         j = m.end()
         k = j
-        while k < len(testo) and testo[k] in " \t\n":
+        while k < len(text) and text[k] in " \t\n":
             k += 1
-        if k < len(testo) and testo[k] == "(":
-            fine = parentesi_bilanciate(testo, k)
-            risultato[nome] = re.sub(r"\s+", " ", testo[k + 1:fine]).strip()
-            i = fine + 1
+        if k < len(text) and text[k] == "(":
+            end = matching_bracket(text, k)
+            result[name] = re.sub(r"\s+", " ", text[k + 1:end]).strip()
+            i = end + 1
         else:
-            risultato[nome] = ""
+            result[name] = ""
             i = j
-    return risultato, testo[i:], i
+    return result, text[i:], i
 
 
-def valore(args, chiave=None):
+def annotation_value(args, key=None):
     """Estrae un valore da argomenti di annotazione: path="x", value={"a","b"}, "x"."""
     if not args:
         return None
-    if chiave:
-        m = re.search(r"\b%s\s*=\s*(\{[^}]*\}|\"(?:[^\"\\]|\\.)*\"|[\w.]+)" % chiave, args)
+    if key:
+        m = re.search(r"\b%s\s*=\s*(\{[^}]*\}|\"(?:[^\"\\]|\\.)*\"|[\w.]+)" % key, args)
         if not m:
             return None
         args = m.group(1)
     elif "=" in args.split('"')[0]:
         return None
-    stringhe = re.findall(r'"((?:[^"\\]|\\.)*)"', args)
-    if stringhe:
-        return stringhe if len(stringhe) > 1 else stringhe[0]
+    strings = re.findall(r'"((?:[^"\\]|\\.)*)"', args)
+    if strings:
+        return strings if len(strings) > 1 else strings[0]
     return args.strip()
 
 
-def percorso_mapping(args):
+def mapping_path(args):
     for k in ("path", "value"):
-        v = valore(args, k)
+        v = annotation_value(args, k)
         if v is not None:
             return v
-    return valore(args) or ""
+    return annotation_value(args) or ""
 
 
 def main():
-    a = argomenti(__doc__)
-    entita, endpoint, componenti, speciali, eccezioni = [], [], [], [], []
+    a = parse_args(__doc__)
+    entities, endpoints, components, special, exceptions = [], [], [], [], []
 
-    test = []
-    for rel in percorsi(a.radice, {".java"}):
-        if e_test(rel):
-            test.append(rel)
+    tests = []
+    for rel in list_files(a.root, {".java"}):
+        if is_test(rel):
+            tests.append(rel)
             continue
-        testo = senza_commenti_c(leggi(a.radice, rel))
-        pacchetto = re.search(r"^\s*package\s+([\w.]+)\s*;", testo, re.M)
-        pacchetto = pacchetto.group(1) if pacchetto else ""
-        for mc in re.finditer(r"\b(?:public\s+|abstract\s+|final\s+)*(class|interface|enum)\s+(\w+)", testo):
-            classe = mc.group(2)
-            ann_classe = annotazioni_prima(testo, mc.start())
-            apre = testo.find("{", mc.end())
-            if apre < 0:
+        text = strip_c_comments(read_text(a.root, rel))
+        package = re.search(r"^\s*package\s+([\w.]+)\s*;", text, re.M)
+        package = package.group(1) if package else ""
+        for mc in re.finditer(r"\b(?:public\s+|abstract\s+|final\s+)*(class|interface|enum)\s+(\w+)", text):
+            class_name = mc.group(2)
+            class_annotations = annotations_before(text, mc.start())
+            open_char = text.find("{", mc.end())
+            if open_char < 0:
                 continue
-            chiude = parentesi_bilanciate(testo, apre, "{", "}")
-            corpo = testo[apre + 1:chiude]
-            base = apre + 1
-            qualificato = "%s.%s" % (pacchetto, classe) if pacchetto else classe
-            dove = "%s:%d" % (rel, riga_di(testo, mc.start()))
+            close_char = matching_bracket(text, open_char, "{", "}")
+            body = text[open_char + 1:close_char]
+            base = open_char + 1
+            qualified = "%s.%s" % (package, class_name) if package else class_name
+            where = "%s:%d" % (rel, line_of(text, mc.start()))
 
             # metodi e campi di primo livello (profondità 0 nel corpo della classe)
-            membri = []
-            livello, inizio = 0, 0
-            for i, c in enumerate(corpo):
+            members = []
+            depth, start = 0, 0
+            for i, c in enumerate(body):
                 if c == "{":
-                    if livello == 0:
-                        membri.append((inizio, i, True))
-                    livello += 1
+                    if depth == 0:
+                        members.append((start, i, True))
+                    depth += 1
                 elif c == "}":
-                    livello -= 1
-                    if livello == 0:
-                        inizio = i + 1
-                elif c == ";" and livello == 0:
-                    membri.append((inizio, i, False))
-                    inizio = i + 1
+                    depth -= 1
+                    if depth == 0:
+                        start = i + 1
+                elif c == ";" and depth == 0:
+                    members.append((start, i, False))
+                    start = i + 1
 
-            if {"Entity", "Embeddable", "MappedSuperclass"} & set(ann_classe):
-                e = {"classe": qualificato, "origine": dove,
-                     "tipo": sorted({"Entity", "Embeddable", "MappedSuperclass"} & set(ann_classe))[0],
-                     "tabella": valore(ann_classe.get("Table", ""), "name") or "",
-                     "campi": [], "query": []}
+            if {"Entity", "Embeddable", "MappedSuperclass"} & set(class_annotations):
+                e = {"class": qualified, "origin": where,
+                     "type": sorted({"Entity", "Embeddable", "MappedSuperclass"} & set(class_annotations))[0],
+                     "table": annotation_value(class_annotations.get("Table", ""), "name") or "",
+                     "fields": [], "queries": []}
                 for q in re.finditer(r"@NamedQuery\s*\(\s*name\s*=\s*\"([^\"]+)\"\s*,\s*query\s*=\s*\"([^\"]+)\"",
-                                     testo):
-                    e["query"].append({"nome": q.group(1), "jpql": q.group(2)})
-                for ini, fin, blocco in membri:
-                    if blocco:
+                                     text):
+                    e["queries"].append({"name": q.group(1), "jpql": q.group(2)})
+                for mem_start, mem_end, is_block in members:
+                    if is_block:
                         continue
-                    ann, decl, scarto = annotazioni_testa(corpo[ini:fin])
+                    ann, decl, offset = leading_annotations(body[mem_start:mem_end])
                     m = re.match(r"\s*(?:(?:private|protected|public|transient|volatile|final)\s+)*"
                                  r"([\w.<>,\[\] ?]+?)\s+(\w+)\s*(?:=.*)?$", decl, re.S)
                     if not m or re.search(r"\bstatic\b", decl.split("=")[0]):
                         continue
-                    campo = {"nome": m.group(2), "tipo": re.sub(r"\s+", "", m.group(1)),
-                             "riga": riga_di(testo, base + ini + scarto + len(decl) - len(decl.lstrip()))}
+                    field = {"name": m.group(2), "type": re.sub(r"\s+", "", m.group(1)),
+                             "line": line_of(text, base + mem_start + offset + len(decl) - len(decl.lstrip()))}
                     col = ann.get("Column") or ann.get("JoinColumn")
                     if col is not None:
-                        campo["colonna"] = valore(col, "name") or ""
+                        field["column"] = annotation_value(col, "name") or ""
                         if re.search(r"nullable\s*=\s*false", col):
-                            campo["obbligatorio"] = True
-                        lun = re.search(r"length\s*=\s*(\d+)", col)
-                        if lun:
-                            campo["lunghezza"] = int(lun.group(1))
+                            field["required"] = True
+                        length_match = re.search(r"length\s*=\s*(\d+)", col)
+                        if length_match:
+                            field["length"] = int(length_match.group(1))
                     if "Basic" in ann and re.search(r"optional\s*=\s*false", ann["Basic"]):
-                        campo["obbligatorio"] = True
-                    for rel_ann in ("Id", "EmbeddedId", "Version", "Lob", "Temporal", "Enumerated", "Transient",
-                                    "ManyToOne", "OneToMany", "OneToOne", "ManyToMany", "GeneratedValue",
-                                    "NotNull", "Size", "Pattern", "Min", "Max"):
-                        if rel_ann in ann:
-                            campo.setdefault("annotazioni", {})[rel_ann] = ann[rel_ann]
-                    e["campi"].append(campo)
-                entita.append(e)
+                        field["required"] = True
+                    for ann_name in ("Id", "EmbeddedId", "Version", "Lob", "Temporal", "Enumerated", "Transient",
+                                     "ManyToOne", "OneToMany", "OneToOne", "ManyToMany", "GeneratedValue",
+                                     "NotNull", "Size", "Pattern", "Min", "Max"):
+                        if ann_name in ann:
+                            field.setdefault("annotations", {})[ann_name] = ann[ann_name]
+                    e["fields"].append(field)
+                entities.append(e)
 
-            stereotipi = sorted(STEREOTIPI & set(ann_classe))
+            stereotypes = sorted(STEREOTYPES & set(class_annotations))
             base_path = ""
-            if "RequestMapping" in ann_classe:
-                base_path = percorso_mapping(ann_classe["RequestMapping"])
-            elif "Path" in ann_classe:
-                base_path = valore(ann_classe["Path"]) or ""
+            if "RequestMapping" in class_annotations:
+                base_path = mapping_path(class_annotations["RequestMapping"])
+            elif "Path" in class_annotations:
+                base_path = annotation_value(class_annotations["Path"]) or ""
             if isinstance(base_path, list):
                 base_path = base_path[0]
 
-            for ini, fin, blocco in membri:
-                if not blocco:
+            for mem_start, mem_end, is_block in members:
+                if not is_block:
                     continue
-                ann, firma, scarto = annotazioni_testa(corpo[ini:fin])
+                ann, signature, offset = leading_annotations(body[mem_start:mem_end])
                 m = re.match(r"\s*((?:(?:public|protected|private|static|final|synchronized|abstract|default|@[\w.]+)\s+)*"
-                             r"(?:<[^>]*>\s*)?[\w.<>,\[\] ?]+?\s+)?(\w+)\s*\(", firma, re.S)
+                             r"(?:<[^>]*>\s*)?[\w.<>,\[\] ?]+?\s+)?(\w+)\s*\(", signature, re.S)
                 if not m or m.group(2) in ("if", "for", "while", "switch", "catch", "synchronized", "new",
                                            "return", "class", "interface", "enum", "static"):
                     continue
-                metodo = m.group(2)
-                riga = riga_di(testo, base + ini + scarto + len(firma) - len(firma.lstrip()))
-                pubblico = bool(re.match(r"\s*(?:\w+\s+)*?public\b", firma))
-                par_ini = firma.find("(", m.end(2))
-                parametri = firma[par_ini + 1:parentesi_bilanciate(firma, par_ini)]
-                parametri = re.sub(r"\s+", " ", parametri).strip()
+                method_name = m.group(2)
+                line = line_of(text, base + mem_start + offset + len(signature) - len(signature.lstrip()))
+                is_public = bool(re.match(r"\s*(?:\w+\s+)*?public\b", signature))
+                paren_start = signature.find("(", m.end(2))
+                params = signature[paren_start + 1:matching_bracket(signature, paren_start)]
+                params = re.sub(r"\s+", " ", params).strip()
 
                 http, path_m = None, None
-                for nome_ann, verbo in METODI_HTTP.items():
-                    if nome_ann in ann:
-                        http = verbo
-                        path_m = percorso_mapping(ann[nome_ann]) if nome_ann.endswith("Mapping") else ""
+                for ann_key, verb in HTTP_METHODS.items():
+                    if ann_key in ann:
+                        http = verb
+                        path_m = mapping_path(ann[ann_key]) if ann_key.endswith("Mapping") else ""
                 if "RequestMapping" in ann:
-                    path_m = percorso_mapping(ann["RequestMapping"])
+                    path_m = mapping_path(ann["RequestMapping"])
                     mm = re.search(r"RequestMethod\.(\w+)", ann["RequestMapping"])
-                    http = mm.group(1) if mm else "QUALSIASI"
+                    http = mm.group(1) if mm else "ANY"
                 if "Path" in ann and http:
-                    path_m = valore(ann["Path"]) or ""
-                if http and ({"RestController", "Controller"} & set(ann_classe) or "Path" in ann_classe):
+                    path_m = annotation_value(ann["Path"]) or ""
+                if http and ({"RestController", "Controller"} & set(class_annotations) or "Path" in class_annotations):
                     if isinstance(path_m, list):
                         path_m = ",".join(path_m)
-                    endpoint.append({
-                        "metodo_http": http,
-                        "percorso": "/" + "/".join(x.strip("/") for x in (base_path, path_m or "") if x and x.strip("/")),
-                        "classe": qualificato, "funzione": metodo, "parametri": parametri,
-                        "sicurezza": {k: ann[k] for k in sorted(SICUREZZA & set(ann))},
-                        "origine": "%s:%d" % (rel, riga)})
+                    endpoints.append({
+                        "http_method": http,
+                        "path": "/" + "/".join(x.strip("/") for x in (base_path, path_m or "") if x and x.strip("/")),
+                        "class": qualified, "function": method_name, "parameters": params,
+                        "security": {k: ann[k] for k in sorted(SECURITY & set(ann))},
+                        "origin": "%s:%d" % (rel, line)})
                 for k in sorted({"Scheduled", "Transactional", "EventListener", "Async", "JmsListener",
                                  "KafkaListener", "RabbitListener"} & set(ann)):
-                    speciali.append({"annotazione": k, "argomenti": ann[k], "classe": qualificato,
-                                     "funzione": metodo, "origine": "%s:%d" % (rel, riga)})
-                if stereotipi and pubblico and not http:
-                    componenti.append({"classe": qualificato, "stereotipi": stereotipi, "funzione": metodo,
-                                       "parametri": parametri, "origine": "%s:%d" % (rel, riga)})
-            if stereotipi and not any(c["classe"] == qualificato for c in componenti):
-                componenti.append({"classe": qualificato, "stereotipi": stereotipi, "funzione": "",
-                                   "parametri": "", "origine": dove})
+                    special.append({"annotation": k, "arguments": ann[k], "class": qualified,
+                                    "function": method_name, "origin": "%s:%d" % (rel, line)})
+                if stereotypes and is_public and not http:
+                    components.append({"class": qualified, "stereotypes": stereotypes, "function": method_name,
+                                       "parameters": params, "origin": "%s:%d" % (rel, line)})
+            if stereotypes and not any(c["class"] == qualified for c in components):
+                components.append({"class": qualified, "stereotypes": stereotypes, "function": "",
+                                   "parameters": "", "origin": where})
 
-        for m in re.finditer(r"throw\s+new\s+(\w+)\s*\(\s*\"((?:[^\"\\]|\\.)*)\"", testo):
-            eccezioni.append({"eccezione": m.group(1), "messaggio": m.group(2),
-                              "origine": "%s:%d" % (rel, riga_di(testo, m.start()))})
+        for m in re.finditer(r"throw\s+new\s+(\w+)\s*\(\s*\"((?:[^\"\\]|\\.)*)\"", text):
+            exceptions.append({"exception": m.group(1), "message": m.group(2),
+                               "origin": "%s:%d" % (rel, line_of(text, m.start()))})
 
-    dati = {"entita": entita, "endpoint": sorted(endpoint, key=lambda x: (x["percorso"], x["metodo_http"], x["origine"])),
-            "componenti": componenti, "speciali": speciali, "eccezioni": eccezioni, "test": test}
-    scrivi_json(os.path.join(a.uscita, "java.json"), dati)
+    data = {"entities": entities, "endpoints": sorted(endpoints, key=lambda x: (x["path"], x["http_method"], x["origin"])),
+            "components": components, "special": special, "exceptions": exceptions, "tests": tests}
+    write_json(os.path.join(a.output, "java.json"), data)
 
     md = ["# Inventario Java", "", "## Entità", ""]
-    for e in entita:
-        md += ["### %s → %s" % (e["classe"].split(".")[-1], e["tabella"] or "(nessuna tabella)"),
-               "", "Origine: `%s`; %d query nominate" % (e["origine"], len(e["query"])), "",
+    for e in entities:
+        md += ["### %s → %s" % (e["class"].split(".")[-1], e["table"] or "(nessuna tabella)"),
+               "", "Origine: `%s`; %d query nominate" % (e["origin"], len(e["queries"])), "",
                "| Campo | Tipo | Colonna | Obbl. | Annotazioni |", "|---|---|---|---|---|"]
-        for c in e["campi"]:
-            md.append("| %s | %s | %s | %s | %s |" % (c["nome"], c["tipo"].replace("|", "/"), c.get("colonna", ""),
-                                                   "sì" if c.get("obbligatorio") else "",
-                                                   ", ".join(sorted(c.get("annotazioni", {})))))
+        for c in e["fields"]:
+            md.append("| %s | %s | %s | %s | %s |" % (c["name"], c["type"].replace("|", "/"), c.get("column", ""),
+                                                   "sì" if c.get("required") else "",
+                                                   ", ".join(sorted(c.get("annotations", {})))))
         md.append("")
     md += ["## Endpoint", "", "| Metodo | Percorso | Classe.funzione | Sicurezza | Origine |", "|---|---|---|---|---|"]
-    for x in dati["endpoint"]:
-        md.append("| %s | `%s` | %s.%s | %s | `%s` |" % (x["metodo_http"], x["percorso"], x["classe"].split(".")[-1],
-                                                     x["funzione"], ", ".join(x["sicurezza"]), x["origine"]))
+    for x in data["endpoints"]:
+        md.append("| %s | `%s` | %s.%s | %s | `%s` |" % (x["http_method"], x["path"], x["class"].split(".")[-1],
+                                                     x["function"], ", ".join(x["security"]), x["origin"]))
     md += ["", "## Componenti e metodi pubblici", ""]
-    for c in componenti:
-        md.append("- %s (%s).%s(%s) `%s`" % (c["classe"].split(".")[-1], ", ".join(c["stereotipi"]),
-                                            c["funzione"], c["parametri"][:120], c["origine"]))
+    for c in components:
+        md.append("- %s (%s).%s(%s) `%s`" % (c["class"].split(".")[-1], ", ".join(c["stereotypes"]),
+                                            c["function"], c["parameters"][:120], c["origin"]))
     md += ["", "## Annotazioni di comportamento", ""] + [
-        "- @%s(%s) %s.%s `%s`" % (s["annotazione"], s["argomenti"], s["classe"].split(".")[-1], s["funzione"],
-                                  s["origine"]) for s in speciali]
+        "- @%s(%s) %s.%s `%s`" % (s["annotation"], s["arguments"], s["class"].split(".")[-1], s["function"],
+                                  s["origin"]) for s in special]
     md += ["", "## Eccezioni con messaggio", ""] + [
-        "- %s: \"%s\" `%s`" % (x["eccezione"], x["messaggio"], x["origine"]) for x in eccezioni]
-    md += ["", "## File di test (fonte di esempi)", ""] + ["- `%s`" % t for t in test]
-    scrivi_testo(os.path.join(a.uscita, "java.md"), md)
+        "- %s: \"%s\" `%s`" % (x["exception"], x["message"], x["origin"]) for x in exceptions]
+    md += ["", "## File di test (fonte di esempi)", ""] + ["- `%s`" % t for t in tests]
+    write_text(os.path.join(a.output, "java.md"), md)
 
 
 if __name__ == "__main__":

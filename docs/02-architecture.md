@@ -74,7 +74,11 @@ layout. È un progetto a sé, con nel nome la specifica che lo individua
 (`mio-progetto-<specifica>`). Contiene:
 
 - la cartella **`.uc/`**, persistita, con l'impronta e le scelte della release:
-  - le versioni del programma, del profilo e del layout da cui deriva;
+  - le versioni del programma, del profilo e del layout da cui deriva, e il programma
+    realizzato come lo ha letto lo strumento (il modello): è il termine di confronto per
+    sapere che cosa è cambiato da allora;
+  - la **tracciabilità**: per ogni elemento del programma, i file che lo realizzano e i test
+    che lo provano;
   - le **decisioni tecnologiche**, architetturali e verticali, con le loro motivazioni (in
     stile ADR), riconducibili ciascuna a un punto del profilo o del layout;
   - la corrispondenza fra il layout e i componenti grafici scelti: le librerie grafiche

@@ -19,7 +19,7 @@ Ha:
 Identificato da: Titolo.
 
 Regole:
-- Il numero di Copie disponibili di un Libro è il numero delle sue Copie con Stato disponibile.
+- Il numero di Copie disponibili di un Libro è il numero delle Copie del Libro con Stato disponibile.
 
 # Concetto: Copia (plurale: Copie)
 
@@ -112,7 +112,7 @@ Dato: una Copia "C-001" disponibile.
 Quando: un Bibliotecario esegue Manda in riparazione con Copia "C-001".
 Allora: lo Stato della Copia "C-001" è in riparazione.
 
-### Copia in prestito
+### Riparazione di una copia in prestito
 Dato: una Copia "C-001" in prestito.
 Quando: un Bibliotecario esegue Manda in riparazione con Copia "C-001".
 Allora: rifiutata con "Solo una copia disponibile può andare in riparazione."
@@ -163,10 +163,15 @@ Dato: una Copia "C-001" in riparazione.
 Quando: un Bibliotecario esegue Dismetti copia con Copia "C-001".
 Allora: lo Stato della Copia "C-001" è dismessa.
 
-### Copia in prestito
+### Dismissione di una copia in prestito
 Dato: una Copia "C-001" in prestito.
 Quando: un Bibliotecario esegue Dismetti copia con Copia "C-001".
 Allora: rifiutata con "Una copia in prestito non può essere dismessa."
+
+### Dismissione di una copia già dismessa
+Dato: una Copia "C-001" dismessa.
+Quando: un Bibliotecario esegue Dismetti copia con Copia "C-001".
+Allora: rifiutata con "La copia è già dismessa."
 
 # Interrogazione: Catalogo
 

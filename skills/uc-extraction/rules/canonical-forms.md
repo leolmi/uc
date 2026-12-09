@@ -35,6 +35,9 @@ L'articolo concorda con il termine (`un`, `una`, `uno`).
 | F-29 | Vincolo condizionato: `Se un Y è <aggettivo>, <vincolo F-22 o F-23 senza il soggetto ripetuto>.` |
 | F-30 | Confronto tra momenti: `La X di un Y, se data, deve essere dopo la Z, altrimenti "…".` (stretto) / `… non può essere prima della Z …` (largo) |
 
+| F-31 | Periodo di un concetto: `Il Periodo di un Y è il periodo dalla X alla Z.` (fine esclusa) |
+| F-32 | Niente sovrapposizioni: `Due Y <aggettivo> della stessa W non possono avere Periodi che si sovrappongono, altrimenti "…".` |
+
 ## Azioni
 
 | Codice | Forma |
@@ -49,6 +52,7 @@ L'articolo concorda con il termine (`un`, `una`, `uno`).
 | F-47 | Richiesta a un sistema esterno (concetto custodito): `- si chiede al <Sistema esterno> di <Capacità> con …` |
 | F-48 | Ingresso "tutti i dati": `- i dati di un Y` = ogni attributo di Y non `assegnato dal sistema`, con la sua cardinalità; si elencano a parte solo le relazioni e gli ingressi in più |
 | F-49 | Esito atteso di una richiesta: `- si attende che <affermazione>` (voce di `Effetto:`) |
+| F-50 | Chi esegue: `il <Attore> che esegue` (`- si crea un Y con A il <Attore> che esegue`; `Chi: il <Attore> del Y.` per "solo chi l'ha fatto") |
 
 ## Condizioni
 
@@ -58,5 +62,6 @@ L'articolo concorda con il termine (`un`, `una`, `uno`).
 | F-61 | `il X del Y è v` / `è vuoto` / `non è vuoto` |
 | F-62 | `il Y ha almeno un Z <qualità>` / `non ha Z <qualità>` |
 | F-63 | `il X del Y è prima di / dopo <data>` |
+| F-64 | `il Periodo del Y si sovrappone al periodo dal A al B` / `nessun Z <qualità> ha un Periodo che si sovrappone al periodo dal A al B` |
 
 Le condizioni composte si scrivono come elenco, una condizione per voce (ERR05).

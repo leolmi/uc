@@ -1,0 +1,1706 @@
+{
+ "language": "italiano",
+ "source": "docs/07-ontology.md",
+ "declarations": {
+  "Attore": {
+   "class": "Actor",
+   "named": true
+  },
+  "Azione": {
+   "class": "Action",
+   "named": true
+  },
+  "Concetto": {
+   "class": "Concept",
+   "named": true
+  },
+  "Finestra": {
+   "class": "Window",
+   "named": true
+  },
+  "Garanzie": {
+   "class": "GuaranteeBlock",
+   "named": false
+  },
+  "Interrogazione": {
+   "class": "Query",
+   "named": true
+  },
+  "Layout": {
+   "class": "Layout",
+   "named": true
+  },
+  "Messaggio": {
+   "class": "Message",
+   "named": true
+  },
+  "Modulo": {
+   "class": "Module",
+   "named": true
+  },
+  "Percorso": {
+   "class": "Path",
+   "named": true
+  },
+  "Procedimento": {
+   "class": "Procedure",
+   "named": true
+  },
+  "Profilo": {
+   "class": "Profile",
+   "named": true
+  },
+  "Programma": {
+   "class": "Program",
+   "named": true
+  },
+  "Reazione": {
+   "class": "Reaction",
+   "named": true
+  },
+  "Schermata": {
+   "class": "Screen",
+   "named": true
+  },
+  "Servizio esposto": {
+   "class": "ExposedService",
+   "named": true
+  },
+  "Sistema esterno": {
+   "class": "ExternalSystem",
+   "named": true
+  },
+  "Stile": {
+   "class": "Style",
+   "named": true
+  },
+  "Valore": {
+   "class": "Value",
+   "named": true
+  }
+ },
+ "classes": {
+  "Action": {
+   "clauses": [
+    {
+     "label": "Chi:",
+     "property": "who",
+     "card": "1..*",
+     "type": "→ Actor, con condizione"
+    },
+    {
+     "label": "Richiede:",
+     "property": "requires",
+     "card": "0..*",
+     "type": "→ Input"
+    },
+    {
+     "label": "Quando:",
+     "property": "when",
+     "card": "0..*",
+     "type": "→ Precondition"
+    },
+    {
+     "label": "Effetto:",
+     "property": "effects",
+     "card": "1..*",
+     "type": "→ Effect"
+    },
+    {
+     "label": "Restituisce:",
+     "property": "returns",
+     "card": "0..1",
+     "type": "testo"
+    }
+   ],
+   "subsections": [
+    {
+     "label": "## Esempi",
+     "property": "examples",
+     "card": "0..*",
+     "type": "→ Example"
+    }
+   ],
+   "patterns": [],
+   "phrases": []
+  },
+  "Actor": {
+   "clauses": [
+    {
+     "label": "È:",
+     "property": "is",
+     "card": "0..1",
+     "type": "→ Concept"
+    },
+    {
+     "label": "È un:",
+     "property": "specializes",
+     "card": "0..1",
+     "type": "→ Actor"
+    },
+    {
+     "label": "Vede:",
+     "property": "sees",
+     "card": "0..*",
+     "type": "testo"
+    }
+   ],
+   "subsections": [],
+   "patterns": [],
+   "phrases": []
+  },
+  "Attribute": {
+   "clauses": [],
+   "subsections": [],
+   "patterns": [],
+   "phrases": [
+    {
+     "text": "(tipo)",
+     "property": "type"
+    },
+    {
+     "text": "un",
+     "property": "cardinality"
+    },
+    {
+     "text": "facoltativo",
+     "property": "cardinality"
+    },
+    {
+     "text": "al più un",
+     "property": "cardinality"
+    },
+    {
+     "text": "uno o più",
+     "property": "cardinality"
+    },
+    {
+     "text": "zero o più",
+     "property": "cardinality"
+    },
+    {
+     "text": "da N a M",
+     "property": "cardinality"
+    },
+    {
+     "text": "unico",
+     "property": "unique"
+    },
+    {
+     "text": "unico per X",
+     "property": "unique"
+    },
+    {
+     "text": "assegnato dal sistema",
+     "property": "assignedBySystem"
+    },
+    {
+     "text": "formato \"…\"",
+     "property": "format"
+    },
+    {
+     "text": "che fanno parte del X",
+     "property": "partOf"
+    }
+   ]
+  },
+  "Capability": {
+   "clauses": [
+    {
+     "label": "Sa fare:",
+     "property": "name",
+     "card": "1",
+     "type": "testo"
+    },
+    {
+     "label": "Esiti:",
+     "property": "outcomes",
+     "card": "0..*",
+     "type": "testo"
+    }
+   ],
+   "subsections": [],
+   "patterns": [],
+   "phrases": [
+    {
+     "text": "con …",
+     "property": "inputs"
+    }
+   ]
+  },
+  "Concept": {
+   "clauses": [
+    {
+     "label": "Ha:",
+     "property": "attributes",
+     "card": "0..*",
+     "type": "→ Attribute"
+    },
+    {
+     "label": "Identificato da:",
+     "property": "identifiedBy",
+     "card": "0..*",
+     "type": "→ Attribute"
+    },
+    {
+     "label": "È un:",
+     "property": "specializes",
+     "card": "0..1",
+     "type": "→ Concept"
+    },
+    {
+     "label": "Regole:",
+     "property": "rules",
+     "card": "0..*",
+     "type": "→ Rule"
+    },
+    {
+     "label": "Stati:",
+     "property": "states",
+     "card": "0..*",
+     "type": "→ State"
+    },
+    {
+     "label": "Stato iniziale:",
+     "property": "initialState",
+     "card": "0..1",
+     "type": "→ State"
+    },
+    {
+     "label": "Stati finali:",
+     "property": "finalStates",
+     "card": "0..*",
+     "type": "→ State"
+    },
+    {
+     "label": "Storico:",
+     "property": "history",
+     "card": "0..1",
+     "type": "→ History"
+    },
+    {
+     "label": "Custodito da:",
+     "property": "custodian",
+     "card": "0..1",
+     "type": "→ ExternalSystem"
+    },
+    {
+     "label": "Proprietà:",
+     "property": "properties",
+     "card": "0..*",
+     "type": "→ Property"
+    }
+   ],
+   "subsections": [
+    {
+     "label": "## Esempi",
+     "property": "examples",
+     "card": "0..*",
+     "type": "→ Example"
+    }
+   ],
+   "patterns": [],
+   "phrases": []
+  },
+  "Confirmation": {
+   "clauses": [
+    {
+     "label": "con conferma degli avvisi:",
+     "property": "warnings",
+     "card": "0..*",
+     "type": "→ Warning"
+    }
+   ],
+   "subsections": [],
+   "patterns": [],
+   "phrases": [
+    {
+     "text": "con conferma \"…\"",
+     "property": "text"
+    },
+    {
+     "text": "se …",
+     "property": "condition"
+    },
+    {
+     "text": "con le scelte \"…\" e \"…\"",
+     "property": "choices"
+    }
+   ]
+  },
+  "Convention": {
+   "clauses": [
+    {
+     "label": "Convenzioni:",
+     "property": "kind",
+     "card": "1",
+     "type": "{Convention}"
+    }
+   ],
+   "subsections": [],
+   "patterns": [],
+   "phrases": []
+  },
+  "Declaration": {
+   "clauses": [
+    {
+     "label": "> Nota:",
+     "property": "notes",
+     "card": "0..*",
+     "type": "descrizione"
+    }
+   ],
+   "subsections": [],
+   "patterns": [],
+   "phrases": [
+    {
+     "text": "Nome",
+     "property": "name"
+    }
+   ]
+  },
+  "Example": {
+   "clauses": [
+    {
+     "label": "Dato:",
+     "property": "givenFrom",
+     "card": "0..1",
+     "type": "→ Example"
+    },
+    {
+     "label": "Dato:",
+     "property": "given",
+     "card": "0..*",
+     "type": "testo"
+    },
+    {
+     "label": "Quando:",
+     "property": "when",
+     "card": "0..1",
+     "type": "testo"
+    },
+    {
+     "label": "Allora:",
+     "property": "then",
+     "card": "0..*",
+     "type": "testo"
+    }
+   ],
+   "subsections": [
+    {
+     "label": "## Esempi",
+     "property": "name",
+     "card": "1",
+     "type": "testo"
+    }
+   ],
+   "patterns": [],
+   "phrases": [
+    {
+     "text": "come in \"<nome>\"",
+     "property": "givenFrom",
+     "after": "Dato:"
+    },
+    {
+     "text": "…, e inoltre:",
+     "property": "given"
+    }
+   ]
+  },
+  "ExposedService": {
+   "clauses": [
+    {
+     "label": "Per:",
+     "property": "for",
+     "card": "1..*",
+     "type": "→ Actor"
+    },
+    {
+     "label": "Riceve:",
+     "property": "receives",
+     "card": "0..*",
+     "type": "→ Input"
+    },
+    {
+     "label": "Risponde:",
+     "property": "responds",
+     "card": "1",
+     "type": "testo"
+    },
+    {
+     "label": "Contratto:",
+     "property": "contract",
+     "card": "0..1",
+     "type": "→ ContractFile"
+    }
+   ],
+   "subsections": [],
+   "patterns": [],
+   "phrases": [
+    {
+     "text": "vincolato, secondo <file>",
+     "property": "contract",
+     "after": "Contratto:"
+    }
+   ]
+  },
+  "ExternalSystem": {
+   "clauses": [
+    {
+     "label": "Sa fare:",
+     "property": "capabilities",
+     "card": "1..*",
+     "type": "→ Capability"
+    },
+    {
+     "label": "Se non risponde:",
+     "property": "onNoResponse",
+     "card": "0..1",
+     "type": "testo"
+    },
+    {
+     "label": "Contratto:",
+     "property": "contract",
+     "card": "0..1",
+     "type": "→ ContractFile"
+    }
+   ],
+   "subsections": [],
+   "patterns": [
+    {
+     "label": "Se <esito>:",
+     "property": "onOutcome",
+     "card": "0..*",
+     "type": "esito → testo",
+     "regex": "^Se\\ (.+?):$"
+    }
+   ],
+   "phrases": []
+  },
+  "Guarantee": {
+   "clauses": [],
+   "subsections": [],
+   "patterns": [],
+   "phrases": []
+  },
+  "History": {
+   "clauses": [],
+   "subsections": [],
+   "patterns": [],
+   "phrases": [
+    {
+     "text": "con …",
+     "property": "recorded"
+    }
+   ]
+  },
+  "Input": {
+   "clauses": [
+    {
+     "label": "Richiede:",
+     "property": "type",
+     "card": "1",
+     "type": "→ Concept, Value, ValueType"
+    },
+    {
+     "label": "Riceve:",
+     "property": "type",
+     "card": "1",
+     "type": "→ Concept, Value, ValueType"
+    }
+   ],
+   "subsections": [],
+   "patterns": [],
+   "phrases": [
+    {
+     "text": "detto X",
+     "property": "alias"
+    }
+   ]
+  },
+  "Layout": {
+   "clauses": [
+    {
+     "label": "Programma:",
+     "property": "program",
+     "card": "1",
+     "type": "→ Program, con versione"
+    },
+    {
+     "label": "Intento:",
+     "property": "intent",
+     "card": "0..1",
+     "type": "testo"
+    },
+    {
+     "label": "Dispositivi:",
+     "property": "devices",
+     "card": "0..*",
+     "type": "testo"
+    },
+    {
+     "label": "Stile:",
+     "property": "style",
+     "card": "1",
+     "type": "→ Style"
+    },
+    {
+     "label": "Finestre:",
+     "property": "windows",
+     "card": "1..*",
+     "type": "→ Window"
+    },
+    {
+     "label": "Materiali:",
+     "property": "materials",
+     "card": "0..*",
+     "type": "→ Material"
+    }
+   ],
+   "subsections": [],
+   "patterns": [],
+   "phrases": []
+  },
+  "Message": {
+   "clauses": [
+    {
+     "label": "Oggetto:",
+     "property": "subject",
+     "card": "0..1",
+     "type": "testo con `{segnaposto}`"
+    },
+    {
+     "label": "Testo:",
+     "property": "text",
+     "card": "1",
+     "type": "testo con `{segnaposto}`"
+    }
+   ],
+   "subsections": [],
+   "patterns": [],
+   "phrases": []
+  },
+  "Module": {
+   "clauses": [
+    {
+     "label": "Usa:",
+     "property": "uses",
+     "card": "0..*",
+     "type": "→ Module"
+    }
+   ],
+   "subsections": [],
+   "patterns": [],
+   "phrases": []
+  },
+  "Path": {
+   "clauses": [
+    {
+     "label": "Per:",
+     "property": "for",
+     "card": "1..*",
+     "type": "→ Actor"
+    },
+    {
+     "label": "Passi:",
+     "property": "steps",
+     "card": "1..*",
+     "type": "testo"
+    },
+    {
+     "label": "Si può tornare indietro:",
+     "property": "canGoBack",
+     "card": "0..1",
+     "type": "testo"
+    },
+    {
+     "label": "Se si abbandona:",
+     "property": "onAbandon",
+     "card": "0..1",
+     "type": "testo"
+    },
+    {
+     "label": "Al termine:",
+     "property": "onComplete",
+     "card": "0..1",
+     "type": "→ Effect"
+    }
+   ],
+   "subsections": [],
+   "patterns": [],
+   "phrases": []
+  },
+  "Precondition": {
+   "clauses": [
+    {
+     "label": "Quando:",
+     "property": "condition",
+     "card": "1",
+     "type": "testo"
+    }
+   ],
+   "subsections": [],
+   "patterns": [],
+   "phrases": [
+    {
+     "text": ", altrimenti \"…\"",
+     "property": "rejectionMessage"
+    }
+   ]
+  },
+  "Procedure": {
+   "clauses": [
+    {
+     "label": "Riceve:",
+     "property": "receives",
+     "card": "0..*",
+     "type": "→ Input"
+    },
+    {
+     "label": "Restituisce:",
+     "property": "returns",
+     "card": "1",
+     "type": "→ ValueType, Concept, Value"
+    },
+    {
+     "label": "Passi:",
+     "property": "steps",
+     "card": "1..*",
+     "type": "testo"
+    }
+   ],
+   "subsections": [],
+   "patterns": [],
+   "phrases": []
+  },
+  "Profile": {
+   "clauses": [
+    {
+     "label": "Programma:",
+     "property": "program",
+     "card": "1",
+     "type": "→ Program, con versione"
+    },
+    {
+     "label": "Utenti:",
+     "property": "users",
+     "card": "0..*",
+     "type": "testo"
+    },
+    {
+     "label": "Dati:",
+     "property": "data",
+     "card": "0..1",
+     "type": "testo"
+    },
+    {
+     "label": "Dove gira:",
+     "property": "runsOn",
+     "card": "0..1",
+     "type": "testo"
+    },
+    {
+     "label": "Dispositivi:",
+     "property": "devices",
+     "card": "0..*",
+     "type": "testo"
+    },
+    {
+     "label": "Disponibilità:",
+     "property": "availability",
+     "card": "0..1",
+     "type": "testo"
+    },
+    {
+     "label": "Tempi di risposta:",
+     "property": "responseTimes",
+     "card": "0..1",
+     "type": "testo"
+    },
+    {
+     "label": "Vincoli:",
+     "property": "constraints",
+     "card": "0..*",
+     "type": "testo"
+    },
+    {
+     "label": "Tecnologie imposte:",
+     "property": "imposedTechnologies",
+     "card": "0..*",
+     "type": "testo"
+    },
+    {
+     "label": "Collegamenti:",
+     "property": "bindings",
+     "card": "0..*",
+     "type": "→ ExternalSystem: sistema concreto"
+    },
+    {
+     "label": "Norme:",
+     "property": "norms",
+     "card": "0..*",
+     "type": "testo"
+    },
+    {
+     "label": "Priorità:",
+     "property": "priorities",
+     "card": "0..1",
+     "type": "testo"
+    },
+    {
+     "label": "Team di manutenzione:",
+     "property": "maintenanceTeam",
+     "card": "0..1",
+     "type": "testo"
+    }
+   ],
+   "subsections": [],
+   "patterns": [],
+   "phrases": []
+  },
+  "Program": {
+   "clauses": [
+    {
+     "label": "Versione:",
+     "property": "version",
+     "card": "1",
+     "type": "testo"
+    },
+    {
+     "label": "Versione UC:",
+     "property": "ucVersion",
+     "card": "1",
+     "type": "testo"
+    },
+    {
+     "label": "Lingua:",
+     "property": "language",
+     "card": "1",
+     "type": "testo"
+    },
+    {
+     "label": "Fuori perimetro:",
+     "property": "outOfScope",
+     "card": "0..*",
+     "type": "testo"
+    },
+    {
+     "label": "Moduli:",
+     "property": "modules",
+     "card": "1..*",
+     "type": "→ Module"
+    },
+    {
+     "label": "Layout noti:",
+     "property": "knownLayouts",
+     "card": "0..*",
+     "type": "→ Layout"
+    },
+    {
+     "label": "Profili noti:",
+     "property": "knownProfiles",
+     "card": "0..*",
+     "type": "→ Profile"
+    },
+    {
+     "label": "Convenzioni:",
+     "property": "conventions",
+     "card": "0..*",
+     "type": "→ Convention"
+    },
+    {
+     "label": "Garanzie:",
+     "property": "guarantees",
+     "card": "0..*",
+     "type": "→ Guarantee"
+    }
+   ],
+   "subsections": [
+    {
+     "label": "## Intento",
+     "property": "intent",
+     "card": "1",
+     "type": "descrizione"
+    },
+    {
+     "label": "## Lettura",
+     "property": "modules",
+     "card": "1..*",
+     "type": "→ Module"
+    },
+    {
+     "label": "## Regole di progetto",
+     "property": "conventions",
+     "card": "0..*",
+     "type": "→ Convention"
+    }
+   ],
+   "patterns": [],
+   "phrases": []
+  },
+  "Project": {
+   "clauses": [],
+   "subsections": [],
+   "patterns": [],
+   "phrases": [
+    {
+     "text": "layouts/",
+     "property": "layouts"
+    },
+    {
+     "text": "profiles/",
+     "property": "profiles"
+    },
+    {
+     "text": "contracts/",
+     "property": "contracts"
+    },
+    {
+     "text": "<nome>-<specifica>/",
+     "property": "releases"
+    }
+   ]
+  },
+  "Property": {
+   "clauses": [
+    {
+     "label": "Proprietà:",
+     "property": "statement",
+     "card": "1",
+     "type": "testo"
+    }
+   ],
+   "subsections": [],
+   "patterns": [],
+   "phrases": []
+  },
+  "Query": {
+   "clauses": [
+    {
+     "label": "Chi:",
+     "property": "who",
+     "card": "1..*",
+     "type": "→ Actor"
+    },
+    {
+     "label": "Riceve:",
+     "property": "receives",
+     "card": "0..*",
+     "type": "→ Input"
+    },
+    {
+     "label": "Elenca:",
+     "property": "lists",
+     "card": "1",
+     "type": "testo"
+    },
+    {
+     "label": "Ordinati per:",
+     "property": "orderedBy",
+     "card": "1",
+     "type": "testo"
+    },
+    {
+     "label": "Per ognuno:",
+     "property": "forEach",
+     "card": "0..*",
+     "type": "testo, oppure → Query (`come <Interrogazione>`)"
+    }
+   ],
+   "subsections": [],
+   "patterns": [],
+   "phrases": [
+    {
+     "text": "senza ordine garantito",
+     "property": "orderedBy"
+    }
+   ]
+  },
+  "Reaction": {
+   "clauses": [
+    {
+     "label": "Quando:",
+     "property": "trigger",
+     "card": "0..1",
+     "type": "→ Event"
+    },
+    {
+     "label": "Effetto:",
+     "property": "effects",
+     "card": "1..*",
+     "type": "→ Effect"
+    }
+   ],
+   "subsections": [],
+   "patterns": [
+    {
+     "label": "Per ogni …:",
+     "property": "forEach",
+     "card": "0..1",
+     "type": "testo",
+     "regex": "^Per\\ ogni\\ (.+?):$"
+    }
+   ],
+   "phrases": [
+    {
+     "text": "Ogni giorno alle …",
+     "property": "schedule"
+    },
+    {
+     "text": "Ogni N minuti",
+     "property": "schedule"
+    },
+    {
+     "text": "Per ogni",
+     "property": "effects"
+    }
+   ]
+  },
+  "Region": {
+   "clauses": [
+    {
+     "label": "su schermi stretti:",
+     "property": "adaptation",
+     "card": "0..*",
+     "type": "testo"
+    },
+    {
+     "label": "su schermi larghi:",
+     "property": "adaptation",
+     "card": "0..*",
+     "type": "testo"
+    }
+   ],
+   "subsections": [],
+   "patterns": [],
+   "phrases": [
+    {
+     "text": "intestazione",
+     "property": "kind"
+    },
+    {
+     "text": "area principale",
+     "property": "kind"
+    },
+    {
+     "text": "colonna laterale",
+     "property": "kind"
+    },
+    {
+     "text": "piede",
+     "property": "kind"
+    },
+    {
+     "text": "barra degli strumenti",
+     "property": "kind"
+    },
+    {
+     "text": "barra di navigazione",
+     "property": "kind"
+    },
+    {
+     "text": "metà",
+     "property": "proportion"
+    },
+    {
+     "text": "un terzo",
+     "property": "proportion"
+    },
+    {
+     "text": "due terzi",
+     "property": "proportion"
+    },
+    {
+     "text": "un quarto",
+     "property": "proportion"
+    },
+    {
+     "text": "tutta la larghezza",
+     "property": "proportion"
+    }
+   ]
+  },
+  "Release": {
+   "clauses": [],
+   "subsections": [],
+   "patterns": [],
+   "phrases": [
+    {
+     "text": ".uc/",
+     "property": "project"
+    },
+    {
+     "text": ".uc/",
+     "property": "programVersion"
+    },
+    {
+     "text": ".uc/",
+     "property": "profile"
+    },
+    {
+     "text": ".uc/",
+     "property": "layout"
+    },
+    {
+     "text": ".uc/",
+     "property": "decisions"
+    },
+    {
+     "text": ".uc/",
+     "property": "componentMapping"
+    },
+    {
+     "text": ".uc/",
+     "property": "localDetails"
+    },
+    {
+     "text": ".uc/",
+     "property": "appearanceApproval"
+    }
+   ]
+  },
+  "Screen": {
+   "clauses": [
+    {
+     "label": "Per:",
+     "property": "for",
+     "card": "1..*",
+     "type": "→ Actor"
+    },
+    {
+     "label": "Riguarda:",
+     "property": "about",
+     "card": "0..1",
+     "type": "→ Concept"
+    },
+    {
+     "label": "Iniziale:",
+     "property": "initial",
+     "card": "0..1",
+     "type": "sì/no"
+    },
+    {
+     "label": "Mostra:",
+     "property": "shows",
+     "card": "1..*",
+     "type": "testo"
+    },
+    {
+     "label": "Permette:",
+     "property": "allows",
+     "card": "0..*",
+     "type": "→ Action, Query, Navigation"
+    },
+    {
+     "label": "Ricorda:",
+     "property": "remembers",
+     "card": "0..*",
+     "type": "testo"
+    }
+   ],
+   "subsections": [],
+   "patterns": [],
+   "phrases": []
+  },
+  "Style": {
+   "clauses": [
+    {
+     "label": "Colori:",
+     "property": "colors",
+     "card": "0..*",
+     "type": "testo"
+    },
+    {
+     "label": "Caratteri:",
+     "property": "fonts",
+     "card": "0..*",
+     "type": "testo"
+    },
+    {
+     "label": "Forme:",
+     "property": "shapes",
+     "card": "0..1",
+     "type": "testo"
+    },
+    {
+     "label": "Densità:",
+     "property": "density",
+     "card": "0..1",
+     "type": "testo"
+    },
+    {
+     "label": "Icone:",
+     "property": "icons",
+     "card": "0..1",
+     "type": "testo"
+    },
+    {
+     "label": "Tono dei testi:",
+     "property": "tone",
+     "card": "0..1",
+     "type": "testo"
+    },
+    {
+     "label": "Accessibilità:",
+     "property": "accessibility",
+     "card": "0..1",
+     "type": "testo"
+    }
+   ],
+   "subsections": [],
+   "patterns": [],
+   "phrases": []
+  },
+  "Term": {
+   "clauses": [],
+   "subsections": [],
+   "patterns": [],
+   "phrases": [
+    {
+     "text": "(plurale: …)",
+     "property": "plural"
+    },
+    {
+     "text": "detto anche",
+     "property": "aliases"
+    }
+   ]
+  },
+  "Value": {
+   "clauses": [
+    {
+     "label": "Ha:",
+     "property": "attributes",
+     "card": "1..*",
+     "type": "→ Attribute"
+    }
+   ],
+   "subsections": [],
+   "patterns": [],
+   "phrases": []
+  },
+  "Window": {
+   "clauses": [
+    {
+     "label": "Vale per:",
+     "property": "appliesTo",
+     "card": "1..*",
+     "type": "→ Screen, o un criterio"
+    },
+    {
+     "label": "Disposizione:",
+     "property": "arrangement",
+     "card": "1..*",
+     "type": "→ Region"
+    }
+   ],
+   "subsections": [],
+   "patterns": [],
+   "phrases": []
+  }
+ },
+ "forms": {
+  "Effect": {
+   "Create": [
+    "si crea un X con …"
+   ],
+   "Delete": [
+    "si elimina …"
+   ],
+   "Set": [
+    "il X del Y diventa …"
+   ],
+   "Increase": [
+    "aumenta di"
+   ],
+   "Decrease": [
+    "diminuisce di"
+   ],
+   "Add": [
+    "si aggiunge a"
+   ],
+   "Remove": [
+    "si toglie da"
+   ],
+   "Send": [
+    "si invia a <destinatario>, tramite <Sistema esterno>, il messaggio M"
+   ],
+   "Record": [
+    "si registra …"
+   ],
+   "Request": [
+    "si chiede al <Sistema esterno> di <capacità> con …"
+   ],
+   "Expect": [
+    "si attende che …"
+   ]
+  },
+  "Rule": {
+   "Derivation": [
+    "X è <espressione>"
+   ],
+   "NamedCondition": [
+    "un X è <aggettivo> quando <condizione>"
+   ],
+   "Constraint": [
+    "X deve …",
+    "X non può …",
+    "… non può cambiare dopo la creazione"
+   ],
+   "Expectation": [
+    "Si attende che …"
+   ]
+  }
+ },
+ "values": {
+  "Action": {
+   "anyone": [
+    "chiunque"
+   ],
+   "performer": [
+    "che esegue"
+   ]
+  },
+  "Attribute": {
+   "atMostOne": [
+    "al più un",
+    "al più uno",
+    "al più una",
+    "al più un'"
+   ],
+   "oneOrMore": [
+    "uno o più",
+    "una o più"
+   ],
+   "zeroOrMore": [
+    "zero o più"
+   ],
+   "twoOrMore": [
+    "due o più"
+   ],
+   "range": [
+    "da <N> a <M>"
+   ],
+   "optional": [
+    "facoltativo",
+    "facoltativa",
+    "facoltativi",
+    "facoltative"
+   ],
+   "unique": [
+    "unico",
+    "unica",
+    "unici",
+    "uniche"
+   ],
+   "assignedBySystem": [
+    "assegnato dal sistema",
+    "assegnata dal sistema",
+    "assegnati dal sistema",
+    "assegnate dal sistema"
+   ],
+   "format": [
+    "formato"
+   ],
+   "partOf": [
+    "che fanno parte",
+    "che fa parte"
+   ],
+   "aliases": [
+    "detto anche",
+    "detta anche",
+    "detti anche",
+    "dette anche"
+   ],
+   "plural": [
+    "plurale:"
+   ]
+  },
+  "Confirmation": {
+   "withConfirmation": [
+    "con conferma"
+   ],
+   "withWarnings": [
+    "con conferma degli avvisi"
+   ],
+   "withChoices": [
+    "con le scelte"
+   ],
+   "if": [
+    "se"
+   ]
+  },
+  "Convention": {
+   "timeZone": [
+    "Fuso orario"
+   ],
+   "calendar": [
+    "Calendario"
+   ],
+   "currency": [
+    "Valuta"
+   ],
+   "amountRounding": [
+    "Arrotondamento importi"
+   ],
+   "defaultTextLength": [
+    "Testi senza lunghezza dichiarata"
+   ],
+   "textComparison": [
+    "Confronto testi"
+   ],
+   "unavailableActions": [
+    "Azioni non eseguibili nelle schermate"
+   ],
+   "interfaceLanguages": [
+    "Lingue dell'interfaccia"
+   ],
+   "unsavedChanges": [
+    "Uscita con modifiche non salvate"
+   ],
+   "alwaysAvailableCommands": [
+    "Comandi sempre disponibili"
+   ]
+  },
+  "Diagnostic": {
+   "pronoun": [
+    "esso",
+    "essa",
+    "essi",
+    "esse",
+    "suo",
+    "sua",
+    "suoi",
+    "sue"
+   ],
+   "vagueWord": [
+    "spesso",
+    "rapidamente",
+    "circa",
+    "molti",
+    "molte",
+    "di solito",
+    "se possibile",
+    "eventualmente"
+   ],
+   "rangeStart": [
+    "tra",
+    "fra"
+   ],
+   "rangeJoin": [
+    "e"
+   ],
+   "rangeBound": [
+    "(inclusi)",
+    "(esclusi)"
+   ],
+   "ruleVerb": [
+    "deve",
+    "devono",
+    "non può",
+    "non possono"
+   ],
+   "dayUnit": [
+    "giorni"
+   ],
+   "amountWord": [
+    "importo",
+    "importi"
+   ]
+  },
+  "Effect": {
+   "request": [
+    "si chiede"
+   ],
+   "expect": [
+    "si attende che"
+   ],
+   "create": [
+    "si crea"
+   ],
+   "delete": [
+    "si elimina"
+   ],
+   "send": [
+    "si invia"
+   ],
+   "record": [
+    "si registra"
+   ],
+   "add": [
+    "si aggiunge"
+   ],
+   "remove": [
+    "si toglie"
+   ],
+   "set": [
+    "diventa"
+   ],
+   "increase": [
+    "aumenta di"
+   ],
+   "decrease": [
+    "diminuisce di"
+   ]
+  },
+  "Example": {
+   "sameAs": [
+    "come in"
+   ],
+   "andAlso": [
+    "e inoltre:"
+   ],
+   "executes": [
+    "esegue"
+   ],
+   "rejected": [
+    "rifiutata",
+    "rifiutato"
+   ]
+  },
+  "Grammar": {
+   "indefiniteArticle": [
+    "un",
+    "uno",
+    "una",
+    "un'"
+   ],
+   "definiteArticle": [
+    "il",
+    "lo",
+    "la",
+    "l'",
+    "i",
+    "gli",
+    "le"
+   ],
+   "of": [
+    "di"
+   ],
+   "ofArticle": [
+    "di",
+    "del",
+    "della",
+    "dello",
+    "dell'",
+    "dei",
+    "degli",
+    "delle"
+   ],
+   "toArticle": [
+    "al",
+    "alla",
+    "allo",
+    "all'",
+    "ai",
+    "agli",
+    "alle"
+   ],
+   "and": [
+    "e"
+   ],
+   "with": [
+    "con"
+   ],
+   "every": [
+    "ogni"
+   ],
+   "new": [
+    "nuovo",
+    "nuova"
+   ],
+   "as": [
+    "come"
+   ],
+   "yes": [
+    "sì"
+   ],
+   "period": [
+    "il periodo dal <A> al <B>"
+   ],
+   "overlaps": [
+    "si sovrappone a",
+    "si sovrappongono"
+   ],
+   "contains": [
+    "contiene"
+   ],
+   "within": [
+    "è nel periodo"
+   ],
+   "inflectionEnding": [
+    "a",
+    "e",
+    "i",
+    "o",
+    "u",
+    "à",
+    "è",
+    "é",
+    "ì",
+    "í",
+    "ò",
+    "ó",
+    "ù",
+    "ú"
+   ],
+   "stemDrop": [
+    "ch",
+    "gh"
+   ]
+  },
+  "Input": {
+   "alias": [
+    "detto",
+    "detta",
+    "detti",
+    "dette"
+   ]
+  },
+  "Precondition": {
+   "otherwise": [
+    "altrimenti"
+   ]
+  },
+  "Procedure": {
+   "let": [
+    "Sia"
+   ]
+  },
+  "Reaction": {
+   "scheduleUnit": [
+    "giorno",
+    "settimana",
+    "mese"
+   ]
+  },
+  "Rule": {
+   "copula": [
+    "è",
+    "sono"
+   ],
+   "when": [
+    "quando"
+   ],
+   "constraint": [
+    "deve",
+    "devono",
+    "non può",
+    "non possono",
+    "non è mai",
+    "non sono mai",
+    "sempre"
+   ],
+   "change": [
+    "cambia",
+    "cambiare"
+   ],
+   "expectation": [
+    "si attende che"
+   ]
+  },
+  "Screen": {
+   "navigate": [
+    "andare a",
+    "tornare a"
+   ]
+  },
+  "ValueType": {
+   "text": [
+    "testo"
+   ],
+   "longText": [
+    "testo lungo"
+   ],
+   "integer": [
+    "numero intero"
+   ],
+   "decimal": [
+    "numero decimale"
+   ],
+   "amount": [
+    "importo"
+   ],
+   "percentage": [
+    "percentuale"
+   ],
+   "quantity": [
+    "quantità in <unità>"
+   ],
+   "date": [
+    "data"
+   ],
+   "time": [
+    "ora"
+   ],
+   "instant": [
+    "momento"
+   ],
+   "duration": [
+    "durata"
+   ],
+   "boolean": [
+    "sì/no"
+   ],
+   "document": [
+    "documento"
+   ],
+   "image": [
+    "immagine"
+   ],
+   "choice": [
+    "uno tra: …"
+   ]
+  },
+  "Window": {
+   "allScreens": [
+    "tutte le schermate"
+   ],
+   "screensWithAbout": [
+    "le schermate con"
+   ]
+  }
+ },
+ "names": {
+  "Action": "azione",
+  "Actor": "attore",
+  "Attribute": "attributo o relazione",
+  "Capability": "capacità",
+  "Concept": "concetto",
+  "Confirmation": "conferma",
+  "ContractFile": "contratto allegato",
+  "Convention": "convenzione",
+  "Decision": "decisione della release",
+  "Declaration": "dichiarazione",
+  "Diagnostic": "parole della diagnostica",
+  "Effect": "effetto",
+  "Example": "esempio",
+  "ExposedService": "servizio esposto",
+  "ExternalSystem": "sistema esterno",
+  "Grammar": "parole di raccordo",
+  "Guarantee": "garanzia",
+  "History": "storico",
+  "Input": "ingresso",
+  "Material": "materiale",
+  "Message": "messaggio",
+  "Module": "modulo",
+  "Path": "percorso",
+  "Precondition": "precondizione",
+  "Procedure": "procedimento",
+  "Profile": "profilo di realizzazione",
+  "Program": "programma",
+  "Project": "progetto UC",
+  "Property": "proprietà",
+  "Query": "interrogazione",
+  "Reaction": "reazione",
+  "Region": "regione della disposizione",
+  "Rule": "regola",
+  "Screen": "schermata",
+  "State": "stato",
+  "Style": "stile",
+  "Term": "termine definito",
+  "Value": "valore",
+  "ValueType": "tipo di valore",
+  "Window": "finestra"
+ }
+}

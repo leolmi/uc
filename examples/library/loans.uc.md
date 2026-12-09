@@ -83,6 +83,21 @@ Dato:
 Quando: un Bibliotecario esegue Presta copia con Socio "Luca Verdi" e Copia "C-003".
 Allora: rifiutata con "La tessera del socio non è attiva."
 
+### Socio con un prestito scaduto
+Dato:
+- oggi è 2026-04-12
+- un Socio "Mario Rossi" attivo con un Prestito attivo con Data di inizio 2026-03-10
+- una Copia "C-002" disponibile
+Quando: un Bibliotecario esegue Presta copia con Socio "Mario Rossi" e Copia "C-002".
+Allora: rifiutata con "Il socio ha prestiti scaduti da restituire."
+
+### Copia non disponibile
+Dato:
+- un Socio "Mario Rossi" attivo, senza Prestiti
+- una Copia "C-003" in riparazione
+Quando: un Bibliotecario esegue Presta copia con Socio "Mario Rossi" e Copia "C-003".
+Allora: rifiutata con "La copia non è disponibile."
+
 # Azione: Restituisci copia
 
 Chi: un Bibliotecario.

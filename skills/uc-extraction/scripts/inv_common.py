@@ -13,121 +13,121 @@ import json
 import os
 import re
 
-ESCLUSE = {
+EXCLUDED_DIRS = {
     "node_modules", "target", "dist", "build", "out", ".git", ".svn", ".idea",
     ".vscode", ".angular", ".gradle", "bin", "obj", "node_installation", ".claude",
 }
 
-ESTENSIONI_TESTO = {
+TEXT_EXTENSIONS = {
     ".java", ".ts", ".js", ".html", ".htm", ".scss", ".css", ".less", ".sql", ".xml",
     ".json", ".properties", ".yml", ".yaml", ".md", ".txt", ".jsp", ".cs", ".py",
     ".kt", ".groovy", ".sh", ".bat", ".cmd", ".cbl", ".cob", ".cpy", ".pls", ".pkb", ".pks",
 }
 
 
-def percorsi(radice, estensioni=None):
+def list_files(root, extensions=None):
     """Restituisce i percorsi relativi (con "/") dei file sotto radice, in ordine."""
-    risultato = []
-    for cartella, sottocartelle, files in os.walk(radice):
-        sottocartelle[:] = sorted(d for d in sottocartelle if d not in ESCLUSE)
-        for nome in files:
-            if estensioni is not None and os.path.splitext(nome)[1].lower() not in estensioni:
+    result = []
+    for folder, subfolders, files in os.walk(root):
+        subfolders[:] = sorted(d for d in subfolders if d not in EXCLUDED_DIRS)
+        for name in files:
+            if extensions is not None and os.path.splitext(name)[1].lower() not in extensions:
                 continue
-            completo = os.path.join(cartella, nome)
-            risultato.append(os.path.relpath(completo, radice).replace(os.sep, "/"))
-    return sorted(risultato)
+            full_path = os.path.join(folder, name)
+            result.append(os.path.relpath(full_path, root).replace(os.sep, "/"))
+    return sorted(result)
 
 
-def e_test(relativo):
+def is_test(relative):
     """Vero se il file è un test (va inventariato a parte: fornisce esempi, non comportamento)."""
-    r = "/" + relativo.lower()
+    r = "/" + relative.lower()
     return ("/src/test/" in r or "/test/" in r or "/tests/" in r or "/e2e/" in r
             or r.endswith((".spec.ts", ".test.ts", ".spec.js", ".test.js", "test.java", "tests.java")))
 
 
-def leggi(radice, relativo):
+def read_text(root, relative):
     """Legge un file di testo; prova UTF-8, poi Latin-1. Normalizza i fine riga a LF."""
-    completo = os.path.join(radice, *relativo.split("/"))
-    with open(completo, "rb") as f:
-        dati = f.read()
+    full_path = os.path.join(root, *relative.split("/"))
+    with open(full_path, "rb") as f:
+        data = f.read()
     try:
-        testo = dati.decode("utf-8-sig")
+        text = data.decode("utf-8-sig")
     except UnicodeDecodeError:
-        testo = dati.decode("latin-1")
-    return testo.replace("\r\n", "\n").replace("\r", "\n")
+        text = data.decode("latin-1")
+    return text.replace("\r\n", "\n").replace("\r", "\n")
 
 
-def riga_di(testo, posizione):
+def line_of(text, position):
     """Numero di riga (da 1) del carattere in posizione."""
-    return testo.count("\n", 0, posizione) + 1
+    return text.count("\n", 0, position) + 1
 
 
-def senza_commenti_c(testo):
+def strip_c_comments(text):
     """Sostituisce i commenti /* */ e // con spazi, conservando le righe e le stringhe."""
-    risultato = []
-    i, n = 0, len(testo)
+    result = []
+    i, n = 0, len(text)
     while i < n:
-        c = testo[i]
+        c = text[i]
         if c in "\"'`":
             j = i + 1
-            while j < n and testo[j] != c:
-                j += 2 if testo[j] == "\\" else 1
-            risultato.append(testo[i:j + 1])
+            while j < n and text[j] != c:
+                j += 2 if text[j] == "\\" else 1
+            result.append(text[i:j + 1])
             i = j + 1
-        elif testo.startswith("/*", i):
-            j = testo.find("*/", i + 2)
+        elif text.startswith("/*", i):
+            j = text.find("*/", i + 2)
             j = n if j < 0 else j + 2
-            risultato.append(re.sub(r"[^\n]", " ", testo[i:j]))
+            result.append(re.sub(r"[^\n]", " ", text[i:j]))
             i = j
-        elif testo.startswith("//", i):
-            j = testo.find("\n", i)
+        elif text.startswith("//", i):
+            j = text.find("\n", i)
             j = n if j < 0 else j
-            risultato.append(" " * (j - i))
+            result.append(" " * (j - i))
             i = j
         else:
-            risultato.append(c)
+            result.append(c)
             i += 1
-    return "".join(risultato)
+    return "".join(result)
 
 
-def parentesi_bilanciate(testo, inizio, apre="(", chiude=")"):
+def matching_bracket(text, start, open_char="(", close_char=")"):
     """Dato l'indice di una parentesi aperta, restituisce l'indice della chiusa corrispondente."""
-    livello = 0
-    i = inizio
-    while i < len(testo):
-        c = testo[i]
+    depth = 0
+    i = start
+    while i < len(text):
+        c = text[i]
         if c in "\"'`":
             j = i + 1
-            while j < len(testo) and testo[j] != c:
-                j += 2 if testo[j] == "\\" else 1
+            while j < len(text) and text[j] != c:
+                j += 2 if text[j] == "\\" else 1
             i = j + 1
             continue
-        if c == apre:
-            livello += 1
-        elif c == chiude:
-            livello -= 1
-            if livello == 0:
+        if c == open_char:
+            depth += 1
+        elif c == close_char:
+            depth -= 1
+            if depth == 0:
                 return i
         i += 1
-    return len(testo) - 1
+    return len(text) - 1
 
 
-def scrivi_json(percorso, dati):
-    os.makedirs(os.path.dirname(os.path.abspath(percorso)), exist_ok=True)
-    with open(percorso, "w", encoding="utf-8", newline="\n") as f:
-        json.dump(dati, f, ensure_ascii=False, indent=1)
+def write_json(path, data):
+    os.makedirs(os.path.dirname(os.path.abspath(path)), exist_ok=True)
+    with open(path, "w", encoding="utf-8", newline="\n") as f:
+        json.dump(data, f, ensure_ascii=False, indent=1)
         f.write("\n")
 
 
-def scrivi_testo(percorso, righe):
-    os.makedirs(os.path.dirname(os.path.abspath(percorso)), exist_ok=True)
-    with open(percorso, "w", encoding="utf-8", newline="\n") as f:
-        f.write("\n".join(righe).rstrip() + "\n")
+def write_text(path, lines):
+    os.makedirs(os.path.dirname(os.path.abspath(path)), exist_ok=True)
+    with open(path, "w", encoding="utf-8", newline="\n") as f:
+        f.write("\n".join(lines).rstrip() + "\n")
 
 
-def argomenti(descrizione):
+def parse_args(description):
     import argparse
-    p = argparse.ArgumentParser(description=descrizione)
-    p.add_argument("radice", help="cartella radice del software originale (sola lettura)")
-    p.add_argument("uscita", help="cartella in cui scrivere l'inventario")
+    p = argparse.ArgumentParser(description=description)
+    p.add_argument("root", help="cartella radice del software originale (sola lettura)")
+    p.add_argument("output", help="cartella in cui scrivere l'inventario")
     return p.parse_args()

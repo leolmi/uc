@@ -14,7 +14,7 @@
 
 ## Dichiarazioni dentro un modulo
 
-- **O-10** Ordine dei tipi: Concetti, Valori, Azioni, Reazioni, Procedimenti, Interrogazioni,
+- **O-10** Ordine dei tipi: Concetti, Valori, Attori, Azioni, Reazioni, Procedimenti, Interrogazioni,
   Messaggi, Servizi esposti; nel modulo `Interazione`: Schermate, Percorsi.
 - **O-11** Concetti in ordine di dipendenza (chi è riferito prima di chi riferisce); a parità,
   nell'ordine del menu.
@@ -29,7 +29,8 @@
 - **O-21** Ordine delle clausole di un'Azione: `Chi:`, `Richiede:`, `Quando:`, `Effetto:`,
   `Restituisce:`, `## Esempi`. Le conferme chieste all'utente stanno nella Schermata (C-76).
 - **O-21b** Ordine delle clausole di un'Interrogazione: `Chi:`, `Riceve:`, `Elenca:`,
-  `Ordinati per:`, `Per ognuno:`. Le colonne (`Per ognuno:`) fanno parte dello strato 4:
+  `Ordinati per:`, `Per ognuno:`, `## Esempi`. Se le colonne sono quelle di un'altra interrogazione si
+  scrive `Per ognuno: come <Interrogazione>.` Le colonne (`Per ognuno:`) fanno parte dello strato 4:
   se l'interfaccia le genera da metadati, si scrivono quando lo strato 4 legge i metadati, e
   fino ad allora si omettono.
 - **O-22** Attributi in `Ha:` nell'ordine del modulo di dettaglio dell'interfaccia; se non c'è,

@@ -9,7 +9,7 @@
 |---|---|---|
 | C-01 | Una tabella con chiave primaria propria, a cui l'utente si riferisce come "una cosa" (ha un elenco, un dettaglio, un nome nell'interfaccia) | Un **Concetto** |
 | C-02 | Una chiave primaria tecnica (numero da sequenza, UUID) mai mostrata all'utente | Niente: accidentale (A-01). L'identità del concetto è implicita |
-| C-03 | Una chiave tecnica mostrata all'utente (numero di pratica, codice) | Attributo `assegnato dal sistema`, con regola di assegnazione (AVV07) |
+| C-03 | Una chiave tecnica mostrata all'utente (numero di pratica, codice) | Attributo `assegnato dal sistema`, con regola di assegnazione (WRN07) |
 | C-04 | Una tabella di collegamento **senza** colonne proprie | Una relazione `zero o più` sul concetto più importante dei due; inversa implicita |
 | C-05 | Una tabella di collegamento **con** colonne proprie (date, motivi, stati) | Un **Concetto** a sé, che ha i due concetti collegati come attributi |
 | C-06 | Colonna `NOT NULL` / `@Basic(optional=false)` / `nullable=false` | Attributo obbligatorio (default UC) |
@@ -60,10 +60,11 @@
 | C-70 | Ruolo, profilo, gruppo di utenti | **Attore** |
 | C-71 | Permesso per funzione (anche se è un dato nel database) | `Chi:` delle azioni e `Per:` delle schermate; la tabella dei permessi è la fonte, il codice la conferma |
 | C-72 | Route o pagina | **Schermata**; la pagina di arrivo dopo l'accesso → `Iniziale: sì` |
+| C-72b | Barra o menu comune a tutte le pagine (home, impostazioni, uscita, utente collegato) | Convenzione di progetto `Comandi sempre disponibili` (Linguaggio §11.1), non voci ripetute in ogni schermata |
 | C-73 | Guardia che chiede conferma prima di uscire con modifiche non salvate | Convenzione di progetto `Uscita con modifiche non salvate` (Linguaggio §11.1), una sola volta, non per schermata |
 | C-74 | Campi di un modulo, colonne di una griglia (anche se generati da metadati) | `Mostra:` e `Richiede:` dell'azione collegata; l'ordine dei campi conta (O-22) |
 | C-75 | Filtri di una griglia | `Riceve:` dell'interrogazione collegata |
-| C-76 | Conferma prima di un'azione ("Sei sicuro…?") | Voce di `Permette:` con `, con conferma "…"` (Linguaggio §7.2) |
+| C-76 | Conferma prima di un'azione ("Sei sicuro…?") | Voce di `Permette:` con `, con conferma "…"`, con `se …` se è chiesta solo in certi casi; se il testo si compone di avvisi che dipendono dai dati, `, con conferma degli avvisi:` (Linguaggio §7.2). Le scelte si scrivono (`con le scelte …`) solo se non sono conferma e rinuncia |
 | C-77 | Testi tradotti in più lingue | Convenzione di progetto `Lingue dell'interfaccia` (Linguaggio §11.1); i testi dei messaggi nella lingua del programma |
 | C-78 | Stato dell'interfaccia ricordato (pagina, filtro, ordinamento della griglia) | `Ricorda:` della schermata (Linguaggio §7.2), perché osservabile |
 

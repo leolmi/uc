@@ -14,28 +14,28 @@ import os
 import subprocess
 import sys
 
-QUI = os.path.dirname(os.path.abspath(__file__))
-SCRIPT = ["inv_sources.py", "inv_sql_ddl.py", "inv_java.py", "inv_angular.py"]
+HERE = os.path.dirname(os.path.abspath(__file__))
+SCRIPTS = ["inv_sources.py", "inv_sql_ddl.py", "inv_java.py", "inv_angular.py"]
 
 
 def main():
     if len(sys.argv) not in (3, 4):
         sys.exit(__doc__)
-    radice, uscita = sys.argv[1], sys.argv[2]
-    aggiuntive = sys.argv[3] if len(sys.argv) == 4 else radice
-    for s in SCRIPT:
-        subprocess.check_call([sys.executable, "-I", os.path.join(QUI, s), radice, uscita])
-    subprocess.check_call([sys.executable, "-I", os.path.join(QUI, "inv_openapi.py"), aggiuntive, uscita])
-    subprocess.check_call([sys.executable, "-I", os.path.join(QUI, "inv_api_comparison.py"), uscita])
-    righe = ["# Inventari", "", "Prodotti da `run_inventories.py` della skill uc-extraction.", "",
+    root, output = sys.argv[1], sys.argv[2]
+    additional = sys.argv[3] if len(sys.argv) == 4 else root
+    for s in SCRIPTS:
+        subprocess.check_call([sys.executable, "-I", os.path.join(HERE, s), root, output])
+    subprocess.check_call([sys.executable, "-I", os.path.join(HERE, "inv_openapi.py"), additional, output])
+    subprocess.check_call([sys.executable, "-I", os.path.join(HERE, "inv_api_comparison.py"), output])
+    lines = ["# Inventari", "", "Prodotti da `run_inventories.py` della skill uc-extraction.", "",
              "| File | SHA-256 |", "|---|---|"]
-    for nome in sorted(os.listdir(uscita)):
-        if nome == "index.md":
+    for name in sorted(os.listdir(output)):
+        if name == "index.md":
             continue
-        with open(os.path.join(uscita, nome), "rb") as f:
-            righe.append("| %s | `%s` |" % (nome, hashlib.sha256(f.read()).hexdigest()[:16]))
-    with open(os.path.join(uscita, "index.md"), "w", encoding="utf-8", newline="\n") as f:
-        f.write("\n".join(righe) + "\n")
+        with open(os.path.join(output, name), "rb") as f:
+            lines.append("| %s | `%s` |" % (name, hashlib.sha256(f.read()).hexdigest()[:16]))
+    with open(os.path.join(output, "index.md"), "w", encoding="utf-8", newline="\n") as f:
+        f.write("\n".join(lines) + "\n")
 
 
 if __name__ == "__main__":

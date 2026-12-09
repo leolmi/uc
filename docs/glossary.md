@@ -43,7 +43,7 @@
 | **Contratto vincolato** | Forma tecnica esatta di un servizio, allegata al programma perché altri sistemi ne dipendono. |
 | **Servizio esposto** | Funzione offerta ad altri sistemi, senza protocollo. |
 | **Sistema esterno** | Sistema con cui il software collabora, descritto come insieme di capacità astratte. |
-| **Esempio** | Caso concreto Dato/Quando/Allora; diventa un test in ogni realizzazione. |
+| **Esempio** | Caso concreto Dato/Quando/Allora; diventa un test in ogni realizzazione. Una tabella di casi ne raccoglie più d'uno che differiscono solo per alcuni valori. |
 | **Garanzia** | Requisito di qualità che fa parte del significato (non perdere dati, registrare le azioni…). |
 | **Estrazione** | Traduzione di un software esistente in programma UC. |
 | **Equivalenza (E1–E5)** | Livelli a cui due realizzazioni dello stesso programma devono comportarsi allo stesso modo. |

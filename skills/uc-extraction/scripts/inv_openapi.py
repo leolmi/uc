@@ -15,92 +15,92 @@ import re
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from inv_common import argomenti, leggi, percorsi, scrivi_json, scrivi_testo  # noqa: E402
+from inv_common import parse_args, read_text, list_files, write_json, write_text  # noqa: E402
 
-VERBI = ("get", "post", "put", "delete", "patch", "head", "options")
+VERBS = ("get", "post", "put", "delete", "patch", "head", "options")
 
 
-def forma(x):
+def shape_of(x):
     """Forma di un valore JSON: tipi al posto dei valori, unione dei campi degli elementi di una lista."""
     if isinstance(x, dict):
-        return {k: forma(v) for k, v in x.items()}
+        return {k: shape_of(v) for k, v in x.items()}
     if isinstance(x, list):
-        unione = {}
-        tipi = []
+        union = {}
+        types = []
         for e in x:
-            f = forma(e)
+            f = shape_of(e)
             if isinstance(f, dict):
                 for k, v in f.items():
-                    if k not in unione or unione[k] == "null":
-                        unione[k] = v
-            elif f not in tipi:
-                tipi.append(f)
-        return {"elenco di": unione if unione else (tipi[0] if len(tipi) == 1 else tipi), "elementi": len(x)}
+                    if k not in union or union[k] == "null":
+                        union[k] = v
+            elif f not in types:
+                types.append(f)
+        return {"list_of": union if union else (types[0] if len(types) == 1 else types), "count": len(x)}
     if x is None:
         return "null"
     if isinstance(x, bool):
-        return "booleano"
+        return "boolean"
     if isinstance(x, (int, float)):
-        return "numero"
+        return "number"
     if isinstance(x, str):
         if re.fullmatch(r"\d{4}-\d{2}-\d{2}", x):
-            return "testo-data"
+            return "date"
         if re.fullmatch(r"\d{4}-\d{2}-\d{2}T[\d:.]+(Z|[+-]\d{2}:?\d{2})?", x):
-            return "testo-momento"
-        return "testo"
+            return "datetime"
+        return "string"
     return type(x).__name__
 
 
 def main():
-    a = argomenti(__doc__)
-    contratti = []
-    for rel in percorsi(a.radice, {".json"}):
+    a = parse_args(__doc__)
+    contracts = []
+    for rel in list_files(a.root, {".json"}):
         if "/responses/" in "/" + rel:
             continue
         try:
-            dati = json.loads(leggi(a.radice, rel))
+            data = json.loads(read_text(a.root, rel))
         except ValueError:
             continue
-        if not isinstance(dati, dict) or not ("openapi" in dati or "swagger" in dati):
+        if not isinstance(data, dict) or not ("openapi" in data or "swagger" in data):
             continue
-        cartella = os.path.dirname(rel)
-        operazioni = []
-        for percorso, metodi in (dati.get("paths") or {}).items():
-            for verbo in VERBI:
-                op = (metodi or {}).get(verbo)
+        folder = os.path.dirname(rel)
+        operations = []
+        for path, methods in (data.get("paths") or {}).items():
+            for verb in VERBS:
+                op = (methods or {}).get(verb)
                 if op is None:
                     continue
-                o = {"verbo": verbo.upper(), "percorso": percorso,
-                     "sintesi": (op.get("summary") or "").strip("# ").strip(),
-                     "parametri": [p.get("name") + " (" + p.get("in", "") + ")"
-                                   for p in op.get("parameters", []) if isinstance(p, dict) and p.get("name")],
+                o = {"verb": verb.upper(), "path": path,
+                     "summary": (op.get("summary") or "").strip("# ").strip(),
+                     "parameters": [p.get("name") + " (" + p.get("in", "") + ")"
+                                    for p in op.get("parameters", []) if isinstance(p, dict) and p.get("name")],
                      "responses": {c: (r or {}).get("description", "") for c, r in (op.get("responses") or {}).items()}}
-                if verbo == "get":
-                    esempio = os.path.join(cartella, "responses", percorso.strip("/").replace("/", "_") + ".json")
-                    if os.path.isfile(os.path.join(a.radice, esempio)):
-                        o["esempio"] = esempio.replace(os.sep, "/")
-                        o["forma"] = forma(json.loads(leggi(a.radice, esempio)))
-                operazioni.append(o)
-        contratti.append({"file": rel, "titolo": (dati.get("info") or {}).get("title", ""),
-                          "server": [s.get("url", "") for s in dati.get("servers", []) if isinstance(s, dict)],
-                          "operazioni": operazioni})
-    scrivi_json(os.path.join(a.uscita, "contracts.json"), contratti)
+                if verb == "get":
+                    example = os.path.join(folder, "responses", path.strip("/").replace("/", "_") + ".json")
+                    if os.path.isfile(os.path.join(a.root, example)):
+                        o["example"] = example.replace(os.sep, "/")
+                        o["shape"] = shape_of(json.loads(read_text(a.root, example)))
+                operations.append(o)
+        contracts.append({"file": rel, "title": (data.get("info") or {}).get("title", ""),
+                          "servers": [s.get("url", "") for s in data.get("servers", []) if isinstance(s, dict)],
+                          "operations": operations})
+    write_json(os.path.join(a.output, "contracts.json"), contracts)
 
     md = ["# Contratti di servizio (OpenAPI)", ""]
-    for c in contratti:
-        md += ["## %s — `%s`" % (c["titolo"], c["file"]), "", "Server: " + ", ".join(c["server"]), "",
+    for c in contracts:
+        md += ["## %s — `%s`" % (c["title"], c["file"]), "", "Server: " + ", ".join(c["servers"]), "",
                "| Verbo | Percorso | Parametri | Risposte | Esempio |", "|---|---|---|---|---|"]
-        for o in c["operazioni"]:
+        for o in c["operations"]:
             md.append("| %s | `%s` | %s | %s | %s |" % (
-                o["verbo"], o["percorso"], ", ".join(o["parametri"]),
+                o["verb"], o["path"], ", ".join(o["parameters"]),
                 "; ".join("%s %s" % (k, v) for k, v in o["responses"].items()),
-                "sì" if "esempio" in o else ""))
+                "sì" if "example" in o else ""))
         md.append("")
-        for o in c["operazioni"]:
-            if "forma" in o:
-                md += ["### %s %s" % (o["verbo"], o["percorso"]), "", "```json",
-                       json.dumps(o["forma"], ensure_ascii=False, indent=1), "```", ""]
-    scrivi_testo(os.path.join(a.uscita, "contracts.md"), md)
+        for o in c["operations"]:
+            if "shape" in o:
+                md += ["### %s %s" % (o["verb"], o["path"]), "", "```json",
+                       json.dumps(o["shape"], ensure_ascii=False, indent=1), "```", ""]
+    write_text(os.path.join(a.output, "contracts.md"), md)
 
 
 if __name__ == "__main__":

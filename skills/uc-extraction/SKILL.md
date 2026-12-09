@@ -14,7 +14,7 @@ description: >-
 Obiettivo: dato un software esistente, produrre il programma UC che ne descrive tutto il
 comportamento osservabile, **sempre uguale a parità di sorgenti e di decisioni**.
 
-Riferimenti normativi, nel repository `uc`:
+Riferimenti normativi, nella radice del plugin (`${CLAUDE_PLUGIN_ROOT}`, il repository `uc`):
 - definizione del linguaggio: `docs/03-language.md`;
 - ontologia del linguaggio (classi, proprietà, identificatori in inglese): `docs/07-ontology.md`;
 - metodo di estrazione: `docs/06-extraction.md`;
@@ -81,7 +81,9 @@ Cartelle: originale `<radice>` (sola lettura), programma `<radice>.uc` (vedi `do
 9. **Esempi** dai test esistenti, dalle prove in esecuzione e da casi costruiti per coprire
    ogni regola e ogni rifiuto.
 10. **Formattazione**: applicare le forme canoniche e l'ordinamento a tutti i file `.uc.md`.
-11. **Diario** (`journal.md`): che cosa si è deciso in questo passo e quali regole della skill
+11. **Controllo**: `python -I "${CLAUDE_PLUGIN_ROOT}/tools/uc.py" check <radice>.uc`. Gli errori si
+    correggono; gli avvisi si correggono o si motivano nel registro.
+12. **Diario** (`journal.md`): che cosa si è deciso in questo passo e quali regole della skill
     sono nate o cambiate.
 
 ## Fonti aggiuntive

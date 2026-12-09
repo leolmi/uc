@@ -8,35 +8,35 @@ import os
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from inv_common import ESTENSIONI_TESTO, argomenti, leggi, percorsi, scrivi_json, scrivi_testo  # noqa: E402
+from inv_common import TEXT_EXTENSIONS, parse_args, read_text, list_files, write_json, write_text  # noqa: E402
 
 
 def main():
-    a = argomenti(__doc__)
-    voci = []
-    for rel in percorsi(a.radice):
-        est = os.path.splitext(rel)[1].lower() or "(nessuna)"
-        modulo = rel.split("/")[0] if "/" in rel else "."
-        voce = {"file": rel, "modulo": modulo, "estensione": est}
-        if est in ESTENSIONI_TESTO:
-            voce["righe"] = leggi(a.radice, rel).count("\n") + 1
+    a = parse_args(__doc__)
+    entries = []
+    for rel in list_files(a.root):
+        ext = os.path.splitext(rel)[1].lower() or "(none)"
+        module = rel.split("/")[0] if "/" in rel else "."
+        entry = {"file": rel, "module": module, "extension": ext}
+        if ext in TEXT_EXTENSIONS:
+            entry["lines"] = read_text(a.root, rel).count("\n") + 1
         else:
-            voce["dimensione"] = os.path.getsize(os.path.join(a.radice, *rel.split("/")))
-        voci.append(voce)
-    scrivi_json(os.path.join(a.uscita, "sources.json"), voci)
+            entry["size"] = os.path.getsize(os.path.join(a.root, *rel.split("/")))
+        entries.append(entry)
+    write_json(os.path.join(a.output, "sources.json"), entries)
 
-    per_modulo = {}
-    for v in voci:
-        chiave = (v["modulo"], v["estensione"])
-        file_, righe = per_modulo.get(chiave, (0, 0))
-        per_modulo[chiave] = (file_ + 1, righe + v.get("righe", 0))
-    righe_md = ["# Inventario delle fonti", "",
+    per_module = {}
+    for v in entries:
+        key = (v["module"], v["extension"])
+        file_count, lines = per_module.get(key, (0, 0))
+        per_module[key] = (file_count + 1, lines + v.get("lines", 0))
+    md_lines = ["# Inventario delle fonti", "",
                 "| Modulo | Estensione | File | Righe |", "|---|---|--:|--:|"]
-    for (modulo, est), (n, r) in sorted(per_modulo.items()):
-        righe_md.append("| %s | %s | %d | %s |" % (modulo, est, n, r if r else "-"))
-    righe_md += ["", "Totale file: %d; righe di testo: %d" % (
-        len(voci), sum(v.get("righe", 0) for v in voci))]
-    scrivi_testo(os.path.join(a.uscita, "sources.md"), righe_md)
+    for (module, ext), (n, r) in sorted(per_module.items()):
+        md_lines.append("| %s | %s | %d | %s |" % (module, ext, n, r if r else "-"))
+    md_lines += ["", "Totale file: %d; righe di testo: %d" % (
+        len(entries), sum(v.get("lines", 0) for v in entries))]
+    write_text(os.path.join(a.output, "sources.md"), md_lines)
 
 
 if __name__ == "__main__":

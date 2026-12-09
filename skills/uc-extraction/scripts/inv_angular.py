@@ -25,90 +25,90 @@ import re
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from inv_common import (argomenti, e_test, leggi, parentesi_bilanciate, percorsi, riga_di,  # noqa: E402
-                        scrivi_json, scrivi_testo, senza_commenti_c)
+from inv_common import (parse_args, is_test, read_text, matching_bracket, list_files, line_of,  # noqa: E402
+                        write_json, write_text, strip_c_comments)
 
-CHIAVI_API = ("path", "create", "insert", "update", "delete", "detail", "list", "url", "history", "remove")
-RE_STRINGA = r"(?:'((?:[^'\\]|\\.)*)'|\"((?:[^\"\\]|\\.)*)\"|`((?:[^`\\]|\\.)*)`)"
+API_KEYS = ("path", "create", "insert", "update", "delete", "detail", "list", "url", "history", "remove")
+RE_STRING = r"(?:'((?:[^'\\]|\\.)*)'|\"((?:[^\"\\]|\\.)*)\"|`((?:[^`\\]|\\.)*)`)"
 
 
-def stringa(m, base=1):
+def string_value(m, base=1):
     for g in range(base, base + 3):
         if m.group(g) is not None:
             return m.group(g)
     return None
 
 
-def costanti(radice, files):
+def object_constants(root, files):
     """Costanti oggetto con valori stringa, anche annidate: NOME.a.b -> 'valore'."""
-    risultato = {}
+    result = {}
     for rel in files:
-        testo = senza_commenti_c(leggi(radice, rel))
-        for m in re.finditer(r"\bexport\s+const\s+(\w+)\s*(?::\s*[\w<>\[\]]+\s*)?=\s*\{", testo):
-            fine = parentesi_bilanciate(testo, m.end() - 1, "{", "}")
-            _appiattisci(testo[m.end():fine], m.group(1), risultato)
-    return risultato
+        text = strip_c_comments(read_text(root, rel))
+        for m in re.finditer(r"\bexport\s+const\s+(\w+)\s*(?::\s*[\w<>\[\]]+\s*)?=\s*\{", text):
+            end = matching_bracket(text, m.end() - 1, "{", "}")
+            _flatten(text[m.end():end], m.group(1), result)
+    return result
 
 
-def _appiattisci(corpo, prefisso, risultato):
+def _flatten(body, prefix, result):
     i = 0
-    while i < len(corpo):
-        m = re.compile(r"\s*,?\s*['\"]?(\w+)['\"]?\s*:\s*").match(corpo, i)
+    while i < len(body):
+        m = re.compile(r"\s*,?\s*['\"]?(\w+)['\"]?\s*:\s*").match(body, i)
         if not m:
             i += 1
             continue
-        chiave, j = m.group(1), m.end()
-        if j < len(corpo) and corpo[j] == "{":
-            fine = parentesi_bilanciate(corpo, j, "{", "}")
-            _appiattisci(corpo[j + 1:fine], prefisso + "." + chiave, risultato)
-            i = fine + 1
+        key, j = m.group(1), m.end()
+        if j < len(body) and body[j] == "{":
+            end = matching_bracket(body, j, "{", "}")
+            _flatten(body[j + 1:end], prefix + "." + key, result)
+            i = end + 1
             continue
-        ms = re.compile(RE_STRINGA).match(corpo, j)
+        ms = re.compile(RE_STRING).match(body, j)
         if ms:
-            risultato[prefisso + "." + chiave] = stringa(ms)
+            result[prefix + "." + key] = string_value(ms)
             i = ms.end()
             continue
         i = j + 1
 
 
-class LetteraleJS:
+class JSLiteralReader:
     """Lettore tollerante di letterali oggetto/array JavaScript/TypeScript.
     Le espressioni non letterali (riferimenti, funzioni) diventano stringhe "=espressione"."""
 
-    def __init__(self, testo):
-        self.t = testo
+    def __init__(self, text):
+        self.t = text
         self.i = 0
 
-    def spazi(self):
+    def skip_spaces(self):
         while self.i < len(self.t) and self.t[self.i] in " \t\n\r":
             self.i += 1
 
-    def valore(self):
-        self.spazi()
+    def parse_value(self):
+        self.skip_spaces()
         c = self.t[self.i] if self.i < len(self.t) else ""
         if c == "{":
-            return self.oggetto()
+            return self.parse_object()
         if c == "[":
-            return self.array()
-        m = re.compile(RE_STRINGA).match(self.t, self.i)
+            return self.parse_array()
+        m = re.compile(RE_STRING).match(self.t, self.i)
         if m:
-            fine = self.fine_espressione()
-            if fine == m.end() or not self.t[m.end():fine].strip():
+            end = self.expression_end()
+            if end == m.end() or not self.t[m.end():end].strip():
                 self.i = m.end()
-                return stringa(m)
-        inizio = self.i
-        self.i = self.fine_espressione()
-        grezzo = re.sub(r"\s+", " ", self.t[inizio:self.i]).strip()
-        if re.fullmatch(r"-?\d+(\.\d+)?", grezzo):
-            return float(grezzo) if "." in grezzo else int(grezzo)
-        if grezzo in ("true", "false"):
-            return grezzo == "true"
-        if grezzo in ("null", "undefined", ""):
+                return string_value(m)
+        start = self.i
+        self.i = self.expression_end()
+        raw = re.sub(r"\s+", " ", self.t[start:self.i]).strip()
+        if re.fullmatch(r"-?\d+(\.\d+)?", raw):
+            return float(raw) if "." in raw else int(raw)
+        if raw in ("true", "false"):
+            return raw == "true"
+        if raw in ("null", "undefined", ""):
             return None
-        return "=" + grezzo[:300]
+        return "=" + raw[:300]
 
-    def fine_espressione(self):
-        livello, j = 0, self.i
+    def expression_end(self):
+        depth, j = 0, self.i
         while j < len(self.t):
             c = self.t[j]
             if c in "\"'`":
@@ -118,283 +118,283 @@ class LetteraleJS:
                 j = k + 1
                 continue
             if c in "([{":
-                livello += 1
+                depth += 1
             elif c in ")]}":
-                if livello == 0:
+                if depth == 0:
                     return j
-                livello -= 1
-            elif c == "," and livello == 0:
+                depth -= 1
+            elif c == "," and depth == 0:
                 return j
             j += 1
         return j
 
-    def oggetto(self):
-        risultato = {}
+    def parse_object(self):
+        result = {}
         self.i += 1
         while True:
-            self.spazi()
+            self.skip_spaces()
             if self.i >= len(self.t):
-                return risultato
+                return result
             if self.t[self.i] == "}":
                 self.i += 1
-                return risultato
+                return result
             if self.t[self.i] == ",":
                 self.i += 1
                 continue
-            m = re.compile(r"(\.\.\.[\w.$]+|%s|\[[^\]]*\]|[\w$]+)\s*" % RE_STRINGA).match(self.t, self.i)
+            m = re.compile(r"(\.\.\.[\w.$]+|%s|\[[^\]]*\]|[\w$]+)\s*" % RE_STRING).match(self.t, self.i)
             if not m:
-                self.i = self.fine_espressione()
+                self.i = self.expression_end()
                 continue
-            chiave = stringa(m, 2) if m.group(0).strip()[0] in "\"'`" else m.group(1)
+            key = string_value(m, 2) if m.group(0).strip()[0] in "\"'`" else m.group(1)
             self.i = m.end()
-            self.spazi()
+            self.skip_spaces()
             if self.i < len(self.t) and self.t[self.i] == ":":
                 self.i += 1
-                risultato[chiave] = self.valore()
+                result[key] = self.parse_value()
             elif self.i < len(self.t) and self.t[self.i] == "(":
-                fine = parentesi_bilanciate(self.t, self.i)
-                self.i = fine + 1
-                self.spazi()
+                end = matching_bracket(self.t, self.i)
+                self.i = end + 1
+                self.skip_spaces()
                 if self.i < len(self.t) and self.t[self.i] == "{":
-                    self.i = parentesi_bilanciate(self.t, self.i, "{", "}") + 1
-                risultato[chiave] = "=funzione"
+                    self.i = matching_bracket(self.t, self.i, "{", "}") + 1
+                result[key] = "=funzione"
             else:
-                risultato[chiave] = "=" + chiave
-            self.spazi()
+                result[key] = "=" + key
+            self.skip_spaces()
             if self.i < len(self.t) and self.t[self.i] == ",":
                 self.i += 1
 
-    def array(self):
-        risultato = []
+    def parse_array(self):
+        result = []
         self.i += 1
         while True:
-            self.spazi()
+            self.skip_spaces()
             if self.i >= len(self.t):
-                return risultato
+                return result
             if self.t[self.i] == "]":
                 self.i += 1
-                return risultato
+                return result
             if self.t[self.i] == ",":
                 self.i += 1
                 continue
-            risultato.append(self.valore())
+            result.append(self.parse_value())
 
 
-def configurazioni(radice, files):
-    """Costanti esportate il cui valore è un letterale oggetto o array: nome -> {origine, valore}."""
-    risultato = {}
+def exported_configs(root, files):
+    """Costanti esportate il cui valore è un letterale oggetto o array: nome -> {origin, value}."""
+    result = {}
     for rel in files:
-        testo = senza_commenti_c(leggi(radice, rel))
-        for m in re.finditer(r"\bexport\s+const\s+(\w+)\s*(?::\s*[\w<>\[\]. ]+\s*)?=\s*([\[{])", testo):
-            lettore = LetteraleJS(testo)
-            lettore.i = m.end() - 1
-            risultato[m.group(1)] = {"origine": "%s:%d" % (rel, riga_di(testo, m.start())),
-                                     "valore": lettore.valore()}
-    return risultato
+        text = strip_c_comments(read_text(root, rel))
+        for m in re.finditer(r"\bexport\s+const\s+(\w+)\s*(?::\s*[\w<>\[\]. ]+\s*)?=\s*([\[{])", text):
+            reader = JSLiteralReader(text)
+            reader.i = m.end() - 1
+            result[m.group(1)] = {"origin": "%s:%d" % (rel, line_of(text, m.start())),
+                                  "value": reader.parse_value()}
+    return result
 
 
-def risolvi(espressione, cost):
-    espressione = espressione.strip()
-    ms = re.fullmatch(RE_STRINGA, espressione)
+def resolve(expression, consts):
+    expression = expression.strip()
+    ms = re.fullmatch(RE_STRING, expression)
     if ms:
-        return stringa(ms)
-    return cost.get(espressione, espressione)
+        return string_value(ms)
+    return consts.get(expression, expression)
 
 
-def proprieta(oggetto, chiave):
-    m = re.search(r"\b%s\s*:\s*" % chiave, oggetto)
+def prop_value(obj, key):
+    m = re.search(r"\b%s\s*:\s*" % key, obj)
     if not m:
         return None
     j = m.end()
-    if j < len(oggetto) and oggetto[j] in "[{(":
-        chiusa = {"[": "]", "{": "}", "(": ")"}[oggetto[j]]
-        fine = parentesi_bilanciate(oggetto, j, oggetto[j], chiusa)
-        return re.sub(r"\s+", " ", oggetto[j:fine + 1])
-    m2 = re.compile(r"(%s|[\w.$]+)" % RE_STRINGA).match(oggetto, j)
+    if j < len(obj) and obj[j] in "[{(":
+        closer = {"[": "]", "{": "}", "(": ")"}[obj[j]]
+        end = matching_bracket(obj, j, obj[j], closer)
+        return re.sub(r"\s+", " ", obj[j:end + 1])
+    m2 = re.compile(r"(%s|[\w.$]+)" % RE_STRING).match(obj, j)
     return m2.group(0) if m2 else None
 
 
-def template_info(testo):
-    info = {"campi": [], "pulsanti": [], "componenti_usati": [], "chiavi_traduzione": [], "condizioni": []}
-    for m in re.finditer(r"<(input|select|textarea)\b([^>]*)>", testo, re.I):
+def template_info(text):
+    info = {"fields": [], "buttons": [], "used_components": [], "translation_keys": [], "conditions": []}
+    for m in re.finditer(r"<(input|select|textarea)\b([^>]*)>", text, re.I):
         attr = m.group(2)
-        campo = {"tag": m.group(1).lower(), "riga": riga_di(testo, m.start())}
+        field = {"tag": m.group(1).lower(), "line": line_of(text, m.start())}
         for a in ("name", "formControlName", "id", "type", "placeholder", "i18n", "required", "readonly",
                   "maxlength", "pattern", r"\[\(ngModel\)\]", r"\[disabled\]", r"\[readonly\]"):
             ma = re.search(r"(?:^|\s)%s\s*(?:=\s*(\"[^\"]*\"|'[^']*'))?" % a, attr)
             if ma:
-                campo[a.replace("\\", "")] = (ma.group(1) or "").strip("\"'") or True
-        info["campi"].append(campo)
-    for m in re.finditer(r"<(button|a)\b([^>]*)>(.*?)</\1>", testo, re.I | re.S):
-        attr, contenuto = m.group(2), m.group(3)
+                field[a.replace("\\", "")] = (ma.group(1) or "").strip("\"'") or True
+        info["fields"].append(field)
+    for m in re.finditer(r"<(button|a)\b([^>]*)>(.*?)</\1>", text, re.I | re.S):
+        attr, content = m.group(2), m.group(3)
         if m.group(1).lower() == "a" and "(click)" not in attr and "routerLink" not in attr:
             continue
-        p = {"tag": m.group(1).lower(), "riga": riga_di(testo, m.start()),
-             "testo": re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", contenuto)).strip()}
+        p = {"tag": m.group(1).lower(), "line": line_of(text, m.start()),
+             "text": re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", content)).strip()}
         for a in (r"\(click\)", "routerLink", r"\[routerLink\]", "i18n", r"\[disabled\]", r"\*ngIf", "title"):
             ma = re.search(r"(?:^|\s)%s\s*=\s*(\"[^\"]*\"|'[^']*')" % a, attr)
             if ma:
                 p[a.replace("\\", "")] = ma.group(1).strip("\"'")
-        mi = re.search(r"i18n\s*=\s*\"([^\"]+)\"", contenuto)
+        mi = re.search(r"i18n\s*=\s*\"([^\"]+)\"", content)
         if mi and "i18n" not in p:
             p["i18n"] = mi.group(1)
-        info["pulsanti"].append(p)
-    info["componenti_usati"] = sorted(set(t.lower() for t in re.findall(r"<([a-zA-Z]+-[\w-]+)", testo)))
-    chiavi = set(re.findall(r"\bi18n\s*=\s*\"([^\"{}]+)\"", testo))
-    chiavi |= set(re.findall(r"'([\w.]+)'\s*\|\s*(?:translate|i18n)", testo))
-    info["chiavi_traduzione"] = sorted(chiavi)
-    info["condizioni"] = [{"riga": riga_di(testo, m.start()), "espressione": m.group(1)}
-                          for m in re.finditer(r"\*ngIf\s*=\s*\"([^\"]+)\"", testo)]
+        info["buttons"].append(p)
+    info["used_components"] = sorted(set(t.lower() for t in re.findall(r"<([a-zA-Z]+-[\w-]+)", text)))
+    keys = set(re.findall(r"\bi18n\s*=\s*\"([^\"{}]+)\"", text))
+    keys |= set(re.findall(r"'([\w.]+)'\s*\|\s*(?:translate|i18n)", text))
+    info["translation_keys"] = sorted(keys)
+    info["conditions"] = [{"line": line_of(text, m.start()), "expression": m.group(1)}
+                          for m in re.finditer(r"\*ngIf\s*=\s*\"([^\"]+)\"", text)]
     return info
 
 
-def messaggi_da(dati, prefisso=""):
-    risultato = {}
-    for k in sorted(dati):
-        v = dati[k]
-        chiave = prefisso + "." + k if prefisso else k
+def flatten_messages(data, prefix=""):
+    result = {}
+    for k in sorted(data):
+        v = data[k]
+        key = prefix + "." + k if prefix else k
         if isinstance(v, dict):
-            risultato.update(messaggi_da(v, chiave))
+            result.update(flatten_messages(v, key))
         elif isinstance(v, str):
-            risultato[chiave] = v
-    return risultato
+            result[key] = v
+    return result
 
 
 def main():
-    a = argomenti(__doc__)
-    ts_files = [r for r in percorsi(a.radice, {".ts"}) if not r.endswith(".d.ts")]
-    test = [r for r in ts_files if e_test(r)]
-    ts_files = [r for r in ts_files if not e_test(r)]
-    cost = costanti(a.radice, ts_files)
-    conf = configurazioni(a.radice, ts_files)
+    a = parse_args(__doc__)
+    ts_files = [r for r in list_files(a.root, {".ts"}) if not r.endswith(".d.ts")]
+    tests = [r for r in ts_files if is_test(r)]
+    ts_files = [r for r in ts_files if not is_test(r)]
+    consts = object_constants(a.root, ts_files)
+    configs = exported_configs(a.root, ts_files)
 
-    route, componenti, http, api, guardie = [], [], [], [], []
+    routes, components, http, api, guards = [], [], [], [], []
     for rel in ts_files:
-        testo = senza_commenti_c(leggi(a.radice, rel))
-        if re.search(r"\bRoutes\b|RouterModule\.for(Root|Child)", testo):
-            for m in re.finditer(r"\{\s*path\s*:", testo):
-                fine = parentesi_bilanciate(testo, m.start(), "{", "}")
-                ogg = testo[m.start():fine + 1]
-                r = {"origine": "%s:%d" % (rel, riga_di(testo, m.start())),
-                     "percorso": risolvi(proprieta(ogg, "path") or "", cost)}
+        text = strip_c_comments(read_text(a.root, rel))
+        if re.search(r"\bRoutes\b|RouterModule\.for(Root|Child)", text):
+            for m in re.finditer(r"\{\s*path\s*:", text):
+                end = matching_bracket(text, m.start(), "{", "}")
+                obj = text[m.start():end + 1]
+                r = {"origin": "%s:%d" % (rel, line_of(text, m.start())),
+                     "path": resolve(prop_value(obj, "path") or "", consts)}
                 for k in ("component", "redirectTo", "canActivate", "canDeactivate", "canLoad", "data",
                           "loadChildren", "children", "pathMatch"):
-                    v = proprieta(ogg, k)
+                    v = prop_value(obj, k)
                     if v is not None:
                         if k == "data":
-                            v = re.sub(r"\b[A-Z][A-Z_]+(?:\.\w+)+\b", lambda x: cost.get(x.group(0), x.group(0)), v)
-                        r[k] = risolvi(v, cost) if k in ("redirectTo",) else v
-                route.append(r)
-        for m in re.finditer(r"@Component\s*\(\s*\{", testo):
-            fine = parentesi_bilanciate(testo, m.end() - 1, "{", "}")
-            ogg = testo[m.end() - 1:fine + 1]
-            classe = re.search(r"export\s+class\s+(\w+)", testo[fine:])
-            c = {"classe": classe.group(1) if classe else "", "origine": "%s:%d" % (rel, riga_di(testo, m.start())),
-                 "selettore": risolvi(proprieta(ogg, "selector") or "", cost)}
-            tu = proprieta(ogg, "templateUrl")
+                            v = re.sub(r"\b[A-Z][A-Z_]+(?:\.\w+)+\b", lambda x: consts.get(x.group(0), x.group(0)), v)
+                        r[k] = resolve(v, consts) if k in ("redirectTo",) else v
+                routes.append(r)
+        for m in re.finditer(r"@Component\s*\(\s*\{", text):
+            end = matching_bracket(text, m.end() - 1, "{", "}")
+            obj = text[m.end() - 1:end + 1]
+            class_match = re.search(r"export\s+class\s+(\w+)", text[end:])
+            c = {"class": class_match.group(1) if class_match else "", "origin": "%s:%d" % (rel, line_of(text, m.start())),
+                 "selector": resolve(prop_value(obj, "selector") or "", consts)}
+            tu = prop_value(obj, "templateUrl")
             if tu:
-                percorso_t = os.path.normpath(os.path.join(os.path.dirname(rel), risolvi(tu, cost))).replace(os.sep, "/")
-                c["template"] = percorso_t
+                template_path = os.path.normpath(os.path.join(os.path.dirname(rel), resolve(tu, consts))).replace(os.sep, "/")
+                c["template"] = template_path
                 try:
-                    c.update(template_info(leggi(a.radice, percorso_t)))
+                    c.update(template_info(read_text(a.root, template_path)))
                 except OSError:
-                    c["template_mancante"] = True
-            elif proprieta(ogg, "template"):
-                c["template"] = "(in linea)"
-                c.update(template_info(proprieta(ogg, "template")))
-            componenti.append(c)
-        for m in re.finditer(r"this\.(\w+)\.(get|post|put|delete|patch|request|head)\s*(?:<[^>]*>)?\s*\(", testo):
+                    c["template_missing"] = True
+            elif prop_value(obj, "template"):
+                c["template"] = "(inline)"
+                c.update(template_info(prop_value(obj, "template")))
+            components.append(c)
+        for m in re.finditer(r"this\.(\w+)\.(get|post|put|delete|patch|request|head)\s*(?:<[^>]*>)?\s*\(", text):
             if not re.search(r"http", m.group(1), re.I):
                 continue
-            fine = parentesi_bilanciate(testo, m.end() - 1)
-            http.append({"verbo": m.group(2).upper(), "argomenti": re.sub(r"\s+", " ", testo[m.end():fine])[:200],
-                         "origine": "%s:%d" % (rel, riga_di(testo, m.start()))})
-        for m in re.finditer(r"\b(%s)\s*:\s*%s" % ("|".join(CHIAVI_API), RE_STRINGA), testo):
-            valore = stringa(m, 2)
-            if valore and re.match(r"^[\w{}\-./]+$", valore) and "/" in valore:
-                api.append({"chiave": m.group(1), "percorso": valore,
-                            "origine": "%s:%d" % (rel, riga_di(testo, m.start()))})
-        for m in re.finditer(r"\b(\w*(?:url|Url|URL))\s*\(\s*(['\"`])([^'\"`\s]+)\2\s*(\+)?", testo):
-            valore = re.sub(r"\$\{[^}]*\}", "{}", m.group(3).split("?")[0])
-            if m.group(4) and valore.endswith("/"):
-                valore += "{}"
-            if valore and not valore.startswith((".", "http")) and not re.search(r"\.\w+$", valore):
-                api.append({"chiave": m.group(1) + "()", "percorso": valore,
-                            "origine": "%s:%d" % (rel, riga_di(testo, m.start()))})
-        for m in re.finditer(r"export\s+class\s+(\w+)\s+implements\s+([\w\s,<>]+)\{", testo):
-            tipi = [t.strip() for t in m.group(2).split(",")]
+            end = matching_bracket(text, m.end() - 1)
+            http.append({"verb": m.group(2).upper(), "arguments": re.sub(r"\s+", " ", text[m.end():end])[:200],
+                         "origin": "%s:%d" % (rel, line_of(text, m.start()))})
+        for m in re.finditer(r"\b(%s)\s*:\s*%s" % ("|".join(API_KEYS), RE_STRING), text):
+            value = string_value(m, 2)
+            if value and re.match(r"^[\w{}\-./]+$", value) and "/" in value:
+                api.append({"key": m.group(1), "path": value,
+                            "origin": "%s:%d" % (rel, line_of(text, m.start()))})
+        for m in re.finditer(r"\b(\w*(?:url|Url|URL))\s*\(\s*(['\"`])((?:\$\{[^}]*\}|[^'\"`\s$])+)\2\s*(\+)?", text):
+            value = re.sub(r"\$\{[^}]*\}", "{}", m.group(3).split("?")[0])
+            if m.group(4) and value.endswith("/"):
+                value += "{}"
+            if value and not value.startswith((".", "http")) and not re.search(r"\.\w+$", value):
+                api.append({"key": m.group(1) + "()", "path": value,
+                            "origin": "%s:%d" % (rel, line_of(text, m.start()))})
+        for m in re.finditer(r"export\s+class\s+(\w+)\s+implements\s+([\w\s,<>]+)\{", text):
+            types = [t.strip() for t in m.group(2).split(",")]
             if any(t.split("<")[0] in ("CanActivate", "CanDeactivate", "CanLoad", "CanActivateChild", "Resolve")
-                   for t in tipi):
-                guardie.append({"classe": m.group(1), "implementa": tipi,
-                                "origine": "%s:%d" % (rel, riga_di(testo, m.start()))})
+                   for t in types):
+                guards.append({"class": m.group(1), "implements": types,
+                               "origin": "%s:%d" % (rel, line_of(text, m.start()))})
 
-    messaggi = {}
-    for rel in percorsi(a.radice, {".json"}):
+    messages = {}
+    for rel in list_files(a.root, {".json"}):
         if "/assets/" not in "/" + rel and "/i18n/" not in "/" + rel and "/locale" not in "/" + rel:
             continue
         try:
-            dati = json.loads(leggi(a.radice, rel))
+            data = json.loads(read_text(a.root, rel))
         except ValueError:
             continue
-        if not isinstance(dati, dict):
+        if not isinstance(data, dict):
             continue
-        lingue = [k for k in dati if re.fullmatch(r"[a-z]{2}(?:[-_][A-Z]{2})?", k) and isinstance(dati[k], dict)]
-        if lingue:
-            for l in lingue:
-                messaggi.setdefault(rel, {})[l] = messaggi_da(dati[l])
+        languages = [k for k in data if re.fullmatch(r"[a-z]{2}(?:[-_][A-Z]{2})?", k) and isinstance(data[k], dict)]
+        if languages:
+            for l in languages:
+                messages.setdefault(rel, {})[l] = flatten_messages(data[l])
         elif re.search(r"(^|/)([a-z]{2}(?:[-_][A-Z]{2})?)\.json$", rel):
             l = re.search(r"([a-z]{2}(?:[-_][A-Z]{2})?)\.json$", rel).group(1)
-            messaggi.setdefault(rel, {})[l] = messaggi_da(dati)
+            messages.setdefault(rel, {})[l] = flatten_messages(data)
 
-    dati = {"costanti": cost, "route": route, "componenti": componenti, "http": http,
-            "percorsi_api": api, "guardie": guardie, "test": test}
-    scrivi_json(os.path.join(a.uscita, "angular.json"), dati)
-    scrivi_json(os.path.join(a.uscita, "messages.json"), messaggi)
-    scrivi_json(os.path.join(a.uscita, "configurations.json"), conf)
+    data = {"constants": consts, "routes": routes, "components": components, "http": http,
+            "api_paths": api, "guards": guards, "tests": tests}
+    write_json(os.path.join(a.output, "angular.json"), data)
+    write_json(os.path.join(a.output, "messages.json"), messages)
+    write_json(os.path.join(a.output, "configurations.json"), configs)
 
     md = ["# Inventario Angular", "", "## Route", "", "| Percorso | Componente | Guardie | Dati | Origine |",
           "|---|---|---|---|---|"]
-    for r in route:
-        md.append("| `%s` | %s | %s | %s | `%s` |" % (r["percorso"], r.get("component", r.get("redirectTo", "")),
+    for r in routes:
+        md.append("| `%s` | %s | %s | %s | `%s` |" % (r["path"], r.get("component", r.get("redirectTo", "")),
                                                     " ".join(x for x in (r.get("canActivate", ""),
                                                                          r.get("canDeactivate", "")) if x),
-                                                    r.get("data", ""), r["origine"]))
+                                                    r.get("data", ""), r["origin"]))
     md += ["", "## Componenti", ""]
-    for c in componenti:
-        md += ["### %s `<%s>`" % (c["classe"], c["selettore"]), "",
-               "Origine: `%s`; template: `%s`" % (c["origine"], c.get("template", "-")), ""]
-        if c.get("campi"):
+    for c in components:
+        md += ["### %s `<%s>`" % (c["class"], c["selector"]), "",
+               "Origine: `%s`; template: `%s`" % (c["origin"], c.get("template", "-")), ""]
+        if c.get("fields"):
             md.append("Campi: " + ", ".join(str(x.get("name") or x.get("formControlName") or x.get("[(ngModel)]")
-                                                or x.get("i18n") or x.get("id") or x["tag"]) for x in c["campi"]))
-        if c.get("pulsanti"):
-            md.append("Pulsanti: " + ", ".join("%s%s" % (x.get("i18n") or x["testo"] or "?",
+                                                or x.get("i18n") or x.get("id") or x["tag"]) for x in c["fields"]))
+        if c.get("buttons"):
+            md.append("Pulsanti: " + ", ".join("%s%s" % (x.get("i18n") or x["text"] or "?",
                                                           " → " + x["(click)"] if x.get("(click)") else "")
-                                                for x in c["pulsanti"]))
-        if c.get("componenti_usati"):
-            md.append("Usa: " + ", ".join(c["componenti_usati"]))
-        if c.get("condizioni"):
-            md.append("Condizioni: %d" % len(c["condizioni"]))
+                                                for x in c["buttons"]))
+        if c.get("used_components"):
+            md.append("Usa: " + ", ".join(c["used_components"]))
+        if c.get("conditions"):
+            md.append("Condizioni: %d" % len(c["conditions"]))
         md.append("")
-    md += ["## Configurazioni esportate", ""] + ["- %s `%s`" % (k, conf[k]["origine"]) for k in sorted(conf)]
-    md += ["", "## Guardie", ""] + ["- %s (%s) `%s`" % (g["classe"], ", ".join(g["implementa"]), g["origine"])
-                                for g in guardie]
-    md += ["", "## Chiamate HTTP", ""] + ["- %s %s `%s`" % (h["verbo"], h["argomenti"], h["origine"]) for h in http]
+    md += ["## Configurazioni esportate", ""] + ["- %s `%s`" % (k, configs[k]["origin"]) for k in sorted(configs)]
+    md += ["", "## Guardie", ""] + ["- %s (%s) `%s`" % (g["class"], ", ".join(g["implements"]), g["origin"])
+                                for g in guards]
+    md += ["", "## Chiamate HTTP", ""] + ["- %s %s `%s`" % (h["verb"], h["arguments"], h["origin"]) for h in http]
     md += ["", "## Percorsi di API nei sorgenti", "", "| Chiave | Percorso | Origine |", "|---|---|---|"] + [
-        "| %s | `%s` | `%s` |" % (x["chiave"], x["percorso"], x["origine"]) for x in api]
-    md += ["", "## File di test (fonte di esempi)", ""] + ["- `%s`" % t for t in test]
-    scrivi_testo(os.path.join(a.uscita, "angular.md"), md)
+        "| %s | `%s` | `%s` |" % (x["key"], x["path"], x["origin"]) for x in api]
+    md += ["", "## File di test (fonte di esempi)", ""] + ["- `%s`" % t for t in tests]
+    write_text(os.path.join(a.output, "angular.md"), md)
 
     mm = ["# Messaggi e traduzioni", ""]
-    for rel in sorted(messaggi):
-        lingue = sorted(messaggi[rel])
-        chiavi = sorted(set(k for l in lingue for k in messaggi[rel][l]))
-        mm += ["## `%s`" % rel, "", "| Chiave | " + " | ".join(lingue) + " |",
-               "|---|" + "---|" * len(lingue)]
-        for k in chiavi:
-            mm.append("| %s | %s |" % (k, " | ".join(messaggi[rel][l].get(k, "**manca**").replace("|", "/")
-                                                     .replace("\n", " ") for l in lingue)))
+    for rel in sorted(messages):
+        languages = sorted(messages[rel])
+        keys = sorted(set(k for l in languages for k in messages[rel][l]))
+        mm += ["## `%s`" % rel, "", "| Chiave | " + " | ".join(languages) + " |",
+               "|---|" + "---|" * len(languages)]
+        for k in keys:
+            mm.append("| %s | %s |" % (k, " | ".join(messages[rel][l].get(k, "**manca**").replace("|", "/")
+                                                     .replace("\n", " ") for l in languages)))
         mm.append("")
-    scrivi_testo(os.path.join(a.uscita, "messages.md"), mm)
+    write_text(os.path.join(a.output, "messages.md"), mm)
 
 
 if __name__ == "__main__":

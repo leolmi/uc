@@ -12,9 +12,12 @@ e l'esito:
   continue   ci sono difetti, e l'ultimo passo ne ha tolti          (1)
   stalled    due passi di seguito senza togliere nessun difetto     (2)
   regressed  difetti in più del passo precedente, o elementi spariti (3)
-  limit      raggiunto il numero massimo di passi                   (4)
+  limit      troppi passi con difetti aperti                        (4)
 
-Con `--dry` non salva il passo. Solo libreria standard; stesso progetto, stessa uscita.
+Un elemento rinominato non è sparito se la rinomina è dichiarata in
+`extraction/consolidation/renames.md` (righe `| Classe:Nome vecchio | Classe:Nome nuovo | motivo |`).
+Una motivazione copre i difetti che c'erano quando è stata scritta: se sotto la stessa riga ne
+compaiono altri, l'esito è `regressed`. Con `--dry` non salva il passo. Solo libreria standard; stesso progetto, stessa uscita.
 """
 import json
 import os
@@ -29,6 +32,7 @@ from uclib.lexicon import read_text, write_text  # noqa: E402
 
 FOLDER = os.path.join('extraction', 'consolidation')
 ACCEPTED = 'accepted.md'
+RENAMES = 'renames.md'
 VERDICTS = ['clean', 'continue', 'stalled', 'regressed', 'limit']
 # Classi che fanno il contenuto del programma: se un elemento sparisce, il passo ha tolto qualcosa.
 CONTENT = ('Concept', 'Value', 'Actor', 'Action', 'Reaction', 'Schedule', 'Procedure', 'Query', 'Message',
@@ -58,6 +62,30 @@ def accepted(folder):
     return out, bad
 
 
+def renames(folder):
+    path = os.path.join(folder, RENAMES)
+    out = {}
+    if os.path.isfile(path):
+        for line in read_text(path).split('\n'):
+            cells = [c.strip() for c in line.strip().strip('|').split('|')]
+            ids = [c for c in cells[:2] if re.match(r'^[A-Z]\w+:.+', c)]
+            if len(cells) >= 3 and len(ids) == 2 and cells[2]:
+                out[cells[0]] = cells[1]
+    return out
+
+
+def lost_elements(last, now):
+    """Gli elementi del passo precedente che non ci sono più, tolte le rinomine dichiarate."""
+    names = now.get('renames', {})
+    return sorted(i for i in set(last['elements']) - set(now['elements']) if names.get(i) not in now['elements'])
+
+
+def grown(last, now):
+    """Le motivazioni sotto cui sono comparsi difetti nuovi."""
+    before = last.get('acceptedCount', {})
+    return sorted(k for k, n in now['acceptedCount'].items() if k in before and n > before[k])
+
+
 def examples_of(m):
     return sum(len(e.get('examples', [])) for e in m['elements'])
 
@@ -70,6 +98,9 @@ def measure(project):
     keys = sorted({key(f) for f in found})
     open_keys = [k for k in keys if k not in acc]
     sev = {key(f): f['severity'] for f in found}
+    count = {}
+    for f in found:
+        count[key(f)] = count.get(key(f), 0) + 1
     by_code = {}
     for k in open_keys:
         by_code[k.split(' | ')[0]] = by_code.get(k.split(' | ')[0], 0) + 1
@@ -77,6 +108,8 @@ def measure(project):
         'program': (m['program'] or {}).get('name'),
         'open': open_keys,
         'accepted': sorted(k for k in keys if k in acc),
+        'acceptedCount': {k: count[k] for k in keys if k in acc},
+        'renames': renames(folder),
         'acceptedUnused': sorted(k for k in acc if k not in keys),
         'acceptedRefused': bad,
         'errors': sum(1 for k in open_keys if sev[k] == 'error'),
@@ -96,39 +129,43 @@ def passes(folder):
 
 
 def verdict(now, before, limit):
+    if before and (lost_elements(before[-1], now) or grown(before[-1], now)):
+        return 'regressed'
     if not now['open'] and not now['acceptedRefused']:
         return 'clean'
     if before:
         last = before[-1]
-        lost = sorted(set(last['elements']) - set(now['elements']))
-        if lost or len(now['open']) > len(last['open']):
+        if lost_elements(last, now) or grown(last, now) or len(now['open']) > len(last['open']):
             return 'regressed'
         still = len(now['open']) >= len(last['open'])
         if still and len(before) >= 2 and len(last['open']) >= len(before[-2]['open']):
             return 'stalled'
-    if len(before) + 1 >= limit:
+    # Contano solo i passi con difetti aperti: quelli puliti fra una rilettura e l'altra no.
+    if sum(1 for p in before if p['open']) + 1 >= limit:
         return 'limit'
     return 'continue'
 
 
 def report(now, before, v, found):
     out = ['Passo %02d — %s' % (len(before) + 1, now['program'] or '')]
-    out.append('%d errori, %d avvisi, %d di formato; %d avvisi motivati; %d elementi, %d esempi'
-               % (now['errors'], now['warnings'], now['format'], len(now['accepted']), len(now['elements']),
-                  now['examples']))
+    out.append('%d errori, %d avvisi, %d di formato; %d avvisi motivati (in %d righe); %d elementi, %d esempi'
+               % (now['errors'], now['warnings'], now['format'], sum(now['acceptedCount'].values()),
+                  len(now['accepted']), len(now['elements']), now['examples']))
     if now['byCode']:
         out.append('Per codice: ' + ', '.join('%s %d' % kv for kv in now['byCode'].items()))
     if before:
         last = before[-1]
         fixed = sorted(set(last['open']) - set(now['open']))
         new = sorted(set(now['open']) - set(last['open']))
-        lost = sorted(set(last['elements']) - set(now['elements']))
         out.append('Rispetto al passo precedente: %d risolti, %d nuovi, %d rimasti'
                    % (len(fixed), len(new), len(now['open']) - len(new)))
         for k in new:
             out.append('  nuovo: ' + k)
-        for i in lost:
-            out.append('  elemento sparito: ' + i)
+        for i in lost_elements(last, now):
+            out.append('  elemento sparito (se è una rinomina, dichiararla in %s): %s' % (RENAMES, i))
+        for k in grown(last, now):
+            out.append('  difetti nuovi sotto una motivazione esistente (%d, erano %d): %s'
+                       % (now['acceptedCount'][k], last['acceptedCount'][k], k))
     for k in now['acceptedRefused']:
         out.append('  motivazione rifiutata (un errore non si motiva; servono motivo e fonte): ' + k)
     for k in now['acceptedUnused']:

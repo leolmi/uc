@@ -98,7 +98,8 @@ l'estrazione").
 Regole di correzione: `rules/consolidation.md` (K-01…K-09). Strumento:
 `python -I <skill>/scripts/consolidate.py <radice>.uc`, che esegue il controllo, toglie gli
 avvisi motivati, salva il passo in `extraction/consolidation/pass-NN.json`, lo confronta con
-il precedente e dà l'esito.
+il precedente e dà l'esito. Un passo si salva quando si è finito un giro di correzioni; per
+guardare a che punto si è, `--dry`.
 
 | Esito | Significa | Che cosa si fa |
 |---|---|---|
@@ -117,15 +118,26 @@ il precedente e dà l'esito.
 4. tornare a 1.
 
 **Fase B — difetti che lo strumento non vede.** Con l'esito `clean`:
-1. un **lettore separato** rilegge il programma (K-09) e scrive i difetti in
+1. un **lettore separato** rilegge il programma (K-09), con l'incarico di
+   `templates/reader-prompt.md` così com'è, e la sua risposta si salva in
    `extraction/consolidation/review-NN.md`;
-2. si correggono con le stesse regole, poi di nuovo la fase A fino a `clean`;
-3. si ripete con un lettore nuovo, finché una rilettura non trova nulla.
+2. si correggono i difetti con le stesse regole, **prima i bloccanti**; accanto a ogni riga
+   si scrive l'esito (corretto, motivato, lacuna del linguaggio, respinto perché…); poi di
+   nuovo la fase A fino a `clean`;
+3. si ripete con un lettore nuovo. La fase B **finisce** quando una rilettura dà
+   `0 bloccanti`: i minori di quell'ultima rilettura si correggono e non chiedono un altro
+   giro. Al più **sei** riletture: se la sesta ha ancora bloccanti, si correggono, ci si
+   ferma e il rapporto lo dice in testa.
+
+Un lettore che non può avere un agente separato non si simula: la fase B non si fa, e il
+rapporto lo dice.
 
 **Fase C — completezza.** A rilettura pulita si verifica, e si corregge ciò che manca:
 - `coverage.md` non ha voci *da esaminare*;
 - ogni elemento dell'indice (`uc.py index`) ha una riga in `traceability.md`;
-- ogni azione ha l'esempio del caso normale e di ogni rifiuto (K-08);
+- ogni azione ha l'esempio del caso normale e di ogni rifiuto che ha un messaggio nel
+  programma (K-08); i rifiuti senza messaggio (ingressi non validi, rifiuti del servizio) si
+  contano nel rapporto, non chiedono un esempio;
 - ogni voce del registro ha una decisione, anche solo "lasciata com'è nell'originale";
 - il profilo `as-is` e il layout `original` citano la versione del programma.
 Se la fase C cambia il programma, si riparte dalla fase A.

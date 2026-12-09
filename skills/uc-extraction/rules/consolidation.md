@@ -19,6 +19,15 @@ elementi: se uno sparisce l'esito è `regressed`. Un elemento si toglie solo se 
 che non esiste (doppione, codice morto: `rules/accidental.md`), e lo si scrive in
 `coverage.md`.
 
+Una frase che il linguaggio non sa esprimere (K-07) **resta nella clausola in cui è**: non si
+sposta nella descrizione per far tacere l'avviso; l'avviso si motiva.
+
+**Rinomine.** Un elemento si rinomina quando il suo nome è la causa del difetto (lo stesso
+nome per un concetto, una schermata e un modulo: ERR02). Il nome nuovo si sceglie con
+`rules/naming.md`; la rinomina si dichiara in `extraction/consolidation/renames.md`, una riga
+`| Classe:Nome vecchio | Classe:Nome nuovo | motivo |`, così lo strumento non la conta come
+elemento sparito, e si porta in glossario, tracciabilità e copertura.
+
 ## K-03 — Quando la fonte non risponde
 
 Si sceglie la formulazione **più prudente** fra quelle che il linguaggio ammette (colonna
@@ -38,6 +47,11 @@ Codice, file, elemento e messaggio come li stampa il controllo (`--json`); il mo
 quelli ammessi nella tabella qui sotto; la fonte è il punto dell'originale. Un **errore** non
 si motiva mai. Una motivazione senza motivo o senza fonte è rifiutata dallo strumento.
 
+Una riga copre tutti i difetti con quel messaggio in quell'elemento **che ci sono quando la
+si scrive**: se in seguito ne compaiono altri sotto la stessa riga, lo strumento dà
+`regressed`. Si guarda quello nuovo: o si corregge, o la riga vale anche per lui e lo si
+conferma salvando il passo.
+
 ## K-05 — Correzioni per codice
 
 | Codice | Causa tipica in un'estrazione | Correzione | Se la fonte non risponde |
@@ -54,6 +68,7 @@ si motiva mai. Una motivazione senza motivo o senza fonte è rifiutata dallo str
 | ERR15 tabella di casi | colonne e segnaposto non allineati | allineare alla frase `Quando:` | — |
 | ERR16 esempio citato | nome cambiato | il nome attuale dell'esempio | — |
 | ERR17 attore come dato | attore senza concetto | se l'originale conserva dati di chi usa (utenti, profili): concetto e `È:`; altrimenti togliere l'uso come dato | K-07 |
+| ERR12, quando l'originale non applica nessun valore | nessun limite di lunghezza, nessun fuso fissato | scrivere ciò che l'originale fa davvero: `Testi senza lunghezza dichiarata: senza limite`, `Fuso orario: quello del dispositivo` | il valore dell'ambiente dell'originale; decisione `skill`, registro |
 | WRN01 azione senza esempi | esempi mai scritti | K-08 | K-08 |
 | WRN02 senza messaggio | il messaggio non è stato cercato | il testo che l'originale mostra (file dei testi, modelli, validatori, risposte d'errore), alla lettera | motivare: `l'originale non mostra testo` (comando disattivato o campo bloccato) oppure `messaggio del servizio, sorgenti mancanti` |
 | WRN03 stato irraggiungibile | manca l'azione che lo assegna | cercare chi scrive quel valore (azione, reazione, servizio esterno) e dichiararlo | motivare: `assegnato da un sistema esterno` (con l'attesa scritta nel programma) |
@@ -65,6 +80,15 @@ si motiva mai. Una motivazione senza motivo o senza fonte è rifiutata dallo str
 | WRN10 rifiuto senza esempio | esempio mai scritto | K-08 | K-08 |
 | INT01 forma ignota | frase libera | riscriverla in una forma di `rules/canonical-forms.md` | K-07 |
 | FMT01, FMT02 | ordine | riordinare secondo `rules/ordering.md` | — |
+
+## K-05b — Casi che non hanno un codice
+
+| Caso | Che cosa si scrive |
+|---|---|
+| Una condizione che l'originale **non controlla** prima di chiamare il servizio (il servizio può rifiutare) | non è una precondizione: è un'**attesa** nell'effetto (`si attende che …`, F-49), con l'esito del rifiuto; se i sorgenti del servizio mancano, registro |
+| Un termine fissato da una forma canonica (per esempio F-46) che coincide con un'etichetta dell'interfaccia usata per altro | vince la forma canonica; l'altro uso prende il nome successivo nell'ordine di `rules/naming.md`; decisione `skill` |
+| Dove vanno gli esempi | sotto l'azione che provano; sotto il concetto solo gli esempi di una regola che nessuna azione sola prova |
+| Il testo del programma contraddice una decisione o una voce del registro | vale il registro (è la decisione più recente e motivata): si allinea il programma |
 
 ## K-06 — Termine non definito (ERR10)
 
@@ -114,10 +138,16 @@ nella fonte non si scrive: l'esempio non si fa e l'avviso si motiva con
 Ciò che lo strumento non vede (ERR02 sinonimi, ERR04 quantificatori, ERR05 `e`/`o`, ERR06
 unità, ERR09 riferimenti, WRN03 stati senza uscita, WRN05 proprietà non provate) lo trova un
 **lettore separato**: un agente che ha solo il linguaggio, l'indice e il testo del programma,
-non i sorgenti né il resto dell'estrazione. Legge un modulo per volta e scrive, per ogni
-difetto: codice, file e riga, frase, perché. Non corregge. Deve anche dire, di ogni azione,
-se un programmatore che non ha mai visto l'originale saprebbe realizzarla senza chiedere
-nulla: ogni "no" è un difetto di completezza (`CMP`), con la domanda che farebbe.
+non i sorgenti né il resto dell'estrazione. Il suo incarico è `templates/reader-prompt.md`,
+sempre lo stesso: che cosa cerca, che cosa non segnala, le **cose note** (avvisi motivati,
+lacune del linguaggio, termini fissati da una decisione) e la forma della risposta, con la
+gravità di ogni difetto. Non corregge.
 
-Le correzioni le fa chi ha i sorgenti, con K-01…K-08. La rilettura si ripete finché un lettore
-nuovo non trova più nulla.
+È **bloccante** un difetto per cui due programmatori, leggendo, realizzerebbero comportamenti
+diversi; **minore** ogni altro. Le correzioni le fa chi ha i sorgenti, con K-01…K-08. La
+rilettura si ripete finché un lettore nuovo non trova bloccanti, e al più sei volte: un
+lettore severo trova sempre qualcosa, e ogni correzione può aprire una domanda nuova, quindi
+"nessun difetto" non è un traguardo raggiungibile, "nessun bloccante" sì.
+
+Un difetto che il lettore trova e che lo strumento avrebbe potuto vedere (un pronome, un
+termine usato per due cose) è anche una segnalazione per lo strumento: va nel rapporto finale.

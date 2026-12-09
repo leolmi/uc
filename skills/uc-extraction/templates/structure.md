@@ -25,7 +25,7 @@ Nomi di file e cartelle in inglese; il testo nella lingua del programma.
 │   ├── traceability.md       elemento UC → punti dell'originale
 │   ├── coverage.md           voci degli inventari → elemento UC / accidentale / da esaminare
 │   └── consolidation/        passi (pass-NN.json), riletture (review-NN.md), avvisi motivati
-│                             (accepted.md), rapporto finale (report.md)
+│                             (accepted.md), rinomine (renames.md), rapporto finale (report.md)
 ├── verification/             test a scatola nera, validi su ogni release
 └── journal.md                cronologia dei passi e delle decisioni
 ```

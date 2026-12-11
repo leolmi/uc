@@ -1551,6 +1551,19 @@
    "stemDrop": [
     "ch",
     "gh"
+   ],
+   "pluralEnding": [
+    "o>i",
+    "io>i",
+    "a>e",
+    "a>i",
+    "e>i",
+    "ca>che",
+    "ga>ghe",
+    "co>chi",
+    "go>ghi",
+    "cia>ce",
+    "gia>ge"
    ]
   },
   "Input": {

@@ -35,6 +35,16 @@ ordine delle dichiarazioni). Strumenti: `<uc>` è
 
 ## Procedimento
 
+0. **L'idea.** Prima domanda, sempre: "Descrivimi l'idea in poche righe, oppure dammi il
+   percorso di un file o di una cartella dove l'hai già descritta (testi, elenchi di
+   funzionalità, schizzi, mockup)." Si accetta testo, percorsi o entrambi. I materiali si
+   copiano nella cartella `draft/` del progetto (il testo dato a voce in `draft/idea.md`):
+   restano come fonte dell'intento, non normativi e non controllati. Poi si leggono tutti,
+   immagini comprese, e si propone all'utente una **prima mappa**: attori, concetti,
+   schermate, azioni che i materiali mostrano; a parte ciò che riguarda l'aspetto (va a un
+   layout, non al programma) e l'elenco di ciò che i materiali non dicono (regole, rifiuti,
+   stati, limiti). I passi seguenti partono dalla mappa: si confermano le proposte e si
+   chiede solo ciò che manca. Senza materiali si procede con l'intervista dal passo 1.
 1. **Intento.** Chi usa il software, che problema ha oggi, che cosa gli serve, che cosa resta
    fuori. Nome del programma e cartella del progetto (in inglese, minuscolo). La lingua del
    programma è una di quelle che hanno un lessico in `tools/lexicon/`.

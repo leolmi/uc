@@ -669,6 +669,7 @@ da qui: nessuna è scritta nel codice degli strumenti.
 | `within` | `è nel periodo` | un momento dentro un periodo |
 | `inflectionEnding` | `a`, `e`, `i`, `o`, `u`, `à`, `è`, `é`, `ì`, `í`, `ò`, `ó`, `ù`, `ú` | si tolgono dalla fine di una parola per confrontarla: `Socio` e `Soci`, `Copia` e `Copie` hanno la stessa chiave |
 | `stemDrop` | `ch`, `gh` | dopo, se la parola finisce così, si toglie l'ultima lettera: `Banca` e `Banche` |
+| `pluralEnding` | `o>i`, `io>i`, `a>e`, `a>i`, `e>i`, `ca>che`, `ga>ghe`, `co>chi`, `go>ghi`, `cia>ce`, `gia>ge` | plurali regolari (singolare>plurale): due nomi con la stessa chiave sono lo stesso termine solo se ogni parola è uguale, è il plurale regolare dell'altra o è un plurale dichiarato; altrimenti è ERR18 (`Saluta` e `Saluto`) |
 
 ## 13. Da definire
 

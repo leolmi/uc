@@ -2,7 +2,7 @@
 
 Codici del linguaggio (docs/03-language.md §12) controllati qui:
 - errori: ERR01 (pronomi non ambigui), ERR03 (intervalli numerici), ERR07, ERR08, ERR10,
-  ERR11, ERR12, ERR13, ERR14, ERR15, ERR16, ERR17;
+  ERR11, ERR12, ERR13, ERR14, ERR15, ERR16, ERR17, ERR18;
 - avvisi: WRN01, WRN02, WRN03 (stati irraggiungibili), WRN04, WRN06, WRN07, WRN08, WRN09, WRN10.
 
 Restano all'interpretazione assistita: ERR02, ERR04, ERR05, ERR09, WRN05 e la parte di WRN03
@@ -126,6 +126,7 @@ def check(m, lex):
 
     _text_rules(r, prog, w)
     _unresolved(r, prog)
+    _clashes(r, m)
     _unknown(r, els)
     _queries(r, prog, w)
     _conventions(r, m, prog, w)
@@ -347,6 +348,16 @@ def _ancestors(name, actors):
         out.append(actors[name])
         name = actors[name].get('specializes')
     return out
+
+
+def _clashes(r, m):
+    """ERR18: due nomi diversi che il confronto dei termini non distingue (Saluta, Saluto)."""
+    for t in m['terms']:
+        for c in t.get('clashes', []):
+            a, b = c['names']
+            for at, other in zip(c['at'], (b, a)):
+                r.add('ERR18', at['file'], at['line'],
+                      'nome troppo simile a "%s": differiscono solo per la desinenza' % other)
 
 
 def _actors_as_data(r, m, prog):

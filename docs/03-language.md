@@ -60,6 +60,8 @@ Ogni nome del dominio (concetti, attributi, stati, azioni, attori…) è un **te
 - Una parola con iniziale maiuscola a metà frase che non corrisponde a un termine è un errore.
 - I plurali regolari sono riconosciuti automaticamente; quelli irregolari si dichiarano:
   `# Concetto: Uovo (plurale: Uova)`.
+- Due nomi che differiscono solo per la desinenza, senza essere l'uno il plurale dell'altro,
+  non si distinguono (`Saluta` e `Saluto`): è un errore (ERR18), e uno dei due va cambiato.
 - Dichiarazioni di **tipo diverso** possono avere lo stesso nome quando parlano della stessa
   cosa (il Concetto Socio e l'Attore Socio; il Modulo, l'Interrogazione e la Schermata
   Catalogo). Il contesto dice quale si intende (`andare a Catalogo` è una schermata,
@@ -1101,6 +1103,7 @@ Il controllo del programma tratta come **errori**:
 | ERR15 | **Tabella di casi incoerente**: un segnaposto senza colonna, una colonna non usata, o manca la colonna `Allora`. |
 | ERR16 | **Esempio citato non trovato**: `come in "…"` che non trova un esempio del modulo, o che lo trova per più nomi uguali o in un ciclo. |
 | ERR17 | **Attore usato come dato** senza un concetto: l'attributo o l'ingresso nomina un attore che non ha `È:`. |
+| ERR18 | **Nomi troppo simili**: due nomi che differiscono solo per la desinenza senza essere l'uno il plurale dell'altro (`Saluta` e `Saluto`) sarebbero lo stesso termine. |
 
 E come **avvisi**:
 

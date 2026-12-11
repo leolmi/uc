@@ -12,6 +12,7 @@
 | **Layout** | Una soluzione grafica completa del programma, indipendente dai componenti; un progetto ne può avere più d'uno. |
 | **Finestra** | Nel layout, un tipo di finestra: dà l'impronta (disposizione) a tutte le schermate simili. |
 | **Materiali** | Mockup, immagini, video di un layout: di riferimento, non normativi. |
+| **Bozza** (`draft/`) | I materiali con cui l'autore ha descritto l'idea prima del programma (testi, schizzi, mockup): fonte dell'intento, non normativi. |
 | **Promozione** | Riportare nel layout (o nel programma) un dettaglio deciso in una release, perché valga per tutte. |
 | **Ontologia del linguaggio** | Il metamodello di UC: classi, proprietà, vincoli, con identificatori in inglese e un lessico per ogni lingua ([07-ontology.md](07-ontology.md)). |
 | **Lessico** | La corrispondenza fra le parole chiave di una lingua e gli identificatori dell'ontologia. |

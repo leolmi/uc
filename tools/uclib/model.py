@@ -78,6 +78,7 @@ def use_lexicon(lex):
                                    ('every', 'every'), ('new', 'new'), ('as', 'as'), ('yes', 'yes'))})
     F['endings'] = ''.join(words('Grammar', 'inflectionEnding'))
     F['stemDrop'] = tuple(words('Grammar', 'stemDrop'))
+    F['plurals'] = [tuple(p.split('>', 1)) for p in words('Grammar', 'pluralEnding')]
     F['card'] = {w.lower(): ident for ident in CARDS for w in words('Attribute', ident)}
     F['range'] = [_pattern(w) for w in words('Attribute', 'range')]
     F['article'] = re.compile(r'^(?:(?P<card>%s)\s*|(?P<range>%s)\s*|(?P<one>%s)\s*)' % (
@@ -143,6 +144,24 @@ def term_key(text):
     return tuple(word_key(w) for w in WORD.findall(text))
 
 
+def _same_word(a, b):
+    """Stessa parola, o l'una plurale regolare dell'altra (desinenze `pluralEnding` del lessico)."""
+    a, b = a.lower(), b.lower()
+    if a == b:
+        return True
+    for sing, plur in F['plurals']:
+        for x, y in ((a, b), (b, a)):
+            if x.endswith(sing) and x[:len(x) - len(sing)] + plur == y:
+                return True
+    return False
+
+
+def same_name(a, b):
+    """Due nomi sono lo stesso termine se ogni parola è uguale o è il plurale regolare dell'altra."""
+    wa, wb = WORD.findall(a), WORD.findall(b)
+    return len(wa) == len(wb) and all(_same_word(x, y) for x, y in zip(wa, wb))
+
+
 def strip_literals(text):
     """Toglie testi tra virgolette, codice e segnaposto, che non contengono riferimenti."""
     text = QUOTED.sub(lambda m: ' ' * len(m.group(0)), text)
@@ -169,10 +188,27 @@ class Terms:
         d.update(extra)
         if d not in entry['definedBy']:
             entry['definedBy'].append(d)
+            entry.setdefault('names', []).append((text, d))
         self.maxlen = max(self.maxlen, len(key))
+
+    def clashes(self):
+        """Nomi diversi con la stessa chiave che non sono l'uno il plurale dell'altro (Saluta, Saluto)."""
+        for entry in self.defs.values():
+            names, out = entry.get('names', []), []
+            plurals = entry.get('plurals', set())
+            for i, (a, da) in enumerate(names):
+                for b, db in names[i + 1:]:
+                    if same_name(a, b) or a in plurals or b in plurals:
+                        continue
+                    out.append({'names': [a, b], 'at': [{k: d[k] for k in ('class', 'file', 'line')} for d in (da, db)]})
+            if out:
+                entry['clashes'] = out
 
     def alias(self, alias, of_text):
         key = term_key(of_text)
+        if key == term_key(alias) and key in self.defs:
+            # Plurale irregolare con la stessa chiave (Uovo, Uova): non è un nome in conflitto.
+            self.defs[key].setdefault('plurals', set()).add(alias.strip())
         if key in self.defs:
             self.defs.setdefault(term_key(alias), {'text': alias, 'definedBy': [], 'rank': 99, 'aliasOf': self.defs[key]['text']})
             self.maxlen = max(self.maxlen, len(term_key(alias)))
@@ -561,6 +597,7 @@ def parse_project(root, lex=None):
     terms = Terms()
     elements = [_element(d) for d in decls]
     _define_terms(elements, terms)
+    terms.clashes()
     for el, d in zip(elements, decls):
         _semantics(el, d, terms)
     _collect_refs(elements, terms)
@@ -573,7 +610,8 @@ def parse_project(root, lex=None):
         'program': _program(program) if program else None,
         'elements': elements,
         'terms': [{'text': v['text'], **({'aliasOf': v['aliasOf']} if 'aliasOf' in v else {}),
-                   'definedBy': v['definedBy']} for k, v in sorted(terms.defs.items(), key=lambda kv: kv[1]['text'].lower())],
+                   'definedBy': v['definedBy'], **({'clashes': v['clashes']} if 'clashes' in v else {})}
+                  for k, v in sorted(terms.defs.items(), key=lambda kv: kv[1]['text'].lower())],
     }
 
 

@@ -28,6 +28,32 @@ class LibraryCheckTest(unittest.TestCase):
         self.assertNotIn('ERR16', codes)
 
 
+class SimilarNamesTest(unittest.TestCase):
+    """ERR18: nomi diversi con la stessa chiave; i plurali regolari e dichiarati non lo sono."""
+
+    @classmethod
+    def setUpClass(cls):
+        model.parse_project(os.path.join(REPO, 'examples', 'library'))  # carica il lessico italiano
+
+    def test_same_name(self):
+        for a, b in [('Socio', 'Soci'), ('Copia', 'Copie'), ('Banca', 'Banche'), ('Sistema esterno', 'Sistemi esterni'),
+                     ('Data di scadenza', 'Date di scadenza'), ('Catalogo', 'Cataloghi'), ('Città', 'Città')]:
+            self.assertTrue(model.same_name(a, b), (a, b))
+        for a, b in [('Saluta', 'Saluto'), ('Prestito', 'Presta'), ('Socio', 'Soci attivi')]:
+            self.assertFalse(model.same_name(a, b), (a, b))
+
+    def test_clashes(self):
+        t = model.Terms()
+        t.define('Saluta', 'Action', 'Action:Saluta', 'a.uc.md', 9)
+        t.define('Saluto', 'Screen', 'Screen:Saluto', 'b.uc.md', 7)
+        t.define('Uovo', 'Concept', 'Concept:Uovo', 'a.uc.md', 1)
+        t.alias('Uova', 'Uovo')
+        t.define('Uova', 'Module', 'Module:Uova', 'a.uc.md', 1)
+        t.clashes()
+        found = [c['names'] for e in t.defs.values() for c in e.get('clashes', [])]
+        self.assertEqual(found, [['Saluta', 'Saluto']])
+
+
 class DefectsCheckTest(unittest.TestCase):
     @classmethod
     def setUpClass(cls):

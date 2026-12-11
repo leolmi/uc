@@ -19,17 +19,18 @@ Moduli:
 
 ## Regole di progetto
 
+<Valori predefiniti, da proporre in blocco (skill uc-new, passo 2). Le prime tre sempre:>
 Convenzioni:
-- Fuso orario: <per esempio Europe/Rome>
-- Testi senza lunghezza dichiarata: <per esempio al più 200 caratteri>
-- Confronto testi: <per esempio senza distinguere maiuscole e minuscole>
+- Fuso orario: Europe/Rome
+- Testi senza lunghezza dichiarata: al più 200 caratteri
+- Confronto testi: senza distinguere maiuscole e minuscole; spazi iniziali e finali ignorati
 <Solo se servono (linguaggio §11.1); togliere le altre:>
-- Calendario: <se si usano durate in giorni: giorni di calendario o lavorativi>
-- Valuta: <se si usano importi>
-- Arrotondamento importi: <se si usano importi>
-- Azioni non eseguibili nelle schermate: <se ci sono schermate: nascoste o mostrate come non disponibili>
-- Uscita con modifiche non salvate: <se le schermate modificano dati>
-- Lingue dell'interfaccia: <se i testi si mostrano in più lingue>
+- Calendario: giorni di calendario
+- Valuta: euro
+- Arrotondamento importi: al centesimo, metà per eccesso
+- Azioni non eseguibili nelle schermate: mostrate come non disponibili
+- Uscita con modifiche non salvate: si chiede conferma prima di perderle
+- Lingue dell'interfaccia: <solo se i testi si mostrano in più lingue: quali; nessun predefinito>
 
 <Facoltativo: togliere la clausola se non ci sono garanzie.>
 Garanzie:

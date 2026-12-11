@@ -2,8 +2,9 @@
 
 Codici del linguaggio (docs/03-language.md §12) controllati qui:
 - errori: ERR01 (pronomi non ambigui), ERR03 (intervalli numerici), ERR07, ERR08, ERR10,
-  ERR11, ERR12, ERR13, ERR14, ERR15, ERR16, ERR17, ERR18;
-- avvisi: WRN01, WRN02, WRN03 (stati irraggiungibili), WRN04, WRN06, WRN07, WRN08, WRN09, WRN10.
+  ERR11, ERR12, ERR13, ERR14, ERR15, ERR16, ERR17, ERR18, ERR19;
+- avvisi: WRN01, WRN02, WRN03 (stati irraggiungibili), WRN04, WRN06, WRN07, WRN08, WRN09, WRN10,
+  WRN11.
 
 Restano all'interpretazione assistita: ERR02, ERR04, ERR05, ERR09, WRN05 e la parte di WRN03
 sugli stati da cui non si esce.
@@ -21,7 +22,7 @@ Codici dello strumento, per la formattazione (regole di ordinamento della skill 
 """
 import re
 
-from .model import parse_attribute, term_key, texts_of
+from .model import parse_attribute, rejected_message, term_key, texts_of
 
 SEVERITY = {'ERR': 'error', 'WRN': 'warning', 'INT': 'warning', 'FMT': 'format'}
 
@@ -324,9 +325,23 @@ def _actions(r, prog):
     for e in prog:
         if e['class'] != 'Action':
             continue
+        returns = bool(e['clauses'].get('returns'))
+        if not e['clauses'].get('effects') and not returns:
+            r.add('ERR19', e['file'], e['line'], 'azione senza effetti né risultato', e['id'])
+        for ex in e.get('examples', []):
+            if 'returned' in ex and not returns:
+                r.add('ERR19', e['file'], ex['line'], 'l\'esempio verifica un risultato, ma l\'azione non restituisce niente',
+                      e['id'])
         if not e.get('examples'):
             r.add('WRN01', e['file'], e['line'], 'azione senza esempi', e['id'])
         shown = {ex.get('rejected') for ex in e.get('examples', [])}
+        for ex in e.get('examples', []):
+            if ex.get('tableKind') == 'cases':
+                shown |= {rejected_message(cell) for row in ex['table']['rows'] for cell in row}
+        for t, ln, prop in texts_of(e):
+            msg = parse_attribute(t).get('rejectionMessage') if prop == 'requires' else None
+            if msg and e.get('examples') and msg not in shown:
+                r.add('WRN10', e['file'], ln, 'nessun esempio mostra il rifiuto "%s"' % _short(msg), e['id'])
         for p in e.get('preconditions', []):
             if 'rejectionMessage' not in p:
                 r.add('WRN02', e['file'], p['line'], 'precondizione senza messaggio di rifiuto', e['id'])
@@ -456,6 +471,12 @@ def _screens(r, m, prog, by_id, defined):
     if not screens:
         return
     screen_names = set(screens)
+    for n, s in screens.items():
+        allowed = {ref['term'] for ref in s.get('refs', []) if ref['in'] == 'allows'}
+        for ref in s.get('refs', []):
+            if ref['in'] == 'shows' and ref['term'] in defined.get('Action', set()) and ref['term'] not in allowed:
+                r.add('WRN11', s['file'], ref['line'], 'mostra il risultato di %s, che la schermata non permette' % ref['term'],
+                      s['id'])
     always = set()
     prog_el = next((e for e in prog if e['class'] == 'Program'), None)
     if prog_el and m['program']:

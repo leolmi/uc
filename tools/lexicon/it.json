@@ -103,14 +103,14 @@
     {
      "label": "Effetto:",
      "property": "effects",
-     "card": "1..*",
+     "card": "0..*",
      "type": "→ Effect"
     },
     {
      "label": "Restituisce:",
      "property": "returns",
      "card": "0..1",
-     "type": "testo"
+     "type": "testo con `{segnaposto}`"
     }
    ],
    "subsections": [
@@ -519,6 +519,10 @@
     {
      "text": "detto X",
      "property": "alias"
+    },
+    {
+     "text": ", altrimenti \"…\"",
+     "property": "rejectionMessage"
     }
    ]
   },
@@ -1087,7 +1091,7 @@
      "label": "Mostra:",
      "property": "shows",
      "card": "1..*",
-     "type": "testo"
+     "type": "testo con `{segnaposto}`"
     },
     {
      "label": "Permette:",
@@ -1460,6 +1464,9 @@
    "rejected": [
     "rifiutata",
     "rifiutato"
+   ],
+   "returned": [
+    "restituisce"
    ]
   },
   "Grammar": {

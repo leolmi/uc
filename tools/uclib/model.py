@@ -36,6 +36,7 @@ F = {}
 NL = r"(?![\wÀ-ÿ])"   # fine di parola
 BL = r"(?<![\wÀ-ÿ])"  # inizio di parola
 STR = r'"(?:[^"\\]|\\.)*"'
+PLACEHOLDER = re.compile(r'\{([^{}]+)\}')
 CARDS = {'atMostOne': '0..1', 'oneOrMore': '1..*', 'zeroOrMore': '0..*', 'twoOrMore': '2..*'}
 QUALIFIERS = ['optional', 'unique', 'assignedBySystem', 'format', 'partOf', 'aliases', 'plural']
 
@@ -112,6 +113,7 @@ def use_lexicon(lex):
     F['givenFrom'] = re.compile(r'^%s\s*"((?:[^"\\]|\\.)*)"(,\s*%s)?\.?$' % (e('sameAs'), e('andAlso')))
     F['executes'] = re.compile(r'%s%s\s+(.+?)(?:\s+%s|\.$|$)' % (BL, e('executes'), F['with']))
     F['rejected'] = re.compile(r'^%s(?:\s+%s\s*(%s))?\.?$' % (e('rejected'), F['with'], STR))
+    F['returned'] = re.compile(r'^%s\s+(.+?)\.?$' % e('returned'))
 
 
 def value_of(cls, text):
@@ -495,6 +497,14 @@ def parse_allows(item, terms):
     return a
 
 
+def rejected_message(text):
+    """Il messaggio di `rifiutata con "…"`, True senza messaggio, None se il testo non è un rifiuto."""
+    rm = F['rejected'].match(text.strip())
+    if not rm:
+        return None
+    return rm.group(1)[1:-1].replace('\\"', '"') if rm.group(1) else True
+
+
 def parse_example(sub, terms):
     ex = {'name': sub['title'], 'line': sub['line']}
     for b in sub['blocks']:
@@ -518,9 +528,12 @@ def parse_example(sub, terms):
             elif prop == 'then':
                 ex['then'] = entries(v)
                 for t in ex['then']:
-                    rm = F['rejected'].match(t['text'].strip())
-                    if rm:
-                        ex['rejected'] = rm.group(1)[1:-1].replace('\\"', '"') if rm.group(1) else True
+                    rej = rejected_message(t['text'])
+                    if rej is not None:
+                        ex['rejected'] = rej
+                    tm = F['returned'].match(t['text'].strip())
+                    if tm:
+                        ex['returned'] = tm.group(1)
             else:
                 ex.setdefault('unknownClauses', []).append({'label': b['label'], 'line': b['line']})
         elif b['kind'] == 'table':
@@ -885,6 +898,12 @@ def _collect_refs(elements, terms):
             refs.extend({'term': t, 'line': line, 'in': prop} for t, _ in r)
             if el['area'] == 'program' and prop not in NOT_NORMATIVE:
                 unresolved.extend({'word': w, 'line': line, 'in': prop} for w, _ in u)
+            # Segnaposto nei testi ("Ciao, {Nome}!"): ognuno nomina termini visibili lì.
+            for pm in PLACEHOLDER.finditer(text):
+                pr, pu = terms.find(pm.group(1), el['id'])
+                refs.extend({'term': t, 'line': line, 'in': prop} for t, _ in pr)
+                if el['area'] == 'program' and (pu or not pr):
+                    unresolved.append({'word': pm.group(0), 'line': line, 'in': prop})
         for text, line, prop in [(el.get('description', ''), el['line'], 'description')] + \
                 [(n['text'], n['line'], 'note') for n in el.get('notes', [])]:
             r, _ = terms.find(text, el['id'])

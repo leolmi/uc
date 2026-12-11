@@ -296,8 +296,8 @@ nessuna azione.
 | `who` | `Chi:` | 1..* | → Actor, con condizione | fonte di verità dei permessi; `chiunque` |
 | `requires` | `Richiede:` | 0..* | → Input | |
 | `when` | `Quando:` | 0..* | → Precondition | ordinate: vale il primo rifiuto |
-| `effects` | `Effetto:` | 1..* | → Effect | atomici: tutti o nessuno |
-| `returns` | `Restituisce:` | 0..1 | testo | |
+| `effects` | `Effetto:` | 0..* | → Effect | atomici: tutti o nessuno; senza effetti serve `returns` (ERR19) |
+| `returns` | `Restituisce:` | 0..1 | testo con `{segnaposto}` | un elemento, un valore o un testo composto (`il testo "Ciao, {Nome}!"`) |
 | `examples` | `## Esempi` | 0..* | → Example | WRN01 se mancano |
 
 | Valore | Parola chiave (it) | Note |
@@ -312,6 +312,7 @@ nessuna azione.
 | `type` | voce di `Richiede:` / `Riceve:` | 1 | → Concept, Value, ValueType | `i dati di un Y` = gli attributi non assegnati di Y |
 | `cardinality` | come negli attributi | 1 | cardinalità | |
 | `alias` | `detto X` | 0..1 | → Term | obbligatorio con due ingressi dello stesso tipo |
+| `rejectionMessage` | `, altrimenti "…"` | 0..1 | testo | rifiuto per ingresso mancante o non valido; un testo vuoto o di soli spazi è mancante |
 
 | Valore | Parola chiave (it) | Note |
 |---|---|---|
@@ -414,7 +415,7 @@ cambia, una condizione diventa vera}`.
 | `for` | `Per:` | 1..* | → Actor | |
 | `about` | `Riguarda:` | 0..1 | → Concept | |
 | `initial` | `Iniziale:` | 0..1 | sì/no | |
-| `shows` | `Mostra:` | 1..* | testo | |
+| `shows` | `Mostra:` | 1..* | testo con `{segnaposto}` | `il risultato di <Azione>`: ciò che ha restituito l'ultima esecuzione da qui (WRN11) |
 | `allows` | `Permette:` | 0..* | → Action, Query, Navigation | con `(solo un X)`; con una Confirmation |
 | `remembers` | `Ricorda:` | 0..* | testo | che cosa si conserva e fino a quando |
 
@@ -518,6 +519,7 @@ Il sistema concreto che offre le capacità lo dice il profilo (`Collegamenti:`).
 | `andAlso` | `e inoltre:` | dopo `come in "<nome>"` |
 | `executes` | `esegue` | in `Quando:` |
 | `rejected` | `rifiutata`, `rifiutato` | in `Allora:`, seguito da `with` e dal messaggio |
+| `returned` | `restituisce` | in `Allora:`, seguito da ciò che l'azione restituisce (ERR19 se non restituisce niente) |
 
 Le etichette tra virgolette (`un Socio "Mario Rossi"`) si confrontano con
 `Concept.identifiedBy`.

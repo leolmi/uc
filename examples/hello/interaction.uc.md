@@ -10,7 +10,7 @@ Per: un Visitatore.
 Iniziale: sì.
 
 Mostra:
-- il testo restituito dall'ultima esecuzione di Saluta
+- il risultato di Saluta
 
 Permette:
 - Saluta

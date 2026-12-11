@@ -49,9 +49,13 @@ ordine delle dichiarazioni). Strumenti: `<uc>` è
    fuori. Nome del programma e cartella del progetto (in inglese, minuscolo). La lingua del
    programma è una di quelle che hanno un lessico in `tools/lexicon/`.
 2. **Scheletro.** Creare la cartella e `uc.md` da `templates/uc.md`. Le convenzioni
-   obbligatorie (linguaggio §11.1) si chiedono all'utente quando servono: tre valgono sempre
-   (fuso orario, lunghezza dei testi, confronto dei testi), le altre quando il programma usa
-   giorni, importi, schermate.
+   obbligatorie (linguaggio §11.1) non si chiedono una per una: si propongono **in blocco**
+   i valori predefiniti del modello, solo quelle che servono (tre sempre; le altre se il
+   programma usa giorni, importi, schermate), con il fuso orario dell'utente se è noto.
+   "Vanno bene così, o ne cambi qualcuna?": l'utente accetta tutto o corregge una voce.
+   Una convenzione che diventa necessaria dopo (per esempio il primo importo) si propone
+   allo stesso modo quando serve. Se l'utente non può rispondere, valgono i predefiniti e
+   nel riepilogo si elencano come non confermati.
 3. **Attori e concetti.** Chi fa che cosa; le cose di cui il software tiene traccia, con
    attributi, stati e regole. Si divide per area del dominio: un modulo per area, più
    `external.uc.md` per i sistemi esterni e `interaction.uc.md` per le schermate.
@@ -65,7 +69,8 @@ ordine delle dichiarazioni). Strumenti: `<uc>` è
 7. **Controllo e rilettura**: `<uc> check <progetto>` senza errori; avvisi corretti o
    motivati; poi la rilettura di ciò che lo strumento non vede (skill `uc`, passo 5).
 8. **Riepilogo all'utente**: `<uc> index <progetto> --md`, le decisioni rimaste aperte e che
-   cosa manca per realizzare (un layout in `layouts/`, un profilo in `profiles/`).
+   cosa serve per realizzare: un profilo, anche uno di quelli pronti della skill
+   `uc-realize` (`profiles/`), e facoltativamente un layout.
 
 A ogni passo si mostra all'utente ciò che si è scritto e si aspetta la sua conferma prima del
 passo successivo. Se l'utente ha già dato tutte le decisioni e non può rispondere, si procede

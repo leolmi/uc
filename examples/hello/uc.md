@@ -21,6 +21,9 @@ Moduli:
 
 Interazione usa Saluti.
 
+Profili noti:
+- profiles/personal-local.profile.uc.md: personale, sul proprio computer
+
 ## Regole di progetto
 
 Convenzioni:

@@ -36,6 +36,7 @@ F = {}
 NL = r"(?![\wÀ-ÿ])"   # fine di parola
 BL = r"(?<![\wÀ-ÿ])"  # inizio di parola
 STR = r'"(?:[^"\\]|\\.)*"'
+PLACEHOLDER = re.compile(r'\{([^{}]+)\}')
 CARDS = {'atMostOne': '0..1', 'oneOrMore': '1..*', 'zeroOrMore': '0..*', 'twoOrMore': '2..*'}
 QUALIFIERS = ['optional', 'unique', 'assignedBySystem', 'format', 'partOf', 'aliases', 'plural']
 
@@ -78,6 +79,7 @@ def use_lexicon(lex):
                                    ('every', 'every'), ('new', 'new'), ('as', 'as'), ('yes', 'yes'))})
     F['endings'] = ''.join(words('Grammar', 'inflectionEnding'))
     F['stemDrop'] = tuple(words('Grammar', 'stemDrop'))
+    F['plurals'] = [tuple(p.split('>', 1)) for p in words('Grammar', 'pluralEnding')]
     F['card'] = {w.lower(): ident for ident in CARDS for w in words('Attribute', ident)}
     F['range'] = [_pattern(w) for w in words('Attribute', 'range')]
     F['article'] = re.compile(r'^(?:(?P<card>%s)\s*|(?P<range>%s)\s*|(?P<one>%s)\s*)' % (
@@ -111,6 +113,7 @@ def use_lexicon(lex):
     F['givenFrom'] = re.compile(r'^%s\s*"((?:[^"\\]|\\.)*)"(,\s*%s)?\.?$' % (e('sameAs'), e('andAlso')))
     F['executes'] = re.compile(r'%s%s\s+(.+?)(?:\s+%s|\.$|$)' % (BL, e('executes'), F['with']))
     F['rejected'] = re.compile(r'^%s(?:\s+%s\s*(%s))?\.?$' % (e('rejected'), F['with'], STR))
+    F['returned'] = re.compile(r'^%s\s+(.+?)\.?$' % e('returned'))
 
 
 def value_of(cls, text):
@@ -143,6 +146,24 @@ def term_key(text):
     return tuple(word_key(w) for w in WORD.findall(text))
 
 
+def _same_word(a, b):
+    """Stessa parola, o l'una plurale regolare dell'altra (desinenze `pluralEnding` del lessico)."""
+    a, b = a.lower(), b.lower()
+    if a == b:
+        return True
+    for sing, plur in F['plurals']:
+        for x, y in ((a, b), (b, a)):
+            if x.endswith(sing) and x[:len(x) - len(sing)] + plur == y:
+                return True
+    return False
+
+
+def same_name(a, b):
+    """Due nomi sono lo stesso termine se ogni parola è uguale o è il plurale regolare dell'altra."""
+    wa, wb = WORD.findall(a), WORD.findall(b)
+    return len(wa) == len(wb) and all(_same_word(x, y) for x, y in zip(wa, wb))
+
+
 def strip_literals(text):
     """Toglie testi tra virgolette, codice e segnaposto, che non contengono riferimenti."""
     text = QUOTED.sub(lambda m: ' ' * len(m.group(0)), text)
@@ -169,10 +190,27 @@ class Terms:
         d.update(extra)
         if d not in entry['definedBy']:
             entry['definedBy'].append(d)
+            entry.setdefault('names', []).append((text, d))
         self.maxlen = max(self.maxlen, len(key))
+
+    def clashes(self):
+        """Nomi diversi con la stessa chiave che non sono l'uno il plurale dell'altro (Saluta, Saluto)."""
+        for entry in self.defs.values():
+            names, out = entry.get('names', []), []
+            plurals = entry.get('plurals', set())
+            for i, (a, da) in enumerate(names):
+                for b, db in names[i + 1:]:
+                    if same_name(a, b) or a in plurals or b in plurals:
+                        continue
+                    out.append({'names': [a, b], 'at': [{k: d[k] for k in ('class', 'file', 'line')} for d in (da, db)]})
+            if out:
+                entry['clashes'] = out
 
     def alias(self, alias, of_text):
         key = term_key(of_text)
+        if key == term_key(alias) and key in self.defs:
+            # Plurale irregolare con la stessa chiave (Uovo, Uova): non è un nome in conflitto.
+            self.defs[key].setdefault('plurals', set()).add(alias.strip())
         if key in self.defs:
             self.defs.setdefault(term_key(alias), {'text': alias, 'definedBy': [], 'rank': 99, 'aliasOf': self.defs[key]['text']})
             self.maxlen = max(self.maxlen, len(term_key(alias)))
@@ -459,6 +497,14 @@ def parse_allows(item, terms):
     return a
 
 
+def rejected_message(text):
+    """Il messaggio di `rifiutata con "…"`, True senza messaggio, None se il testo non è un rifiuto."""
+    rm = F['rejected'].match(text.strip())
+    if not rm:
+        return None
+    return rm.group(1)[1:-1].replace('\\"', '"') if rm.group(1) else True
+
+
 def parse_example(sub, terms):
     ex = {'name': sub['title'], 'line': sub['line']}
     for b in sub['blocks']:
@@ -482,9 +528,12 @@ def parse_example(sub, terms):
             elif prop == 'then':
                 ex['then'] = entries(v)
                 for t in ex['then']:
-                    rm = F['rejected'].match(t['text'].strip())
-                    if rm:
-                        ex['rejected'] = rm.group(1)[1:-1].replace('\\"', '"') if rm.group(1) else True
+                    rej = rejected_message(t['text'])
+                    if rej is not None:
+                        ex['rejected'] = rej
+                    tm = F['returned'].match(t['text'].strip())
+                    if tm:
+                        ex['returned'] = tm.group(1)
             else:
                 ex.setdefault('unknownClauses', []).append({'label': b['label'], 'line': b['line']})
         elif b['kind'] == 'table':
@@ -561,6 +610,7 @@ def parse_project(root, lex=None):
     terms = Terms()
     elements = [_element(d) for d in decls]
     _define_terms(elements, terms)
+    terms.clashes()
     for el, d in zip(elements, decls):
         _semantics(el, d, terms)
     _collect_refs(elements, terms)
@@ -573,7 +623,8 @@ def parse_project(root, lex=None):
         'program': _program(program) if program else None,
         'elements': elements,
         'terms': [{'text': v['text'], **({'aliasOf': v['aliasOf']} if 'aliasOf' in v else {}),
-                   'definedBy': v['definedBy']} for k, v in sorted(terms.defs.items(), key=lambda kv: kv[1]['text'].lower())],
+                   'definedBy': v['definedBy'], **({'clashes': v['clashes']} if 'clashes' in v else {})}
+                  for k, v in sorted(terms.defs.items(), key=lambda kv: kv[1]['text'].lower())],
     }
 
 
@@ -847,6 +898,12 @@ def _collect_refs(elements, terms):
             refs.extend({'term': t, 'line': line, 'in': prop} for t, _ in r)
             if el['area'] == 'program' and prop not in NOT_NORMATIVE:
                 unresolved.extend({'word': w, 'line': line, 'in': prop} for w, _ in u)
+            # Segnaposto nei testi ("Ciao, {Nome}!"): ognuno nomina termini visibili lì.
+            for pm in PLACEHOLDER.finditer(text):
+                pr, pu = terms.find(pm.group(1), el['id'])
+                refs.extend({'term': t, 'line': line, 'in': prop} for t, _ in pr)
+                if el['area'] == 'program' and (pu or not pr):
+                    unresolved.append({'word': pm.group(0), 'line': line, 'in': prop})
         for text, line, prop in [(el.get('description', ''), el['line'], 'description')] + \
                 [(n['text'], n['line'], 'note') for n in el.get('notes', [])]:
             r, _ = terms.find(text, el['id'])

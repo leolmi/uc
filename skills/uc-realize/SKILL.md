@@ -27,8 +27,8 @@ Strumenti: `<uc>` è `python -I "${CLAUDE_PLUGIN_ROOT}/tools/uc.py"` (vedi la sk
 | Che cosa | Se manca |
 |---|---|
 | Un programma che supera `<uc> check` **senza errori** | Ci si ferma: si corregge il programma con la skill `uc` |
-| Un **profilo** (`profiles/<nome>.profile.uc.md`) | Lo si scrive con l'utente (linguaggio §13): chi usa il software e quanti, dove gira, vincoli, tecnologie imposte, collegamenti, priorità |
-| Un **layout** (`layouts/<nome>/`) | Si chiede all'utente se scriverlo prima; se no, l'aspetto lo decide la release e va fra i dettagli locali, promuovibili poi in un layout |
+| Un **profilo** (`profiles/<nome>.profile.uc.md`) | Si propongono i profili pronti di questa skill (`profiles/`: `personal-local` "personale, locale", `small-team` "piccolo gruppo, in rete"). Quello scelto si copia nel progetto, si completa `Programma:` e si cita in `Profili noti:` di `uc.md`; l'utente può cambiarne una voce. Se nessuno va bene, lo si scrive con l'utente (linguaggio §13) |
+| Un **layout** (`layouts/<nome>/`) | Non si chiede: si dice all'utente che senza layout l'aspetto lo decide la release (dettagli locali in `release.md`, promuovibili poi in un layout) e si procede |
 | La **specifica** che dà il nome alla release | Si propone dal profilo (`<progetto>-<specifica>`, in inglese, minuscolo) |
 
 Gli avvisi del controllo non fermano, ma si leggono: un vincolo senza messaggio o un rifiuto
@@ -77,7 +77,7 @@ Se l'utente ha detto di procedere **senza domande né conferme**, le fermate dei
 
 ## Procedimento
 
-1. **Preparare.** Controllo senza errori; scegliere profilo, layout e specifica; creare la
+1. **Preparare.** Controllo senza errori; scegliere profilo, layout (se c'è) e specifica; creare la
    cartella della release **accanto** al progetto UC, mai dentro.
 2. **Leggere tutto il programma**, nell'ordine di `Moduli:`, più il profilo e il layout.
    `<uc> index <progetto> --md` dà l'elenco degli elementi: sarà la lista di controllo.

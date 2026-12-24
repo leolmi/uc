@@ -60,6 +60,8 @@ Ogni nome del dominio (concetti, attributi, stati, azioni, attori…) è un **te
 - Una parola con iniziale maiuscola a metà frase che non corrisponde a un termine è un errore.
 - I plurali regolari sono riconosciuti automaticamente; quelli irregolari si dichiarano:
   `# Concetto: Uovo (plurale: Uova)`.
+- Due nomi che differiscono solo per la desinenza, senza essere l'uno il plurale dell'altro,
+  non si distinguono (`Saluta` e `Saluto`): è un errore (ERR18), e uno dei due va cambiato.
 - Dichiarazioni di **tipo diverso** possono avere lo stesso nome quando parlano della stessa
   cosa (il Concetto Socio e l'Attore Socio; il Modulo, l'Interrogazione e la Schermata
   Catalogo). Il contesto dice quale si intende (`andare a Catalogo` è una schermata,
@@ -350,7 +352,26 @@ Restituisce: il Prestito creato.
 | `Richiede:` | Dati in ingresso, con cardinalità e tipo |
 | `Quando:` | Precondizioni; ognuna può avere il proprio messaggio di rifiuto |
 | `Effetto:` | Cambiamenti di stato, creazioni, eliminazioni, invii; richieste a un sistema esterno (`si chiede al … di`) ed esiti attesi (`si attende che`) |
-| `Restituisce:` | Ciò che l'attore riceve in caso di successo |
+| `Restituisce:` | Ciò che l'attore riceve in caso di successo: un elemento, un valore, il risultato di un Procedimento o un testo con segnaposto (§7.4) |
+
+Un'azione ha almeno uno fra `Effetto:` e `Restituisce:` (ERR19). Senza effetti, l'azione
+calcola e restituisce senza cambiare niente: è il modo in cui un attore ottiene un calcolo
+(un Procedimento, invece, non si esegue da solo: lo usano azioni, regole e altri procedimenti).
+
+```markdown
+# Azione: Saluta
+
+Chi: un Visitatore.
+
+Richiede:
+- un Nome (testo di al più 50 caratteri), altrimenti "Scrivi il tuo nome."
+
+Restituisce: il testo "Ciao, {Nome}!".
+```
+
+**Messaggio di un ingresso.** Come per gli attributi (§4.1), un ingresso può dare il messaggio
+di rifiuto in fondo alla riga: vale quando l'ingresso manca o non è valido. Un testo vuoto o
+fatto solo di spazi è un ingresso mancante: non serve una precondizione `il Nome non è vuoto`.
 
 Semantica fissata dal linguaggio:
 
@@ -512,6 +533,11 @@ Permette:
 - andare a Elenco soci
 ```
 
+`Mostra:` può contenere **il risultato di un'azione** che la schermata permette:
+`- il risultato di Saluta` è ciò che ha restituito l'ultima esecuzione di Saluta da questa
+schermata; prima della prima esecuzione non c'è. Mostrare il risultato di un'azione che la
+schermata non permette è un avviso (WRN11).
+
 Clausole: `Per:` (attori), `Riguarda:` (l'elemento su cui la schermata è aperta, facoltativo),
 `Iniziale: sì` (la prima schermata che l'attore vede), `Mostra:`, `Permette:`, `Ricorda:`
 (facoltativo).
@@ -604,6 +630,12 @@ Testo:
 "Ciao {Nome del Socio}, ti ricordiamo di restituire «{Titolo del Libro della Copia}»
 entro il {Data di scadenza}."
 ```
+
+I **segnaposto** valgono in ogni testo del programma che si mostra o si restituisce, non solo
+nei messaggi: `Restituisce: il testo "Ciao, {Nome}!"`, un avviso di `Mostra:`, una conferma.
+Ogni segnaposto nomina termini visibili in quel punto (un ingresso, un attributo
+dell'elemento, `Nome del Socio`); altrimenti è ERR10. Il valore si inserisce così come si
+mostra, secondo le convenzioni di progetto.
 
 ### 7.5 Layout
 
@@ -820,6 +852,10 @@ Dato:
 Quando: un Bibliotecario esegue Presta copia con Socio "Anna Bianchi" e Copia "C-002".
 Allora: rifiutata con "Il socio ha raggiunto il limite di prestiti."
 ```
+
+**Risultato.** `Allora: restituisce …` verifica ciò che l'azione restituisce:
+`Allora: restituisce "Ciao, Anna!".`, `Allora: restituisce il Socio "Mario Rossi".` Può stare
+in un elenco con altre voci di `Allora:`. Vale solo per un'azione con `Restituisce:` (ERR19).
 
 **Tabella di calcolo.** Per i calcoli, un esempio può essere solo una tabella, senza `Dato:`
 né `Quando:`: le colonne sono gli ingressi e l'ultima è il valore calcolato.
@@ -1093,7 +1129,7 @@ Il controllo del programma tratta come **errori**:
 | ERR07 | **Niente parole vaghe** nel programma: "spesso", "rapidamente", "circa", "molti", "di solito", "se possibile", "eventualmente". |
 | ERR08 | **Ordinamento dichiarato** per ogni elenco restituito. |
 | ERR09 | **Riferimenti risolvibili**: ogni `il X` deve indicare un solo elemento nel contesto. |
-| ERR10 | **Termine non definito**: ogni parola con iniziale maiuscola a metà frase deve essere un termine. |
+| ERR10 | **Termine non definito**: ogni parola con iniziale maiuscola a metà frase deve essere un termine; ogni segnaposto `{…}` deve nominare termini. |
 | ERR11 | **Clausola senza etichetta nota**. |
 | ERR12 | **Convenzione obbligatoria mancante**. |
 | ERR13 | **File non citato in `uc.md`**, o modulo elencato senza file. |
@@ -1101,6 +1137,8 @@ Il controllo del programma tratta come **errori**:
 | ERR15 | **Tabella di casi incoerente**: un segnaposto senza colonna, una colonna non usata, o manca la colonna `Allora`. |
 | ERR16 | **Esempio citato non trovato**: `come in "…"` che non trova un esempio del modulo, o che lo trova per più nomi uguali o in un ciclo. |
 | ERR17 | **Attore usato come dato** senza un concetto: l'attributo o l'ingresso nomina un attore che non ha `È:`. |
+| ERR18 | **Nomi troppo simili**: due nomi che differiscono solo per la desinenza senza essere l'uno il plurale dell'altro (`Saluta` e `Saluto`) sarebbero lo stesso termine. |
+| ERR19 | **Azione senza effetti né risultato**, o esempio che verifica un risultato (`restituisce …`) di un'azione senza `Restituisce:`. |
 
 E come **avvisi**:
 
@@ -1115,7 +1153,8 @@ E come **avvisi**:
 | WRN07 | Valore `assegnato dal sistema` senza regola di assegnazione (o senza attesa, se il concetto è custodito da un sistema esterno). |
 | WRN08 | Attore senza schermata iniziale, o schermata non raggiungibile. |
 | WRN09 | Schermata che non ricade in nessuna Finestra di un layout. |
-| WRN10 | Rifiuto che nessun esempio mostra: il messaggio di una precondizione dell'azione non compare in nessun `rifiutata con "…"` dei suoi esempi. |
+| WRN10 | Rifiuto che nessun esempio mostra: il messaggio di una precondizione o di un ingresso dell'azione non compare in nessun `rifiutata con "…"` dei suoi esempi. |
+| WRN11 | Schermata che mostra il risultato di un'azione che non permette. |
 
 ## 13. Profilo di realizzazione
 

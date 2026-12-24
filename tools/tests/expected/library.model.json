@@ -4509,7 +4509,43 @@
      }
     ]
    },
-   "refs": []
+   "refs": [
+    {
+     "term": "Data di scadenza",
+     "line": 187,
+     "in": "subject"
+    },
+    {
+     "term": "Nome",
+     "line": 188,
+     "in": "text"
+    },
+    {
+     "term": "Socio",
+     "line": 188,
+     "in": "text"
+    },
+    {
+     "term": "Titolo",
+     "line": 188,
+     "in": "text"
+    },
+    {
+     "term": "Libro",
+     "line": 188,
+     "in": "text"
+    },
+    {
+     "term": "Copia",
+     "line": 188,
+     "in": "text"
+    },
+    {
+     "term": "Data di scadenza",
+     "line": 188,
+     "in": "text"
+    }
+   ]
   },
   {
    "id": "Query:Prestiti scaduti",

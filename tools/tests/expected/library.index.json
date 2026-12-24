@@ -1456,6 +1456,15 @@
      ]
     },
     {
+     "element": "Message:Promemoria scadenza",
+     "in": [
+      "text"
+     ],
+     "lines": [
+      188
+     ]
+    },
+    {
      "element": "Profile:Biblioteca di quartiere",
      "in": [
       "data"
@@ -1642,6 +1651,15 @@
       214,
       218,
       219
+     ]
+    },
+    {
+     "element": "Message:Promemoria scadenza",
+     "in": [
+      "text"
+     ],
+     "lines": [
+      188
      ]
     },
     {
@@ -1845,6 +1863,17 @@
      ],
      "lines": [
       38
+     ]
+    },
+    {
+     "element": "Message:Promemoria scadenza",
+     "in": [
+      "subject",
+      "text"
+     ],
+     "lines": [
+      187,
+      188
      ]
     },
     {
@@ -2107,6 +2136,15 @@
       24,
       33,
       37
+     ]
+    },
+    {
+     "element": "Message:Promemoria scadenza",
+     "in": [
+      "text"
+     ],
+     "lines": [
+      188
      ]
     },
     {
@@ -2375,7 +2413,46 @@
    "defines": [
     "Promemoria scadenza"
    ],
-   "uses": [],
+   "uses": [
+    {
+     "element": "Concept:Copia",
+     "in": [
+      "text"
+     ],
+     "lines": [
+      188
+     ]
+    },
+    {
+     "element": "Concept:Libro",
+     "in": [
+      "text"
+     ],
+     "lines": [
+      188
+     ]
+    },
+    {
+     "element": "Concept:Prestito",
+     "in": [
+      "subject",
+      "text"
+     ],
+     "lines": [
+      187,
+      188
+     ]
+    },
+    {
+     "element": "Concept:Socio",
+     "in": [
+      "text"
+     ],
+     "lines": [
+      188
+     ]
+    }
+   ],
    "usedBy": [
     {
      "element": "Reaction:Promemoria di scadenza",
@@ -5567,6 +5644,12 @@
      "in": "example"
     },
     {
+     "element": "Message:Promemoria scadenza",
+     "file": "loans.uc.md",
+     "line": 188,
+     "in": "text"
+    },
+    {
      "element": "Query:Prestiti scaduti",
      "file": "loans.uc.md",
      "line": 200,
@@ -5787,6 +5870,18 @@
      "file": "loans.uc.md",
      "line": 182,
      "in": "example"
+    },
+    {
+     "element": "Message:Promemoria scadenza",
+     "file": "loans.uc.md",
+     "line": 187,
+     "in": "subject"
+    },
+    {
+     "element": "Message:Promemoria scadenza",
+     "file": "loans.uc.md",
+     "line": 188,
+     "in": "text"
     },
     {
      "element": "Query:Prestiti scaduti",
@@ -6328,6 +6423,12 @@
      "in": "example"
     },
     {
+     "element": "Message:Promemoria scadenza",
+     "file": "loans.uc.md",
+     "line": 188,
+     "in": "text"
+    },
+    {
      "element": "Query:Prestiti scaduti",
      "file": "loans.uc.md",
      "line": 200,
@@ -6434,6 +6535,12 @@
      "file": "interaction.uc.md",
      "line": 42,
      "in": "shows"
+    },
+    {
+     "element": "Message:Promemoria scadenza",
+     "file": "loans.uc.md",
+     "line": 188,
+     "in": "text"
     },
     {
      "element": "Query:Prestiti scaduti",
@@ -7560,6 +7667,12 @@
      "in": "forEach"
     },
     {
+     "element": "Message:Promemoria scadenza",
+     "file": "loans.uc.md",
+     "line": 188,
+     "in": "text"
+    },
+    {
      "element": "Query:Prestiti scaduti",
      "file": "loans.uc.md",
      "line": 197,
@@ -8116,6 +8229,12 @@
      "file": "interaction.uc.md",
      "line": 69,
      "in": "shows"
+    },
+    {
+     "element": "Message:Promemoria scadenza",
+     "file": "loans.uc.md",
+     "line": 188,
+     "in": "text"
     },
     {
      "element": "Query:Prestiti scaduti",

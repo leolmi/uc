@@ -178,6 +178,7 @@ progetti/
 │   ├── external.uc.md            sistemi esterni usati da più aree
 │   ├── interaction.uc.md         schermate e percorsi: che cosa si vede e si può fare
 │   ├── contracts/                contratti vincolati allegati (OpenAPI, tracciati…)
+│   ├── draft/                    l'idea di partenza: testi, schizzi, mockup (non normativi)
 │   ├── layouts/                  soluzioni grafiche, una cartella ciascuna
 │   │   └── <nome>/
 │   │       ├── layout.uc.md      intento, dispositivi, rimandi

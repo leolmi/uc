@@ -28,6 +28,129 @@ class LibraryCheckTest(unittest.TestCase):
         self.assertNotIn('ERR16', codes)
 
 
+RESULTS_UC = '''# Programma: Prova
+
+Versione: 0.1
+Versione UC: 0.1
+Lingua: italiano
+
+## Lettura
+
+Moduli:
+1. Prova (main.uc.md): tutto.
+'''
+
+RESULTS_MAIN = '''# Modulo: Prova
+
+# Attore: Visitatore
+
+# Azione: Niente
+
+Chi: un Visitatore.
+
+Richiede:
+- un Nome (testo), altrimenti "Manca il nome."
+
+## Esempi
+
+### Risultato inesistente
+Quando: un Visitatore esegue Niente con Nome "Anna".
+Allora: restituisce "Anna".
+
+# Azione: Saluta
+
+Chi: un Visitatore.
+
+Richiede:
+- un Nome (testo), altrimenti "Scrivi il tuo nome."
+
+Restituisce: il testo "Ciao, {Nome}! {Cognome} {nome}".
+
+## Esempi
+
+### Saluto
+Quando: un Visitatore esegue Saluta con Nome "Anna".
+Allora: restituisce "Ciao, Anna!".
+
+# Schermata: Inizio
+
+Per: un Visitatore.
+Iniziale: sì.
+
+Mostra:
+- il risultato di Saluta
+- il risultato di Niente
+
+Permette:
+- Saluta
+'''
+
+
+class ResultsTest(unittest.TestCase):
+    """Azioni che restituiscono: ERR19, segnaposto (ERR10), messaggi degli ingressi (WRN10), WRN11."""
+
+    @classmethod
+    def setUpClass(cls):
+        import tempfile
+        cls.tmp = tempfile.TemporaryDirectory()
+        for name, text in (('uc.md', RESULTS_UC), ('main.uc.md', RESULTS_MAIN)):
+            with open(os.path.join(cls.tmp.name, name), 'w', encoding='utf-8') as f:
+                f.write(text)
+        cls.found = run(cls.tmp.name)
+        cls.m = model.parse_project(cls.tmp.name)
+
+    @classmethod
+    def tearDownClass(cls):
+        cls.tmp.cleanup()
+
+    def msgs(self, code):
+        return sorted(f['message'] for f in self.found if f['code'] == code)
+
+    def test_no_effects_no_result(self):
+        self.assertEqual(self.msgs('ERR19'), ['azione senza effetti né risultato',
+                                              "l'esempio verifica un risultato, ma l'azione non restituisce niente"])
+
+    def test_placeholders(self):
+        self.assertEqual(self.msgs('ERR10'), ["termine non definito: \"{Cognome}\"", 'termine non definito: "{nome}"'])
+
+    def test_input_message(self):
+        self.assertEqual(self.msgs('WRN10'), ['nessun esempio mostra il rifiuto "Manca il nome."',
+                                              'nessun esempio mostra il rifiuto "Scrivi il tuo nome."'])
+
+    def test_shown_result(self):
+        self.assertEqual(self.msgs('WRN11'), ['mostra il risultato di Niente, che la schermata non permette'])
+
+    def test_returned_parsed(self):
+        saluta = next(e for e in self.m['elements'] if e['id'] == 'Action:Saluta')
+        self.assertEqual(saluta['examples'][0]['returned'], '"Ciao, Anna!"')
+
+
+class SimilarNamesTest(unittest.TestCase):
+    """ERR18: nomi diversi con la stessa chiave; i plurali regolari e dichiarati non lo sono."""
+
+    @classmethod
+    def setUpClass(cls):
+        model.parse_project(os.path.join(REPO, 'examples', 'library'))  # carica il lessico italiano
+
+    def test_same_name(self):
+        for a, b in [('Socio', 'Soci'), ('Copia', 'Copie'), ('Banca', 'Banche'), ('Sistema esterno', 'Sistemi esterni'),
+                     ('Data di scadenza', 'Date di scadenza'), ('Catalogo', 'Cataloghi'), ('Città', 'Città')]:
+            self.assertTrue(model.same_name(a, b), (a, b))
+        for a, b in [('Saluta', 'Saluto'), ('Prestito', 'Presta'), ('Socio', 'Soci attivi')]:
+            self.assertFalse(model.same_name(a, b), (a, b))
+
+    def test_clashes(self):
+        t = model.Terms()
+        t.define('Saluta', 'Action', 'Action:Saluta', 'a.uc.md', 9)
+        t.define('Saluto', 'Screen', 'Screen:Saluto', 'b.uc.md', 7)
+        t.define('Uovo', 'Concept', 'Concept:Uovo', 'a.uc.md', 1)
+        t.alias('Uova', 'Uovo')
+        t.define('Uova', 'Module', 'Module:Uova', 'a.uc.md', 1)
+        t.clashes()
+        found = [c['names'] for e in t.defs.values() for c in e.get('clashes', [])]
+        self.assertEqual(found, [['Saluta', 'Saluto']])
+
+
 class DefectsCheckTest(unittest.TestCase):
     @classmethod
     def setUpClass(cls):

@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Benvenuto</title>
+<style>
+  body { font-family: system-ui, sans-serif; max-width: 28rem; margin: 4rem auto; padding: 0 1rem; color: #222; }
+  label { display: block; margin-bottom: .25rem; }
+  input { font: inherit; padding: .4rem; width: 100%; box-sizing: border-box; }
+  button { font: inherit; margin-top: .75rem; padding: .4rem 1rem; }
+  #risultato { font-size: 1.5rem; margin-top: 1.5rem; min-height: 2rem; }
+  #rifiuto { color: #b00020; margin-top: .5rem; min-height: 1.2rem; }
+</style>
+</head>
+<body>
+<!-- Screen:Benvenuto -->
+<h1>Benvenuto</h1>
+<form id="saluta">
+  <label for="nome">Nome</label>
+  <input id="nome" name="nome" maxlength="50" autocomplete="off" autofocus>
+  <div id="rifiuto" role="alert"></div>
+  <button type="submit">Saluta</button>
+</form>
+<!-- Mostra: il risultato di Saluta -->
+<div id="risultato" aria-live="polite"></div>
+<script>
+document.getElementById('saluta').addEventListener('submit', async (ev) => {
+  ev.preventDefault();
+  const rifiuto = document.getElementById('rifiuto');
+  const risultato = document.getElementById('risultato');
+  rifiuto.textContent = '';
+  const r = await fetch('/saluta', {
+    method: 'POST', headers: {'Content-Type': 'application/json'},
+    body: JSON.stringify({nome: document.getElementById('nome').value})
+  });
+  const out = await r.json();
+  if (out.rifiutata) { rifiuto.textContent = out.rifiutata; risultato.textContent = ''; }
+  else { risultato.textContent = out.risultato; }
+});
+</script>
+</body>
+</html>

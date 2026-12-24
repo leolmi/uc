@@ -20,7 +20,8 @@ LANGUAGES = {'italiano': 'it'}
 
 
 def read_text(path):
-    with open(path, encoding='utf-8') as f:
+    # `utf-8-sig`: i file salvati con BOM (editor e PowerShell su Windows) si leggono uguali.
+    with open(path, encoding='utf-8-sig') as f:
         return f.read()
 
 

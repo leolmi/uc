@@ -9,7 +9,8 @@
       Provati `uc-realize` (release `examples/hello-local/`) e `uc-evolve` (0.1 → 0.2, su una
       copia) e il secondo profilo (release `examples/hello-web/`, pagina statica, non
       pubblicata). Provato `uc-new` da zero (`examples/carpool/`, programma non ancora
-      realizzato). Resta: installazione. Inciampi sotto.
+      realizzato). Provata
+      l'installazione da zero da GitHub (2026-12-24). Resta: realizzare carpool. Inciampi sotto.
 - [x] Convenzioni obbligatorie: `uc-new` propone valori predefiniti da accettare in blocco.
 - [x] Profili pronti per iniziare (`skills/uc-realize/profiles/`: personale locale, piccolo gruppo).
 - [x] `uc-realize` senza layout: dirlo all'utente invece di chiederlo.
@@ -34,8 +35,8 @@
 ## Inciampi di `uc-new` (prova su `examples/carpool/`)
 
 - [x] Plugin installato rimasto indietro con la stessa versione 0.1.0: `plugin.json` non ha più
-      `version`, così ogni commit è una versione nuova (README, "Per aggiornarlo"). Da provare
-      dopo il push.
+      `version`, così ogni commit è una versione nuova (README, "Per aggiornarlo"). Provato
+      l'aggiornamento da 0.1.0.
 - [x] `Regole:` (con `## Esempi`) in un modulo: ora in 07 e negli strumenti, per le regole su
       più concetti o su un Valore.
 - [x] Schermata con il nome al plurale di un concetto (Schermata Allenamenti, Concetto

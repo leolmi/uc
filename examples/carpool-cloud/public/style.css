@@ -1,0 +1,48 @@
+:root {
+  color-scheme: light dark;
+  --bg: light-dark(#f5f6f3, #151a18);
+  --card: light-dark(#ffffff, #1f2624);
+  --ink: light-dark(#1d2623, #e8eeeb);
+  --soft: light-dark(#59665f, #a3b1ab);
+  --line: light-dark(#d9dfda, #35403c);
+  --main: light-dark(#17634a, #6fd3ae);
+  --on-main: light-dark(#ffffff, #0f1a16);
+  --warn: light-dark(#8a3d00, #ffb478);
+  --warn-bg: light-dark(#fff0e0, #3a2718);
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 1rem/1.45 system-ui, sans-serif; }
+main { max-width: 44rem; margin: 0 auto; padding: 1rem 1rem 5rem; }
+h1 { font-size: 1.5rem; margin: .5rem 0 1rem; text-wrap: balance; }
+h1::first-letter, h2::first-letter { text-transform: uppercase; }
+h2 { font-size: 1.1rem; margin: 1.5rem 0 .5rem; }
+h3 { font-size: 1rem; margin: 0; }
+p { margin: .25rem 0; }
+.soft { color: var(--soft); }
+.small { font-size: .875rem; }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: .75rem; padding: .85rem 1rem; margin: .6rem 0; }
+.row { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; }
+.spread { justify-content: space-between; }
+.warn { background: var(--warn-bg); color: var(--warn); border-radius: .5rem; padding: .35rem .6rem; font-weight: 600; margin: .4rem 0; }
+.error { color: var(--warn); font-weight: 600; }
+.error:empty { display: none; }
+ul { list-style: none; margin: .25rem 0; padding: 0; }
+li + li { border-top: 1px solid var(--line); }
+li { padding: .45rem 0; }
+nav { margin-bottom: .5rem; }
+a { color: var(--main); }
+button, input, select { font: inherit; color: inherit; min-height: 2.75rem; border-radius: .5rem; border: 1px solid var(--line); background: var(--card); padding: .4rem .8rem; max-width: 100%; }
+button { cursor: pointer; color: var(--main); border-color: var(--main); }
+button.main { background: var(--main); color: var(--on-main); font-weight: 600; }
+button[aria-disabled=true] { color: var(--soft); border-color: var(--line); background: transparent; border-style: dashed; cursor: default; }
+:focus-visible { outline: 3px solid var(--main); outline-offset: 2px; }
+form { margin: .5rem 0; }
+label { display: block; font-size: .875rem; color: var(--soft); }
+label input, label select { display: block; margin-top: .2rem; color: var(--ink); font-size: 1rem; }
+form .fields { display: flex; flex-wrap: wrap; gap: .6rem; align-items: end; }
+.link { overflow-wrap: anywhere; user-select: all; font-family: ui-monospace, monospace; font-size: .875rem; }
+.link-card { border: 2px solid var(--main); }
+#toast { position: fixed; left: 50%; bottom: 1rem; transform: translateX(-50%); width: max-content; max-width: calc(100% - 2rem); background: var(--ink); color: var(--bg); border-radius: .5rem; padding: .7rem 1rem; }
+dialog { border: 1px solid var(--line); border-radius: .75rem; background: var(--card); color: var(--ink); max-width: 24rem; }
+dialog::backdrop { background: rgb(0 0 0 / .5); }

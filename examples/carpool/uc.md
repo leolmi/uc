@@ -35,6 +35,9 @@ Moduli:
 
 Allenamenti usa Famiglie; Viaggi usa Famiglie e Allenamenti; Interazione usa tutti gli altri.
 
+Profili noti:
+- profiles/small-team.profile.uc.md: un piccolo gruppo, in rete, ognuno con il proprio accesso
+
 ## Regole di progetto
 
 Convenzioni:

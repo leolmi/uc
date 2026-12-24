@@ -1,0 +1,8810 @@
+{
+ "project": "carpool",
+ "language": "italiano",
+ "lexicon": "it",
+ "files": [
+  {
+   "file": "families.uc.md",
+   "area": "program",
+   "preamble": 0
+  },
+  {
+   "file": "interaction.uc.md",
+   "area": "program",
+   "preamble": 0
+  },
+  {
+   "file": "practices.uc.md",
+   "area": "program",
+   "preamble": 0
+  },
+  {
+   "file": "rides.uc.md",
+   "area": "program",
+   "preamble": 0
+  },
+  {
+   "file": "uc.md",
+   "area": "program",
+   "preamble": 0
+  },
+  {
+   "file": "profiles/small-team.profile.uc.md",
+   "area": "profile",
+   "preamble": 0
+  }
+ ],
+ "program": {
+  "name": "Passaggi",
+  "file": "uc.md",
+  "line": 1,
+  "version": "0.1",
+  "ucVersion": "0.1",
+  "language": "italiano",
+  "intent": "Alcune famiglie della stessa zona hanno i figli nella stessa squadra. Ogni settimana, negli stessi giorni e orari, qualcuno deve portarli all'allenamento e qualcuno riportarli a casa. Oggi ci si accorda a voce o per messaggi: non è chiaro chi guida, chi è rimasto senza passaggio e a che ora bisogna farsi trovare pronti, e si finisce per muovere più auto del necessario.\n\nPassaggi mostra la settimana del gruppo: gli allenamenti, chi guida all'andata, chi al ritorno, chi sale su quale auto e a che ora. I genitori si offrono di guidare; il programma fa vedere chi è ancora senza passaggio e quante auto si usano, così ne bastano il meno possibile.",
+  "outOfScope": [
+   "proporre o assegnare i turni al posto dei genitori",
+   "calcolare percorsi, distanze e orari di passaggio",
+   "dividere le spese dei viaggi",
+   "gestire più di un gruppo",
+   "inviare avvisi e messaggi ai genitori",
+   "modo di accedere al sistema (dipende dal profilo)",
+   "togliere famiglie e genitori dal gruppo"
+  ],
+  "modules": [
+   {
+    "name": "Famiglie",
+    "file": "families.uc.md",
+    "summary": "chi fa parte del gruppo, genitori e figli.",
+    "line": 31
+   },
+   {
+    "name": "Allenamenti",
+    "file": "practices.uc.md",
+    "summary": "giorni, luoghi e orari, uguali ogni settimana.",
+    "line": 32
+   },
+   {
+    "name": "Viaggi",
+    "file": "rides.uc.md",
+    "summary": "chi guida, chi sale e a che ora. È il cuore del programma.",
+    "line": 33
+   },
+   {
+    "name": "Interazione",
+    "file": "interaction.uc.md",
+    "summary": "le schermate dei genitori.",
+    "line": 34
+   }
+  ],
+  "knownLayouts": [],
+  "knownProfiles": [
+   "profiles/small-team.profile.uc.md: un piccolo gruppo, in rete, ognuno con il proprio accesso"
+  ],
+  "conventions": [
+   {
+    "kind": "timeZone",
+    "label": "Fuso orario",
+    "value": "Europe/Rome",
+    "line": 44
+   },
+   {
+    "kind": "defaultTextLength",
+    "label": "Testi senza lunghezza dichiarata",
+    "value": "al più 200 caratteri",
+    "line": 45
+   },
+   {
+    "kind": "textComparison",
+    "label": "Confronto testi",
+    "value": "senza distinguere maiuscole e minuscole; spazi iniziali e finali ignorati",
+    "line": 46
+   },
+   {
+    "kind": "calendar",
+    "label": "Calendario",
+    "value": "giorni di calendario",
+    "line": 47
+   },
+   {
+    "kind": "unavailableActions",
+    "label": "Azioni non eseguibili nelle schermate",
+    "value": "mostrate come non disponibili",
+    "line": 48
+   },
+   {
+    "kind": "unsavedChanges",
+    "label": "Uscita con modifiche non salvate",
+    "value": "si chiede conferma prima di perderle",
+    "line": 49
+   }
+  ],
+  "guarantees": []
+ },
+ "elements": [
+  {
+   "id": "Module:Famiglie",
+   "class": "Module",
+   "name": "Famiglie",
+   "file": "families.uc.md",
+   "line": 1,
+   "area": "program",
+   "module": "Famiglie",
+   "description": "Le famiglie del gruppo, con i genitori e i figli.",
+   "clauses": {},
+   "refs": []
+  },
+  {
+   "id": "Concept:Famiglia",
+   "class": "Concept",
+   "name": "Famiglia",
+   "file": "families.uc.md",
+   "line": 5,
+   "area": "program",
+   "module": "Famiglie",
+   "clauses": {
+    "attributes": [
+     {
+      "line": 7,
+      "items": [
+       {
+        "line": 8,
+        "text": "un Nome (testo di al più 50 caratteri), unico, altrimenti \"Scrivi un nome di famiglia non ancora usato, al più 50 caratteri.\""
+       }
+      ],
+      "label": "Ha:"
+     }
+    ],
+    "identifiedBy": [
+     {
+      "line": 10,
+      "text": "Nome.",
+      "label": "Identificato da:"
+     }
+    ]
+   },
+   "attributes": [
+    {
+     "rejectionMessage": "Scrivi un nome di famiglia non ancora usato, al più 50 caratteri.",
+     "name": "Nome",
+     "type": "testo di al più 50 caratteri",
+     "valueType": "text",
+     "unique": true,
+     "cardinality": "1",
+     "line": 8
+    }
+   ],
+   "identifiedBy": [
+    "Nome"
+   ],
+   "refs": [
+    {
+     "term": "Nome",
+     "line": 8,
+     "in": "attributes"
+    },
+    {
+     "term": "Nome",
+     "line": 10,
+     "in": "identifiedBy"
+    }
+   ]
+  },
+  {
+   "id": "Concept:Genitore",
+   "class": "Concept",
+   "name": "Genitore",
+   "file": "families.uc.md",
+   "line": 12,
+   "area": "program",
+   "module": "Famiglie",
+   "description": "Chi organizza i viaggi e può guidare.",
+   "clauses": {
+    "attributes": [
+     {
+      "line": 16,
+      "items": [
+       {
+        "line": 17,
+        "text": "una Famiglia"
+       },
+       {
+        "line": 18,
+        "text": "un Nome (testo di al più 50 caratteri), unico per Famiglia, altrimenti \"Scrivi un nome non ancora usato in famiglia, al più 50 caratteri.\""
+       }
+      ],
+      "label": "Ha:"
+     }
+    ],
+    "identifiedBy": [
+     {
+      "line": 20,
+      "text": "Nome, Nome della Famiglia.",
+      "label": "Identificato da:"
+     }
+    ]
+   },
+   "attributes": [
+    {
+     "name": "Famiglia",
+     "cardinality": "1",
+     "line": 17
+    },
+    {
+     "rejectionMessage": "Scrivi un nome non ancora usato in famiglia, al più 50 caratteri.",
+     "name": "Nome",
+     "type": "testo di al più 50 caratteri",
+     "valueType": "text",
+     "unique": "per Famiglia",
+     "cardinality": "1",
+     "line": 18
+    }
+   ],
+   "identifiedBy": [
+    "Nome",
+    "Nome della Famiglia"
+   ],
+   "refs": [
+    {
+     "term": "Famiglia",
+     "line": 17,
+     "in": "attributes",
+     "as": "Famiglia"
+    },
+    {
+     "term": "Nome",
+     "line": 18,
+     "in": "attributes"
+    },
+    {
+     "term": "Famiglia",
+     "line": 18,
+     "in": "attributes",
+     "as": "Famiglia"
+    },
+    {
+     "term": "Nome",
+     "line": 20,
+     "in": "identifiedBy"
+    },
+    {
+     "term": "Nome",
+     "line": 20,
+     "in": "identifiedBy"
+    },
+    {
+     "term": "Famiglia",
+     "line": 20,
+     "in": "identifiedBy",
+     "as": "Famiglia"
+    }
+   ]
+  },
+  {
+   "id": "Concept:Figlio",
+   "class": "Concept",
+   "name": "Figlio",
+   "file": "families.uc.md",
+   "line": 22,
+   "area": "program",
+   "module": "Famiglie",
+   "description": "Chi va agli allenamenti e ha bisogno di un passaggio.",
+   "clauses": {
+    "attributes": [
+     {
+      "line": 26,
+      "items": [
+       {
+        "line": 27,
+        "text": "una Famiglia"
+       },
+       {
+        "line": 28,
+        "text": "un Nome (testo di al più 50 caratteri), unico per Famiglia, altrimenti \"Scrivi un nome non ancora usato in famiglia, al più 50 caratteri.\""
+       }
+      ],
+      "label": "Ha:"
+     }
+    ],
+    "identifiedBy": [
+     {
+      "line": 30,
+      "text": "Nome, Nome della Famiglia.",
+      "label": "Identificato da:"
+     }
+    ]
+   },
+   "attributes": [
+    {
+     "name": "Famiglia",
+     "cardinality": "1",
+     "line": 27
+    },
+    {
+     "rejectionMessage": "Scrivi un nome non ancora usato in famiglia, al più 50 caratteri.",
+     "name": "Nome",
+     "type": "testo di al più 50 caratteri",
+     "valueType": "text",
+     "unique": "per Famiglia",
+     "cardinality": "1",
+     "line": 28
+    }
+   ],
+   "identifiedBy": [
+    "Nome",
+    "Nome della Famiglia"
+   ],
+   "refs": [
+    {
+     "term": "Famiglia",
+     "line": 27,
+     "in": "attributes",
+     "as": "Famiglia"
+    },
+    {
+     "term": "Nome",
+     "line": 28,
+     "in": "attributes"
+    },
+    {
+     "term": "Famiglia",
+     "line": 28,
+     "in": "attributes",
+     "as": "Famiglia"
+    },
+    {
+     "term": "Nome",
+     "line": 30,
+     "in": "identifiedBy"
+    },
+    {
+     "term": "Nome",
+     "line": 30,
+     "in": "identifiedBy"
+    },
+    {
+     "term": "Famiglia",
+     "line": 30,
+     "in": "identifiedBy",
+     "as": "Famiglia"
+    }
+   ]
+  },
+  {
+   "id": "Actor:Genitore",
+   "class": "Actor",
+   "name": "Genitore",
+   "file": "families.uc.md",
+   "line": 32,
+   "area": "program",
+   "module": "Famiglie",
+   "description": "Un genitore di una delle famiglie del gruppo.",
+   "clauses": {
+    "is": [
+     {
+      "line": 36,
+      "text": "un Genitore.",
+      "label": "È:"
+     }
+    ]
+   },
+   "is": "Genitore",
+   "refs": [
+    {
+     "term": "Genitore",
+     "line": 36,
+     "in": "is"
+    }
+   ]
+  },
+  {
+   "id": "Action:Aggiungi famiglia",
+   "class": "Action",
+   "name": "Aggiungi famiglia",
+   "file": "families.uc.md",
+   "line": 38,
+   "area": "program",
+   "module": "Famiglie",
+   "description": "La famiglia nasce con il primo genitore, che poi aggiunge gli altri e i figli.",
+   "clauses": {
+    "who": [
+     {
+      "line": 42,
+      "text": "un Genitore.",
+      "label": "Chi:"
+     }
+    ],
+    "requires": [
+     {
+      "line": 44,
+      "items": [
+       {
+        "line": 45,
+        "text": "un Nome della famiglia (testo di al più 50 caratteri), altrimenti \"Scrivi un nome di famiglia non ancora usato, al più 50 caratteri.\""
+       },
+       {
+        "line": 46,
+        "text": "un Nome del genitore (testo di al più 50 caratteri), altrimenti \"Scrivi il nome del genitore, al più 50 caratteri.\""
+       }
+      ],
+      "label": "Richiede:"
+     }
+    ],
+    "effects": [
+     {
+      "line": 48,
+      "items": [
+       {
+        "line": 49,
+        "text": "si crea una Famiglia con Nome il Nome della famiglia"
+       },
+       {
+        "line": 50,
+        "text": "si crea un Genitore con Famiglia la Famiglia creata, Nome il Nome del genitore"
+       }
+      ],
+      "label": "Effetto:"
+     }
+    ],
+    "returns": [
+     {
+      "line": 52,
+      "text": "la Famiglia creata.",
+      "label": "Restituisce:"
+     }
+    ]
+   },
+   "who": [
+    {
+     "text": "un Genitore.",
+     "line": 42,
+     "actor": "Genitore"
+    }
+   ],
+   "preconditions": [],
+   "effects": [
+    {
+     "text": "si crea una Famiglia con Nome il Nome della famiglia",
+     "kind": "Create",
+     "subject": "Famiglia con Nome il Nome della famiglia",
+     "line": 49
+    },
+    {
+     "text": "si crea un Genitore con Famiglia la Famiglia creata, Nome il Nome del genitore",
+     "kind": "Create",
+     "subject": "Genitore con Famiglia la Famiglia creata, Nome il Nome del genitore",
+     "line": 50
+    }
+   ],
+   "examples": [
+    {
+     "name": "Nuova famiglia",
+     "line": 56,
+     "given": [
+      {
+       "line": 58,
+       "text": "un Genitore \"Carla\" della Famiglia \"Rossi\""
+      }
+     ],
+     "when": "il Genitore \"Carla\" esegue Aggiungi famiglia con Nome della famiglia \"Bianchi\" e Nome del genitore \"Dario\".",
+     "executes": "Aggiungi famiglia",
+     "then": [
+      {
+       "line": 61,
+       "text": "esiste una Famiglia \"Bianchi\""
+      },
+      {
+       "line": 62,
+       "text": "esiste un Genitore \"Dario\" della Famiglia \"Bianchi\""
+      }
+     ]
+    },
+    {
+     "name": "Nome di famiglia non valido",
+     "line": 64,
+     "given": [
+      {
+       "line": 66,
+       "text": "un Genitore \"Carla\" della Famiglia \"Rossi\""
+      }
+     ],
+     "when": "il Genitore \"Carla\" esegue Aggiungi famiglia con Nome della famiglia <Nome> e Nome del genitore \"Dario\".",
+     "executes": "Aggiungi famiglia",
+     "table": {
+      "line": 69,
+      "header": [
+       "Nome",
+       "Allora"
+      ],
+      "rows": [
+       [
+        "\"\"",
+        "rifiutata con \"Scrivi un nome di famiglia non ancora usato, al più 50 caratteri.\""
+       ],
+       [
+        "\"rossi\"",
+        "rifiutata con \"Scrivi un nome di famiglia non ancora usato, al più 50 caratteri.\""
+       ]
+      ]
+     },
+     "tableKind": "cases",
+     "placeholders": [
+      "Nome"
+     ]
+    },
+    {
+     "name": "Famiglia senza genitore",
+     "line": 74,
+     "given": [
+      {
+       "line": 76,
+       "text": "un Genitore \"Carla\" della Famiglia \"Rossi\""
+      }
+     ],
+     "when": "il Genitore \"Carla\" esegue Aggiungi famiglia con Nome della famiglia \"Bianchi\" e Nome del genitore \"\".",
+     "executes": "Aggiungi famiglia",
+     "then": [
+      {
+       "line": 78,
+       "text": "rifiutata con \"Scrivi il nome del genitore, al più 50 caratteri.\""
+      }
+     ],
+     "rejected": "Scrivi il nome del genitore, al più 50 caratteri."
+    }
+   ],
+   "refs": [
+    {
+     "term": "Genitore",
+     "line": 42,
+     "in": "who"
+    },
+    {
+     "term": "Nome della famiglia",
+     "line": 45,
+     "in": "requires"
+    },
+    {
+     "term": "Nome del genitore",
+     "line": 46,
+     "in": "requires"
+    },
+    {
+     "term": "Famiglia",
+     "line": 49,
+     "in": "effects",
+     "as": "Famiglia"
+    },
+    {
+     "term": "Nome",
+     "line": 49,
+     "in": "effects"
+    },
+    {
+     "term": "Nome della famiglia",
+     "line": 49,
+     "in": "effects"
+    },
+    {
+     "term": "Genitore",
+     "line": 50,
+     "in": "effects"
+    },
+    {
+     "term": "Famiglia",
+     "line": 50,
+     "in": "effects",
+     "as": "Famiglia"
+    },
+    {
+     "term": "Famiglia",
+     "line": 50,
+     "in": "effects",
+     "as": "Famiglia"
+    },
+    {
+     "term": "Nome",
+     "line": 50,
+     "in": "effects"
+    },
+    {
+     "term": "Nome del genitore",
+     "line": 50,
+     "in": "effects"
+    },
+    {
+     "term": "Famiglia",
+     "line": 52,
+     "in": "returns",
+     "as": "Famiglia"
+    },
+    {
+     "term": "Genitore",
+     "line": 58,
+     "in": "example"
+    },
+    {
+     "term": "Famiglia",
+     "line": 58,
+     "in": "example",
+     "as": "Famiglia"
+    },
+    {
+     "term": "Genitore",
+     "line": 56,
+     "in": "example"
+    },
+    {
+     "term": "Aggiungi famiglia",
+     "line": 56,
+     "in": "example"
+    },
+    {
+     "term": "Nome della famiglia",
+     "line": 56,
+     "in": "example"
+    },
+    {
+     "term": "Nome del genitore",
+     "line": 56,
+     "in": "example"
+    },
+    {
+     "term": "Famiglia",
+     "line": 61,
+     "in": "example",
+     "as": "Famiglia"
+    },
+    {
+     "term": "Genitore",
+     "line": 62,
+     "in": "example"
+    },
+    {
+     "term": "Famiglia",
+     "line": 62,
+     "in": "example",
+     "as": "Famiglia"
+    },
+    {
+     "term": "Genitore",
+     "line": 66,
+     "in": "example"
+    },
+    {
+     "term": "Famiglia",
+     "line": 66,
+     "in": "example",
+     "as": "Famiglia"
+    },
+    {
+     "term": "Genitore",
+     "line": 64,
+     "in": "example"
+    },
+    {
+     "term": "Aggiungi famiglia",
+     "line": 64,
+     "in": "example"
+    },
+    {
+     "term": "Nome della famiglia",
+     "line": 64,
+     "in": "example"
+    },
+    {
+     "term": "Nome del genitore",
+     "line": 64,
+     "in": "example"
+    },
+    {
+     "term": "Genitore",
+     "line": 76,
+     "in": "example"
+    },
+    {
+     "term": "Famiglia",
+     "line": 76,
+     "in": "example",
+     "as": "Famiglia"
+    },
+    {
+     "term": "Genitore",
+     "line": 74,
+     "in": "example"
+    },
+    {
+     "term": "Aggiungi famiglia",
+     "line": 74,
+     "in": "example"
+    },
+    {
+     "term": "Nome della famiglia",
+     "line": 74,
+     "in": "example"
+    },
+    {
+     "term": "Nome del genitore",
+     "line": 74,
+     "in": "example"
+    }
+   ]
+  },
+  {
+   "id": "Action:Aggiungi genitore",
+   "class": "Action",
+   "name": "Aggiungi genitore",
+   "file": "families.uc.md",
+   "line": 80,
+   "area": "program",
+   "module": "Famiglie",
+   "clauses": {
+    "who": [
+     {
+      "line": 82,
+      "text": "un Genitore.",
+      "label": "Chi:"
+     }
+    ],
+    "requires": [
+     {
+      "line": 84,
+      "items": [
+       {
+        "line": 85,
+        "text": "un Nome (testo di al più 50 caratteri), altrimenti \"Scrivi un nome non ancora usato in famiglia, al più 50 caratteri.\""
+       }
+      ],
+      "label": "Richiede:"
+     }
+    ],
+    "effects": [
+     {
+      "line": 87,
+      "items": [
+       {
+        "line": 88,
+        "text": "si crea un Genitore con Famiglia la Famiglia del Genitore che esegue, Nome il Nome"
+       }
+      ],
+      "label": "Effetto:"
+     }
+    ],
+    "returns": [
+     {
+      "line": 90,
+      "text": "il Genitore creato.",
+      "label": "Restituisce:"
+     }
+    ]
+   },
+   "who": [
+    {
+     "text": "un Genitore.",
+     "line": 82,
+     "actor": "Genitore"
+    }
+   ],
+   "preconditions": [],
+   "effects": [
+    {
+     "text": "si crea un Genitore con Famiglia la Famiglia del Genitore che esegue, Nome il Nome",
+     "kind": "Create",
+     "subject": "Genitore con Famiglia la Famiglia del Genitore che esegue, Nome il Nome",
+     "line": 88
+    }
+   ],
+   "examples": [
+    {
+     "name": "Secondo genitore",
+     "line": 94,
+     "given": [
+      {
+       "line": 96,
+       "text": "un Genitore \"Carla\" della Famiglia \"Rossi\""
+      }
+     ],
+     "when": "il Genitore \"Carla\" esegue Aggiungi genitore con Nome \"Enrico\".",
+     "executes": "Aggiungi genitore",
+     "then": [
+      {
+       "line": 98,
+       "text": "esiste un Genitore \"Enrico\" della Famiglia \"Rossi\""
+      }
+     ]
+    },
+    {
+     "name": "Genitore già presente",
+     "line": 100,
+     "given": [
+      {
+       "line": 102,
+       "text": "un Genitore \"Carla\" della Famiglia \"Rossi\""
+      }
+     ],
+     "when": "il Genitore \"Carla\" esegue Aggiungi genitore con Nome \"Carla\".",
+     "executes": "Aggiungi genitore",
+     "then": [
+      {
+       "line": 104,
+       "text": "rifiutata con \"Scrivi un nome non ancora usato in famiglia, al più 50 caratteri.\""
+      }
+     ],
+     "rejected": "Scrivi un nome non ancora usato in famiglia, al più 50 caratteri."
+    }
+   ],
+   "refs": [
+    {
+     "term": "Genitore",
+     "line": 82,
+     "in": "who"
+    },
+    {
+     "term": "Nome",
+     "line": 85,
+     "in": "requires"
+    },
+    {
+     "term": "Genitore",
+     "line": 88,
+     "in": "effects"
+    },
+    {
+     "term": "Famiglia",
+     "line": 88,
+     "in": "effects",
+     "as": "Famiglia"
+    },
+    {
+     "term": "Famiglia",
+     "line": 88,
+     "in": "effects",
+     "as": "Famiglia"
+    },
+    {
+     "term": "Genitore",
+     "line": 88,
+     "in": "effects"
+    },
+    {
+     "term": "Nome",
+     "line": 88,
+     "in": "effects"
+    },
+    {
+     "term": "Nome",
+     "line": 88,
+     "in": "effects"
+    },
+    {
+     "term": "Genitore",
+     "line": 90,
+     "in": "returns"
+    },
+    {
+     "term": "Genitore",
+     "line": 96,
+     "in": "example"
+    },
+    {
+     "term": "Famiglia",
+     "line": 96,
+     "in": "example",
+     "as": "Famiglia"
+    },
+    {
+     "term": "Genitore",
+     "line": 94,
+     "in": "example"
+    },
+    {
+     "term": "Aggiungi genitore",
+     "line": 94,
+     "in": "example"
+    },
+    {
+     "term": "Nome",
+     "line": 94,
+     "in": "example"
+    },
+    {
+     "term": "Genitore",
+     "line": 98,
+     "in": "example"
+    },
+    {
+     "term": "Famiglia",
+     "line": 98,
+     "in": "example",
+     "as": "Famiglia"
+    },
+    {
+     "term": "Genitore",
+     "line": 102,
+     "in": "example"
+    },
+    {
+     "term": "Famiglia",
+     "line": 102,
+     "in": "example",
+     "as": "Famiglia"
+    },
+    {
+     "term": "Genitore",
+     "line": 100,
+     "in": "example"
+    },
+    {
+     "term": "Aggiungi genitore",
+     "line": 100,
+     "in": "example"
+    },
+    {
+     "term": "Nome",
+     "line": 100,
+     "in": "example"
+    }
+   ]
+  },
+  {
+   "id": "Action:Aggiungi figlio",
+   "class": "Action",
+   "name": "Aggiungi figlio",
+   "file": "families.uc.md",
+   "line": 106,
+   "area": "program",
+   "module": "Famiglie",
+   "clauses": {
+    "who": [
+     {
+      "line": 108,
+      "text": "un Genitore.",
+      "label": "Chi:"
+     }
+    ],
+    "requires": [
+     {
+      "line": 110,
+      "items": [
+       {
+        "line": 111,
+        "text": "un Nome (testo di al più 50 caratteri), altrimenti \"Scrivi un nome non ancora usato in famiglia, al più 50 caratteri.\""
+       }
+      ],
+      "label": "Richiede:"
+     }
+    ],
+    "effects": [
+     {
+      "line": 113,
+      "items": [
+       {
+        "line": 114,
+        "text": "si crea un Figlio con Famiglia la Famiglia del Genitore che esegue, Nome il Nome"
+       }
+      ],
+      "label": "Effetto:"
+     }
+    ],
+    "returns": [
+     {
+      "line": 116,
+      "text": "il Figlio creato.",
+      "label": "Restituisce:"
+     }
+    ]
+   },
+   "who": [
+    {
+     "text": "un Genitore.",
+     "line": 108,
+     "actor": "Genitore"
+    }
+   ],
+   "preconditions": [],
+   "effects": [
+    {
+     "text": "si crea un Figlio con Famiglia la Famiglia del Genitore che esegue, Nome il Nome",
+     "kind": "Create",
+     "subject": "Figlio con Famiglia la Famiglia del Genitore che esegue, Nome il Nome",
+     "line": 114
+    }
+   ],
+   "examples": [
+    {
+     "name": "Primo figlio",
+     "line": 120,
+     "given": [
+      {
+       "line": 122,
+       "text": "un Genitore \"Carla\" della Famiglia \"Rossi\""
+      }
+     ],
+     "when": "il Genitore \"Carla\" esegue Aggiungi figlio con Nome \"Luca\".",
+     "executes": "Aggiungi figlio",
+     "then": [
+      {
+       "line": 124,
+       "text": "esiste un Figlio \"Luca\" della Famiglia \"Rossi\""
+      }
+     ]
+    },
+    {
+     "name": "Figlio senza nome",
+     "line": 126,
+     "given": [
+      {
+       "line": 128,
+       "text": "un Genitore \"Carla\" della Famiglia \"Rossi\""
+      }
+     ],
+     "when": "il Genitore \"Carla\" esegue Aggiungi figlio con Nome \"\".",
+     "executes": "Aggiungi figlio",
+     "then": [
+      {
+       "line": 130,
+       "text": "rifiutata con \"Scrivi un nome non ancora usato in famiglia, al più 50 caratteri.\""
+      }
+     ],
+     "rejected": "Scrivi un nome non ancora usato in famiglia, al più 50 caratteri."
+    }
+   ],
+   "refs": [
+    {
+     "term": "Genitore",
+     "line": 108,
+     "in": "who"
+    },
+    {
+     "term": "Nome",
+     "line": 111,
+     "in": "requires"
+    },
+    {
+     "term": "Figlio",
+     "line": 114,
+     "in": "effects"
+    },
+    {
+     "term": "Famiglia",
+     "line": 114,
+     "in": "effects",
+     "as": "Famiglia"
+    },
+    {
+     "term": "Famiglia",
+     "line": 114,
+     "in": "effects",
+     "as": "Famiglia"
+    },
+    {
+     "term": "Genitore",
+     "line": 114,
+     "in": "effects"
+    },
+    {
+     "term": "Nome",
+     "line": 114,
+     "in": "effects"
+    },
+    {
+     "term": "Nome",
+     "line": 114,
+     "in": "effects"
+    },
+    {
+     "term": "Figlio",
+     "line": 116,
+     "in": "returns"
+    },
+    {
+     "term": "Genitore",
+     "line": 122,
+     "in": "example"
+    },
+    {
+     "term": "Famiglia",
+     "line": 122,
+     "in": "example",
+     "as": "Famiglia"
+    },
+    {
+     "term": "Genitore",
+     "line": 120,
+     "in": "example"
+    },
+    {
+     "term": "Aggiungi figlio",
+     "line": 120,
+     "in": "example"
+    },
+    {
+     "term": "Nome",
+     "line": 120,
+     "in": "example"
+    },
+    {
+     "term": "Figlio",
+     "line": 124,
+     "in": "example"
+    },
+    {
+     "term": "Famiglia",
+     "line": 124,
+     "in": "example",
+     "as": "Famiglia"
+    },
+    {
+     "term": "Genitore",
+     "line": 128,
+     "in": "example"
+    },
+    {
+     "term": "Famiglia",
+     "line": 128,
+     "in": "example",
+     "as": "Famiglia"
+    },
+    {
+     "term": "Genitore",
+     "line": 126,
+     "in": "example"
+    },
+    {
+     "term": "Aggiungi figlio",
+     "line": 126,
+     "in": "example"
+    },
+    {
+     "term": "Nome",
+     "line": 126,
+     "in": "example"
+    }
+   ]
+  },
+  {
+   "id": "Action:Togli figlio",
+   "class": "Action",
+   "name": "Togli figlio",
+   "file": "families.uc.md",
+   "line": 132,
+   "area": "program",
+   "module": "Famiglie",
+   "description": "Per un figlio che lascia la squadra.",
+   "clauses": {
+    "who": [
+     {
+      "line": 136,
+      "text": "un Genitore.",
+      "label": "Chi:"
+     }
+    ],
+    "requires": [
+     {
+      "line": 138,
+      "items": [
+       {
+        "line": 139,
+        "text": "un Figlio"
+       }
+      ],
+      "label": "Richiede:"
+     }
+    ],
+    "when": [
+     {
+      "line": 141,
+      "items": [
+       {
+        "line": 142,
+        "text": "la Famiglia del Figlio è la Famiglia del Genitore che esegue, altrimenti \"Puoi decidere solo per i tuoi figli.\""
+       }
+      ],
+      "label": "Quando:"
+     }
+    ],
+    "effects": [
+     {
+      "line": 144,
+      "items": [
+       {
+        "line": 145,
+        "text": "si elimina il Figlio"
+       }
+      ],
+      "label": "Effetto:"
+     }
+    ]
+   },
+   "who": [
+    {
+     "text": "un Genitore.",
+     "line": 136,
+     "actor": "Genitore"
+    }
+   ],
+   "preconditions": [
+    {
+     "condition": "la Famiglia del Figlio è la Famiglia del Genitore che esegue",
+     "line": 142,
+     "rejectionMessage": "Puoi decidere solo per i tuoi figli."
+    }
+   ],
+   "effects": [
+    {
+     "text": "si elimina il Figlio",
+     "kind": "Delete",
+     "line": 145
+    }
+   ],
+   "examples": [
+    {
+     "name": "Un figlio lascia la squadra",
+     "line": 149,
+     "given": [
+      {
+       "line": 151,
+       "text": "un Genitore \"Carla\" della Famiglia \"Rossi\""
+      },
+      {
+       "line": 152,
+       "text": "un Figlio \"Luca\" della Famiglia \"Rossi\""
+      }
+     ],
+     "when": "il Genitore \"Carla\" esegue Togli figlio con Figlio \"Luca\".",
+     "executes": "Togli figlio",
+     "then": [
+      {
+       "line": 154,
+       "text": "non esiste un Figlio \"Luca\" della Famiglia \"Rossi\""
+      }
+     ]
+    },
+    {
+     "name": "Figlio di un'altra famiglia da togliere",
+     "line": 156,
+     "given": [
+      {
+       "line": 158,
+       "text": "un Genitore \"Carla\" della Famiglia \"Rossi\""
+      },
+      {
+       "line": 159,
+       "text": "un Figlio \"Sara\" della Famiglia \"Bianchi\""
+      }
+     ],
+     "when": "il Genitore \"Carla\" esegue Togli figlio con Figlio \"Sara\".",
+     "executes": "Togli figlio",
+     "then": [
+      {
+       "line": 161,
+       "text": "rifiutata con \"Puoi decidere solo per i tuoi figli.\""
+      }
+     ],
+     "rejected": "Puoi decidere solo per i tuoi figli."
+    }
+   ],
+   "refs": [
+    {
+     "term": "Genitore",
+     "line": 136,
+     "in": "who"
+    },
+    {
+     "term": "Figlio",
+     "line": 139,
+     "in": "requires"
+    },
+    {
+     "term": "Famiglia",
+     "line": 142,
+     "in": "when",
+     "as": "Famiglia"
+    },
+    {
+     "term": "Figlio",
+     "line": 142,
+     "in": "when"
+    },
+    {
+     "term": "Famiglia",
+     "line": 142,
+     "in": "when",
+     "as": "Famiglia"
+    },
+    {
+     "term": "Genitore",
+     "line": 142,
+     "in": "when"
+    },
+    {
+     "term": "Figlio",
+     "line": 145,
+     "in": "effects"
+    },
+    {
+     "term": "Genitore",
+     "line": 151,
+     "in": "example"
+    },
+    {
+     "term": "Famiglia",
+     "line": 151,
+     "in": "example",
+     "as": "Famiglia"
+    },
+    {
+     "term": "Figlio",
+     "line": 152,
+     "in": "example"
+    },
+    {
+     "term": "Famiglia",
+     "line": 152,
+     "in": "example",
+     "as": "Famiglia"
+    },
+    {
+     "term": "Genitore",
+     "line": 149,
+     "in": "example"
+    },
+    {
+     "term": "Togli figlio",
+     "line": 149,
+     "in": "example"
+    },
+    {
+     "term": "Figlio",
+     "line": 149,
+     "in": "example"
+    },
+    {
+     "term": "Figlio",
+     "line": 154,
+     "in": "example"
+    },
+    {
+     "term": "Famiglia",
+     "line": 154,
+     "in": "example",
+     "as": "Famiglia"
+    },
+    {
+     "term": "Genitore",
+     "line": 158,
+     "in": "example"
+    },
+    {
+     "term": "Famiglia",
+     "line": 158,
+     "in": "example",
+     "as": "Famiglia"
+    },
+    {
+     "term": "Figlio",
+     "line": 159,
+     "in": "example"
+    },
+    {
+     "term": "Famiglia",
+     "line": 159,
+     "in": "example",
+     "as": "Famiglia"
+    },
+    {
+     "term": "Genitore",
+     "line": 156,
+     "in": "example"
+    },
+    {
+     "term": "Togli figlio",
+     "line": 156,
+     "in": "example"
+    },
+    {
+     "term": "Figlio",
+     "line": 156,
+     "in": "example"
+    }
+   ]
+  },
+  {
+   "id": "Module:Interazione",
+   "class": "Module",
+   "name": "Interazione",
+   "file": "interaction.uc.md",
+   "line": 1,
+   "area": "program",
+   "module": "Interazione",
+   "description": "Le schermate con cui i genitori organizzano i viaggi.",
+   "clauses": {
+    "uses": [
+     {
+      "line": 5,
+      "text": "Famiglie, Allenamenti, Viaggi.",
+      "label": "Usa:"
+     }
+    ]
+   },
+   "uses": [
+    "Famiglie",
+    "Allenamenti",
+    "Viaggi"
+   ],
+   "refs": [
+    {
+     "term": "Famiglia",
+     "line": 5,
+     "in": "uses"
+    },
+    {
+     "term": "Allenamento",
+     "line": 5,
+     "in": "uses"
+    },
+    {
+     "term": "Viaggio",
+     "line": 5,
+     "in": "uses"
+    }
+   ]
+  },
+  {
+   "id": "Screen:Settimana",
+   "class": "Screen",
+   "name": "Settimana",
+   "file": "interaction.uc.md",
+   "line": 7,
+   "area": "program",
+   "module": "Interazione",
+   "description": "La schermata di partenza: gli allenamenti della settimana, chi guida e chi manca.",
+   "clauses": {
+    "for": [
+     {
+      "line": 11,
+      "text": "un Genitore.",
+      "label": "Per:"
+     }
+    ],
+    "initial": [
+     {
+      "line": 12,
+      "text": "sì.",
+      "label": "Iniziale:"
+     }
+    ],
+    "shows": [
+     {
+      "line": 14,
+      "items": [
+       {
+        "line": 15,
+        "text": "il risultato dell'interrogazione Settimana, all'apertura con il lunedì della settimana di oggi"
+       },
+       {
+        "line": 16,
+        "text": "per ciascuna Corsa aperta, un avviso \"Qualcuno è senza passaggio\" se almeno un Figlio è senza passaggio nella Corsa"
+       },
+       {
+        "line": 17,
+        "text": "un avviso \"Non ci sono allenamenti: aggiungine uno.\" se non esiste nessun Allenamento"
+       }
+      ],
+      "label": "Mostra:"
+     }
+    ],
+    "allows": [
+     {
+      "line": 19,
+      "items": [
+       {
+        "line": 20,
+        "text": "vedere un'altra settimana, cioè eseguire Settimana con il lunedì della settimana precedente o seguente"
+       },
+       {
+        "line": 21,
+        "text": "andare a Dettaglio corsa, per ciascuna Corsa"
+       },
+       {
+        "line": 22,
+        "text": "andare a Allenamenti"
+       },
+       {
+        "line": 23,
+        "text": "andare a Gruppo"
+       }
+      ],
+      "label": "Permette:"
+     }
+    ]
+   },
+   "who": [
+    {
+     "text": "un Genitore.",
+     "line": 11,
+     "actor": "Genitore"
+    }
+   ],
+   "allows": [
+    {
+     "line": 20,
+     "text": "vedere un'altra settimana, cioè eseguire Settimana con il lunedì della settimana precedente o seguente",
+     "targets": [
+      "Settimana"
+     ]
+    },
+    {
+     "line": 21,
+     "text": "andare a Dettaglio corsa, per ciascuna Corsa",
+     "kind": "Navigation",
+     "target": "Dettaglio corsa"
+    },
+    {
+     "line": 22,
+     "text": "andare a Allenamenti",
+     "kind": "Navigation",
+     "target": "Allenamenti"
+    },
+    {
+     "line": 23,
+     "text": "andare a Gruppo",
+     "kind": "Navigation",
+     "target": "Gruppo"
+    }
+   ],
+   "initial": true,
+   "refs": [
+    {
+     "term": "Genitore",
+     "line": 11,
+     "in": "for"
+    },
+    {
+     "term": "Settimana",
+     "line": 15,
+     "in": "shows"
+    },
+    {
+     "term": "Corsa",
+     "line": 16,
+     "in": "shows"
+    },
+    {
+     "term": "Figlio",
+     "line": 16,
+     "in": "shows"
+    },
+    {
+     "term": "Corsa",
+     "line": 16,
+     "in": "shows"
+    },
+    {
+     "term": "Allenamento",
+     "line": 17,
+     "in": "shows",
+     "as": "Allenamento"
+    },
+    {
+     "term": "Settimana",
+     "line": 20,
+     "in": "allows"
+    },
+    {
+     "term": "Dettaglio corsa",
+     "line": 21,
+     "in": "allows"
+    },
+    {
+     "term": "Corsa",
+     "line": 21,
+     "in": "allows"
+    },
+    {
+     "term": "Allenamento",
+     "line": 22,
+     "in": "allows"
+    },
+    {
+     "term": "Gruppo",
+     "line": 23,
+     "in": "allows"
+    }
+   ]
+  },
+  {
+   "id": "Screen:Dettaglio corsa",
+   "class": "Screen",
+   "name": "Dettaglio corsa",
+   "file": "interaction.uc.md",
+   "line": 25,
+   "area": "program",
+   "module": "Interazione",
+   "description": "L'andata o il ritorno di un giorno: le auto, chi sale e a che ora.",
+   "clauses": {
+    "for": [
+     {
+      "line": 29,
+      "text": "un Genitore.",
+      "label": "Per:"
+     }
+    ],
+    "about": [
+     {
+      "line": 30,
+      "text": "una Corsa.",
+      "label": "Riguarda:"
+     }
+    ],
+    "shows": [
+     {
+      "line": 32,
+      "items": [
+       {
+        "line": 33,
+        "text": "Data e Verso della Corsa; Luogo, Inizio e Fine dell'Allenamento"
+       },
+       {
+        "line": 34,
+        "text": "i Viaggi della Corsa, ordinati per Nome dell'Autista; per ognuno l'Autista, il Numero di posti e la Disponibilità"
+       },
+       {
+        "line": 35,
+        "text": "le Fermate di ciascun Viaggio, ordinate per Orario, dal meno recente, quelle senza Orario in fondo; per ognuna il Figlio e l'Orario, oppure \"orario da fissare\" se l'Orario manca"
+       },
+       {
+        "line": 36,
+        "text": "i Figli senza passaggio nella Corsa, ordinati per Nome"
+       },
+       {
+        "line": 37,
+        "text": "gli Esoneri per la Corsa, ordinati per Nome del Figlio"
+       }
+      ],
+      "label": "Mostra:"
+     }
+    ],
+    "allows": [
+     {
+      "line": 39,
+      "items": [
+       {
+        "line": 40,
+        "text": "Offri auto, con la Corsa già scelta"
+       },
+       {
+        "line": 41,
+        "text": "Ritira auto, per ciascun Viaggio di cui è Autista il Genitore che esegue, con conferma \"Ritirare la tua auto? I figli a bordo resteranno senza passaggio.\""
+       },
+       {
+        "line": 42,
+        "text": "Fai salire, per ciascun Viaggio, con un Figlio della Famiglia del Genitore che esegue"
+       },
+       {
+        "line": 43,
+        "text": "Fai scendere, per ciascuna Fermata"
+       },
+       {
+        "line": 44,
+        "text": "Fissa orario, per ciascuna Fermata"
+       },
+       {
+        "line": 45,
+        "text": "Rinuncia al passaggio, con la Corsa già scelta e un Figlio della Famiglia del Genitore che esegue"
+       },
+       {
+        "line": 46,
+        "text": "Richiedi passaggio, per ciascun Esonero"
+       },
+       {
+        "line": 47,
+        "text": "andare a Settimana"
+       }
+      ],
+      "label": "Permette:"
+     }
+    ]
+   },
+   "who": [
+    {
+     "text": "un Genitore.",
+     "line": 29,
+     "actor": "Genitore"
+    }
+   ],
+   "allows": [
+    {
+     "line": 40,
+     "text": "Offri auto, con la Corsa già scelta",
+     "targets": [
+      "Offri auto",
+      "Corsa"
+     ]
+    },
+    {
+     "line": 41,
+     "text": "Ritira auto, per ciascun Viaggio di cui è Autista il Genitore che esegue, con conferma \"Ritirare la tua auto? I figli a bordo resteranno senza passaggio.\"",
+     "targets": [
+      "Ritira auto",
+      "Viaggio",
+      "Autista",
+      "Genitore"
+     ],
+     "confirmation": {
+      "text": "Ritirare la tua auto? I figli a bordo resteranno senza passaggio."
+     }
+    },
+    {
+     "line": 42,
+     "text": "Fai salire, per ciascun Viaggio, con un Figlio della Famiglia del Genitore che esegue",
+     "targets": [
+      "Fai salire",
+      "Viaggio",
+      "Figlio",
+      "Famiglia",
+      "Genitore"
+     ]
+    },
+    {
+     "line": 43,
+     "text": "Fai scendere, per ciascuna Fermata",
+     "targets": [
+      "Fai scendere",
+      "Fermata"
+     ]
+    },
+    {
+     "line": 44,
+     "text": "Fissa orario, per ciascuna Fermata",
+     "targets": [
+      "Fissa orario",
+      "Fermata"
+     ]
+    },
+    {
+     "line": 45,
+     "text": "Rinuncia al passaggio, con la Corsa già scelta e un Figlio della Famiglia del Genitore che esegue",
+     "targets": [
+      "Rinuncia al passaggio",
+      "Corsa",
+      "Figlio",
+      "Famiglia",
+      "Genitore"
+     ]
+    },
+    {
+     "line": 46,
+     "text": "Richiedi passaggio, per ciascun Esonero",
+     "targets": [
+      "Richiedi passaggio",
+      "Esonero"
+     ]
+    },
+    {
+     "line": 47,
+     "text": "andare a Settimana",
+     "kind": "Navigation",
+     "target": "Settimana"
+    }
+   ],
+   "initial": false,
+   "about": "Corsa",
+   "refs": [
+    {
+     "term": "Genitore",
+     "line": 29,
+     "in": "for"
+    },
+    {
+     "term": "Corsa",
+     "line": 30,
+     "in": "about"
+    },
+    {
+     "term": "Data",
+     "line": 33,
+     "in": "shows"
+    },
+    {
+     "term": "Verso",
+     "line": 33,
+     "in": "shows"
+    },
+    {
+     "term": "Corsa",
+     "line": 33,
+     "in": "shows"
+    },
+    {
+     "term": "Luogo",
+     "line": 33,
+     "in": "shows"
+    },
+    {
+     "term": "Inizio",
+     "line": 33,
+     "in": "shows"
+    },
+    {
+     "term": "Fine",
+     "line": 33,
+     "in": "shows"
+    },
+    {
+     "term": "Allenamento",
+     "line": 33,
+     "in": "shows",
+     "as": "Allenamento"
+    },
+    {
+     "term": "Viaggio",
+     "line": 34,
+     "in": "shows"
+    },
+    {
+     "term": "Corsa",
+     "line": 34,
+     "in": "shows"
+    },
+    {
+     "term": "Nome",
+     "line": 34,
+     "in": "shows"
+    },
+    {
+     "term": "Autista",
+     "line": 34,
+     "in": "shows"
+    },
+    {
+     "term": "Autista",
+     "line": 34,
+     "in": "shows"
+    },
+    {
+     "term": "Numero di posti",
+     "line": 34,
+     "in": "shows"
+    },
+    {
+     "term": "Disponibilità",
+     "line": 34,
+     "in": "shows"
+    },
+    {
+     "term": "Fermata",
+     "line": 35,
+     "in": "shows"
+    },
+    {
+     "term": "Viaggio",
+     "line": 35,
+     "in": "shows",
+     "as": "Viaggio"
+    },
+    {
+     "term": "Orario",
+     "line": 35,
+     "in": "shows"
+    },
+    {
+     "term": "Orario",
+     "line": 35,
+     "in": "shows"
+    },
+    {
+     "term": "Figlio",
+     "line": 35,
+     "in": "shows"
+    },
+    {
+     "term": "Orario",
+     "line": 35,
+     "in": "shows"
+    },
+    {
+     "term": "Orario",
+     "line": 35,
+     "in": "shows"
+    },
+    {
+     "term": "Figlio",
+     "line": 36,
+     "in": "shows"
+    },
+    {
+     "term": "Corsa",
+     "line": 36,
+     "in": "shows"
+    },
+    {
+     "term": "Nome",
+     "line": 36,
+     "in": "shows"
+    },
+    {
+     "term": "Esonero",
+     "line": 37,
+     "in": "shows"
+    },
+    {
+     "term": "Corsa",
+     "line": 37,
+     "in": "shows"
+    },
+    {
+     "term": "Nome",
+     "line": 37,
+     "in": "shows"
+    },
+    {
+     "term": "Figlio",
+     "line": 37,
+     "in": "shows"
+    },
+    {
+     "term": "Offri auto",
+     "line": 40,
+     "in": "allows"
+    },
+    {
+     "term": "Corsa",
+     "line": 40,
+     "in": "allows"
+    },
+    {
+     "term": "Ritira auto",
+     "line": 41,
+     "in": "allows"
+    },
+    {
+     "term": "Viaggio",
+     "line": 41,
+     "in": "allows",
+     "as": "Viaggio"
+    },
+    {
+     "term": "Autista",
+     "line": 41,
+     "in": "allows"
+    },
+    {
+     "term": "Genitore",
+     "line": 41,
+     "in": "allows"
+    },
+    {
+     "term": "Fai salire",
+     "line": 42,
+     "in": "allows"
+    },
+    {
+     "term": "Viaggio",
+     "line": 42,
+     "in": "allows",
+     "as": "Viaggio"
+    },
+    {
+     "term": "Figlio",
+     "line": 42,
+     "in": "allows"
+    },
+    {
+     "term": "Famiglia",
+     "line": 42,
+     "in": "allows",
+     "as": "Famiglia"
+    },
+    {
+     "term": "Genitore",
+     "line": 42,
+     "in": "allows"
+    },
+    {
+     "term": "Fai scendere",
+     "line": 43,
+     "in": "allows"
+    },
+    {
+     "term": "Fermata",
+     "line": 43,
+     "in": "allows"
+    },
+    {
+     "term": "Fissa orario",
+     "line": 44,
+     "in": "allows"
+    },
+    {
+     "term": "Fermata",
+     "line": 44,
+     "in": "allows"
+    },
+    {
+     "term": "Rinuncia al passaggio",
+     "line": 45,
+     "in": "allows"
+    },
+    {
+     "term": "Corsa",
+     "line": 45,
+     "in": "allows"
+    },
+    {
+     "term": "Figlio",
+     "line": 45,
+     "in": "allows"
+    },
+    {
+     "term": "Famiglia",
+     "line": 45,
+     "in": "allows",
+     "as": "Famiglia"
+    },
+    {
+     "term": "Genitore",
+     "line": 45,
+     "in": "allows"
+    },
+    {
+     "term": "Richiedi passaggio",
+     "line": 46,
+     "in": "allows"
+    },
+    {
+     "term": "Esonero",
+     "line": 46,
+     "in": "allows"
+    },
+    {
+     "term": "Settimana",
+     "line": 47,
+     "in": "allows"
+    }
+   ]
+  },
+  {
+   "id": "Screen:Allenamenti",
+   "class": "Screen",
+   "name": "Allenamenti",
+   "file": "interaction.uc.md",
+   "line": 49,
+   "area": "program",
+   "module": "Interazione",
+   "clauses": {
+    "for": [
+     {
+      "line": 51,
+      "text": "un Genitore.",
+      "label": "Per:"
+     }
+    ],
+    "shows": [
+     {
+      "line": 53,
+      "items": [
+       {
+        "line": 54,
+        "text": "gli Allenamenti, ordinati per Giorno, dal lunedì; poi per Inizio, dal meno recente; per ognuno Giorno, Luogo, Inizio e Fine"
+       }
+      ],
+      "label": "Mostra:"
+     }
+    ],
+    "allows": [
+     {
+      "line": 56,
+      "items": [
+       {
+        "line": 57,
+        "text": "Aggiungi allenamento"
+       },
+       {
+        "line": 58,
+        "text": "Modifica allenamento, per ciascun Allenamento"
+       },
+       {
+        "line": 59,
+        "text": "Elimina allenamento, per ciascun Allenamento, con conferma \"Eliminare l'allenamento? Non comparirà più nelle settimane.\""
+       },
+       {
+        "line": 60,
+        "text": "andare a Settimana"
+       }
+      ],
+      "label": "Permette:"
+     }
+    ]
+   },
+   "who": [
+    {
+     "text": "un Genitore.",
+     "line": 51,
+     "actor": "Genitore"
+    }
+   ],
+   "allows": [
+    {
+     "line": 57,
+     "text": "Aggiungi allenamento",
+     "targets": [
+      "Aggiungi allenamento"
+     ]
+    },
+    {
+     "line": 58,
+     "text": "Modifica allenamento, per ciascun Allenamento",
+     "targets": [
+      "Modifica allenamento",
+      "Allenamento"
+     ]
+    },
+    {
+     "line": 59,
+     "text": "Elimina allenamento, per ciascun Allenamento, con conferma \"Eliminare l'allenamento? Non comparirà più nelle settimane.\"",
+     "targets": [
+      "Elimina allenamento",
+      "Allenamento"
+     ],
+     "confirmation": {
+      "text": "Eliminare l'allenamento? Non comparirà più nelle settimane."
+     }
+    },
+    {
+     "line": 60,
+     "text": "andare a Settimana",
+     "kind": "Navigation",
+     "target": "Settimana"
+    }
+   ],
+   "initial": false,
+   "refs": [
+    {
+     "term": "Genitore",
+     "line": 51,
+     "in": "for"
+    },
+    {
+     "term": "Allenamento",
+     "line": 54,
+     "in": "shows"
+    },
+    {
+     "term": "Giorno",
+     "line": 54,
+     "in": "shows"
+    },
+    {
+     "term": "Inizio",
+     "line": 54,
+     "in": "shows"
+    },
+    {
+     "term": "Giorno",
+     "line": 54,
+     "in": "shows"
+    },
+    {
+     "term": "Luogo",
+     "line": 54,
+     "in": "shows"
+    },
+    {
+     "term": "Inizio",
+     "line": 54,
+     "in": "shows"
+    },
+    {
+     "term": "Fine",
+     "line": 54,
+     "in": "shows"
+    },
+    {
+     "term": "Aggiungi allenamento",
+     "line": 57,
+     "in": "allows"
+    },
+    {
+     "term": "Modifica allenamento",
+     "line": 58,
+     "in": "allows"
+    },
+    {
+     "term": "Allenamento",
+     "line": 58,
+     "in": "allows",
+     "as": "Allenamento"
+    },
+    {
+     "term": "Elimina allenamento",
+     "line": 59,
+     "in": "allows"
+    },
+    {
+     "term": "Allenamento",
+     "line": 59,
+     "in": "allows",
+     "as": "Allenamento"
+    },
+    {
+     "term": "Settimana",
+     "line": 60,
+     "in": "allows"
+    }
+   ]
+  },
+  {
+   "id": "Screen:Gruppo",
+   "class": "Screen",
+   "name": "Gruppo",
+   "file": "interaction.uc.md",
+   "line": 62,
+   "area": "program",
+   "module": "Interazione",
+   "clauses": {
+    "for": [
+     {
+      "line": 64,
+      "text": "un Genitore.",
+      "label": "Per:"
+     }
+    ],
+    "shows": [
+     {
+      "line": 66,
+      "items": [
+       {
+        "line": 67,
+        "text": "le Famiglie, ordinate per Nome; per ognuna i Genitori e i Figli, ordinati per Nome"
+       }
+      ],
+      "label": "Mostra:"
+     }
+    ],
+    "allows": [
+     {
+      "line": 69,
+      "items": [
+       {
+        "line": 70,
+        "text": "Aggiungi famiglia"
+       },
+       {
+        "line": 71,
+        "text": "Aggiungi genitore"
+       },
+       {
+        "line": 72,
+        "text": "Aggiungi figlio"
+       },
+       {
+        "line": 73,
+        "text": "Togli figlio, per ciascun Figlio della Famiglia del Genitore che esegue, con conferma \"Togliere {Nome del Figlio} dalla squadra?\""
+       },
+       {
+        "line": 74,
+        "text": "andare a Settimana"
+       }
+      ],
+      "label": "Permette:"
+     }
+    ]
+   },
+   "who": [
+    {
+     "text": "un Genitore.",
+     "line": 64,
+     "actor": "Genitore"
+    }
+   ],
+   "allows": [
+    {
+     "line": 70,
+     "text": "Aggiungi famiglia",
+     "targets": [
+      "Aggiungi famiglia"
+     ]
+    },
+    {
+     "line": 71,
+     "text": "Aggiungi genitore",
+     "targets": [
+      "Aggiungi genitore"
+     ]
+    },
+    {
+     "line": 72,
+     "text": "Aggiungi figlio",
+     "targets": [
+      "Aggiungi figlio"
+     ]
+    },
+    {
+     "line": 73,
+     "text": "Togli figlio, per ciascun Figlio della Famiglia del Genitore che esegue, con conferma \"Togliere {Nome del Figlio} dalla squadra?\"",
+     "targets": [
+      "Togli figlio",
+      "Figlio",
+      "Famiglia",
+      "Genitore"
+     ],
+     "confirmation": {
+      "text": "Togliere {Nome del Figlio} dalla squadra?"
+     }
+    },
+    {
+     "line": 74,
+     "text": "andare a Settimana",
+     "kind": "Navigation",
+     "target": "Settimana"
+    }
+   ],
+   "initial": false,
+   "refs": [
+    {
+     "term": "Genitore",
+     "line": 64,
+     "in": "for"
+    },
+    {
+     "term": "Famiglia",
+     "line": 67,
+     "in": "shows"
+    },
+    {
+     "term": "Nome",
+     "line": 67,
+     "in": "shows"
+    },
+    {
+     "term": "Genitore",
+     "line": 67,
+     "in": "shows"
+    },
+    {
+     "term": "Figlio",
+     "line": 67,
+     "in": "shows"
+    },
+    {
+     "term": "Nome",
+     "line": 67,
+     "in": "shows"
+    },
+    {
+     "term": "Aggiungi famiglia",
+     "line": 70,
+     "in": "allows"
+    },
+    {
+     "term": "Aggiungi genitore",
+     "line": 71,
+     "in": "allows"
+    },
+    {
+     "term": "Aggiungi figlio",
+     "line": 72,
+     "in": "allows"
+    },
+    {
+     "term": "Togli figlio",
+     "line": 73,
+     "in": "allows"
+    },
+    {
+     "term": "Figlio",
+     "line": 73,
+     "in": "allows"
+    },
+    {
+     "term": "Famiglia",
+     "line": 73,
+     "in": "allows",
+     "as": "Famiglia"
+    },
+    {
+     "term": "Genitore",
+     "line": 73,
+     "in": "allows"
+    },
+    {
+     "term": "Nome",
+     "line": 73,
+     "in": "allows"
+    },
+    {
+     "term": "Figlio",
+     "line": 73,
+     "in": "allows"
+    },
+    {
+     "term": "Settimana",
+     "line": 74,
+     "in": "allows"
+    }
+   ]
+  },
+  {
+   "id": "Module:Allenamenti",
+   "class": "Module",
+   "name": "Allenamenti",
+   "file": "practices.uc.md",
+   "line": 1,
+   "area": "program",
+   "module": "Allenamenti",
+   "description": "Gli allenamenti della squadra, uguali ogni settimana.",
+   "clauses": {
+    "uses": [
+     {
+      "line": 5,
+      "text": "Famiglie.",
+      "label": "Usa:"
+     }
+    ]
+   },
+   "uses": [
+    "Famiglie"
+   ],
+   "refs": [
+    {
+     "term": "Famiglia",
+     "line": 5,
+     "in": "uses"
+    }
+   ]
+  },
+  {
+   "id": "Concept:Allenamento",
+   "class": "Concept",
+   "name": "Allenamento",
+   "file": "practices.uc.md",
+   "line": 7,
+   "area": "program",
+   "module": "Allenamenti",
+   "clauses": {
+    "attributes": [
+     {
+      "line": 9,
+      "items": [
+       {
+        "line": 10,
+        "text": "un Giorno (uno tra: lunedì, martedì, mercoledì, giovedì, venerdì, sabato, domenica)"
+       },
+       {
+        "line": 11,
+        "text": "un Luogo (testo di al più 100 caratteri), altrimenti \"Scrivi il luogo, al più 100 caratteri.\""
+       },
+       {
+        "line": 12,
+        "text": "un Inizio (ora)"
+       },
+       {
+        "line": 13,
+        "text": "una Fine (ora)"
+       }
+      ],
+      "label": "Ha:"
+     }
+    ],
+    "identifiedBy": [
+     {
+      "line": 15,
+      "text": "Giorno, Inizio, Luogo.",
+      "label": "Identificato da:"
+     }
+    ],
+    "rules": [
+     {
+      "line": 17,
+      "items": [
+       {
+        "line": 18,
+        "text": "La Fine di un Allenamento deve essere dopo l'Inizio, altrimenti \"La fine deve essere dopo l'inizio.\""
+       }
+      ],
+      "label": "Regole:"
+     }
+    ]
+   },
+   "attributes": [
+    {
+     "name": "Giorno",
+     "type": "uno tra: lunedì, martedì, mercoledì, giovedì, venerdì, sabato, domenica",
+     "valueType": "choice",
+     "cardinality": "1",
+     "line": 10
+    },
+    {
+     "rejectionMessage": "Scrivi il luogo, al più 100 caratteri.",
+     "name": "Luogo",
+     "type": "testo di al più 100 caratteri",
+     "valueType": "text",
+     "cardinality": "1",
+     "line": 11
+    },
+    {
+     "name": "Inizio",
+     "type": "ora",
+     "valueType": "time",
+     "cardinality": "1",
+     "line": 12
+    },
+    {
+     "name": "Fine",
+     "type": "ora",
+     "valueType": "time",
+     "cardinality": "1",
+     "line": 13
+    }
+   ],
+   "identifiedBy": [
+    "Giorno",
+    "Inizio",
+    "Luogo"
+   ],
+   "rules": [
+    {
+     "text": "La Fine di un Allenamento deve essere dopo l'Inizio, altrimenti \"La fine deve essere dopo l'inizio.\"",
+     "rejectionMessage": "La fine deve essere dopo l'inizio.",
+     "kind": "Constraint",
+     "constraintKind": "invariant",
+     "line": 18
+    }
+   ],
+   "refs": [
+    {
+     "term": "Giorno",
+     "line": 10,
+     "in": "attributes"
+    },
+    {
+     "term": "Luogo",
+     "line": 11,
+     "in": "attributes"
+    },
+    {
+     "term": "Inizio",
+     "line": 12,
+     "in": "attributes"
+    },
+    {
+     "term": "Fine",
+     "line": 13,
+     "in": "attributes"
+    },
+    {
+     "term": "Giorno",
+     "line": 15,
+     "in": "identifiedBy"
+    },
+    {
+     "term": "Inizio",
+     "line": 15,
+     "in": "identifiedBy"
+    },
+    {
+     "term": "Luogo",
+     "line": 15,
+     "in": "identifiedBy"
+    },
+    {
+     "term": "Fine",
+     "line": 18,
+     "in": "rules"
+    },
+    {
+     "term": "Allenamento",
+     "line": 18,
+     "in": "rules",
+     "as": "Allenamento"
+    },
+    {
+     "term": "Inizio",
+     "line": 18,
+     "in": "rules"
+    }
+   ]
+  },
+  {
+   "id": "Action:Aggiungi allenamento",
+   "class": "Action",
+   "name": "Aggiungi allenamento",
+   "file": "practices.uc.md",
+   "line": 20,
+   "area": "program",
+   "module": "Allenamenti",
+   "clauses": {
+    "who": [
+     {
+      "line": 22,
+      "text": "un Genitore.",
+      "label": "Chi:"
+     }
+    ],
+    "requires": [
+     {
+      "line": 24,
+      "items": [
+       {
+        "line": 25,
+        "text": "i dati di un Allenamento"
+       }
+      ],
+      "label": "Richiede:"
+     }
+    ],
+    "effects": [
+     {
+      "line": 27,
+      "items": [
+       {
+        "line": 28,
+        "text": "si crea un Allenamento con i dati indicati"
+       }
+      ],
+      "label": "Effetto:"
+     }
+    ],
+    "returns": [
+     {
+      "line": 30,
+      "text": "l'Allenamento creato.",
+      "label": "Restituisce:"
+     }
+    ]
+   },
+   "who": [
+    {
+     "text": "un Genitore.",
+     "line": 22,
+     "actor": "Genitore"
+    }
+   ],
+   "preconditions": [],
+   "effects": [
+    {
+     "text": "si crea un Allenamento con i dati indicati",
+     "kind": "Create",
+     "subject": "Allenamento con i dati indicati",
+     "line": 28
+    }
+   ],
+   "examples": [
+    {
+     "name": "Allenamento del martedì",
+     "line": 34,
+     "given": [
+      {
+       "line": 36,
+       "text": "un Genitore \"Carla\" della Famiglia \"Rossi\""
+      }
+     ],
+     "when": "il Genitore \"Carla\" esegue Aggiungi allenamento con Giorno martedì, Luogo \"Palestra Nord\", Inizio 17:30 e Fine 19:00.",
+     "executes": "Aggiungi allenamento",
+     "then": [
+      {
+       "line": 38,
+       "text": "esiste un Allenamento con Giorno martedì, Luogo \"Palestra Nord\", Inizio 17:30 e Fine 19:00"
+      }
+     ]
+    },
+    {
+     "name": "Fine prima dell'inizio",
+     "line": 40,
+     "given": [
+      {
+       "line": 42,
+       "text": "un Genitore \"Carla\" della Famiglia \"Rossi\""
+      }
+     ],
+     "when": "il Genitore \"Carla\" esegue Aggiungi allenamento con Giorno martedì, Luogo \"Palestra Nord\", Inizio 17:30 e Fine 17:00.",
+     "executes": "Aggiungi allenamento",
+     "then": [
+      {
+       "line": 44,
+       "text": "rifiutata con \"La fine deve essere dopo l'inizio.\""
+      }
+     ],
+     "rejected": "La fine deve essere dopo l'inizio."
+    },
+    {
+     "name": "Allenamento senza luogo",
+     "line": 46,
+     "given": [
+      {
+       "line": 48,
+       "text": "un Genitore \"Carla\" della Famiglia \"Rossi\""
+      }
+     ],
+     "when": "il Genitore \"Carla\" esegue Aggiungi allenamento con Giorno martedì, Luogo \"\", Inizio 17:30 e Fine 19:00.",
+     "executes": "Aggiungi allenamento",
+     "then": [
+      {
+       "line": 50,
+       "text": "rifiutata con \"Scrivi il luogo, al più 100 caratteri.\""
+      }
+     ],
+     "rejected": "Scrivi il luogo, al più 100 caratteri."
+    }
+   ],
+   "refs": [
+    {
+     "term": "Genitore",
+     "line": 22,
+     "in": "who"
+    },
+    {
+     "term": "Allenamento",
+     "line": 25,
+     "in": "requires",
+     "as": "Allenamento"
+    },
+    {
+     "term": "Allenamento",
+     "line": 28,
+     "in": "effects",
+     "as": "Allenamento"
+    },
+    {
+     "term": "Allenamento",
+     "line": 30,
+     "in": "returns",
+     "as": "Allenamento"
+    },
+    {
+     "term": "Genitore",
+     "line": 36,
+     "in": "example"
+    },
+    {
+     "term": "Famiglia",
+     "line": 36,
+     "in": "example",
+     "as": "Famiglia"
+    },
+    {
+     "term": "Genitore",
+     "line": 34,
+     "in": "example"
+    },
+    {
+     "term": "Aggiungi allenamento",
+     "line": 34,
+     "in": "example"
+    },
+    {
+     "term": "Giorno",
+     "line": 34,
+     "in": "example"
+    },
+    {
+     "term": "Luogo",
+     "line": 34,
+     "in": "example"
+    },
+    {
+     "term": "Inizio",
+     "line": 34,
+     "in": "example"
+    },
+    {
+     "term": "Fine",
+     "line": 34,
+     "in": "example"
+    },
+    {
+     "term": "Allenamento",
+     "line": 38,
+     "in": "example",
+     "as": "Allenamento"
+    },
+    {
+     "term": "Giorno",
+     "line": 38,
+     "in": "example"
+    },
+    {
+     "term": "Luogo",
+     "line": 38,
+     "in": "example"
+    },
+    {
+     "term": "Inizio",
+     "line": 38,
+     "in": "example"
+    },
+    {
+     "term": "Fine",
+     "line": 38,
+     "in": "example"
+    },
+    {
+     "term": "Genitore",
+     "line": 42,
+     "in": "example"
+    },
+    {
+     "term": "Famiglia",
+     "line": 42,
+     "in": "example",
+     "as": "Famiglia"
+    },
+    {
+     "term": "Genitore",
+     "line": 40,
+     "in": "example"
+    },
+    {
+     "term": "Aggiungi allenamento",
+     "line": 40,
+     "in": "example"
+    },
+    {
+     "term": "Giorno",
+     "line": 40,
+     "in": "example"
+    },
+    {
+     "term": "Luogo",
+     "line": 40,
+     "in": "example"
+    },
+    {
+     "term": "Inizio",
+     "line": 40,
+     "in": "example"
+    },
+    {
+     "term": "Fine",
+     "line": 40,
+     "in": "example"
+    },
+    {
+     "term": "Genitore",
+     "line": 48,
+     "in": "example"
+    },
+    {
+     "term": "Famiglia",
+     "line": 48,
+     "in": "example",
+     "as": "Famiglia"
+    },
+    {
+     "term": "Genitore",
+     "line": 46,
+     "in": "example"
+    },
+    {
+     "term": "Aggiungi allenamento",
+     "line": 46,
+     "in": "example"
+    },
+    {
+     "term": "Giorno",
+     "line": 46,
+     "in": "example"
+    },
+    {
+     "term": "Luogo",
+     "line": 46,
+     "in": "example"
+    },
+    {
+     "term": "Inizio",
+     "line": 46,
+     "in": "example"
+    },
+    {
+     "term": "Fine",
+     "line": 46,
+     "in": "example"
+    }
+   ]
+  },
+  {
+   "id": "Action:Modifica allenamento",
+   "class": "Action",
+   "name": "Modifica allenamento",
+   "file": "practices.uc.md",
+   "line": 52,
+   "area": "program",
+   "module": "Allenamenti",
+   "clauses": {
+    "who": [
+     {
+      "line": 54,
+      "text": "un Genitore.",
+      "label": "Chi:"
+     }
+    ],
+    "requires": [
+     {
+      "line": 56,
+      "items": [
+       {
+        "line": 57,
+        "text": "un Allenamento"
+       },
+       {
+        "line": 58,
+        "text": "i dati di un Allenamento"
+       }
+      ],
+      "label": "Richiede:"
+     }
+    ],
+    "effects": [
+     {
+      "line": 60,
+      "items": [
+       {
+        "line": 61,
+        "text": "il Giorno dell'Allenamento diventa il Giorno indicato"
+       },
+       {
+        "line": 62,
+        "text": "il Luogo dell'Allenamento diventa il Luogo indicato"
+       },
+       {
+        "line": 63,
+        "text": "l'Inizio dell'Allenamento diventa l'Inizio indicato"
+       },
+       {
+        "line": 64,
+        "text": "la Fine dell'Allenamento diventa la Fine indicata"
+       }
+      ],
+      "label": "Effetto:"
+     }
+    ]
+   },
+   "who": [
+    {
+     "text": "un Genitore.",
+     "line": 54,
+     "actor": "Genitore"
+    }
+   ],
+   "preconditions": [],
+   "effects": [
+    {
+     "text": "il Giorno dell'Allenamento diventa il Giorno indicato",
+     "kind": "Set",
+     "value": "il Giorno indicato",
+     "line": 61
+    },
+    {
+     "text": "il Luogo dell'Allenamento diventa il Luogo indicato",
+     "kind": "Set",
+     "value": "il Luogo indicato",
+     "line": 62
+    },
+    {
+     "text": "l'Inizio dell'Allenamento diventa l'Inizio indicato",
+     "kind": "Set",
+     "value": "l'Inizio indicato",
+     "line": 63
+    },
+    {
+     "text": "la Fine dell'Allenamento diventa la Fine indicata",
+     "kind": "Set",
+     "value": "la Fine indicata",
+     "line": 64
+    }
+   ],
+   "examples": [
+    {
+     "name": "Nuovo orario",
+     "line": 68,
+     "given": [
+      {
+       "line": 70,
+       "text": "un Genitore \"Carla\" della Famiglia \"Rossi\""
+      },
+      {
+       "line": 71,
+       "text": "un Allenamento \"Palestra Nord\" con Giorno martedì, Inizio 17:30 e Fine 19:00"
+      }
+     ],
+     "when": "il Genitore \"Carla\" esegue Modifica allenamento con Allenamento \"Palestra Nord\", Giorno martedì, Luogo \"Palestra Nord\", Inizio 18:00 e Fine 19:30.",
+     "executes": "Modifica allenamento",
+     "then": [
+      {
+       "line": 74,
+       "text": "l'Inizio dell'Allenamento \"Palestra Nord\" è 18:00"
+      },
+      {
+       "line": 75,
+       "text": "la Fine dell'Allenamento \"Palestra Nord\" è 19:30"
+      }
+     ]
+    }
+   ],
+   "refs": [
+    {
+     "term": "Genitore",
+     "line": 54,
+     "in": "who"
+    },
+    {
+     "term": "Allenamento",
+     "line": 57,
+     "in": "requires",
+     "as": "Allenamento"
+    },
+    {
+     "term": "Allenamento",
+     "line": 58,
+     "in": "requires",
+     "as": "Allenamento"
+    },
+    {
+     "term": "Giorno",
+     "line": 61,
+     "in": "effects"
+    },
+    {
+     "term": "Allenamento",
+     "line": 61,
+     "in": "effects",
+     "as": "Allenamento"
+    },
+    {
+     "term": "Giorno",
+     "line": 61,
+     "in": "effects"
+    },
+    {
+     "term": "Luogo",
+     "line": 62,
+     "in": "effects"
+    },
+    {
+     "term": "Allenamento",
+     "line": 62,
+     "in": "effects",
+     "as": "Allenamento"
+    },
+    {
+     "term": "Luogo",
+     "line": 62,
+     "in": "effects"
+    },
+    {
+     "term": "Inizio",
+     "line": 63,
+     "in": "effects"
+    },
+    {
+     "term": "Allenamento",
+     "line": 63,
+     "in": "effects",
+     "as": "Allenamento"
+    },
+    {
+     "term": "Inizio",
+     "line": 63,
+     "in": "effects"
+    },
+    {
+     "term": "Fine",
+     "line": 64,
+     "in": "effects"
+    },
+    {
+     "term": "Allenamento",
+     "line": 64,
+     "in": "effects",
+     "as": "Allenamento"
+    },
+    {
+     "term": "Fine",
+     "line": 64,
+     "in": "effects"
+    },
+    {
+     "term": "Genitore",
+     "line": 70,
+     "in": "example"
+    },
+    {
+     "term": "Famiglia",
+     "line": 70,
+     "in": "example",
+     "as": "Famiglia"
+    },
+    {
+     "term": "Allenamento",
+     "line": 71,
+     "in": "example",
+     "as": "Allenamento"
+    },
+    {
+     "term": "Giorno",
+     "line": 71,
+     "in": "example"
+    },
+    {
+     "term": "Inizio",
+     "line": 71,
+     "in": "example"
+    },
+    {
+     "term": "Fine",
+     "line": 71,
+     "in": "example"
+    },
+    {
+     "term": "Genitore",
+     "line": 68,
+     "in": "example"
+    },
+    {
+     "term": "Modifica allenamento",
+     "line": 68,
+     "in": "example"
+    },
+    {
+     "term": "Allenamento",
+     "line": 68,
+     "in": "example",
+     "as": "Allenamento"
+    },
+    {
+     "term": "Giorno",
+     "line": 68,
+     "in": "example"
+    },
+    {
+     "term": "Luogo",
+     "line": 68,
+     "in": "example"
+    },
+    {
+     "term": "Inizio",
+     "line": 68,
+     "in": "example"
+    },
+    {
+     "term": "Fine",
+     "line": 68,
+     "in": "example"
+    },
+    {
+     "term": "Inizio",
+     "line": 74,
+     "in": "example"
+    },
+    {
+     "term": "Allenamento",
+     "line": 74,
+     "in": "example",
+     "as": "Allenamento"
+    },
+    {
+     "term": "Fine",
+     "line": 75,
+     "in": "example"
+    },
+    {
+     "term": "Allenamento",
+     "line": 75,
+     "in": "example",
+     "as": "Allenamento"
+    }
+   ]
+  },
+  {
+   "id": "Action:Elimina allenamento",
+   "class": "Action",
+   "name": "Elimina allenamento",
+   "file": "practices.uc.md",
+   "line": 77,
+   "area": "program",
+   "module": "Allenamenti",
+   "clauses": {
+    "who": [
+     {
+      "line": 79,
+      "text": "un Genitore.",
+      "label": "Chi:"
+     }
+    ],
+    "requires": [
+     {
+      "line": 81,
+      "items": [
+       {
+        "line": 82,
+        "text": "un Allenamento"
+       }
+      ],
+      "label": "Richiede:"
+     }
+    ],
+    "effects": [
+     {
+      "line": 84,
+      "items": [
+       {
+        "line": 85,
+        "text": "si elimina l'Allenamento"
+       }
+      ],
+      "label": "Effetto:"
+     }
+    ]
+   },
+   "who": [
+    {
+     "text": "un Genitore.",
+     "line": 79,
+     "actor": "Genitore"
+    }
+   ],
+   "preconditions": [],
+   "effects": [
+    {
+     "text": "si elimina l'Allenamento",
+     "kind": "Delete",
+     "line": 85
+    }
+   ],
+   "examples": [
+    {
+     "name": "Allenamento che non si fa più",
+     "line": 89,
+     "given": [
+      {
+       "line": 91,
+       "text": "un Genitore \"Carla\" della Famiglia \"Rossi\""
+      },
+      {
+       "line": 92,
+       "text": "un Allenamento \"Palestra Nord\" con Giorno martedì, Inizio 17:30 e Fine 19:00"
+      }
+     ],
+     "when": "il Genitore \"Carla\" esegue Elimina allenamento con Allenamento \"Palestra Nord\".",
+     "executes": "Elimina allenamento",
+     "then": [
+      {
+       "line": 94,
+       "text": "non esiste un Allenamento \"Palestra Nord\""
+      }
+     ]
+    }
+   ],
+   "refs": [
+    {
+     "term": "Genitore",
+     "line": 79,
+     "in": "who"
+    },
+    {
+     "term": "Allenamento",
+     "line": 82,
+     "in": "requires",
+     "as": "Allenamento"
+    },
+    {
+     "term": "Allenamento",
+     "line": 85,
+     "in": "effects",
+     "as": "Allenamento"
+    },
+    {
+     "term": "Genitore",
+     "line": 91,
+     "in": "example"
+    },
+    {
+     "term": "Famiglia",
+     "line": 91,
+     "in": "example",
+     "as": "Famiglia"
+    },
+    {
+     "term": "Allenamento",
+     "line": 92,
+     "in": "example",
+     "as": "Allenamento"
+    },
+    {
+     "term": "Giorno",
+     "line": 92,
+     "in": "example"
+    },
+    {
+     "term": "Inizio",
+     "line": 92,
+     "in": "example"
+    },
+    {
+     "term": "Fine",
+     "line": 92,
+     "in": "example"
+    },
+    {
+     "term": "Genitore",
+     "line": 89,
+     "in": "example"
+    },
+    {
+     "term": "Elimina allenamento",
+     "line": 89,
+     "in": "example"
+    },
+    {
+     "term": "Allenamento",
+     "line": 89,
+     "in": "example",
+     "as": "Allenamento"
+    },
+    {
+     "term": "Allenamento",
+     "line": 94,
+     "in": "example",
+     "as": "Allenamento"
+    }
+   ]
+  },
+  {
+   "id": "Module:Viaggi",
+   "class": "Module",
+   "name": "Viaggi",
+   "file": "rides.uc.md",
+   "line": 1,
+   "area": "program",
+   "module": "Viaggi",
+   "description": "Chi guida, chi sale su quale auto e a che ora. È il cuore del programma.",
+   "clauses": {
+    "uses": [
+     {
+      "line": 5,
+      "text": "Famiglie, Allenamenti.",
+      "label": "Usa:"
+     }
+    ],
+    "rules": [
+     {
+      "line": 7,
+      "items": [
+       {
+        "line": 8,
+        "text": "La Chiusura di una Corsa è, nella Data della Corsa, l'Inizio dell'Allenamento se il Verso è andata, la Fine dell'Allenamento se il Verso è ritorno."
+       },
+       {
+        "line": 9,
+        "text": "Una Corsa è aperta quando adesso è prima della Chiusura della Corsa."
+       },
+       {
+        "line": 10,
+        "text": "Un Figlio è da portare in una Corsa quando non ha un Esonero per la Corsa."
+       },
+       {
+        "line": 11,
+        "text": "Un Figlio è senza passaggio in una Corsa quando è da portare nella Corsa e non ha una Fermata in un Viaggio della Corsa."
+       },
+       {
+        "line": 12,
+        "text": "Una Corsa è coperta quando la somma dei Numeri di posti dei Viaggi della Corsa è almeno il numero dei Figli da portare nella Corsa."
+       }
+      ],
+      "label": "Regole:"
+     }
+    ]
+   },
+   "rules": [
+    {
+     "text": "La Chiusura di una Corsa è, nella Data della Corsa, l'Inizio dell'Allenamento se il Verso è andata, la Fine dell'Allenamento se il Verso è ritorno.",
+     "kind": "Derivation",
+     "line": 8
+    },
+    {
+     "text": "Una Corsa è aperta quando adesso è prima della Chiusura della Corsa.",
+     "kind": "NamedCondition",
+     "subject": "Corsa",
+     "term": "aperta",
+     "condition": "adesso è prima della Chiusura della Corsa.",
+     "line": 9
+    },
+    {
+     "text": "Un Figlio è da portare in una Corsa quando non ha un Esonero per la Corsa.",
+     "kind": "NamedCondition",
+     "subject": "Figlio",
+     "term": "da portare in una Corsa",
+     "condition": "non ha un Esonero per la Corsa.",
+     "line": 10
+    },
+    {
+     "text": "Un Figlio è senza passaggio in una Corsa quando è da portare nella Corsa e non ha una Fermata in un Viaggio della Corsa.",
+     "kind": "NamedCondition",
+     "subject": "Figlio",
+     "term": "senza passaggio in una Corsa",
+     "condition": "è da portare nella Corsa e non ha una Fermata in un Viaggio della Corsa.",
+     "line": 11
+    },
+    {
+     "text": "Una Corsa è coperta quando la somma dei Numeri di posti dei Viaggi della Corsa è almeno il numero dei Figli da portare nella Corsa.",
+     "kind": "NamedCondition",
+     "subject": "Corsa",
+     "term": "coperta",
+     "condition": "la somma dei Numeri di posti dei Viaggi della Corsa è almeno il numero dei Figli da portare nella Corsa.",
+     "line": 12
+    }
+   ],
+   "uses": [
+    "Famiglie",
+    "Allenamenti"
+   ],
+   "refs": [
+    {
+     "term": "Famiglia",
+     "line": 5,
+     "in": "uses"
+    },
+    {
+     "term": "Allenamento",
+     "line": 5,
+     "in": "uses"
+    },
+    {
+     "term": "Chiusura",
+     "line": 8,
+     "in": "rules"
+    },
+    {
+     "term": "Corsa",
+     "line": 8,
+     "in": "rules"
+    },
+    {
+     "term": "Data",
+     "line": 8,
+     "in": "rules"
+    },
+    {
+     "term": "Corsa",
+     "line": 8,
+     "in": "rules"
+    },
+    {
+     "term": "Inizio",
+     "line": 8,
+     "in": "rules"
+    },
+    {
+     "term": "Allenamento",
+     "line": 8,
+     "in": "rules",
+     "as": "Allenamento"
+    },
+    {
+     "term": "Verso",
+     "line": 8,
+     "in": "rules"
+    },
+    {
+     "term": "Fine",
+     "line": 8,
+     "in": "rules"
+    },
+    {
+     "term": "Allenamento",
+     "line": 8,
+     "in": "rules",
+     "as": "Allenamento"
+    },
+    {
+     "term": "Verso",
+     "line": 8,
+     "in": "rules"
+    },
+    {
+     "term": "Corsa",
+     "line": 9,
+     "in": "rules"
+    },
+    {
+     "term": "Chiusura",
+     "line": 9,
+     "in": "rules"
+    },
+    {
+     "term": "Corsa",
+     "line": 9,
+     "in": "rules"
+    },
+    {
+     "term": "Figlio",
+     "line": 10,
+     "in": "rules"
+    },
+    {
+     "term": "Corsa",
+     "line": 10,
+     "in": "rules"
+    },
+    {
+     "term": "Esonero",
+     "line": 10,
+     "in": "rules"
+    },
+    {
+     "term": "Corsa",
+     "line": 10,
+     "in": "rules"
+    },
+    {
+     "term": "Figlio",
+     "line": 11,
+     "in": "rules"
+    },
+    {
+     "term": "Corsa",
+     "line": 11,
+     "in": "rules"
+    },
+    {
+     "term": "Corsa",
+     "line": 11,
+     "in": "rules"
+    },
+    {
+     "term": "Fermata",
+     "line": 11,
+     "in": "rules"
+    },
+    {
+     "term": "Viaggio",
+     "line": 11,
+     "in": "rules",
+     "as": "Viaggio"
+    },
+    {
+     "term": "Corsa",
+     "line": 11,
+     "in": "rules"
+    },
+    {
+     "term": "Corsa",
+     "line": 12,
+     "in": "rules"
+    },
+    {
+     "term": "Numero di posti",
+     "line": 12,
+     "in": "rules"
+    },
+    {
+     "term": "Viaggio",
+     "line": 12,
+     "in": "rules"
+    },
+    {
+     "term": "Corsa",
+     "line": 12,
+     "in": "rules"
+    },
+    {
+     "term": "Figlio",
+     "line": 12,
+     "in": "rules"
+    },
+    {
+     "term": "Corsa",
+     "line": 12,
+     "in": "rules"
+    }
+   ]
+  },
+  {
+   "id": "Concept:Viaggio",
+   "class": "Concept",
+   "name": "Viaggio",
+   "file": "rides.uc.md",
+   "line": 14,
+   "area": "program",
+   "module": "Viaggi",
+   "description": "L'auto di un genitore che fa una corsa.",
+   "clauses": {
+    "attributes": [
+     {
+      "line": 18,
+      "items": [
+       {
+        "line": 19,
+        "text": "una Corsa"
+       },
+       {
+        "line": 20,
+        "text": "un Autista (Genitore)"
+       },
+       {
+        "line": 21,
+        "text": "un Numero di posti (numero intero da 1 a 8), altrimenti \"Indica quanti figli puoi portare, da 1 a 8.\""
+       }
+      ],
+      "label": "Ha:"
+     }
+    ],
+    "identifiedBy": [
+     {
+      "line": 23,
+      "text": "Autista, Corsa.",
+      "label": "Identificato da:"
+     }
+    ],
+    "rules": [
+     {
+      "line": 25,
+      "items": [
+       {
+        "line": 26,
+        "text": "La Disponibilità di un Viaggio è il Numero di posti meno il numero delle Fermate del Viaggio."
+       },
+       {
+        "line": 27,
+        "text": "Un Genitore non può essere Autista di due Viaggi della stessa Corsa, altrimenti \"Guidi già in questa corsa.\""
+       },
+       {
+        "line": 28,
+        "text": "I dati di un Allenamento con almeno un Viaggio in una Corsa aperta non possono cambiare, altrimenti \"Ci sono già viaggi organizzati per questo allenamento.\""
+       },
+       {
+        "line": 29,
+        "text": "Un Allenamento con almeno un Viaggio in una Corsa aperta non può essere eliminato, altrimenti \"Ci sono già viaggi organizzati per questo allenamento.\""
+       }
+      ],
+      "label": "Regole:"
+     }
+    ],
+    "properties": [
+     {
+      "line": 31,
+      "items": [
+       {
+        "line": 32,
+        "text": "Il numero delle Fermate di un Viaggio non supera mai il Numero di posti del Viaggio."
+       }
+      ],
+      "label": "Proprietà:"
+     }
+    ]
+   },
+   "attributes": [
+    {
+     "name": "Corsa",
+     "cardinality": "1",
+     "line": 19
+    },
+    {
+     "name": "Autista",
+     "type": "Genitore",
+     "cardinality": "1",
+     "line": 20
+    },
+    {
+     "rejectionMessage": "Indica quanti figli puoi portare, da 1 a 8.",
+     "name": "Numero di posti",
+     "type": "numero intero da 1 a 8",
+     "valueType": "integer",
+     "cardinality": "1",
+     "line": 21
+    }
+   ],
+   "identifiedBy": [
+    "Autista",
+    "Corsa"
+   ],
+   "rules": [
+    {
+     "text": "La Disponibilità di un Viaggio è il Numero di posti meno il numero delle Fermate del Viaggio.",
+     "kind": "Derivation",
+     "line": 26
+    },
+    {
+     "text": "Un Genitore non può essere Autista di due Viaggi della stessa Corsa, altrimenti \"Guidi già in questa corsa.\"",
+     "rejectionMessage": "Guidi già in questa corsa.",
+     "kind": "Constraint",
+     "constraintKind": "invariant",
+     "line": 27
+    },
+    {
+     "text": "I dati di un Allenamento con almeno un Viaggio in una Corsa aperta non possono cambiare, altrimenti \"Ci sono già viaggi organizzati per questo allenamento.\"",
+     "rejectionMessage": "Ci sono già viaggi organizzati per questo allenamento.",
+     "kind": "Constraint",
+     "constraintKind": "change",
+     "line": 28
+    },
+    {
+     "text": "Un Allenamento con almeno un Viaggio in una Corsa aperta non può essere eliminato, altrimenti \"Ci sono già viaggi organizzati per questo allenamento.\"",
+     "rejectionMessage": "Ci sono già viaggi organizzati per questo allenamento.",
+     "kind": "Constraint",
+     "constraintKind": "invariant",
+     "line": 29
+    }
+   ],
+   "examples": [
+    {
+     "name": "Un allenamento con viaggi organizzati non si elimina",
+     "line": 36,
+     "givenFrom": "Primo genitore che si offre",
+     "given": [
+      {
+       "line": 38,
+       "text": "un Viaggio per l'andata del 2027-01-12 con Autista \"Carla\" e Numero di posti 3"
+      }
+     ],
+     "when": "il Genitore \"Dario\" esegue Elimina allenamento con Allenamento \"Palestra Nord\".",
+     "executes": "Elimina allenamento",
+     "then": [
+      {
+       "line": 40,
+       "text": "rifiutata con \"Ci sono già viaggi organizzati per questo allenamento.\""
+      }
+     ],
+     "rejected": "Ci sono già viaggi organizzati per questo allenamento."
+    },
+    {
+     "name": "Un allenamento con viaggi organizzati non si modifica",
+     "line": 42,
+     "givenFrom": "Un allenamento con viaggi organizzati non si elimina",
+     "given": [],
+     "when": "il Genitore \"Dario\" esegue Modifica allenamento con Allenamento \"Palestra Nord\", Giorno martedì, Luogo \"Palestra Nord\", Inizio 18:00 e Fine 19:30.",
+     "executes": "Modifica allenamento",
+     "then": [
+      {
+       "line": 45,
+       "text": "rifiutata con \"Ci sono già viaggi organizzati per questo allenamento.\""
+      }
+     ],
+     "rejected": "Ci sono già viaggi organizzati per questo allenamento."
+    }
+   ],
+   "refs": [
+    {
+     "term": "Corsa",
+     "line": 19,
+     "in": "attributes"
+    },
+    {
+     "term": "Autista",
+     "line": 20,
+     "in": "attributes"
+    },
+    {
+     "term": "Genitore",
+     "line": 20,
+     "in": "attributes"
+    },
+    {
+     "term": "Numero di posti",
+     "line": 21,
+     "in": "attributes"
+    },
+    {
+     "term": "Autista",
+     "line": 23,
+     "in": "identifiedBy"
+    },
+    {
+     "term": "Corsa",
+     "line": 23,
+     "in": "identifiedBy"
+    },
+    {
+     "term": "Disponibilità",
+     "line": 26,
+     "in": "rules"
+    },
+    {
+     "term": "Viaggio",
+     "line": 26,
+     "in": "rules",
+     "as": "Viaggio"
+    },
+    {
+     "term": "Numero di posti",
+     "line": 26,
+     "in": "rules"
+    },
+    {
+     "term": "Fermata",
+     "line": 26,
+     "in": "rules"
+    },
+    {
+     "term": "Viaggio",
+     "line": 26,
+     "in": "rules",
+     "as": "Viaggio"
+    },
+    {
+     "term": "Genitore",
+     "line": 27,
+     "in": "rules"
+    },
+    {
+     "term": "Autista",
+     "line": 27,
+     "in": "rules"
+    },
+    {
+     "term": "Viaggio",
+     "line": 27,
+     "in": "rules"
+    },
+    {
+     "term": "Corsa",
+     "line": 27,
+     "in": "rules"
+    },
+    {
+     "term": "Allenamento",
+     "line": 28,
+     "in": "rules",
+     "as": "Allenamento"
+    },
+    {
+     "term": "Viaggio",
+     "line": 28,
+     "in": "rules",
+     "as": "Viaggio"
+    },
+    {
+     "term": "Corsa",
+     "line": 28,
+     "in": "rules"
+    },
+    {
+     "term": "Allenamento",
+     "line": 29,
+     "in": "rules",
+     "as": "Allenamento"
+    },
+    {
+     "term": "Viaggio",
+     "line": 29,
+     "in": "rules",
+     "as": "Viaggio"
+    },
+    {
+     "term": "Corsa",
+     "line": 29,
+     "in": "rules"
+    },
+    {
+     "term": "Fermata",
+     "line": 32,
+     "in": "properties"
+    },
+    {
+     "term": "Viaggio",
+     "line": 32,
+     "in": "properties",
+     "as": "Viaggio"
+    },
+    {
+     "term": "Numero di posti",
+     "line": 32,
+     "in": "properties"
+    },
+    {
+     "term": "Viaggio",
+     "line": 32,
+     "in": "properties",
+     "as": "Viaggio"
+    },
+    {
+     "term": "Viaggio",
+     "line": 38,
+     "in": "example",
+     "as": "Viaggio"
+    },
+    {
+     "term": "Autista",
+     "line": 38,
+     "in": "example"
+    },
+    {
+     "term": "Numero di posti",
+     "line": 38,
+     "in": "example"
+    },
+    {
+     "term": "Genitore",
+     "line": 36,
+     "in": "example"
+    },
+    {
+     "term": "Elimina allenamento",
+     "line": 36,
+     "in": "example"
+    },
+    {
+     "term": "Allenamento",
+     "line": 36,
+     "in": "example",
+     "as": "Allenamento"
+    },
+    {
+     "term": "Genitore",
+     "line": 42,
+     "in": "example"
+    },
+    {
+     "term": "Modifica allenamento",
+     "line": 42,
+     "in": "example"
+    },
+    {
+     "term": "Allenamento",
+     "line": 42,
+     "in": "example",
+     "as": "Allenamento"
+    },
+    {
+     "term": "Giorno",
+     "line": 42,
+     "in": "example"
+    },
+    {
+     "term": "Luogo",
+     "line": 42,
+     "in": "example"
+    },
+    {
+     "term": "Inizio",
+     "line": 42,
+     "in": "example"
+    },
+    {
+     "term": "Fine",
+     "line": 42,
+     "in": "example"
+    }
+   ]
+  },
+  {
+   "id": "Concept:Fermata",
+   "class": "Concept",
+   "name": "Fermata",
+   "file": "rides.uc.md",
+   "line": 47,
+   "area": "program",
+   "module": "Viaggi",
+   "description": "Il punto in cui un figlio sale, all'andata, o scende, al ritorno.",
+   "clauses": {
+    "attributes": [
+     {
+      "line": 51,
+      "items": [
+       {
+        "line": 52,
+        "text": "un Viaggio"
+       },
+       {
+        "line": 53,
+        "text": "un Figlio"
+       },
+       {
+        "line": 54,
+        "text": "un Orario (ora), facoltativo"
+       }
+      ],
+      "label": "Ha:"
+     }
+    ],
+    "identifiedBy": [
+     {
+      "line": 56,
+      "text": "Figlio, Viaggio.",
+      "label": "Identificato da:"
+     }
+    ],
+    "properties": [
+     {
+      "line": 58,
+      "items": [
+       {
+        "line": 59,
+        "text": "Un Figlio non ha mai due Fermate in Viaggi della stessa Corsa."
+       }
+      ],
+      "label": "Proprietà:"
+     }
+    ]
+   },
+   "attributes": [
+    {
+     "name": "Viaggio",
+     "cardinality": "1",
+     "line": 52
+    },
+    {
+     "name": "Figlio",
+     "cardinality": "1",
+     "line": 53
+    },
+    {
+     "name": "Orario",
+     "type": "ora",
+     "valueType": "time",
+     "optional": true,
+     "cardinality": "0..1",
+     "line": 54
+    }
+   ],
+   "identifiedBy": [
+    "Figlio",
+    "Viaggio"
+   ],
+   "refs": [
+    {
+     "term": "Viaggio",
+     "line": 52,
+     "in": "attributes",
+     "as": "Viaggio"
+    },
+    {
+     "term": "Figlio",
+     "line": 53,
+     "in": "attributes"
+    },
+    {
+     "term": "Orario",
+     "line": 54,
+     "in": "attributes"
+    },
+    {
+     "term": "Figlio",
+     "line": 56,
+     "in": "identifiedBy"
+    },
+    {
+     "term": "Viaggio",
+     "line": 56,
+     "in": "identifiedBy",
+     "as": "Viaggio"
+    },
+    {
+     "term": "Figlio",
+     "line": 59,
+     "in": "properties"
+    },
+    {
+     "term": "Fermata",
+     "line": 59,
+     "in": "properties"
+    },
+    {
+     "term": "Viaggio",
+     "line": 59,
+     "in": "properties"
+    },
+    {
+     "term": "Corsa",
+     "line": 59,
+     "in": "properties"
+    }
+   ]
+  },
+  {
+   "id": "Concept:Esonero",
+   "class": "Concept",
+   "name": "Esonero",
+   "file": "rides.uc.md",
+   "line": 61,
+   "area": "program",
+   "module": "Viaggi",
+   "description": "Dice che in una corsa un figlio non ha bisogno del passaggio: non va all'allenamento, oppure lo accompagna la famiglia per conto proprio.",
+   "clauses": {
+    "attributes": [
+     {
+      "line": 66,
+      "items": [
+       {
+        "line": 67,
+        "text": "un Figlio"
+       },
+       {
+        "line": 68,
+        "text": "una Corsa"
+       }
+      ],
+      "label": "Ha:"
+     }
+    ],
+    "identifiedBy": [
+     {
+      "line": 70,
+      "text": "Figlio, Corsa.",
+      "label": "Identificato da:"
+     }
+    ],
+    "rules": [
+     {
+      "line": 72,
+      "items": [
+       {
+        "line": 73,
+        "text": "Un Figlio non può avere due Esoneri per la stessa Corsa, altrimenti \"Hai già indicato che il passaggio non serve.\""
+       }
+      ],
+      "label": "Regole:"
+     }
+    ]
+   },
+   "attributes": [
+    {
+     "name": "Figlio",
+     "cardinality": "1",
+     "line": 67
+    },
+    {
+     "name": "Corsa",
+     "cardinality": "1",
+     "line": 68
+    }
+   ],
+   "identifiedBy": [
+    "Figlio",
+    "Corsa"
+   ],
+   "rules": [
+    {
+     "text": "Un Figlio non può avere due Esoneri per la stessa Corsa, altrimenti \"Hai già indicato che il passaggio non serve.\"",
+     "rejectionMessage": "Hai già indicato che il passaggio non serve.",
+     "kind": "Constraint",
+     "constraintKind": "invariant",
+     "line": 73
+    }
+   ],
+   "refs": [
+    {
+     "term": "Figlio",
+     "line": 67,
+     "in": "attributes"
+    },
+    {
+     "term": "Corsa",
+     "line": 68,
+     "in": "attributes"
+    },
+    {
+     "term": "Figlio",
+     "line": 70,
+     "in": "identifiedBy"
+    },
+    {
+     "term": "Corsa",
+     "line": 70,
+     "in": "identifiedBy"
+    },
+    {
+     "term": "Figlio",
+     "line": 73,
+     "in": "rules"
+    },
+    {
+     "term": "Esonero",
+     "line": 73,
+     "in": "rules"
+    },
+    {
+     "term": "Corsa",
+     "line": 73,
+     "in": "rules"
+    }
+   ]
+  },
+  {
+   "id": "Value:Corsa",
+   "class": "Value",
+   "name": "Corsa",
+   "file": "rides.uc.md",
+   "line": 75,
+   "area": "program",
+   "module": "Viaggi",
+   "description": "L'andata o il ritorno di un allenamento in un giorno preciso.",
+   "clauses": {
+    "attributes": [
+     {
+      "line": 79,
+      "items": [
+       {
+        "line": 80,
+        "text": "un Allenamento"
+       },
+       {
+        "line": 81,
+        "text": "una Data (data)"
+       },
+       {
+        "line": 82,
+        "text": "un Verso (uno tra: andata, ritorno)"
+       }
+      ],
+      "label": "Ha:"
+     }
+    ]
+   },
+   "attributes": [
+    {
+     "name": "Allenamento",
+     "cardinality": "1",
+     "line": 80
+    },
+    {
+     "name": "Data",
+     "type": "data",
+     "valueType": "date",
+     "cardinality": "1",
+     "line": 81
+    },
+    {
+     "name": "Verso",
+     "type": "uno tra: andata, ritorno",
+     "valueType": "choice",
+     "cardinality": "1",
+     "line": 82
+    }
+   ],
+   "refs": [
+    {
+     "term": "Allenamento",
+     "line": 80,
+     "in": "attributes",
+     "as": "Allenamento"
+    },
+    {
+     "term": "Data",
+     "line": 81,
+     "in": "attributes"
+    },
+    {
+     "term": "Verso",
+     "line": 82,
+     "in": "attributes"
+    }
+   ]
+  },
+  {
+   "id": "Action:Offri auto",
+   "class": "Action",
+   "name": "Offri auto",
+   "file": "rides.uc.md",
+   "line": 84,
+   "area": "program",
+   "module": "Viaggi",
+   "clauses": {
+    "who": [
+     {
+      "line": 86,
+      "text": "un Genitore.",
+      "label": "Chi:"
+     }
+    ],
+    "requires": [
+     {
+      "line": 88,
+      "items": [
+       {
+        "line": 89,
+        "text": "una Corsa"
+       },
+       {
+        "line": 90,
+        "text": "un Numero di posti (numero intero da 1 a 8), altrimenti \"Indica quanti figli puoi portare, da 1 a 8.\""
+       }
+      ],
+      "label": "Richiede:"
+     }
+    ],
+    "when": [
+     {
+      "line": 92,
+      "items": [
+       {
+        "line": 93,
+        "text": "il giorno della settimana della Data della Corsa è il Giorno dell'Allenamento, altrimenti \"In questa data l'allenamento non c'è.\""
+       },
+       {
+        "line": 94,
+        "text": "la Corsa è aperta, altrimenti \"Questa corsa è già chiusa.\""
+       },
+       {
+        "line": 95,
+        "text": "la Data della Corsa è al più 28 giorni dopo oggi, altrimenti \"Si organizzano solo le prossime 4 settimane.\""
+       },
+       {
+        "line": 96,
+        "text": "la Corsa non è coperta, altrimenti \"I posti bastano già per tutti.\""
+       },
+       {
+        "line": 97,
+        "text": "il Numero di posti è almeno il numero dei Figli senza passaggio nella Corsa della Famiglia del Genitore che esegue, altrimenti \"I posti devono bastare almeno per i tuoi figli.\""
+       }
+      ],
+      "label": "Quando:"
+     }
+    ],
+    "effects": [
+     {
+      "line": 99,
+      "items": [
+       {
+        "line": 100,
+        "text": "si crea un Viaggio con Corsa la Corsa, Autista il Genitore che esegue, Numero di posti il Numero di posti"
+       },
+       {
+        "line": 101,
+        "text": "per ogni Figlio senza passaggio nella Corsa della Famiglia del Genitore che esegue si crea una Fermata con Viaggio il Viaggio creato, Figlio il Figlio"
+       }
+      ],
+      "label": "Effetto:"
+     }
+    ],
+    "returns": [
+     {
+      "line": 103,
+      "text": "il Viaggio creato.",
+      "label": "Restituisce:"
+     }
+    ]
+   },
+   "who": [
+    {
+     "text": "un Genitore.",
+     "line": 86,
+     "actor": "Genitore"
+    }
+   ],
+   "preconditions": [
+    {
+     "condition": "il giorno della settimana della Data della Corsa è il Giorno dell'Allenamento",
+     "line": 93,
+     "rejectionMessage": "In questa data l'allenamento non c'è."
+    },
+    {
+     "condition": "la Corsa è aperta",
+     "line": 94,
+     "rejectionMessage": "Questa corsa è già chiusa."
+    },
+    {
+     "condition": "la Data della Corsa è al più 28 giorni dopo oggi",
+     "line": 95,
+     "rejectionMessage": "Si organizzano solo le prossime 4 settimane."
+    },
+    {
+     "condition": "la Corsa non è coperta",
+     "line": 96,
+     "rejectionMessage": "I posti bastano già per tutti."
+    },
+    {
+     "condition": "il Numero di posti è almeno il numero dei Figli senza passaggio nella Corsa della Famiglia del Genitore che esegue",
+     "line": 97,
+     "rejectionMessage": "I posti devono bastare almeno per i tuoi figli."
+    }
+   ],
+   "effects": [
+    {
+     "text": "si crea un Viaggio con Corsa la Corsa, Autista il Genitore che esegue, Numero di posti il Numero di posti",
+     "kind": "Create",
+     "subject": "Viaggio con Corsa la Corsa, Autista il Genitore che esegue, Numero di posti il Numero di posti",
+     "line": 100
+    },
+    {
+     "text": "per ogni Figlio senza passaggio nella Corsa della Famiglia del Genitore che esegue si crea una Fermata con Viaggio il Viaggio creato, Figlio il Figlio",
+     "kind": "Create",
+     "subject": "Fermata con Viaggio il Viaggio creato, Figlio il Figlio",
+     "line": 101
+    }
+   ],
+   "examples": [
+    {
+     "name": "Primo genitore che si offre",
+     "line": 107,
+     "given": [
+      {
+       "line": 109,
+       "text": "adesso è 2027-01-10 12:00"
+      },
+      {
+       "line": 110,
+       "text": "un Allenamento \"Palestra Nord\" con Giorno martedì, Inizio 17:30 e Fine 19:00"
+      },
+      {
+       "line": 111,
+       "text": "un Genitore \"Carla\" e un Figlio \"Luca\" della Famiglia \"Rossi\""
+      },
+      {
+       "line": 112,
+       "text": "un Genitore \"Dario\" e un Figlio \"Sara\" della Famiglia \"Bianchi\""
+      },
+      {
+       "line": 113,
+       "text": "un Genitore \"Elena\" e un Figlio \"Pietro\" della Famiglia \"Verdi\""
+      },
+      {
+       "line": 114,
+       "text": "un Genitore \"Fabio\" e un Figlio \"Marta\" della Famiglia \"Neri\""
+      }
+     ],
+     "when": "il Genitore \"Carla\" esegue Offri auto con Corsa l'andata del 2027-01-12 di \"Palestra Nord\" e Numero di posti 3.",
+     "executes": "Offri auto",
+     "then": [
+      {
+       "line": 117,
+       "text": "esiste un Viaggio con Autista \"Carla\" e Numero di posti 3"
+      },
+      {
+       "line": 118,
+       "text": "il Viaggio di \"Carla\" ha una Fermata del Figlio \"Luca\", senza Orario"
+      },
+      {
+       "line": 119,
+       "text": "i Figli \"Sara\", \"Pietro\" e \"Marta\" sono senza passaggio nella Corsa"
+      }
+     ]
+    },
+    {
+     "name": "Offerta dopo quella di Dario",
+     "line": 121,
+     "givenFrom": "Primo genitore che si offre",
+     "given": [
+      {
+       "line": 123,
+       "text": "un Viaggio per l'andata del 2027-01-12 con Autista \"Dario\", Numero di posti <Posti di Dario> e una Fermata del Figlio \"Sara\""
+      }
+     ],
+     "when": "il Genitore \"Carla\" esegue Offri auto con Corsa l'andata del <Data> di \"Palestra Nord\" e Numero di posti <Posti>.",
+     "executes": "Offri auto",
+     "table": {
+      "line": 126,
+      "header": [
+       "Posti di Dario",
+       "Data",
+       "Posti",
+       "Allora"
+      ],
+      "rows": [
+       [
+        "3",
+        "2027-01-12",
+        "1",
+        "esiste un Viaggio con Autista \"Carla\" e Numero di posti 1"
+       ],
+       [
+        "4",
+        "2027-01-12",
+        "3",
+        "rifiutata con \"I posti bastano già per tutti.\""
+       ],
+       [
+        "3",
+        "2027-01-12",
+        "0",
+        "rifiutata con \"Indica quanti figli puoi portare, da 1 a 8.\""
+       ],
+       [
+        "3",
+        "2027-01-05",
+        "3",
+        "rifiutata con \"Questa corsa è già chiusa.\""
+       ],
+       [
+        "3",
+        "2027-02-09",
+        "3",
+        "rifiutata con \"Si organizzano solo le prossime 4 settimane.\""
+       ],
+       [
+        "3",
+        "2027-01-13",
+        "3",
+        "rifiutata con \"In questa data l'allenamento non c'è.\""
+       ]
+      ]
+     },
+     "tableKind": "cases",
+     "placeholders": [
+      "Data",
+      "Posti",
+      "Posti di Dario"
+     ]
+    },
+    {
+     "name": "Posti che non bastano per i propri figli",
+     "line": 135,
+     "givenFrom": "Primo genitore che si offre",
+     "given": [
+      {
+       "line": 137,
+       "text": "un Figlio \"Giulia\" della Famiglia \"Rossi\""
+      }
+     ],
+     "when": "il Genitore \"Carla\" esegue Offri auto con Corsa l'andata del 2027-01-12 di \"Palestra Nord\" e Numero di posti 1.",
+     "executes": "Offri auto",
+     "then": [
+      {
+       "line": 139,
+       "text": "rifiutata con \"I posti devono bastare almeno per i tuoi figli.\""
+      }
+     ],
+     "rejected": "I posti devono bastare almeno per i tuoi figli."
+    },
+    {
+     "name": "Due auto dello stesso genitore",
+     "line": 141,
+     "givenFrom": "Primo genitore che si offre",
+     "given": [
+      {
+       "line": 143,
+       "text": "un Viaggio per l'andata del 2027-01-12 con Autista \"Carla\", Numero di posti 3 e una Fermata del Figlio \"Luca\""
+      }
+     ],
+     "when": "il Genitore \"Carla\" esegue Offri auto con Corsa l'andata del 2027-01-12 di \"Palestra Nord\" e Numero di posti 1.",
+     "executes": "Offri auto",
+     "then": [
+      {
+       "line": 145,
+       "text": "rifiutata con \"Guidi già in questa corsa.\""
+      }
+     ],
+     "rejected": "Guidi già in questa corsa."
+    }
+   ],
+   "refs": [
+    {
+     "term": "Genitore",
+     "line": 86,
+     "in": "who"
+    },
+    {
+     "term": "Corsa",
+     "line": 89,
+     "in": "requires"
+    },
+    {
+     "term": "Numero di posti",
+     "line": 90,
+     "in": "requires"
+    },
+    {
+     "term": "Data",
+     "line": 93,
+     "in": "when"
+    },
+    {
+     "term": "Corsa",
+     "line": 93,
+     "in": "when"
+    },
+    {
+     "term": "Giorno",
+     "line": 93,
+     "in": "when"
+    },
+    {
+     "term": "Allenamento",
+     "line": 93,
+     "in": "when",
+     "as": "Allenamento"
+    },
+    {
+     "term": "Corsa",
+     "line": 94,
+     "in": "when"
+    },
+    {
+     "term": "Data",
+     "line": 95,
+     "in": "when"
+    },
+    {
+     "term": "Corsa",
+     "line": 95,
+     "in": "when"
+    },
+    {
+     "term": "Corsa",
+     "line": 96,
+     "in": "when"
+    },
+    {
+     "term": "Numero di posti",
+     "line": 97,
+     "in": "when"
+    },
+    {
+     "term": "Figlio",
+     "line": 97,
+     "in": "when"
+    },
+    {
+     "term": "Corsa",
+     "line": 97,
+     "in": "when"
+    },
+    {
+     "term": "Famiglia",
+     "line": 97,
+     "in": "when",
+     "as": "Famiglia"
+    },
+    {
+     "term": "Genitore",
+     "line": 97,
+     "in": "when"
+    },
+    {
+     "term": "Viaggio",
+     "line": 100,
+     "in": "effects",
+     "as": "Viaggio"
+    },
+    {
+     "term": "Corsa",
+     "line": 100,
+     "in": "effects"
+    },
+    {
+     "term": "Corsa",
+     "line": 100,
+     "in": "effects"
+    },
+    {
+     "term": "Autista",
+     "line": 100,
+     "in": "effects"
+    },
+    {
+     "term": "Genitore",
+     "line": 100,
+     "in": "effects"
+    },
+    {
+     "term": "Numero di posti",
+     "line": 100,
+     "in": "effects"
+    },
+    {
+     "term": "Numero di posti",
+     "line": 100,
+     "in": "effects"
+    },
+    {
+     "term": "Figlio",
+     "line": 101,
+     "in": "effects"
+    },
+    {
+     "term": "Corsa",
+     "line": 101,
+     "in": "effects"
+    },
+    {
+     "term": "Famiglia",
+     "line": 101,
+     "in": "effects",
+     "as": "Famiglia"
+    },
+    {
+     "term": "Genitore",
+     "line": 101,
+     "in": "effects"
+    },
+    {
+     "term": "Fermata",
+     "line": 101,
+     "in": "effects"
+    },
+    {
+     "term": "Viaggio",
+     "line": 101,
+     "in": "effects",
+     "as": "Viaggio"
+    },
+    {
+     "term": "Viaggio",
+     "line": 101,
+     "in": "effects",
+     "as": "Viaggio"
+    },
+    {
+     "term": "Figlio",
+     "line": 101,
+     "in": "effects"
+    },
+    {
+     "term": "Figlio",
+     "line": 101,
+     "in": "effects"
+    },
+    {
+     "term": "Viaggio",
+     "line": 103,
+     "in": "returns",
+     "as": "Viaggio"
+    },
+    {
+     "term": "Allenamento",
+     "line": 110,
+     "in": "example",
+     "as": "Allenamento"
+    },
+    {
+     "term": "Giorno",
+     "line": 110,
+     "in": "example"
+    },
+    {
+     "term": "Inizio",
+     "line": 110,
+     "in": "example"
+    },
+    {
+     "term": "Fine",
+     "line": 110,
+     "in": "example"
+    },
+    {
+     "term": "Genitore",
+     "line": 111,
+     "in": "example"
+    },
+    {
+     "term": "Figlio",
+     "line": 111,
+     "in": "example"
+    },
+    {
+     "term": "Famiglia",
+     "line": 111,
+     "in": "example",
+     "as": "Famiglia"
+    },
+    {
+     "term": "Genitore",
+     "line": 112,
+     "in": "example"
+    },
+    {
+     "term": "Figlio",
+     "line": 112,
+     "in": "example"
+    },
+    {
+     "term": "Famiglia",
+     "line": 112,
+     "in": "example",
+     "as": "Famiglia"
+    },
+    {
+     "term": "Genitore",
+     "line": 113,
+     "in": "example"
+    },
+    {
+     "term": "Figlio",
+     "line": 113,
+     "in": "example"
+    },
+    {
+     "term": "Famiglia",
+     "line": 113,
+     "in": "example",
+     "as": "Famiglia"
+    },
+    {
+     "term": "Genitore",
+     "line": 114,
+     "in": "example"
+    },
+    {
+     "term": "Figlio",
+     "line": 114,
+     "in": "example"
+    },
+    {
+     "term": "Famiglia",
+     "line": 114,
+     "in": "example",
+     "as": "Famiglia"
+    },
+    {
+     "term": "Genitore",
+     "line": 107,
+     "in": "example"
+    },
+    {
+     "term": "Offri auto",
+     "line": 107,
+     "in": "example"
+    },
+    {
+     "term": "Corsa",
+     "line": 107,
+     "in": "example"
+    },
+    {
+     "term": "Numero di posti",
+     "line": 107,
+     "in": "example"
+    },
+    {
+     "term": "Viaggio",
+     "line": 117,
+     "in": "example",
+     "as": "Viaggio"
+    },
+    {
+     "term": "Autista",
+     "line": 117,
+     "in": "example"
+    },
+    {
+     "term": "Numero di posti",
+     "line": 117,
+     "in": "example"
+    },
+    {
+     "term": "Viaggio",
+     "line": 118,
+     "in": "example",
+     "as": "Viaggio"
+    },
+    {
+     "term": "Fermata",
+     "line": 118,
+     "in": "example"
+    },
+    {
+     "term": "Figlio",
+     "line": 118,
+     "in": "example"
+    },
+    {
+     "term": "Orario",
+     "line": 118,
+     "in": "example"
+    },
+    {
+     "term": "Figlio",
+     "line": 119,
+     "in": "example"
+    },
+    {
+     "term": "Corsa",
+     "line": 119,
+     "in": "example"
+    },
+    {
+     "term": "Viaggio",
+     "line": 123,
+     "in": "example",
+     "as": "Viaggio"
+    },
+    {
+     "term": "Autista",
+     "line": 123,
+     "in": "example"
+    },
+    {
+     "term": "Numero di posti",
+     "line": 123,
+     "in": "example"
+    },
+    {
+     "term": "Fermata",
+     "line": 123,
+     "in": "example"
+    },
+    {
+     "term": "Figlio",
+     "line": 123,
+     "in": "example"
+    },
+    {
+     "term": "Genitore",
+     "line": 121,
+     "in": "example"
+    },
+    {
+     "term": "Offri auto",
+     "line": 121,
+     "in": "example"
+    },
+    {
+     "term": "Corsa",
+     "line": 121,
+     "in": "example"
+    },
+    {
+     "term": "Numero di posti",
+     "line": 121,
+     "in": "example"
+    },
+    {
+     "term": "Figlio",
+     "line": 137,
+     "in": "example"
+    },
+    {
+     "term": "Famiglia",
+     "line": 137,
+     "in": "example",
+     "as": "Famiglia"
+    },
+    {
+     "term": "Genitore",
+     "line": 135,
+     "in": "example"
+    },
+    {
+     "term": "Offri auto",
+     "line": 135,
+     "in": "example"
+    },
+    {
+     "term": "Corsa",
+     "line": 135,
+     "in": "example"
+    },
+    {
+     "term": "Numero di posti",
+     "line": 135,
+     "in": "example"
+    },
+    {
+     "term": "Viaggio",
+     "line": 143,
+     "in": "example",
+     "as": "Viaggio"
+    },
+    {
+     "term": "Autista",
+     "line": 143,
+     "in": "example"
+    },
+    {
+     "term": "Numero di posti",
+     "line": 143,
+     "in": "example"
+    },
+    {
+     "term": "Fermata",
+     "line": 143,
+     "in": "example"
+    },
+    {
+     "term": "Figlio",
+     "line": 143,
+     "in": "example"
+    },
+    {
+     "term": "Genitore",
+     "line": 141,
+     "in": "example"
+    },
+    {
+     "term": "Offri auto",
+     "line": 141,
+     "in": "example"
+    },
+    {
+     "term": "Corsa",
+     "line": 141,
+     "in": "example"
+    },
+    {
+     "term": "Numero di posti",
+     "line": 141,
+     "in": "example"
+    }
+   ]
+  },
+  {
+   "id": "Action:Ritira auto",
+   "class": "Action",
+   "name": "Ritira auto",
+   "file": "rides.uc.md",
+   "line": 147,
+   "area": "program",
+   "module": "Viaggi",
+   "description": "I figli che erano sull'auto tornano senza passaggio.",
+   "clauses": {
+    "who": [
+     {
+      "line": 151,
+      "text": "un Genitore.",
+      "label": "Chi:"
+     }
+    ],
+    "requires": [
+     {
+      "line": 153,
+      "items": [
+       {
+        "line": 154,
+        "text": "un Viaggio"
+       }
+      ],
+      "label": "Richiede:"
+     }
+    ],
+    "when": [
+     {
+      "line": 156,
+      "items": [
+       {
+        "line": 157,
+        "text": "l'Autista del Viaggio è il Genitore che esegue, altrimenti \"Puoi ritirare solo la tua auto.\""
+       },
+       {
+        "line": 158,
+        "text": "la Corsa del Viaggio è aperta, altrimenti \"Questa corsa è già chiusa.\""
+       }
+      ],
+      "label": "Quando:"
+     }
+    ],
+    "effects": [
+     {
+      "line": 160,
+      "items": [
+       {
+        "line": 161,
+        "text": "per ogni Fermata del Viaggio si elimina la Fermata"
+       },
+       {
+        "line": 162,
+        "text": "si elimina il Viaggio"
+       }
+      ],
+      "label": "Effetto:"
+     }
+    ]
+   },
+   "who": [
+    {
+     "text": "un Genitore.",
+     "line": 151,
+     "actor": "Genitore"
+    }
+   ],
+   "preconditions": [
+    {
+     "condition": "l'Autista del Viaggio è il Genitore che esegue",
+     "line": 157,
+     "rejectionMessage": "Puoi ritirare solo la tua auto."
+    },
+    {
+     "condition": "la Corsa del Viaggio è aperta",
+     "line": 158,
+     "rejectionMessage": "Questa corsa è già chiusa."
+    }
+   ],
+   "effects": [
+    {
+     "text": "per ogni Fermata del Viaggio si elimina la Fermata",
+     "kind": "Delete",
+     "line": 161
+    },
+    {
+     "text": "si elimina il Viaggio",
+     "kind": "Delete",
+     "line": 162
+    }
+   ],
+   "examples": [
+    {
+     "name": "Chi guida non può più",
+     "line": 166,
+     "givenFrom": "Primo genitore che si offre",
+     "given": [
+      {
+       "line": 168,
+       "text": "un Viaggio per l'andata del 2027-01-12 con Autista \"Carla\", Numero di posti 4 e le Fermate dei Figli \"Luca\" e \"Sara\""
+      }
+     ],
+     "when": "il Genitore \"Carla\" esegue Ritira auto con il Viaggio di \"Carla\".",
+     "executes": "Ritira auto",
+     "then": [
+      {
+       "line": 171,
+       "text": "non esiste un Viaggio con Autista \"Carla\""
+      },
+      {
+       "line": 172,
+       "text": "i Figli \"Luca\" e \"Sara\" sono senza passaggio nella Corsa"
+      }
+     ]
+    },
+    {
+     "name": "Auto di un altro genitore",
+     "line": 174,
+     "givenFrom": "Chi guida non può più",
+     "given": [],
+     "when": "il Genitore \"Dario\" esegue Ritira auto con il Viaggio di \"Carla\".",
+     "executes": "Ritira auto",
+     "then": [
+      {
+       "line": 177,
+       "text": "rifiutata con \"Puoi ritirare solo la tua auto.\""
+      }
+     ],
+     "rejected": "Puoi ritirare solo la tua auto."
+    },
+    {
+     "name": "Ritiro a corsa chiusa",
+     "line": 179,
+     "givenFrom": "Chi guida non può più",
+     "given": [
+      {
+       "line": 181,
+       "text": "adesso è 2027-01-12 17:30"
+      }
+     ],
+     "when": "il Genitore \"Carla\" esegue Ritira auto con il Viaggio di \"Carla\".",
+     "executes": "Ritira auto",
+     "then": [
+      {
+       "line": 183,
+       "text": "rifiutata con \"Questa corsa è già chiusa.\""
+      }
+     ],
+     "rejected": "Questa corsa è già chiusa."
+    }
+   ],
+   "refs": [
+    {
+     "term": "Genitore",
+     "line": 151,
+     "in": "who"
+    },
+    {
+     "term": "Viaggio",
+     "line": 154,
+     "in": "requires",
+     "as": "Viaggio"
+    },
+    {
+     "term": "Autista",
+     "line": 157,
+     "in": "when"
+    },
+    {
+     "term": "Viaggio",
+     "line": 157,
+     "in": "when",
+     "as": "Viaggio"
+    },
+    {
+     "term": "Genitore",
+     "line": 157,
+     "in": "when"
+    },
+    {
+     "term": "Corsa",
+     "line": 158,
+     "in": "when"
+    },
+    {
+     "term": "Viaggio",
+     "line": 158,
+     "in": "when",
+     "as": "Viaggio"
+    },
+    {
+     "term": "Fermata",
+     "line": 161,
+     "in": "effects"
+    },
+    {
+     "term": "Viaggio",
+     "line": 161,
+     "in": "effects",
+     "as": "Viaggio"
+    },
+    {
+     "term": "Fermata",
+     "line": 161,
+     "in": "effects"
+    },
+    {
+     "term": "Viaggio",
+     "line": 162,
+     "in": "effects",
+     "as": "Viaggio"
+    },
+    {
+     "term": "Viaggio",
+     "line": 168,
+     "in": "example",
+     "as": "Viaggio"
+    },
+    {
+     "term": "Autista",
+     "line": 168,
+     "in": "example"
+    },
+    {
+     "term": "Numero di posti",
+     "line": 168,
+     "in": "example"
+    },
+    {
+     "term": "Fermata",
+     "line": 168,
+     "in": "example"
+    },
+    {
+     "term": "Figlio",
+     "line": 168,
+     "in": "example"
+    },
+    {
+     "term": "Genitore",
+     "line": 166,
+     "in": "example"
+    },
+    {
+     "term": "Ritira auto",
+     "line": 166,
+     "in": "example"
+    },
+    {
+     "term": "Viaggio",
+     "line": 166,
+     "in": "example",
+     "as": "Viaggio"
+    },
+    {
+     "term": "Viaggio",
+     "line": 171,
+     "in": "example",
+     "as": "Viaggio"
+    },
+    {
+     "term": "Autista",
+     "line": 171,
+     "in": "example"
+    },
+    {
+     "term": "Figlio",
+     "line": 172,
+     "in": "example"
+    },
+    {
+     "term": "Corsa",
+     "line": 172,
+     "in": "example"
+    },
+    {
+     "term": "Genitore",
+     "line": 174,
+     "in": "example"
+    },
+    {
+     "term": "Ritira auto",
+     "line": 174,
+     "in": "example"
+    },
+    {
+     "term": "Viaggio",
+     "line": 174,
+     "in": "example",
+     "as": "Viaggio"
+    },
+    {
+     "term": "Genitore",
+     "line": 179,
+     "in": "example"
+    },
+    {
+     "term": "Ritira auto",
+     "line": 179,
+     "in": "example"
+    },
+    {
+     "term": "Viaggio",
+     "line": 179,
+     "in": "example",
+     "as": "Viaggio"
+    }
+   ]
+  },
+  {
+   "id": "Action:Fai salire",
+   "class": "Action",
+   "name": "Fai salire",
+   "file": "rides.uc.md",
+   "line": 185,
+   "area": "program",
+   "module": "Viaggi",
+   "clauses": {
+    "who": [
+     {
+      "line": 187,
+      "text": "un Genitore.",
+      "label": "Chi:"
+     }
+    ],
+    "requires": [
+     {
+      "line": 189,
+      "items": [
+       {
+        "line": 190,
+        "text": "un Viaggio"
+       },
+       {
+        "line": 191,
+        "text": "un Figlio"
+       }
+      ],
+      "label": "Richiede:"
+     }
+    ],
+    "when": [
+     {
+      "line": 193,
+      "items": [
+       {
+        "line": 194,
+        "text": "la Famiglia del Figlio è la Famiglia del Genitore che esegue, altrimenti \"Puoi decidere solo per i tuoi figli.\""
+       },
+       {
+        "line": 195,
+        "text": "la Corsa del Viaggio è aperta, altrimenti \"Questa corsa è già chiusa.\""
+       },
+       {
+        "line": 196,
+        "text": "il Figlio è da portare nella Corsa del Viaggio, altrimenti \"Hai indicato che il passaggio non serve.\""
+       },
+       {
+        "line": 197,
+        "text": "il Figlio è senza passaggio nella Corsa del Viaggio, altrimenti \"Tuo figlio è già su un'auto.\""
+       },
+       {
+        "line": 198,
+        "text": "la Disponibilità del Viaggio è almeno 1, altrimenti \"Su quest'auto non ci sono più posti.\""
+       }
+      ],
+      "label": "Quando:"
+     }
+    ],
+    "effects": [
+     {
+      "line": 200,
+      "items": [
+       {
+        "line": 201,
+        "text": "si crea una Fermata con Viaggio il Viaggio, Figlio il Figlio"
+       }
+      ],
+      "label": "Effetto:"
+     }
+    ],
+    "returns": [
+     {
+      "line": 203,
+      "text": "la Fermata creata.",
+      "label": "Restituisce:"
+     }
+    ]
+   },
+   "who": [
+    {
+     "text": "un Genitore.",
+     "line": 187,
+     "actor": "Genitore"
+    }
+   ],
+   "preconditions": [
+    {
+     "condition": "la Famiglia del Figlio è la Famiglia del Genitore che esegue",
+     "line": 194,
+     "rejectionMessage": "Puoi decidere solo per i tuoi figli."
+    },
+    {
+     "condition": "la Corsa del Viaggio è aperta",
+     "line": 195,
+     "rejectionMessage": "Questa corsa è già chiusa."
+    },
+    {
+     "condition": "il Figlio è da portare nella Corsa del Viaggio",
+     "line": 196,
+     "rejectionMessage": "Hai indicato che il passaggio non serve."
+    },
+    {
+     "condition": "il Figlio è senza passaggio nella Corsa del Viaggio",
+     "line": 197,
+     "rejectionMessage": "Tuo figlio è già su un'auto."
+    },
+    {
+     "condition": "la Disponibilità del Viaggio è almeno 1",
+     "line": 198,
+     "rejectionMessage": "Su quest'auto non ci sono più posti."
+    }
+   ],
+   "effects": [
+    {
+     "text": "si crea una Fermata con Viaggio il Viaggio, Figlio il Figlio",
+     "kind": "Create",
+     "subject": "Fermata con Viaggio il Viaggio, Figlio il Figlio",
+     "line": 201
+    }
+   ],
+   "examples": [
+    {
+     "name": "Sara sale con Carla",
+     "line": 207,
+     "givenFrom": "Primo genitore che si offre",
+     "given": [
+      {
+       "line": 209,
+       "text": "un Viaggio per l'andata del 2027-01-12 con Autista \"Carla\", Numero di posti 2 e una Fermata del Figlio \"Luca\""
+      }
+     ],
+     "when": "il Genitore \"Dario\" esegue Fai salire con il Viaggio di \"Carla\" e Figlio \"Sara\".",
+     "executes": "Fai salire",
+     "then": [
+      {
+       "line": 212,
+       "text": "il Viaggio di \"Carla\" ha una Fermata del Figlio \"Sara\", senza Orario"
+      },
+      {
+       "line": 213,
+       "text": "la Disponibilità del Viaggio di \"Carla\" è 0"
+      }
+     ]
+    },
+    {
+     "name": "Auto piena",
+     "line": 215,
+     "givenFrom": "Sara sale con Carla",
+     "given": [
+      {
+       "line": 217,
+       "text": "una Fermata del Figlio \"Sara\" nel Viaggio di \"Carla\""
+      }
+     ],
+     "when": "il Genitore \"Elena\" esegue Fai salire con il Viaggio di \"Carla\" e Figlio \"Pietro\".",
+     "executes": "Fai salire",
+     "then": [
+      {
+       "line": 219,
+       "text": "rifiutata con \"Su quest'auto non ci sono più posti.\""
+      }
+     ],
+     "rejected": "Su quest'auto non ci sono più posti."
+    },
+    {
+     "name": "Figlio già su un'auto",
+     "line": 221,
+     "givenFrom": "Auto piena",
+     "given": [],
+     "when": "il Genitore \"Dario\" esegue Fai salire con il Viaggio di \"Carla\" e Figlio \"Sara\".",
+     "executes": "Fai salire",
+     "then": [
+      {
+       "line": 224,
+       "text": "rifiutata con \"Tuo figlio è già su un'auto.\""
+      }
+     ],
+     "rejected": "Tuo figlio è già su un'auto."
+    },
+    {
+     "name": "Figlio che non ha bisogno del passaggio",
+     "line": 226,
+     "givenFrom": "Sara sale con Carla",
+     "given": [
+      {
+       "line": 228,
+       "text": "un Esonero del Figlio \"Sara\" per l'andata del 2027-01-12"
+      }
+     ],
+     "when": "il Genitore \"Dario\" esegue Fai salire con il Viaggio di \"Carla\" e Figlio \"Sara\".",
+     "executes": "Fai salire",
+     "then": [
+      {
+       "line": 230,
+       "text": "rifiutata con \"Hai indicato che il passaggio non serve.\""
+      }
+     ],
+     "rejected": "Hai indicato che il passaggio non serve."
+    },
+    {
+     "name": "Figlio di un'altra famiglia da far salire",
+     "line": 232,
+     "givenFrom": "Sara sale con Carla",
+     "given": [],
+     "when": "il Genitore \"Elena\" esegue Fai salire con il Viaggio di \"Carla\" e Figlio \"Sara\".",
+     "executes": "Fai salire",
+     "then": [
+      {
+       "line": 235,
+       "text": "rifiutata con \"Puoi decidere solo per i tuoi figli.\""
+      }
+     ],
+     "rejected": "Puoi decidere solo per i tuoi figli."
+    },
+    {
+     "name": "Salita a corsa chiusa",
+     "line": 237,
+     "givenFrom": "Sara sale con Carla",
+     "given": [
+      {
+       "line": 239,
+       "text": "adesso è 2027-01-12 17:30"
+      }
+     ],
+     "when": "il Genitore \"Dario\" esegue Fai salire con il Viaggio di \"Carla\" e Figlio \"Sara\".",
+     "executes": "Fai salire",
+     "then": [
+      {
+       "line": 241,
+       "text": "rifiutata con \"Questa corsa è già chiusa.\""
+      }
+     ],
+     "rejected": "Questa corsa è già chiusa."
+    }
+   ],
+   "refs": [
+    {
+     "term": "Genitore",
+     "line": 187,
+     "in": "who"
+    },
+    {
+     "term": "Viaggio",
+     "line": 190,
+     "in": "requires",
+     "as": "Viaggio"
+    },
+    {
+     "term": "Figlio",
+     "line": 191,
+     "in": "requires"
+    },
+    {
+     "term": "Famiglia",
+     "line": 194,
+     "in": "when",
+     "as": "Famiglia"
+    },
+    {
+     "term": "Figlio",
+     "line": 194,
+     "in": "when"
+    },
+    {
+     "term": "Famiglia",
+     "line": 194,
+     "in": "when",
+     "as": "Famiglia"
+    },
+    {
+     "term": "Genitore",
+     "line": 194,
+     "in": "when"
+    },
+    {
+     "term": "Corsa",
+     "line": 195,
+     "in": "when"
+    },
+    {
+     "term": "Viaggio",
+     "line": 195,
+     "in": "when",
+     "as": "Viaggio"
+    },
+    {
+     "term": "Figlio",
+     "line": 196,
+     "in": "when"
+    },
+    {
+     "term": "Corsa",
+     "line": 196,
+     "in": "when"
+    },
+    {
+     "term": "Viaggio",
+     "line": 196,
+     "in": "when",
+     "as": "Viaggio"
+    },
+    {
+     "term": "Figlio",
+     "line": 197,
+     "in": "when"
+    },
+    {
+     "term": "Corsa",
+     "line": 197,
+     "in": "when"
+    },
+    {
+     "term": "Viaggio",
+     "line": 197,
+     "in": "when",
+     "as": "Viaggio"
+    },
+    {
+     "term": "Disponibilità",
+     "line": 198,
+     "in": "when"
+    },
+    {
+     "term": "Viaggio",
+     "line": 198,
+     "in": "when",
+     "as": "Viaggio"
+    },
+    {
+     "term": "Fermata",
+     "line": 201,
+     "in": "effects"
+    },
+    {
+     "term": "Viaggio",
+     "line": 201,
+     "in": "effects",
+     "as": "Viaggio"
+    },
+    {
+     "term": "Viaggio",
+     "line": 201,
+     "in": "effects",
+     "as": "Viaggio"
+    },
+    {
+     "term": "Figlio",
+     "line": 201,
+     "in": "effects"
+    },
+    {
+     "term": "Figlio",
+     "line": 201,
+     "in": "effects"
+    },
+    {
+     "term": "Fermata",
+     "line": 203,
+     "in": "returns"
+    },
+    {
+     "term": "Viaggio",
+     "line": 209,
+     "in": "example",
+     "as": "Viaggio"
+    },
+    {
+     "term": "Autista",
+     "line": 209,
+     "in": "example"
+    },
+    {
+     "term": "Numero di posti",
+     "line": 209,
+     "in": "example"
+    },
+    {
+     "term": "Fermata",
+     "line": 209,
+     "in": "example"
+    },
+    {
+     "term": "Figlio",
+     "line": 209,
+     "in": "example"
+    },
+    {
+     "term": "Genitore",
+     "line": 207,
+     "in": "example"
+    },
+    {
+     "term": "Fai salire",
+     "line": 207,
+     "in": "example"
+    },
+    {
+     "term": "Viaggio",
+     "line": 207,
+     "in": "example",
+     "as": "Viaggio"
+    },
+    {
+     "term": "Figlio",
+     "line": 207,
+     "in": "example"
+    },
+    {
+     "term": "Viaggio",
+     "line": 212,
+     "in": "example",
+     "as": "Viaggio"
+    },
+    {
+     "term": "Fermata",
+     "line": 212,
+     "in": "example"
+    },
+    {
+     "term": "Figlio",
+     "line": 212,
+     "in": "example"
+    },
+    {
+     "term": "Orario",
+     "line": 212,
+     "in": "example"
+    },
+    {
+     "term": "Disponibilità",
+     "line": 213,
+     "in": "example"
+    },
+    {
+     "term": "Viaggio",
+     "line": 213,
+     "in": "example",
+     "as": "Viaggio"
+    },
+    {
+     "term": "Fermata",
+     "line": 217,
+     "in": "example"
+    },
+    {
+     "term": "Figlio",
+     "line": 217,
+     "in": "example"
+    },
+    {
+     "term": "Viaggio",
+     "line": 217,
+     "in": "example",
+     "as": "Viaggio"
+    },
+    {
+     "term": "Genitore",
+     "line": 215,
+     "in": "example"
+    },
+    {
+     "term": "Fai salire",
+     "line": 215,
+     "in": "example"
+    },
+    {
+     "term": "Viaggio",
+     "line": 215,
+     "in": "example",
+     "as": "Viaggio"
+    },
+    {
+     "term": "Figlio",
+     "line": 215,
+     "in": "example"
+    },
+    {
+     "term": "Genitore",
+     "line": 221,
+     "in": "example"
+    },
+    {
+     "term": "Fai salire",
+     "line": 221,
+     "in": "example"
+    },
+    {
+     "term": "Viaggio",
+     "line": 221,
+     "in": "example",
+     "as": "Viaggio"
+    },
+    {
+     "term": "Figlio",
+     "line": 221,
+     "in": "example"
+    },
+    {
+     "term": "Esonero",
+     "line": 228,
+     "in": "example"
+    },
+    {
+     "term": "Figlio",
+     "line": 228,
+     "in": "example"
+    },
+    {
+     "term": "Genitore",
+     "line": 226,
+     "in": "example"
+    },
+    {
+     "term": "Fai salire",
+     "line": 226,
+     "in": "example"
+    },
+    {
+     "term": "Viaggio",
+     "line": 226,
+     "in": "example",
+     "as": "Viaggio"
+    },
+    {
+     "term": "Figlio",
+     "line": 226,
+     "in": "example"
+    },
+    {
+     "term": "Genitore",
+     "line": 232,
+     "in": "example"
+    },
+    {
+     "term": "Fai salire",
+     "line": 232,
+     "in": "example"
+    },
+    {
+     "term": "Viaggio",
+     "line": 232,
+     "in": "example",
+     "as": "Viaggio"
+    },
+    {
+     "term": "Figlio",
+     "line": 232,
+     "in": "example"
+    },
+    {
+     "term": "Genitore",
+     "line": 237,
+     "in": "example"
+    },
+    {
+     "term": "Fai salire",
+     "line": 237,
+     "in": "example"
+    },
+    {
+     "term": "Viaggio",
+     "line": 237,
+     "in": "example",
+     "as": "Viaggio"
+    },
+    {
+     "term": "Figlio",
+     "line": 237,
+     "in": "example"
+    }
+   ]
+  },
+  {
+   "id": "Action:Fai scendere",
+   "class": "Action",
+   "name": "Fai scendere",
+   "file": "rides.uc.md",
+   "line": 243,
+   "area": "program",
+   "module": "Viaggi",
+   "description": "Il figlio lascia l'auto e torna senza passaggio.",
+   "clauses": {
+    "who": [
+     {
+      "line": 247,
+      "text": "un Genitore.",
+      "label": "Chi:"
+     }
+    ],
+    "requires": [
+     {
+      "line": 249,
+      "items": [
+       {
+        "line": 250,
+        "text": "una Fermata"
+       }
+      ],
+      "label": "Richiede:"
+     }
+    ],
+    "when": [
+     {
+      "line": 252,
+      "items": [
+       {
+        "line": 253,
+        "text": "la Famiglia del Figlio della Fermata è la Famiglia del Genitore che esegue, altrimenti \"Puoi decidere solo per i tuoi figli.\""
+       },
+       {
+        "line": 254,
+        "text": "la Corsa del Viaggio della Fermata è aperta, altrimenti \"Questa corsa è già chiusa.\""
+       }
+      ],
+      "label": "Quando:"
+     }
+    ],
+    "effects": [
+     {
+      "line": 256,
+      "items": [
+       {
+        "line": 257,
+        "text": "si elimina la Fermata"
+       }
+      ],
+      "label": "Effetto:"
+     }
+    ]
+   },
+   "who": [
+    {
+     "text": "un Genitore.",
+     "line": 247,
+     "actor": "Genitore"
+    }
+   ],
+   "preconditions": [
+    {
+     "condition": "la Famiglia del Figlio della Fermata è la Famiglia del Genitore che esegue",
+     "line": 253,
+     "rejectionMessage": "Puoi decidere solo per i tuoi figli."
+    },
+    {
+     "condition": "la Corsa del Viaggio della Fermata è aperta",
+     "line": 254,
+     "rejectionMessage": "Questa corsa è già chiusa."
+    }
+   ],
+   "effects": [
+    {
+     "text": "si elimina la Fermata",
+     "kind": "Delete",
+     "line": 257
+    }
+   ],
+   "examples": [
+    {
+     "name": "Sara lascia l'auto di Carla",
+     "line": 261,
+     "givenFrom": "Auto piena",
+     "given": [],
+     "when": "il Genitore \"Dario\" esegue Fai scendere con la Fermata del Figlio \"Sara\".",
+     "executes": "Fai scendere",
+     "then": [
+      {
+       "line": 265,
+       "text": "il Figlio \"Sara\" è senza passaggio nella Corsa"
+      },
+      {
+       "line": 266,
+       "text": "la Disponibilità del Viaggio di \"Carla\" è 1"
+      }
+     ]
+    },
+    {
+     "name": "Figlio di un'altra famiglia da far scendere",
+     "line": 268,
+     "givenFrom": "Auto piena",
+     "given": [],
+     "when": "il Genitore \"Elena\" esegue Fai scendere con la Fermata del Figlio \"Sara\".",
+     "executes": "Fai scendere",
+     "then": [
+      {
+       "line": 271,
+       "text": "rifiutata con \"Puoi decidere solo per i tuoi figli.\""
+      }
+     ],
+     "rejected": "Puoi decidere solo per i tuoi figli."
+    },
+    {
+     "name": "Discesa a corsa chiusa",
+     "line": 273,
+     "givenFrom": "Auto piena",
+     "given": [
+      {
+       "line": 275,
+       "text": "adesso è 2027-01-12 17:30"
+      }
+     ],
+     "when": "il Genitore \"Dario\" esegue Fai scendere con la Fermata del Figlio \"Sara\".",
+     "executes": "Fai scendere",
+     "then": [
+      {
+       "line": 277,
+       "text": "rifiutata con \"Questa corsa è già chiusa.\""
+      }
+     ],
+     "rejected": "Questa corsa è già chiusa."
+    }
+   ],
+   "refs": [
+    {
+     "term": "Genitore",
+     "line": 247,
+     "in": "who"
+    },
+    {
+     "term": "Fermata",
+     "line": 250,
+     "in": "requires"
+    },
+    {
+     "term": "Famiglia",
+     "line": 253,
+     "in": "when",
+     "as": "Famiglia"
+    },
+    {
+     "term": "Figlio",
+     "line": 253,
+     "in": "when"
+    },
+    {
+     "term": "Fermata",
+     "line": 253,
+     "in": "when"
+    },
+    {
+     "term": "Famiglia",
+     "line": 253,
+     "in": "when",
+     "as": "Famiglia"
+    },
+    {
+     "term": "Genitore",
+     "line": 253,
+     "in": "when"
+    },
+    {
+     "term": "Corsa",
+     "line": 254,
+     "in": "when"
+    },
+    {
+     "term": "Viaggio",
+     "line": 254,
+     "in": "when",
+     "as": "Viaggio"
+    },
+    {
+     "term": "Fermata",
+     "line": 254,
+     "in": "when"
+    },
+    {
+     "term": "Fermata",
+     "line": 257,
+     "in": "effects"
+    },
+    {
+     "term": "Genitore",
+     "line": 261,
+     "in": "example"
+    },
+    {
+     "term": "Fai scendere",
+     "line": 261,
+     "in": "example"
+    },
+    {
+     "term": "Fermata",
+     "line": 261,
+     "in": "example"
+    },
+    {
+     "term": "Figlio",
+     "line": 261,
+     "in": "example"
+    },
+    {
+     "term": "Figlio",
+     "line": 265,
+     "in": "example"
+    },
+    {
+     "term": "Corsa",
+     "line": 265,
+     "in": "example"
+    },
+    {
+     "term": "Disponibilità",
+     "line": 266,
+     "in": "example"
+    },
+    {
+     "term": "Viaggio",
+     "line": 266,
+     "in": "example",
+     "as": "Viaggio"
+    },
+    {
+     "term": "Genitore",
+     "line": 268,
+     "in": "example"
+    },
+    {
+     "term": "Fai scendere",
+     "line": 268,
+     "in": "example"
+    },
+    {
+     "term": "Fermata",
+     "line": 268,
+     "in": "example"
+    },
+    {
+     "term": "Figlio",
+     "line": 268,
+     "in": "example"
+    },
+    {
+     "term": "Genitore",
+     "line": 273,
+     "in": "example"
+    },
+    {
+     "term": "Fai scendere",
+     "line": 273,
+     "in": "example"
+    },
+    {
+     "term": "Fermata",
+     "line": 273,
+     "in": "example"
+    },
+    {
+     "term": "Figlio",
+     "line": 273,
+     "in": "example"
+    }
+   ]
+  },
+  {
+   "id": "Action:Fissa orario",
+   "class": "Action",
+   "name": "Fissa orario",
+   "file": "rides.uc.md",
+   "line": 279,
+   "area": "program",
+   "module": "Viaggi",
+   "description": "Chi guida dice a che ora passa a prendere il figlio, o a che ora lo riporta a casa.",
+   "clauses": {
+    "who": [
+     {
+      "line": 283,
+      "text": "un Genitore.",
+      "label": "Chi:"
+     }
+    ],
+    "requires": [
+     {
+      "line": 285,
+      "items": [
+       {
+        "line": 286,
+        "text": "una Fermata"
+       },
+       {
+        "line": 287,
+        "text": "un Orario (ora)"
+       }
+      ],
+      "label": "Richiede:"
+     }
+    ],
+    "when": [
+     {
+      "line": 289,
+      "items": [
+       {
+        "line": 290,
+        "text": "l'Autista del Viaggio della Fermata è il Genitore che esegue, altrimenti \"Gli orari li fissa chi guida.\""
+       },
+       {
+        "line": 291,
+        "text": "la Corsa del Viaggio della Fermata è aperta, altrimenti \"Questa corsa è già chiusa.\""
+       },
+       {
+        "line": 292,
+        "text": "il Verso della Corsa è ritorno o l'Orario è prima dell'Inizio dell'Allenamento, altrimenti \"All'andata si passa prima dell'inizio dell'allenamento.\""
+       },
+       {
+        "line": 293,
+        "text": "il Verso della Corsa è andata o l'Orario è dopo la Fine dell'Allenamento, altrimenti \"Al ritorno si arriva dopo la fine dell'allenamento.\""
+       }
+      ],
+      "label": "Quando:"
+     }
+    ],
+    "effects": [
+     {
+      "line": 295,
+      "items": [
+       {
+        "line": 296,
+        "text": "l'Orario della Fermata diventa l'Orario"
+       }
+      ],
+      "label": "Effetto:"
+     }
+    ]
+   },
+   "who": [
+    {
+     "text": "un Genitore.",
+     "line": 283,
+     "actor": "Genitore"
+    }
+   ],
+   "preconditions": [
+    {
+     "condition": "l'Autista del Viaggio della Fermata è il Genitore che esegue",
+     "line": 290,
+     "rejectionMessage": "Gli orari li fissa chi guida."
+    },
+    {
+     "condition": "la Corsa del Viaggio della Fermata è aperta",
+     "line": 291,
+     "rejectionMessage": "Questa corsa è già chiusa."
+    },
+    {
+     "condition": "il Verso della Corsa è ritorno o l'Orario è prima dell'Inizio dell'Allenamento",
+     "line": 292,
+     "rejectionMessage": "All'andata si passa prima dell'inizio dell'allenamento."
+    },
+    {
+     "condition": "il Verso della Corsa è andata o l'Orario è dopo la Fine dell'Allenamento",
+     "line": 293,
+     "rejectionMessage": "Al ritorno si arriva dopo la fine dell'allenamento."
+    }
+   ],
+   "effects": [
+    {
+     "text": "l'Orario della Fermata diventa l'Orario",
+     "kind": "Set",
+     "value": "l'Orario",
+     "line": 296
+    }
+   ],
+   "examples": [
+    {
+     "name": "Orari dell'andata",
+     "line": 300,
+     "givenFrom": "Auto piena",
+     "given": [],
+     "when": "il Genitore \"Carla\" esegue Fissa orario con la Fermata del Figlio \"Sara\" e Orario <Orario>.",
+     "executes": "Fissa orario",
+     "table": {
+      "line": 304,
+      "header": [
+       "Orario",
+       "Allora"
+      ],
+      "rows": [
+       [
+        "17:05",
+        "l'Orario della Fermata del Figlio \"Sara\" è 17:05"
+       ],
+       [
+        "17:30",
+        "rifiutata con \"All'andata si passa prima dell'inizio dell'allenamento.\""
+       ]
+      ]
+     },
+     "tableKind": "cases",
+     "placeholders": [
+      "Orario"
+     ]
+    },
+    {
+     "name": "Orari del ritorno",
+     "line": 309,
+     "givenFrom": "Primo genitore che si offre",
+     "given": [
+      {
+       "line": 311,
+       "text": "un Viaggio per il ritorno del 2027-01-12 con Autista \"Dario\", Numero di posti 4 e le Fermate dei Figli \"Sara\" e \"Luca\""
+      }
+     ],
+     "when": "il Genitore \"Dario\" esegue Fissa orario con la Fermata del Figlio \"Luca\" e Orario <Orario>.",
+     "executes": "Fissa orario",
+     "table": {
+      "line": 314,
+      "header": [
+       "Orario",
+       "Allora"
+      ],
+      "rows": [
+       [
+        "19:20",
+        "l'Orario della Fermata del Figlio \"Luca\" è 19:20"
+       ],
+       [
+        "19:00",
+        "rifiutata con \"Al ritorno si arriva dopo la fine dell'allenamento.\""
+       ]
+      ]
+     },
+     "tableKind": "cases",
+     "placeholders": [
+      "Orario"
+     ]
+    },
+    {
+     "name": "Orario fissato da chi non guida",
+     "line": 319,
+     "givenFrom": "Auto piena",
+     "given": [],
+     "when": "il Genitore \"Dario\" esegue Fissa orario con la Fermata del Figlio \"Sara\" e Orario 17:05.",
+     "executes": "Fissa orario",
+     "then": [
+      {
+       "line": 322,
+       "text": "rifiutata con \"Gli orari li fissa chi guida.\""
+      }
+     ],
+     "rejected": "Gli orari li fissa chi guida."
+    },
+    {
+     "name": "Orario a corsa chiusa",
+     "line": 324,
+     "givenFrom": "Auto piena",
+     "given": [
+      {
+       "line": 326,
+       "text": "adesso è 2027-01-12 17:30"
+      }
+     ],
+     "when": "il Genitore \"Carla\" esegue Fissa orario con la Fermata del Figlio \"Sara\" e Orario 17:05.",
+     "executes": "Fissa orario",
+     "then": [
+      {
+       "line": 328,
+       "text": "rifiutata con \"Questa corsa è già chiusa.\""
+      }
+     ],
+     "rejected": "Questa corsa è già chiusa."
+    }
+   ],
+   "refs": [
+    {
+     "term": "Genitore",
+     "line": 283,
+     "in": "who"
+    },
+    {
+     "term": "Fermata",
+     "line": 286,
+     "in": "requires"
+    },
+    {
+     "term": "Orario",
+     "line": 287,
+     "in": "requires"
+    },
+    {
+     "term": "Autista",
+     "line": 290,
+     "in": "when"
+    },
+    {
+     "term": "Viaggio",
+     "line": 290,
+     "in": "when",
+     "as": "Viaggio"
+    },
+    {
+     "term": "Fermata",
+     "line": 290,
+     "in": "when"
+    },
+    {
+     "term": "Genitore",
+     "line": 290,
+     "in": "when"
+    },
+    {
+     "term": "Corsa",
+     "line": 291,
+     "in": "when"
+    },
+    {
+     "term": "Viaggio",
+     "line": 291,
+     "in": "when",
+     "as": "Viaggio"
+    },
+    {
+     "term": "Fermata",
+     "line": 291,
+     "in": "when"
+    },
+    {
+     "term": "Verso",
+     "line": 292,
+     "in": "when"
+    },
+    {
+     "term": "Corsa",
+     "line": 292,
+     "in": "when"
+    },
+    {
+     "term": "Orario",
+     "line": 292,
+     "in": "when"
+    },
+    {
+     "term": "Inizio",
+     "line": 292,
+     "in": "when"
+    },
+    {
+     "term": "Allenamento",
+     "line": 292,
+     "in": "when",
+     "as": "Allenamento"
+    },
+    {
+     "term": "Verso",
+     "line": 293,
+     "in": "when"
+    },
+    {
+     "term": "Corsa",
+     "line": 293,
+     "in": "when"
+    },
+    {
+     "term": "Orario",
+     "line": 293,
+     "in": "when"
+    },
+    {
+     "term": "Fine",
+     "line": 293,
+     "in": "when"
+    },
+    {
+     "term": "Allenamento",
+     "line": 293,
+     "in": "when",
+     "as": "Allenamento"
+    },
+    {
+     "term": "Orario",
+     "line": 296,
+     "in": "effects"
+    },
+    {
+     "term": "Fermata",
+     "line": 296,
+     "in": "effects"
+    },
+    {
+     "term": "Orario",
+     "line": 296,
+     "in": "effects"
+    },
+    {
+     "term": "Genitore",
+     "line": 300,
+     "in": "example"
+    },
+    {
+     "term": "Fissa orario",
+     "line": 300,
+     "in": "example"
+    },
+    {
+     "term": "Fermata",
+     "line": 300,
+     "in": "example"
+    },
+    {
+     "term": "Figlio",
+     "line": 300,
+     "in": "example"
+    },
+    {
+     "term": "Orario",
+     "line": 300,
+     "in": "example"
+    },
+    {
+     "term": "Viaggio",
+     "line": 311,
+     "in": "example",
+     "as": "Viaggio"
+    },
+    {
+     "term": "Autista",
+     "line": 311,
+     "in": "example"
+    },
+    {
+     "term": "Numero di posti",
+     "line": 311,
+     "in": "example"
+    },
+    {
+     "term": "Fermata",
+     "line": 311,
+     "in": "example"
+    },
+    {
+     "term": "Figlio",
+     "line": 311,
+     "in": "example"
+    },
+    {
+     "term": "Genitore",
+     "line": 309,
+     "in": "example"
+    },
+    {
+     "term": "Fissa orario",
+     "line": 309,
+     "in": "example"
+    },
+    {
+     "term": "Fermata",
+     "line": 309,
+     "in": "example"
+    },
+    {
+     "term": "Figlio",
+     "line": 309,
+     "in": "example"
+    },
+    {
+     "term": "Orario",
+     "line": 309,
+     "in": "example"
+    },
+    {
+     "term": "Genitore",
+     "line": 319,
+     "in": "example"
+    },
+    {
+     "term": "Fissa orario",
+     "line": 319,
+     "in": "example"
+    },
+    {
+     "term": "Fermata",
+     "line": 319,
+     "in": "example"
+    },
+    {
+     "term": "Figlio",
+     "line": 319,
+     "in": "example"
+    },
+    {
+     "term": "Orario",
+     "line": 319,
+     "in": "example"
+    },
+    {
+     "term": "Genitore",
+     "line": 324,
+     "in": "example"
+    },
+    {
+     "term": "Fissa orario",
+     "line": 324,
+     "in": "example"
+    },
+    {
+     "term": "Fermata",
+     "line": 324,
+     "in": "example"
+    },
+    {
+     "term": "Figlio",
+     "line": 324,
+     "in": "example"
+    },
+    {
+     "term": "Orario",
+     "line": 324,
+     "in": "example"
+    }
+   ]
+  },
+  {
+   "id": "Action:Rinuncia al passaggio",
+   "class": "Action",
+   "name": "Rinuncia al passaggio",
+   "file": "rides.uc.md",
+   "line": 330,
+   "area": "program",
+   "module": "Viaggi",
+   "clauses": {
+    "who": [
+     {
+      "line": 332,
+      "text": "un Genitore.",
+      "label": "Chi:"
+     }
+    ],
+    "requires": [
+     {
+      "line": 334,
+      "items": [
+       {
+        "line": 335,
+        "text": "un Figlio"
+       },
+       {
+        "line": 336,
+        "text": "una Corsa"
+       }
+      ],
+      "label": "Richiede:"
+     }
+    ],
+    "when": [
+     {
+      "line": 338,
+      "items": [
+       {
+        "line": 339,
+        "text": "la Famiglia del Figlio è la Famiglia del Genitore che esegue, altrimenti \"Puoi decidere solo per i tuoi figli.\""
+       },
+       {
+        "line": 340,
+        "text": "il giorno della settimana della Data della Corsa è il Giorno dell'Allenamento, altrimenti \"In questa data l'allenamento non c'è.\""
+       },
+       {
+        "line": 341,
+        "text": "la Corsa è aperta, altrimenti \"Questa corsa è già chiusa.\""
+       },
+       {
+        "line": 342,
+        "text": "la Data della Corsa è al più 28 giorni dopo oggi, altrimenti \"Si organizzano solo le prossime 4 settimane.\""
+       }
+      ],
+      "label": "Quando:"
+     }
+    ],
+    "effects": [
+     {
+      "line": 344,
+      "items": [
+       {
+        "line": 345,
+        "text": "si crea un Esonero con Figlio il Figlio, Corsa la Corsa"
+       },
+       {
+        "line": 346,
+        "text": "per ogni Fermata del Figlio in un Viaggio della Corsa si elimina la Fermata"
+       }
+      ],
+      "label": "Effetto:"
+     }
+    ]
+   },
+   "who": [
+    {
+     "text": "un Genitore.",
+     "line": 332,
+     "actor": "Genitore"
+    }
+   ],
+   "preconditions": [
+    {
+     "condition": "la Famiglia del Figlio è la Famiglia del Genitore che esegue",
+     "line": 339,
+     "rejectionMessage": "Puoi decidere solo per i tuoi figli."
+    },
+    {
+     "condition": "il giorno della settimana della Data della Corsa è il Giorno dell'Allenamento",
+     "line": 340,
+     "rejectionMessage": "In questa data l'allenamento non c'è."
+    },
+    {
+     "condition": "la Corsa è aperta",
+     "line": 341,
+     "rejectionMessage": "Questa corsa è già chiusa."
+    },
+    {
+     "condition": "la Data della Corsa è al più 28 giorni dopo oggi",
+     "line": 342,
+     "rejectionMessage": "Si organizzano solo le prossime 4 settimane."
+    }
+   ],
+   "effects": [
+    {
+     "text": "si crea un Esonero con Figlio il Figlio, Corsa la Corsa",
+     "kind": "Create",
+     "subject": "Esonero con Figlio il Figlio, Corsa la Corsa",
+     "line": 345
+    },
+    {
+     "text": "per ogni Fermata del Figlio in un Viaggio della Corsa si elimina la Fermata",
+     "kind": "Delete",
+     "line": 346
+    }
+   ],
+   "examples": [
+    {
+     "name": "Al ritorno lo prendo io",
+     "line": 350,
+     "givenFrom": "Orari del ritorno",
+     "given": [],
+     "when": "il Genitore \"Carla\" esegue Rinuncia al passaggio con Figlio \"Luca\" e Corsa il ritorno del 2027-01-12 di \"Palestra Nord\".",
+     "executes": "Rinuncia al passaggio",
+     "then": [
+      {
+       "line": 354,
+       "text": "il Figlio \"Luca\" non è da portare nella Corsa"
+      },
+      {
+       "line": 355,
+       "text": "il Viaggio di \"Dario\" non ha una Fermata del Figlio \"Luca\""
+      }
+     ]
+    },
+    {
+     "name": "Rinunce non accettate",
+     "line": 357,
+     "givenFrom": "Primo genitore che si offre",
+     "given": [],
+     "when": "il Genitore \"Carla\" esegue Rinuncia al passaggio con Figlio <Figlio> e Corsa l'andata del <Data> di \"Palestra Nord\".",
+     "executes": "Rinuncia al passaggio",
+     "table": {
+      "line": 361,
+      "header": [
+       "Figlio",
+       "Data",
+       "Allora"
+      ],
+      "rows": [
+       [
+        "\"Sara\"",
+        "2027-01-12",
+        "rifiutata con \"Puoi decidere solo per i tuoi figli.\""
+       ],
+       [
+        "\"Luca\"",
+        "2027-01-13",
+        "rifiutata con \"In questa data l'allenamento non c'è.\""
+       ],
+       [
+        "\"Luca\"",
+        "2027-01-05",
+        "rifiutata con \"Questa corsa è già chiusa.\""
+       ],
+       [
+        "\"Luca\"",
+        "2027-02-09",
+        "rifiutata con \"Si organizzano solo le prossime 4 settimane.\""
+       ]
+      ]
+     },
+     "tableKind": "cases",
+     "placeholders": [
+      "Data",
+      "Figlio"
+     ]
+    },
+    {
+     "name": "Rinuncia ripetuta",
+     "line": 368,
+     "givenFrom": "Primo genitore che si offre",
+     "given": [
+      {
+       "line": 370,
+       "text": "un Esonero del Figlio \"Luca\" per l'andata del 2027-01-12"
+      }
+     ],
+     "when": "il Genitore \"Carla\" esegue Rinuncia al passaggio con Figlio \"Luca\" e Corsa l'andata del 2027-01-12 di \"Palestra Nord\".",
+     "executes": "Rinuncia al passaggio",
+     "then": [
+      {
+       "line": 372,
+       "text": "rifiutata con \"Hai già indicato che il passaggio non serve.\""
+      }
+     ],
+     "rejected": "Hai già indicato che il passaggio non serve."
+    }
+   ],
+   "refs": [
+    {
+     "term": "Genitore",
+     "line": 332,
+     "in": "who"
+    },
+    {
+     "term": "Figlio",
+     "line": 335,
+     "in": "requires"
+    },
+    {
+     "term": "Corsa",
+     "line": 336,
+     "in": "requires"
+    },
+    {
+     "term": "Famiglia",
+     "line": 339,
+     "in": "when",
+     "as": "Famiglia"
+    },
+    {
+     "term": "Figlio",
+     "line": 339,
+     "in": "when"
+    },
+    {
+     "term": "Famiglia",
+     "line": 339,
+     "in": "when",
+     "as": "Famiglia"
+    },
+    {
+     "term": "Genitore",
+     "line": 339,
+     "in": "when"
+    },
+    {
+     "term": "Data",
+     "line": 340,
+     "in": "when"
+    },
+    {
+     "term": "Corsa",
+     "line": 340,
+     "in": "when"
+    },
+    {
+     "term": "Giorno",
+     "line": 340,
+     "in": "when"
+    },
+    {
+     "term": "Allenamento",
+     "line": 340,
+     "in": "when",
+     "as": "Allenamento"
+    },
+    {
+     "term": "Corsa",
+     "line": 341,
+     "in": "when"
+    },
+    {
+     "term": "Data",
+     "line": 342,
+     "in": "when"
+    },
+    {
+     "term": "Corsa",
+     "line": 342,
+     "in": "when"
+    },
+    {
+     "term": "Esonero",
+     "line": 345,
+     "in": "effects"
+    },
+    {
+     "term": "Figlio",
+     "line": 345,
+     "in": "effects"
+    },
+    {
+     "term": "Figlio",
+     "line": 345,
+     "in": "effects"
+    },
+    {
+     "term": "Corsa",
+     "line": 345,
+     "in": "effects"
+    },
+    {
+     "term": "Corsa",
+     "line": 345,
+     "in": "effects"
+    },
+    {
+     "term": "Fermata",
+     "line": 346,
+     "in": "effects"
+    },
+    {
+     "term": "Figlio",
+     "line": 346,
+     "in": "effects"
+    },
+    {
+     "term": "Viaggio",
+     "line": 346,
+     "in": "effects",
+     "as": "Viaggio"
+    },
+    {
+     "term": "Corsa",
+     "line": 346,
+     "in": "effects"
+    },
+    {
+     "term": "Fermata",
+     "line": 346,
+     "in": "effects"
+    },
+    {
+     "term": "Genitore",
+     "line": 350,
+     "in": "example"
+    },
+    {
+     "term": "Rinuncia al passaggio",
+     "line": 350,
+     "in": "example"
+    },
+    {
+     "term": "Figlio",
+     "line": 350,
+     "in": "example"
+    },
+    {
+     "term": "Corsa",
+     "line": 350,
+     "in": "example"
+    },
+    {
+     "term": "Figlio",
+     "line": 354,
+     "in": "example"
+    },
+    {
+     "term": "Corsa",
+     "line": 354,
+     "in": "example"
+    },
+    {
+     "term": "Viaggio",
+     "line": 355,
+     "in": "example",
+     "as": "Viaggio"
+    },
+    {
+     "term": "Fermata",
+     "line": 355,
+     "in": "example"
+    },
+    {
+     "term": "Figlio",
+     "line": 355,
+     "in": "example"
+    },
+    {
+     "term": "Genitore",
+     "line": 357,
+     "in": "example"
+    },
+    {
+     "term": "Rinuncia al passaggio",
+     "line": 357,
+     "in": "example"
+    },
+    {
+     "term": "Figlio",
+     "line": 357,
+     "in": "example"
+    },
+    {
+     "term": "Corsa",
+     "line": 357,
+     "in": "example"
+    },
+    {
+     "term": "Esonero",
+     "line": 370,
+     "in": "example"
+    },
+    {
+     "term": "Figlio",
+     "line": 370,
+     "in": "example"
+    },
+    {
+     "term": "Genitore",
+     "line": 368,
+     "in": "example"
+    },
+    {
+     "term": "Rinuncia al passaggio",
+     "line": 368,
+     "in": "example"
+    },
+    {
+     "term": "Figlio",
+     "line": 368,
+     "in": "example"
+    },
+    {
+     "term": "Corsa",
+     "line": 368,
+     "in": "example"
+    }
+   ]
+  },
+  {
+   "id": "Action:Richiedi passaggio",
+   "class": "Action",
+   "name": "Richiedi passaggio",
+   "file": "rides.uc.md",
+   "line": 374,
+   "area": "program",
+   "module": "Viaggi",
+   "description": "Annulla una rinuncia: il figlio torna da portare.",
+   "clauses": {
+    "who": [
+     {
+      "line": 378,
+      "text": "un Genitore.",
+      "label": "Chi:"
+     }
+    ],
+    "requires": [
+     {
+      "line": 380,
+      "items": [
+       {
+        "line": 381,
+        "text": "un Esonero"
+       }
+      ],
+      "label": "Richiede:"
+     }
+    ],
+    "when": [
+     {
+      "line": 383,
+      "items": [
+       {
+        "line": 384,
+        "text": "la Famiglia del Figlio dell'Esonero è la Famiglia del Genitore che esegue, altrimenti \"Puoi decidere solo per i tuoi figli.\""
+       },
+       {
+        "line": 385,
+        "text": "la Corsa dell'Esonero è aperta, altrimenti \"Questa corsa è già chiusa.\""
+       }
+      ],
+      "label": "Quando:"
+     }
+    ],
+    "effects": [
+     {
+      "line": 387,
+      "items": [
+       {
+        "line": 388,
+        "text": "si elimina l'Esonero"
+       }
+      ],
+      "label": "Effetto:"
+     }
+    ]
+   },
+   "who": [
+    {
+     "text": "un Genitore.",
+     "line": 378,
+     "actor": "Genitore"
+    }
+   ],
+   "preconditions": [
+    {
+     "condition": "la Famiglia del Figlio dell'Esonero è la Famiglia del Genitore che esegue",
+     "line": 384,
+     "rejectionMessage": "Puoi decidere solo per i tuoi figli."
+    },
+    {
+     "condition": "la Corsa dell'Esonero è aperta",
+     "line": 385,
+     "rejectionMessage": "Questa corsa è già chiusa."
+    }
+   ],
+   "effects": [
+    {
+     "text": "si elimina l'Esonero",
+     "kind": "Delete",
+     "line": 388
+    }
+   ],
+   "examples": [
+    {
+     "name": "Il passaggio serve di nuovo",
+     "line": 392,
+     "givenFrom": "Rinuncia ripetuta",
+     "given": [],
+     "when": "il Genitore \"Carla\" esegue Richiedi passaggio con l'Esonero del Figlio \"Luca\".",
+     "executes": "Richiedi passaggio",
+     "then": [
+      {
+       "line": 395,
+       "text": "il Figlio \"Luca\" è senza passaggio nella Corsa"
+      }
+     ]
+    },
+    {
+     "name": "Richiesta per il figlio di un altro",
+     "line": 397,
+     "givenFrom": "Rinuncia ripetuta",
+     "given": [],
+     "when": "il Genitore \"Dario\" esegue Richiedi passaggio con l'Esonero del Figlio \"Luca\".",
+     "executes": "Richiedi passaggio",
+     "then": [
+      {
+       "line": 400,
+       "text": "rifiutata con \"Puoi decidere solo per i tuoi figli.\""
+      }
+     ],
+     "rejected": "Puoi decidere solo per i tuoi figli."
+    },
+    {
+     "name": "Richiesta a corsa chiusa",
+     "line": 402,
+     "givenFrom": "Rinuncia ripetuta",
+     "given": [
+      {
+       "line": 404,
+       "text": "adesso è 2027-01-12 17:30"
+      }
+     ],
+     "when": "il Genitore \"Carla\" esegue Richiedi passaggio con l'Esonero del Figlio \"Luca\".",
+     "executes": "Richiedi passaggio",
+     "then": [
+      {
+       "line": 406,
+       "text": "rifiutata con \"Questa corsa è già chiusa.\""
+      }
+     ],
+     "rejected": "Questa corsa è già chiusa."
+    }
+   ],
+   "refs": [
+    {
+     "term": "Genitore",
+     "line": 378,
+     "in": "who"
+    },
+    {
+     "term": "Esonero",
+     "line": 381,
+     "in": "requires"
+    },
+    {
+     "term": "Famiglia",
+     "line": 384,
+     "in": "when",
+     "as": "Famiglia"
+    },
+    {
+     "term": "Figlio",
+     "line": 384,
+     "in": "when"
+    },
+    {
+     "term": "Esonero",
+     "line": 384,
+     "in": "when"
+    },
+    {
+     "term": "Famiglia",
+     "line": 384,
+     "in": "when",
+     "as": "Famiglia"
+    },
+    {
+     "term": "Genitore",
+     "line": 384,
+     "in": "when"
+    },
+    {
+     "term": "Corsa",
+     "line": 385,
+     "in": "when"
+    },
+    {
+     "term": "Esonero",
+     "line": 385,
+     "in": "when"
+    },
+    {
+     "term": "Esonero",
+     "line": 388,
+     "in": "effects"
+    },
+    {
+     "term": "Genitore",
+     "line": 392,
+     "in": "example"
+    },
+    {
+     "term": "Richiedi passaggio",
+     "line": 392,
+     "in": "example"
+    },
+    {
+     "term": "Esonero",
+     "line": 392,
+     "in": "example"
+    },
+    {
+     "term": "Figlio",
+     "line": 392,
+     "in": "example"
+    },
+    {
+     "term": "Figlio",
+     "line": 395,
+     "in": "example"
+    },
+    {
+     "term": "Corsa",
+     "line": 395,
+     "in": "example"
+    },
+    {
+     "term": "Genitore",
+     "line": 397,
+     "in": "example"
+    },
+    {
+     "term": "Richiedi passaggio",
+     "line": 397,
+     "in": "example"
+    },
+    {
+     "term": "Esonero",
+     "line": 397,
+     "in": "example"
+    },
+    {
+     "term": "Figlio",
+     "line": 397,
+     "in": "example"
+    },
+    {
+     "term": "Genitore",
+     "line": 402,
+     "in": "example"
+    },
+    {
+     "term": "Richiedi passaggio",
+     "line": 402,
+     "in": "example"
+    },
+    {
+     "term": "Esonero",
+     "line": 402,
+     "in": "example"
+    },
+    {
+     "term": "Figlio",
+     "line": 402,
+     "in": "example"
+    }
+   ]
+  },
+  {
+   "id": "Reaction:Figlio tolto",
+   "class": "Reaction",
+   "name": "Figlio tolto",
+   "file": "rides.uc.md",
+   "line": 408,
+   "area": "program",
+   "module": "Viaggi",
+   "description": "Un figlio che lascia la squadra lascia anche le auto su cui doveva salire.",
+   "clauses": {
+    "trigger": [
+     {
+      "line": 412,
+      "text": "si elimina un Figlio.",
+      "label": "Quando:"
+     }
+    ],
+    "effects": [
+     {
+      "line": 414,
+      "items": [
+       {
+        "line": 415,
+        "text": "per ogni Fermata del Figlio si elimina la Fermata"
+       },
+       {
+        "line": 416,
+        "text": "per ogni Esonero del Figlio si elimina l'Esonero"
+       }
+      ],
+      "label": "Effetto:"
+     }
+    ]
+   },
+   "effects": [
+    {
+     "text": "per ogni Fermata del Figlio si elimina la Fermata",
+     "kind": "Delete",
+     "line": 415
+    },
+    {
+     "text": "per ogni Esonero del Figlio si elimina l'Esonero",
+     "kind": "Delete",
+     "line": 416
+    }
+   ],
+   "examples": [
+    {
+     "name": "Il posto di un figlio tolto si libera",
+     "line": 420,
+     "givenFrom": "Auto piena",
+     "given": [],
+     "when": "il Genitore \"Dario\" esegue Togli figlio con Figlio \"Sara\".",
+     "executes": "Togli figlio",
+     "then": [
+      {
+       "line": 423,
+       "text": "la Disponibilità del Viaggio di \"Carla\" è 1"
+      }
+     ]
+    }
+   ],
+   "refs": [
+    {
+     "term": "Figlio",
+     "line": 412,
+     "in": "trigger"
+    },
+    {
+     "term": "Fermata",
+     "line": 415,
+     "in": "effects"
+    },
+    {
+     "term": "Figlio",
+     "line": 415,
+     "in": "effects"
+    },
+    {
+     "term": "Fermata",
+     "line": 415,
+     "in": "effects"
+    },
+    {
+     "term": "Esonero",
+     "line": 416,
+     "in": "effects"
+    },
+    {
+     "term": "Figlio",
+     "line": 416,
+     "in": "effects"
+    },
+    {
+     "term": "Esonero",
+     "line": 416,
+     "in": "effects"
+    },
+    {
+     "term": "Genitore",
+     "line": 420,
+     "in": "example"
+    },
+    {
+     "term": "Togli figlio",
+     "line": 420,
+     "in": "example"
+    },
+    {
+     "term": "Figlio",
+     "line": 420,
+     "in": "example"
+    },
+    {
+     "term": "Disponibilità",
+     "line": 423,
+     "in": "example"
+    },
+    {
+     "term": "Viaggio",
+     "line": 423,
+     "in": "example",
+     "as": "Viaggio"
+    }
+   ]
+  },
+  {
+   "id": "Reaction:Allenamento eliminato",
+   "class": "Reaction",
+   "name": "Allenamento eliminato",
+   "file": "rides.uc.md",
+   "line": 425,
+   "area": "program",
+   "module": "Viaggi",
+   "clauses": {
+    "trigger": [
+     {
+      "line": 427,
+      "text": "si elimina un Allenamento.",
+      "label": "Quando:"
+     }
+    ],
+    "effects": [
+     {
+      "line": 429,
+      "items": [
+       {
+        "line": 430,
+        "text": "per ogni Fermata di un Viaggio di una Corsa dell'Allenamento si elimina la Fermata"
+       },
+       {
+        "line": 431,
+        "text": "per ogni Viaggio di una Corsa dell'Allenamento si elimina il Viaggio"
+       },
+       {
+        "line": 432,
+        "text": "per ogni Esonero di una Corsa dell'Allenamento si elimina l'Esonero"
+       }
+      ],
+      "label": "Effetto:"
+     }
+    ]
+   },
+   "effects": [
+    {
+     "text": "per ogni Fermata di un Viaggio di una Corsa dell'Allenamento si elimina la Fermata",
+     "kind": "Delete",
+     "line": 430
+    },
+    {
+     "text": "per ogni Viaggio di una Corsa dell'Allenamento si elimina il Viaggio",
+     "kind": "Delete",
+     "line": 431
+    },
+    {
+     "text": "per ogni Esonero di una Corsa dell'Allenamento si elimina l'Esonero",
+     "kind": "Delete",
+     "line": 432
+    }
+   ],
+   "examples": [
+    {
+     "name": "I viaggi passati si eliminano con l'allenamento",
+     "line": 436,
+     "givenFrom": "Primo genitore che si offre",
+     "given": [
+      {
+       "line": 438,
+       "text": "un Viaggio per l'andata del 2027-01-05 con Autista \"Carla\" e Numero di posti 3"
+      }
+     ],
+     "when": "il Genitore \"Carla\" esegue Elimina allenamento con Allenamento \"Palestra Nord\".",
+     "executes": "Elimina allenamento",
+     "then": [
+      {
+       "line": 440,
+       "text": "non esiste nessun Viaggio"
+      }
+     ]
+    }
+   ],
+   "refs": [
+    {
+     "term": "Allenamento",
+     "line": 427,
+     "in": "trigger",
+     "as": "Allenamento"
+    },
+    {
+     "term": "Fermata",
+     "line": 430,
+     "in": "effects"
+    },
+    {
+     "term": "Viaggio",
+     "line": 430,
+     "in": "effects",
+     "as": "Viaggio"
+    },
+    {
+     "term": "Corsa",
+     "line": 430,
+     "in": "effects"
+    },
+    {
+     "term": "Allenamento",
+     "line": 430,
+     "in": "effects",
+     "as": "Allenamento"
+    },
+    {
+     "term": "Fermata",
+     "line": 430,
+     "in": "effects"
+    },
+    {
+     "term": "Viaggio",
+     "line": 431,
+     "in": "effects",
+     "as": "Viaggio"
+    },
+    {
+     "term": "Corsa",
+     "line": 431,
+     "in": "effects"
+    },
+    {
+     "term": "Allenamento",
+     "line": 431,
+     "in": "effects",
+     "as": "Allenamento"
+    },
+    {
+     "term": "Viaggio",
+     "line": 431,
+     "in": "effects",
+     "as": "Viaggio"
+    },
+    {
+     "term": "Esonero",
+     "line": 432,
+     "in": "effects"
+    },
+    {
+     "term": "Corsa",
+     "line": 432,
+     "in": "effects"
+    },
+    {
+     "term": "Allenamento",
+     "line": 432,
+     "in": "effects",
+     "as": "Allenamento"
+    },
+    {
+     "term": "Esonero",
+     "line": 432,
+     "in": "effects"
+    },
+    {
+     "term": "Viaggio",
+     "line": 438,
+     "in": "example",
+     "as": "Viaggio"
+    },
+    {
+     "term": "Autista",
+     "line": 438,
+     "in": "example"
+    },
+    {
+     "term": "Numero di posti",
+     "line": 438,
+     "in": "example"
+    },
+    {
+     "term": "Genitore",
+     "line": 436,
+     "in": "example"
+    },
+    {
+     "term": "Elimina allenamento",
+     "line": 436,
+     "in": "example"
+    },
+    {
+     "term": "Allenamento",
+     "line": 436,
+     "in": "example",
+     "as": "Allenamento"
+    },
+    {
+     "term": "Viaggio",
+     "line": 440,
+     "in": "example",
+     "as": "Viaggio"
+    }
+   ]
+  },
+  {
+   "id": "Query:Settimana",
+   "class": "Query",
+   "name": "Settimana",
+   "file": "rides.uc.md",
+   "line": 442,
+   "area": "program",
+   "module": "Viaggi",
+   "clauses": {
+    "who": [
+     {
+      "line": 444,
+      "text": "un Genitore.",
+      "label": "Chi:"
+     }
+    ],
+    "receives": [
+     {
+      "line": 446,
+      "text": "un Lunedì (data).",
+      "label": "Riceve:"
+     }
+    ],
+    "lists": [
+     {
+      "line": 447,
+      "text": "le Corse degli Allenamenti con Data dal Lunedì indicato alla domenica seguente, inclusa.",
+      "label": "Elenca:"
+     }
+    ],
+    "orderedBy": [
+     {
+      "line": 448,
+      "text": "Data, dal meno recente; poi Inizio dell'Allenamento, dal meno recente; poi Verso, prima andata.",
+      "label": "Ordinati per:"
+     }
+    ],
+    "forEach": [
+     {
+      "line": 449,
+      "items": [
+       {
+        "line": 450,
+        "text": "la Data, il Verso"
+       },
+       {
+        "line": 451,
+        "text": "il Luogo, l'Inizio e la Fine dell'Allenamento"
+       },
+       {
+        "line": 452,
+        "text": "il numero dei Viaggi della Corsa"
+       },
+       {
+        "line": 453,
+        "text": "i Viaggi della Corsa: Autista, Disponibilità, Fermate con il Figlio e l'Orario"
+       },
+       {
+        "line": 454,
+        "text": "i Figli senza passaggio nella Corsa"
+       },
+       {
+        "line": 455,
+        "text": "i Figli con un Esonero per la Corsa"
+       }
+      ],
+      "label": "Per ognuno:"
+     }
+    ]
+   },
+   "who": [
+    {
+     "text": "un Genitore.",
+     "line": 444,
+     "actor": "Genitore"
+    }
+   ],
+   "orderedBy": "Data, dal meno recente; poi Inizio dell'Allenamento, dal meno recente; poi Verso, prima andata.",
+   "forEach": [
+    "la Data, il Verso",
+    "il Luogo, l'Inizio e la Fine dell'Allenamento",
+    "il numero dei Viaggi della Corsa",
+    "i Viaggi della Corsa: Autista, Disponibilità, Fermate con il Figlio e l'Orario",
+    "i Figli senza passaggio nella Corsa",
+    "i Figli con un Esonero per la Corsa"
+   ],
+   "examples": [
+    {
+     "name": "Una settimana",
+     "line": 459,
+     "givenFrom": "Auto piena",
+     "given": [],
+     "when": "il Genitore \"Elena\" esegue Settimana con Lunedì 2027-01-11.",
+     "executes": "Settimana",
+     "then": [],
+     "table": {
+      "line": 464,
+      "header": [
+       "Data",
+       "Verso",
+       "Numero dei Viaggi",
+       "Figli senza passaggio"
+      ],
+      "rows": [
+       [
+        "2027-01-12",
+        "andata",
+        "1",
+        "\"Pietro\", \"Marta\""
+       ],
+       [
+        "2027-01-12",
+        "ritorno",
+        "0",
+        "\"Luca\", \"Sara\", \"Pietro\", \"Marta\""
+       ]
+      ]
+     },
+     "tableKind": "result",
+     "placeholders": []
+    }
+   ],
+   "refs": [
+    {
+     "term": "Genitore",
+     "line": 444,
+     "in": "who"
+    },
+    {
+     "term": "Lunedì",
+     "line": 446,
+     "in": "receives"
+    },
+    {
+     "term": "Corsa",
+     "line": 447,
+     "in": "lists"
+    },
+    {
+     "term": "Allenamento",
+     "line": 447,
+     "in": "lists"
+    },
+    {
+     "term": "Data",
+     "line": 447,
+     "in": "lists"
+    },
+    {
+     "term": "Lunedì",
+     "line": 447,
+     "in": "lists"
+    },
+    {
+     "term": "Data",
+     "line": 448,
+     "in": "orderedBy"
+    },
+    {
+     "term": "Inizio",
+     "line": 448,
+     "in": "orderedBy"
+    },
+    {
+     "term": "Allenamento",
+     "line": 448,
+     "in": "orderedBy",
+     "as": "Allenamento"
+    },
+    {
+     "term": "Verso",
+     "line": 448,
+     "in": "orderedBy"
+    },
+    {
+     "term": "Data",
+     "line": 450,
+     "in": "forEach"
+    },
+    {
+     "term": "Verso",
+     "line": 450,
+     "in": "forEach"
+    },
+    {
+     "term": "Luogo",
+     "line": 451,
+     "in": "forEach"
+    },
+    {
+     "term": "Inizio",
+     "line": 451,
+     "in": "forEach"
+    },
+    {
+     "term": "Fine",
+     "line": 451,
+     "in": "forEach"
+    },
+    {
+     "term": "Allenamento",
+     "line": 451,
+     "in": "forEach",
+     "as": "Allenamento"
+    },
+    {
+     "term": "Viaggio",
+     "line": 452,
+     "in": "forEach"
+    },
+    {
+     "term": "Corsa",
+     "line": 452,
+     "in": "forEach"
+    },
+    {
+     "term": "Viaggio",
+     "line": 453,
+     "in": "forEach"
+    },
+    {
+     "term": "Corsa",
+     "line": 453,
+     "in": "forEach"
+    },
+    {
+     "term": "Autista",
+     "line": 453,
+     "in": "forEach"
+    },
+    {
+     "term": "Disponibilità",
+     "line": 453,
+     "in": "forEach"
+    },
+    {
+     "term": "Fermata",
+     "line": 453,
+     "in": "forEach"
+    },
+    {
+     "term": "Figlio",
+     "line": 453,
+     "in": "forEach"
+    },
+    {
+     "term": "Orario",
+     "line": 453,
+     "in": "forEach"
+    },
+    {
+     "term": "Figlio",
+     "line": 454,
+     "in": "forEach"
+    },
+    {
+     "term": "Corsa",
+     "line": 454,
+     "in": "forEach"
+    },
+    {
+     "term": "Figlio",
+     "line": 455,
+     "in": "forEach"
+    },
+    {
+     "term": "Esonero",
+     "line": 455,
+     "in": "forEach"
+    },
+    {
+     "term": "Corsa",
+     "line": 455,
+     "in": "forEach"
+    },
+    {
+     "term": "Genitore",
+     "line": 459,
+     "in": "example"
+    },
+    {
+     "term": "Settimana",
+     "line": 459,
+     "in": "example"
+    },
+    {
+     "term": "Lunedì",
+     "line": 459,
+     "in": "example"
+    }
+   ]
+  },
+  {
+   "id": "Program:Passaggi",
+   "class": "Program",
+   "name": "Passaggi",
+   "file": "uc.md",
+   "line": 1,
+   "area": "program",
+   "module": null,
+   "other": [
+    {
+     "section": "Intento",
+     "line": 9,
+     "text": "Alcune famiglie della stessa zona hanno i figli nella stessa squadra. Ogni settimana, negli stessi giorni e orari, qualcuno deve portarli all'allenamento e qualcuno riportarli a casa. Oggi ci si accorda a voce o per messaggi: non è chiaro chi guida, chi è rimasto senza passaggio e a che ora bisogna farsi trovare pronti, e si finisce per muovere più auto del necessario."
+    },
+    {
+     "section": "Intento",
+     "line": 15,
+     "text": "Passaggi mostra la settimana del gruppo: gli allenamenti, chi guida all'andata, chi al ritorno, chi sale su quale auto e a che ora. I genitori si offrono di guidare; il programma fa vedere chi è ancora senza passaggio e quante auto si usano, così ne bastano il meno possibile."
+    },
+    {
+     "section": "Lettura",
+     "line": 36,
+     "text": "Allenamenti usa Famiglie; Viaggi usa Famiglie e Allenamenti; Interazione usa tutti gli altri."
+    }
+   ],
+   "clauses": {
+    "version": [
+     {
+      "line": 3,
+      "text": "0.1",
+      "label": "Versione:"
+     }
+    ],
+    "ucVersion": [
+     {
+      "line": 4,
+      "text": "0.1",
+      "label": "Versione UC:"
+     }
+    ],
+    "language": [
+     {
+      "line": 5,
+      "text": "italiano",
+      "label": "Lingua:"
+     }
+    ],
+    "outOfScope": [
+     {
+      "line": 19,
+      "items": [
+       {
+        "line": 20,
+        "text": "proporre o assegnare i turni al posto dei genitori"
+       },
+       {
+        "line": 21,
+        "text": "calcolare percorsi, distanze e orari di passaggio"
+       },
+       {
+        "line": 22,
+        "text": "dividere le spese dei viaggi"
+       },
+       {
+        "line": 23,
+        "text": "gestire più di un gruppo"
+       },
+       {
+        "line": 24,
+        "text": "inviare avvisi e messaggi ai genitori"
+       },
+       {
+        "line": 25,
+        "text": "modo di accedere al sistema (dipende dal profilo)"
+       },
+       {
+        "line": 26,
+        "text": "togliere famiglie e genitori dal gruppo"
+       }
+      ],
+      "label": "Fuori perimetro:",
+      "section": "Intento"
+     }
+    ],
+    "modules": [
+     {
+      "line": 30,
+      "items": [
+       {
+        "line": 31,
+        "text": "Famiglie (families.uc.md): chi fa parte del gruppo, genitori e figli."
+       },
+       {
+        "line": 32,
+        "text": "Allenamenti (practices.uc.md): giorni, luoghi e orari, uguali ogni settimana."
+       },
+       {
+        "line": 33,
+        "text": "Viaggi (rides.uc.md): chi guida, chi sale e a che ora. È il cuore del programma."
+       },
+       {
+        "line": 34,
+        "text": "Interazione (interaction.uc.md): le schermate dei genitori."
+       }
+      ],
+      "label": "Moduli:",
+      "section": "Lettura"
+     }
+    ],
+    "knownProfiles": [
+     {
+      "line": 38,
+      "items": [
+       {
+        "line": 39,
+        "text": "profiles/small-team.profile.uc.md: un piccolo gruppo, in rete, ognuno con il proprio accesso"
+       }
+      ],
+      "label": "Profili noti:",
+      "section": "Lettura"
+     }
+    ],
+    "conventions": [
+     {
+      "line": 43,
+      "items": [
+       {
+        "line": 44,
+        "text": "Fuso orario: Europe/Rome"
+       },
+       {
+        "line": 45,
+        "text": "Testi senza lunghezza dichiarata: al più 200 caratteri"
+       },
+       {
+        "line": 46,
+        "text": "Confronto testi: senza distinguere maiuscole e minuscole; spazi iniziali e finali ignorati"
+       },
+       {
+        "line": 47,
+        "text": "Calendario: giorni di calendario"
+       },
+       {
+        "line": 48,
+        "text": "Azioni non eseguibili nelle schermate: mostrate come non disponibili"
+       },
+       {
+        "line": 49,
+        "text": "Uscita con modifiche non salvate: si chiede conferma prima di perderle"
+       }
+      ],
+      "label": "Convenzioni:",
+      "section": "Regole di progetto"
+     }
+    ]
+   },
+   "refs": [
+    {
+     "term": "Famiglia",
+     "line": 31,
+     "in": "modules"
+    },
+    {
+     "term": "Allenamento",
+     "line": 32,
+     "in": "modules"
+    },
+    {
+     "term": "Viaggio",
+     "line": 33,
+     "in": "modules"
+    },
+    {
+     "term": "Interazione",
+     "line": 34,
+     "in": "modules"
+    }
+   ]
+  },
+  {
+   "id": "Profile:Piccolo gruppo, in rete",
+   "class": "Profile",
+   "name": "Piccolo gruppo, in rete",
+   "file": "profiles/small-team.profile.uc.md",
+   "line": 1,
+   "area": "profile",
+   "module": null,
+   "clauses": {
+    "program": [
+     {
+      "line": 3,
+      "text": "Passaggi.",
+      "label": "Programma:"
+     }
+    ],
+    "users": [
+     {
+      "line": 5,
+      "items": [
+       {
+        "line": 6,
+        "text": "al più 20 persone, da computer o telefono, ciascuna con il proprio accesso"
+       }
+      ],
+      "label": "Utenti:"
+     }
+    ],
+    "data": [
+     {
+      "line": 8,
+      "text": "quelli di un piccolo gruppo, migliaia di elementi.",
+      "label": "Dati:"
+     }
+    ],
+    "runsOn": [
+     {
+      "line": 10,
+      "text": "in cloud, senza server da gestire.",
+      "label": "Dove gira:"
+     }
+    ],
+    "availability": [
+     {
+      "line": 12,
+      "text": "in orario di lavoro; brevi interruzioni accettabili.",
+      "label": "Disponibilità:"
+     }
+    ],
+    "constraints": [
+     {
+      "line": 14,
+      "items": [
+       {
+        "line": 15,
+        "text": "costo mensile il più basso possibile"
+       },
+       {
+        "line": 16,
+        "text": "nessuna app da installare: si usa dal browser"
+       }
+      ],
+      "label": "Vincoli:"
+     }
+    ],
+    "priorities": [
+     {
+      "line": 18,
+      "text": "costo, poi semplicità di manutenzione, poi prestazioni.",
+      "label": "Priorità:"
+     }
+    ]
+   },
+   "refs": [
+    {
+     "term": "Passaggi",
+     "line": 3,
+     "in": "program"
+    }
+   ]
+  }
+ ],
+ "terms": [
+  {
+   "text": "Aggiungi allenamento",
+   "definedBy": [
+    {
+     "class": "Action",
+     "owner": "Action:Aggiungi allenamento",
+     "file": "practices.uc.md",
+     "line": 20
+    }
+   ]
+  },
+  {
+   "text": "Aggiungi famiglia",
+   "definedBy": [
+    {
+     "class": "Action",
+     "owner": "Action:Aggiungi famiglia",
+     "file": "families.uc.md",
+     "line": 38
+    }
+   ]
+  },
+  {
+   "text": "Aggiungi figlio",
+   "definedBy": [
+    {
+     "class": "Action",
+     "owner": "Action:Aggiungi figlio",
+     "file": "families.uc.md",
+     "line": 106
+    }
+   ]
+  },
+  {
+   "text": "Aggiungi genitore",
+   "definedBy": [
+    {
+     "class": "Action",
+     "owner": "Action:Aggiungi genitore",
+     "file": "families.uc.md",
+     "line": 80
+    }
+   ]
+  },
+  {
+   "text": "Allenamento",
+   "definedBy": [
+    {
+     "class": "Screen",
+     "owner": "Screen:Allenamenti",
+     "file": "interaction.uc.md",
+     "line": 49
+    },
+    {
+     "class": "Module",
+     "owner": "Module:Allenamenti",
+     "file": "practices.uc.md",
+     "line": 1
+    },
+    {
+     "class": "Concept",
+     "owner": "Concept:Allenamento",
+     "file": "practices.uc.md",
+     "line": 7
+    },
+    {
+     "class": "Attribute",
+     "owner": "Value:Corsa",
+     "file": "rides.uc.md",
+     "line": 80
+    }
+   ]
+  },
+  {
+   "text": "Allenamento eliminato",
+   "definedBy": [
+    {
+     "class": "Reaction",
+     "owner": "Reaction:Allenamento eliminato",
+     "file": "rides.uc.md",
+     "line": 425
+    }
+   ]
+  },
+  {
+   "text": "Autista",
+   "definedBy": [
+    {
+     "class": "Attribute",
+     "owner": "Concept:Viaggio",
+     "file": "rides.uc.md",
+     "line": 20
+    }
+   ]
+  },
+  {
+   "text": "Chiusura",
+   "definedBy": [
+    {
+     "class": "Attribute",
+     "owner": "Module:Viaggi",
+     "file": "rides.uc.md",
+     "line": 8,
+     "derived": true
+    }
+   ]
+  },
+  {
+   "text": "Corsa",
+   "definedBy": [
+    {
+     "class": "Attribute",
+     "owner": "Concept:Viaggio",
+     "file": "rides.uc.md",
+     "line": 19
+    },
+    {
+     "class": "Attribute",
+     "owner": "Concept:Esonero",
+     "file": "rides.uc.md",
+     "line": 68
+    },
+    {
+     "class": "Value",
+     "owner": "Value:Corsa",
+     "file": "rides.uc.md",
+     "line": 75
+    }
+   ]
+  },
+  {
+   "text": "Data",
+   "definedBy": [
+    {
+     "class": "Attribute",
+     "owner": "Value:Corsa",
+     "file": "rides.uc.md",
+     "line": 81
+    }
+   ]
+  },
+  {
+   "text": "Dettaglio corsa",
+   "definedBy": [
+    {
+     "class": "Screen",
+     "owner": "Screen:Dettaglio corsa",
+     "file": "interaction.uc.md",
+     "line": 25
+    }
+   ]
+  },
+  {
+   "text": "Disponibilità",
+   "definedBy": [
+    {
+     "class": "Attribute",
+     "owner": "Concept:Viaggio",
+     "file": "rides.uc.md",
+     "line": 26,
+     "derived": true
+    }
+   ]
+  },
+  {
+   "text": "Elimina allenamento",
+   "definedBy": [
+    {
+     "class": "Action",
+     "owner": "Action:Elimina allenamento",
+     "file": "practices.uc.md",
+     "line": 77
+    }
+   ]
+  },
+  {
+   "text": "Esonero",
+   "definedBy": [
+    {
+     "class": "Concept",
+     "owner": "Concept:Esonero",
+     "file": "rides.uc.md",
+     "line": 61
+    }
+   ]
+  },
+  {
+   "text": "Fai salire",
+   "definedBy": [
+    {
+     "class": "Action",
+     "owner": "Action:Fai salire",
+     "file": "rides.uc.md",
+     "line": 185
+    }
+   ]
+  },
+  {
+   "text": "Fai scendere",
+   "definedBy": [
+    {
+     "class": "Action",
+     "owner": "Action:Fai scendere",
+     "file": "rides.uc.md",
+     "line": 243
+    }
+   ]
+  },
+  {
+   "text": "Famiglia",
+   "definedBy": [
+    {
+     "class": "Module",
+     "owner": "Module:Famiglie",
+     "file": "families.uc.md",
+     "line": 1
+    },
+    {
+     "class": "Concept",
+     "owner": "Concept:Famiglia",
+     "file": "families.uc.md",
+     "line": 5
+    },
+    {
+     "class": "Attribute",
+     "owner": "Concept:Genitore",
+     "file": "families.uc.md",
+     "line": 17
+    },
+    {
+     "class": "Attribute",
+     "owner": "Concept:Figlio",
+     "file": "families.uc.md",
+     "line": 27
+    }
+   ]
+  },
+  {
+   "text": "Fermata",
+   "definedBy": [
+    {
+     "class": "Concept",
+     "owner": "Concept:Fermata",
+     "file": "rides.uc.md",
+     "line": 47
+    }
+   ]
+  },
+  {
+   "text": "Figlio",
+   "definedBy": [
+    {
+     "class": "Concept",
+     "owner": "Concept:Figlio",
+     "file": "families.uc.md",
+     "line": 22
+    },
+    {
+     "class": "Attribute",
+     "owner": "Concept:Fermata",
+     "file": "rides.uc.md",
+     "line": 53
+    },
+    {
+     "class": "Attribute",
+     "owner": "Concept:Esonero",
+     "file": "rides.uc.md",
+     "line": 67
+    }
+   ]
+  },
+  {
+   "text": "Figlio tolto",
+   "definedBy": [
+    {
+     "class": "Reaction",
+     "owner": "Reaction:Figlio tolto",
+     "file": "rides.uc.md",
+     "line": 408
+    }
+   ]
+  },
+  {
+   "text": "Fine",
+   "definedBy": [
+    {
+     "class": "Attribute",
+     "owner": "Concept:Allenamento",
+     "file": "practices.uc.md",
+     "line": 13
+    }
+   ]
+  },
+  {
+   "text": "Fissa orario",
+   "definedBy": [
+    {
+     "class": "Action",
+     "owner": "Action:Fissa orario",
+     "file": "rides.uc.md",
+     "line": 279
+    }
+   ]
+  },
+  {
+   "text": "Genitore",
+   "definedBy": [
+    {
+     "class": "Concept",
+     "owner": "Concept:Genitore",
+     "file": "families.uc.md",
+     "line": 12
+    },
+    {
+     "class": "Actor",
+     "owner": "Actor:Genitore",
+     "file": "families.uc.md",
+     "line": 32
+    }
+   ]
+  },
+  {
+   "text": "Giorno",
+   "definedBy": [
+    {
+     "class": "Attribute",
+     "owner": "Concept:Allenamento",
+     "file": "practices.uc.md",
+     "line": 10
+    }
+   ]
+  },
+  {
+   "text": "Gruppo",
+   "definedBy": [
+    {
+     "class": "Screen",
+     "owner": "Screen:Gruppo",
+     "file": "interaction.uc.md",
+     "line": 62
+    }
+   ]
+  },
+  {
+   "text": "Inizio",
+   "definedBy": [
+    {
+     "class": "Attribute",
+     "owner": "Concept:Allenamento",
+     "file": "practices.uc.md",
+     "line": 12
+    }
+   ]
+  },
+  {
+   "text": "Interazione",
+   "definedBy": [
+    {
+     "class": "Module",
+     "owner": "Module:Interazione",
+     "file": "interaction.uc.md",
+     "line": 1
+    }
+   ]
+  },
+  {
+   "text": "Lunedì",
+   "definedBy": [
+    {
+     "class": "Input",
+     "owner": "Query:Settimana",
+     "file": "rides.uc.md",
+     "line": 446,
+     "scope": "Query:Settimana"
+    }
+   ]
+  },
+  {
+   "text": "Luogo",
+   "definedBy": [
+    {
+     "class": "Attribute",
+     "owner": "Concept:Allenamento",
+     "file": "practices.uc.md",
+     "line": 11
+    }
+   ]
+  },
+  {
+   "text": "Modifica allenamento",
+   "definedBy": [
+    {
+     "class": "Action",
+     "owner": "Action:Modifica allenamento",
+     "file": "practices.uc.md",
+     "line": 52
+    }
+   ]
+  },
+  {
+   "text": "Nome",
+   "definedBy": [
+    {
+     "class": "Attribute",
+     "owner": "Concept:Famiglia",
+     "file": "families.uc.md",
+     "line": 8
+    },
+    {
+     "class": "Attribute",
+     "owner": "Concept:Genitore",
+     "file": "families.uc.md",
+     "line": 18
+    },
+    {
+     "class": "Attribute",
+     "owner": "Concept:Figlio",
+     "file": "families.uc.md",
+     "line": 28
+    },
+    {
+     "class": "Input",
+     "owner": "Action:Aggiungi genitore",
+     "file": "families.uc.md",
+     "line": 85,
+     "scope": "Action:Aggiungi genitore"
+    },
+    {
+     "class": "Input",
+     "owner": "Action:Aggiungi figlio",
+     "file": "families.uc.md",
+     "line": 111,
+     "scope": "Action:Aggiungi figlio"
+    }
+   ]
+  },
+  {
+   "text": "Nome del genitore",
+   "definedBy": [
+    {
+     "class": "Input",
+     "owner": "Action:Aggiungi famiglia",
+     "file": "families.uc.md",
+     "line": 46,
+     "scope": "Action:Aggiungi famiglia"
+    }
+   ]
+  },
+  {
+   "text": "Nome della famiglia",
+   "definedBy": [
+    {
+     "class": "Input",
+     "owner": "Action:Aggiungi famiglia",
+     "file": "families.uc.md",
+     "line": 45,
+     "scope": "Action:Aggiungi famiglia"
+    }
+   ]
+  },
+  {
+   "text": "Numero di posti",
+   "definedBy": [
+    {
+     "class": "Attribute",
+     "owner": "Concept:Viaggio",
+     "file": "rides.uc.md",
+     "line": 21
+    },
+    {
+     "class": "Input",
+     "owner": "Action:Offri auto",
+     "file": "rides.uc.md",
+     "line": 90,
+     "scope": "Action:Offri auto"
+    }
+   ]
+  },
+  {
+   "text": "Offri auto",
+   "definedBy": [
+    {
+     "class": "Action",
+     "owner": "Action:Offri auto",
+     "file": "rides.uc.md",
+     "line": 84
+    }
+   ]
+  },
+  {
+   "text": "Orario",
+   "definedBy": [
+    {
+     "class": "Attribute",
+     "owner": "Concept:Fermata",
+     "file": "rides.uc.md",
+     "line": 54
+    },
+    {
+     "class": "Input",
+     "owner": "Action:Fissa orario",
+     "file": "rides.uc.md",
+     "line": 287,
+     "scope": "Action:Fissa orario"
+    }
+   ]
+  },
+  {
+   "text": "Passaggi",
+   "definedBy": [
+    {
+     "class": "Program",
+     "owner": "Program:Passaggi",
+     "file": "uc.md",
+     "line": 1
+    }
+   ]
+  },
+  {
+   "text": "Piccolo gruppo, in rete",
+   "definedBy": [
+    {
+     "class": "Profile",
+     "owner": "Profile:Piccolo gruppo, in rete",
+     "file": "profiles/small-team.profile.uc.md",
+     "line": 1
+    }
+   ]
+  },
+  {
+   "text": "Richiedi passaggio",
+   "definedBy": [
+    {
+     "class": "Action",
+     "owner": "Action:Richiedi passaggio",
+     "file": "rides.uc.md",
+     "line": 374
+    }
+   ]
+  },
+  {
+   "text": "Rinuncia al passaggio",
+   "definedBy": [
+    {
+     "class": "Action",
+     "owner": "Action:Rinuncia al passaggio",
+     "file": "rides.uc.md",
+     "line": 330
+    }
+   ]
+  },
+  {
+   "text": "Ritira auto",
+   "definedBy": [
+    {
+     "class": "Action",
+     "owner": "Action:Ritira auto",
+     "file": "rides.uc.md",
+     "line": 147
+    }
+   ]
+  },
+  {
+   "text": "Settimana",
+   "definedBy": [
+    {
+     "class": "Screen",
+     "owner": "Screen:Settimana",
+     "file": "interaction.uc.md",
+     "line": 7
+    },
+    {
+     "class": "Query",
+     "owner": "Query:Settimana",
+     "file": "rides.uc.md",
+     "line": 442
+    }
+   ]
+  },
+  {
+   "text": "Togli figlio",
+   "definedBy": [
+    {
+     "class": "Action",
+     "owner": "Action:Togli figlio",
+     "file": "families.uc.md",
+     "line": 132
+    }
+   ]
+  },
+  {
+   "text": "Verso",
+   "definedBy": [
+    {
+     "class": "Attribute",
+     "owner": "Value:Corsa",
+     "file": "rides.uc.md",
+     "line": 82
+    }
+   ]
+  },
+  {
+   "text": "Viaggio",
+   "definedBy": [
+    {
+     "class": "Module",
+     "owner": "Module:Viaggi",
+     "file": "rides.uc.md",
+     "line": 1
+    },
+    {
+     "class": "Concept",
+     "owner": "Concept:Viaggio",
+     "file": "rides.uc.md",
+     "line": 14
+    },
+    {
+     "class": "Attribute",
+     "owner": "Concept:Fermata",
+     "file": "rides.uc.md",
+     "line": 52
+    }
+   ]
+  }
+ ]
+}

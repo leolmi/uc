@@ -19,7 +19,7 @@ Mostra:
 Permette:
 - vedere un'altra settimana, cioè eseguire Settimana con il lunedì della settimana precedente o seguente
 - andare a Dettaglio corsa, per ciascuna Corsa
-- andare a Calendario
+- andare a Allenamenti
 - andare a Gruppo
 
 # Schermata: Dettaglio corsa
@@ -46,7 +46,7 @@ Permette:
 - Richiedi passaggio, per ciascun Esonero
 - andare a Settimana
 
-# Schermata: Calendario
+# Schermata: Allenamenti
 
 Per: un Genitore.
 

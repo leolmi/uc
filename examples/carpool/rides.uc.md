@@ -4,6 +4,13 @@ Chi guida, chi sale su quale auto e a che ora. È il cuore del programma.
 
 Usa: Famiglie, Allenamenti.
 
+Regole:
+- La Chiusura di una Corsa è, nella Data della Corsa, l'Inizio dell'Allenamento se il Verso è andata, la Fine dell'Allenamento se il Verso è ritorno.
+- Una Corsa è aperta quando adesso è prima della Chiusura della Corsa.
+- Un Figlio è da portare in una Corsa quando non ha un Esonero per la Corsa.
+- Un Figlio è senza passaggio in una Corsa quando è da portare nella Corsa e non ha una Fermata in un Viaggio della Corsa.
+- Una Corsa è coperta quando la somma dei Numeri di posti dei Viaggi della Corsa è almeno il numero dei Figli da portare nella Corsa.
+
 # Concetto: Viaggio
 
 L'auto di un genitore che fa una corsa.
@@ -17,11 +24,6 @@ Identificato da: Autista, Corsa.
 
 Regole:
 - La Disponibilità di un Viaggio è il Numero di posti meno il numero delle Fermate del Viaggio.
-- La Chiusura di una Corsa è, nella Data della Corsa, l'Inizio dell'Allenamento se il Verso è andata, la Fine dell'Allenamento se il Verso è ritorno.
-- Una Corsa è aperta quando adesso è prima della Chiusura della Corsa.
-- Un Figlio è da portare in una Corsa quando non ha un Esonero per la Corsa.
-- Un Figlio è senza passaggio in una Corsa quando è da portare nella Corsa e non ha una Fermata in un Viaggio della Corsa.
-- Una Corsa è coperta quando la somma dei Numeri di posti dei Viaggi della Corsa è almeno il numero dei Figli da portare nella Corsa.
 - Un Genitore non può essere Autista di due Viaggi della stessa Corsa, altrimenti "Guidi già in questa corsa."
 - I dati di un Allenamento con almeno un Viaggio in una Corsa aperta non possono cambiare, altrimenti "Ci sono già viaggi organizzati per questo allenamento."
 - Un Allenamento con almeno un Viaggio in una Corsa aperta non può essere eliminato, altrimenti "Ci sono già viaggi organizzati per questo allenamento."

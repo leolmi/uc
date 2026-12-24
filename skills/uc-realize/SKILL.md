@@ -27,7 +27,7 @@ Strumenti: `<uc>` è `python -I "${CLAUDE_PLUGIN_ROOT}/tools/uc.py"` (vedi la sk
 | Che cosa | Se manca |
 |---|---|
 | Un programma che supera `<uc> check` **senza errori** | Ci si ferma: si corregge il programma con la skill `uc` |
-| Un **profilo** (`profiles/<nome>.profile.uc.md`) | Si propongono i profili pronti di questa skill (`profiles/`: `personal-local` "personale, locale", `small-team` "piccolo gruppo, in rete"). Quello scelto si copia nel progetto, si completa `Programma:` e si cita in `Profili noti:` di `uc.md`; l'utente può cambiarne una voce. Se nessuno va bene, lo si scrive con l'utente (linguaggio §13) |
+| Un **profilo** (`profiles/<nome>.profile.uc.md`) | Si propongono i profili pronti di questa skill (`profiles/`: `personal-local` "personale, locale", `small-team` "piccolo gruppo, in rete"). Quello scelto si copia nel progetto, si completa `Programma:` (il solo nome, senza versione) e si cita in `Profili noti:` di `uc.md`; l'utente può cambiarne una voce. Se nessuno va bene, lo si scrive con l'utente (linguaggio §13) |
 | Un **layout** (`layouts/<nome>/`) | Non si chiede: si dice all'utente che senza layout l'aspetto lo decide la release (dettagli locali in `release.md`, promuovibili poi in un layout) e si procede |
 | La **specifica** che dà il nome alla release | Si propone dal profilo (`<progetto>-<specifica>`, in inglese, minuscolo) |
 

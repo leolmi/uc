@@ -1,6 +1,6 @@
 # Layout: Semplice
 
-Programma: Difetti 0.1.
+Programma: Difetti.
 
 Stile: style.uc.md.
 Finestre: windows.uc.md.

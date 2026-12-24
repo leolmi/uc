@@ -1,6 +1,6 @@
 # Layout: Classico
 
-Programma: Biblioteca 1.0.
+Programma: Biblioteca.
 
 Intento: sobrio; denso al banco, dove i bibliotecari lavorano in fretta e vogliono le
 azioni sempre in vista; arioso per i soci, che lo usano quasi sempre dal telefono.

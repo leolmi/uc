@@ -6,7 +6,7 @@ import unittest
 TOOLS = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, TOOLS)
 
-from uclib import check, lexicon, model  # noqa: E402
+from uclib import check, index, lexicon, model  # noqa: E402
 
 REPO = os.path.dirname(TOOLS)
 FIXTURES = os.path.join(TOOLS, 'tests', 'fixtures')
@@ -123,6 +123,118 @@ class ResultsTest(unittest.TestCase):
     def test_returned_parsed(self):
         saluta = next(e for e in self.m['elements'] if e['id'] == 'Action:Saluta')
         self.assertEqual(saluta['examples'][0]['returned'], '"Ciao, Anna!"')
+
+
+TRAINING_MAIN = '''# Modulo: Allenamenti
+
+Regole:
+- La Chiusura di una Corsa è l'Inizio dell'Allenamento.
+- Una Corsa è aperta quando adesso è prima della Chiusura della Corsa.
+- Un Allenamento non può avere due Corse uguali.
+
+## Esempi
+
+### Corsa chiusa
+Quando: un Genitore esegue Aggiungi allenamento con Inizio 17:30.
+Allora: esiste un Allenamento con Inizio 17:30
+
+# Concetto: Allenamento
+
+Ha:
+- un Inizio (ora)
+- zero o più Corse
+
+# Valore: Corsa
+
+Ha:
+- una Data (data)
+
+# Attore: Genitore
+
+# Azione: Aggiungi allenamento
+
+Chi: un Genitore.
+
+Richiede:
+- un Inizio (ora)
+
+Effetto:
+- si crea un Allenamento con Inizio l'Inizio
+
+## Esempi
+
+### Nuovo
+Quando: un Genitore esegue Aggiungi allenamento con Inizio 17:30.
+Allora: esiste un Allenamento con Inizio 17:30
+
+# Schermata: Settimana
+
+Per: un Genitore.
+Iniziale: sì.
+
+Mostra:
+- gli Allenamenti
+
+Permette:
+- %s
+
+# Schermata: Allenamenti
+
+Per: un Genitore.
+
+Mostra:
+- gli Allenamenti
+
+Permette:
+- Aggiungi allenamento
+'''
+
+
+class ModuleRulesAndScreenNamesTest(unittest.TestCase):
+    """`Regole:` in un modulo; schermata con il nome al plurale di un concetto; tipo premesso al nome."""
+
+    def project(self, entry):
+        import tempfile
+        with tempfile.TemporaryDirectory() as tmp:
+            for name, text in (('uc.md', RESULTS_UC.replace('1. Prova', '1. Allenamenti')),
+                               ('main.uc.md', TRAINING_MAIN % entry)):
+                with open(os.path.join(tmp, name), 'w', encoding='utf-8') as f:
+                    f.write(text)
+            m = model.parse_project(tmp)
+            found = check.check(m, lexicon.load(m['language']))
+            return m, index.build(m, tmp, lexicon.load(m['language'])), found
+
+    def codes(self, found):
+        return sorted(f['code'] for f in found if f['code'] in ('ERR10', 'ERR11', 'ERR18', 'INT01', 'WRN08', 'FMT02'))
+
+    def test_module_rules(self):
+        m, _, found = self.project('andare a Allenamenti')
+        mod = next(e for e in m['elements'] if e['class'] == 'Module')
+        self.assertEqual([x['kind'] for x in mod['rules']], ['Derivation', 'NamedCondition', 'Constraint'])
+        self.assertEqual([x['name'] for x in mod['examples']], ['Corsa chiusa'])
+        self.assertIn('Chiusura', [t['text'] for t in m['terms']])
+        self.assertIn(mod['line'] + 5, [f['line'] for f in found if f['code'] == 'WRN02'])
+        self.assertEqual(self.codes(found), [])
+
+    def test_screen_reached(self):
+        for entry in ('andare a Allenamenti', 'andare alla Schermata Allenamenti', 'tornare a Allenamenti'):
+            m, _, found = self.project(entry)
+            self.assertEqual(self.codes(found), [], entry)
+            s = next(e for e in m['elements'] if e['id'] == 'Screen:Settimana')
+            self.assertEqual((s['allows'][0]['kind'], s['allows'][0]['target']), ('Navigation', 'Allenamenti'))
+
+    def test_screen_not_reached(self):
+        # Il concetto al singolare non è la schermata, e un altro tipo premesso la esclude.
+        for entry in ('Aggiungi allenamento, per ciascun Allenamento', 'vedere il Concetto Allenamenti'):
+            self.assertEqual(self.codes(self.project(entry)[2]), ['WRN08'], entry)
+
+    def test_unknown_after_kind(self):
+        self.assertIn('ERR10', self.codes(self.project('andare alla Schermata Partite')[2]))
+
+    def test_index_uses_kind(self):
+        _, ix, _ = self.project('andare alla Schermata Allenamenti')
+        self.assertEqual([u['element'] for u in ix['elements']['Screen:Settimana']['uses'] if u['in'] == ['allows']],
+                         ['Screen:Allenamenti'])
 
 
 class SimilarNamesTest(unittest.TestCase):

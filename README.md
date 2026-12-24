@@ -1,173 +1,188 @@
 <p align="center">
-  <img src="docs/assets/hero.svg" alt="UC — Uman-Code: scrivi che cosa fa il software, l'AI sceglie come farlo" width="100%">
+  <img src="docs/assets/hero.svg" alt="UC — Uman-Code: write what the software does, AI chooses how to build it" width="100%">
 </p>
 
 <p align="center">
-  <b>Il software si descrive. Il codice si genera.</b><br>
-  <sub>Linguaggio 0.1 · in definizione · plugin per Claude Code</sub>
+  <b>Software is described. Code is generated.</b><br>
+  <sub>Language 0.1 · work in progress · plugin for Claude Code</sub>
 </p>
 
 ---
 
-**UC (Uman-Code)** è un linguaggio naturale strutturato per programmare.
-Si scrive in italiano (o in inglese), si legge come un documento e ha **un solo significato**.
-Un programma UC dice **che cosa** fa il software: concetti, regole, azioni, schermate, esempi.
-Non dice **mai** con quale tecnologia farlo.
-Il codice lo genera l'AI, sullo stack più adatto, e lo verifica contro il programma.
+**UC (Uman-Code)** is a structured natural language for programming.
+It is written in the words of your own language, reads like a document and has **only one meaning**.
+A UC program says **what** the software does: concepts, rules, actions, screens, examples.
+It **never** says which technology to use.
+AI generates the code, on the most suitable stack, and verifies it against the program.
 
-> Il codice UC è invariante rispetto alle scelte tecnologiche.
-> Installazione, scala, piattaforma e portabilità cambiano la realizzazione, mai il programma.
+> UC code does not change with technology choices.
+> Installation, scale, platform and portability change the realization, never the program.
 
-## Il codice sorgente è il nuovo codice macchina
+## Source code is the new machine code
 
 <p align="center">
-  <img src="docs/assets/abstraction.svg" alt="La scala dell'astrazione: codice macchina, assembly, codice sorgente, UC" width="100%">
+  <img src="docs/assets/abstraction.svg" alt="The ladder of abstraction: machine code, assembly, source code, UC" width="100%">
 </p>
 
-Nessuno scrive più in binario: lo fa il compilatore. UC parte da un'ipotesi semplice e radicale:
-**con l'AI anche il codice sorgente diventa un prodotto derivato.** Il lavoro sale di un piano e
-arriva dove sta il significato: che cosa deve fare il software, per chi e con quali regole.
+Nobody writes binary anymore: the compiler does. UC starts from a simple, radical hypothesis:
+**with AI, source code becomes a derived product too.** The work moves up one floor, to where
+the meaning is: what the software must do, for whom and by which rules.
 
-Ne seguono due conseguenze.
+Two consequences follow.
 
-- **Lo stack smette di essere una scelta per sempre.** Java o TypeScript, cloud o server in
-  sede, web o telefono diventano dettagli di una *release*. Li decide l'AI in base al contesto
-  d'uso e li rifà quando il contesto cambia. Il programma resta com'è.
-- **Il software non invecchia insieme alla sua tecnologia.** Un gestionale di vent'anni fa,
-  estratto in UC, si rigenera sullo stack di oggi, e domani su quello di domani.
+- **The stack is no longer a choice for life.** Java or TypeScript, cloud or on-premises server,
+  web or phone become details of a *release*. AI decides them from the context of use, and
+  decides again when the context changes. The program stays as it is.
+- **Software does not age along with its technology.** A twenty-year-old business application,
+  extracted into UC, can be regenerated on today's stack, and tomorrow on tomorrow's.
 
-## Com'è fatto un programma UC
+## What a UC program looks like
 
 ```markdown
-# Azione: Presta copia
+# Action: Lend copy
 
-Chi: un Bibliotecario.
+Who: a Librarian.
 
-Richiede:
-- un Socio
-- una Copia
+Requires:
+- a Member
+- a Copy
 
-Quando:
-- il Socio è attivo, altrimenti "La tessera del socio non è attiva."
-- il Socio non ha Prestiti scaduti, altrimenti "Il socio ha prestiti scaduti da restituire."
-- la Copia è disponibile, altrimenti "La copia non è disponibile."
+When:
+- the Member is active, otherwise "The member's card is not active."
+- the Member has no overdue Loans, otherwise "The member has overdue loans to return."
+- the Copy is available, otherwise "The copy is not available."
 
-Effetto:
-- si crea un Prestito con Socio il Socio, Copia la Copia, Data di inizio oggi
-- lo Stato della Copia diventa in prestito
+Effect:
+- a Loan is created with Member the Member, Copy the Copy, Start date today
+- the Status of the Copy becomes on loan
 
-## Esempi
+## Examples
 
-### Limite raggiunto
-Dato:
-- un Socio "Anna Bianchi" attivo con 5 Prestiti attivi non scaduti
-- una Copia "C-002" disponibile
-Quando: un Bibliotecario esegue Presta copia con Socio "Anna Bianchi" e Copia "C-002".
-Allora: rifiutata con "Il socio ha raggiunto il limite di prestiti."
+### Limit reached
+Given:
+- an active Member "Anna Bianchi" with 5 active Loans that are not overdue
+- an available Copy "C-002"
+When: a Librarian performs Lend copy with Member "Anna Bianchi" and Copy "C-002".
+Then: rejected with "The member has reached the loan limit."
 ```
 
-Un bibliotecario lo legge e dice *"sì, funziona così"*. Un'AI lo legge e non deve indovinare
-niente: ogni termine con la maiuscola è definito, ogni rifiuto ha il suo messaggio, ogni esempio
-diventa un test. Il testo viene da [examples/library](examples/library/loans.uc.md).
+A librarian reads it and says *"yes, that's how it works"*. An AI reads it and has nothing to
+guess: every capitalized term is defined, every rejection has its message, every example becomes
+a test.
 
-## Un programma, tante realizzazioni
+> This is an English rendering of an excerpt from [examples/library](examples/library/loans.uc.md),
+> which is written in Italian. Keywords are designed to be localized, but **today the tools only
+> read Italian programs**: the English lexicon does not exist yet.
+
+## One program, many realizations
 
 <p align="center">
-  <img src="docs/assets/flow.svg" alt="Programma, layout e profilo producono release su stack diversi; il software esistente si estrae in UC" width="100%">
+  <img src="docs/assets/flow.svg" alt="Program, layout and profile produce releases on different stacks; existing software is extracted into UC" width="100%">
 </p>
 
-| | Che cosa contiene | Quando cambia |
+| | What it contains | When it changes |
 |---|---|---|
-| **Programma** | il *cosa*: concetti, regole, azioni, schermate, esempi | quando cambia il dominio |
-| **Layout** | l'*aspetto*: disposizione e stile, senza componenti né librerie | quando cambia la grafica |
-| **Profilo** | il *contesto d'uso*: quanti utenti, dove, con quali vincoli e priorità | quando cambia chi lo usa |
-| **Release** | codice, test e la cartella `.uc/`, con ogni decisione tecnica motivata e tracciata | si rigenera |
+| **Program** | the *what*: concepts, rules, actions, screens, examples | when the domain changes |
+| **Layout** | the *look*: arrangement and style, with no components or libraries | when the visual design changes |
+| **Profile** | the *context of use*: how many users, where, with which constraints and priorities | when the people using it change |
+| **Release** | code, tests and the `.uc/` folder, with every technical decision justified and traced | it is regenerated |
 
-"Esattamente lo stesso software" non è una promessa sul codice: si **verifica**. Ogni
-realizzazione, su qualunque stack, deve superare gli esempi e le proprietà del programma.
+"Exactly the same software" is not a promise about the code: it is **verified**. Every
+realization, on any stack, must pass the program's examples and properties.
 
-## Andata e ritorno
+## There and back
 
-- **Scrittura (UC → software).** Si descrive il software, anche facendosi intervistare
-  dall'AI. Si sceglie un profilo e un layout, e l'AI realizza una release. Le modifiche
-  successive arrivano alla release in modo mirato, guidate dal *diff semantico* del programma
-  e non da quello delle righe.
-- **Estrazione (software → UC).** Un software esistente (Java/Spring, SQL/Oracle, Angular…)
-  si traduce in UC in modo ripetibile: inventari deterministici, regole fisse, decisioni
-  congelate, tracciabilità verso il codice originale. L'originale diventa la prima release, e
-  modernizzarlo vuol dire rigenerarlo.
+- **Writing (UC → software).** You describe the software, letting the AI interview you if you
+  like. You choose a profile and a layout, and the AI builds a release. Later changes reach the
+  release in a targeted way, driven by the *semantic diff* of the program rather than a
+  line-by-line one.
+- **Extraction (software → UC).** Existing software (Java/Spring, SQL/Oracle, Angular…) is
+  translated into UC in a repeatable way: deterministic inventories, fixed rules, frozen
+  decisions, traceability back to the original code. The original becomes the first release, and
+  modernizing it means regenerating it.
 
-## I principi
+## Principles
 
 | | |
 |---|---|
-| **Leggibile da chi conosce il dominio** | niente simboli oscuri, niente gergo tecnico obbligatorio |
-| **Un solo significato** | una frase che ne ammette due è un errore del programma, non una scelta dell'AI |
-| **Invariante rispetto alla tecnologia** | nessun database, framework o protocollo nel programma |
-| **Nessuna ambiguità silenziosa** | dove il programma tace, l'AI chiede o applica una convenzione dichiarata |
-| **Verificabile** | esempi e proprietà fanno parte del programma e diventano test |
-| **Testo semplice** | Markdown, git, diff: nessuno strumento obbligatorio per leggerlo |
+| **Readable by those who know the domain** | no obscure symbols, no mandatory technical jargon |
+| **Only one meaning** | a sentence that allows two is an error in the program, not a choice for the AI |
+| **Technology-independent** | no database, framework or protocol in the program |
+| **No silent ambiguity** | where the program is silent, the AI asks or applies a declared convention |
+| **Verifiable** | examples and properties are part of the program and become tests |
+| **Plain text** | Markdown, git, diff: no tool is required to read it |
 
-**Non è** un prompt: lo definisce, non chiede di inventarlo. **Non è** documentazione: *è* il
-software. **Non è** low-code: non dipende da nessuna piattaforma. **Non è** COBOL: le parole
-sono italiane, ma il contenuto è il *cosa*, non il *come*.
+**It is not** a prompt: it defines the software, it does not ask for it to be invented. **It is
+not** documentation: it *is* the software. **It is not** low-code: it depends on no platform.
+**It is not** COBOL: the words are those of a natural language, but the content is the *what*,
+not the *how*.
 
-## Perché adesso
+## Why now
 
-L'idea di descrivere il software senza la tecnologia è vecchia quanto l'informatica: COBOL,
-MDA, UML eseguibile ci hanno provato. Mancava qualcosa che colmasse la distanza fra la
-descrizione e il codice. Oggi c'è: un'AI che **legge** il linguaggio naturale, **scrive** codice
-su qualunque stack e **verifica** il risultato. UC è il linguaggio che le dà un testo senza
-ambiguità da cui partire. Lezioni e differenze sono in [Precedenti](docs/05-prior-art.md).
+The idea of describing software without its technology is as old as computing: COBOL, MDA and
+executable UML all tried. Something was missing to bridge the gap between the description and the
+code. Now it exists: an AI that **reads** natural language, **writes** code on any stack and
+**verifies** the result. UC is the language that gives it an unambiguous text to start from.
+Lessons and differences are in [Prior art](docs/05-prior-art.md).
 
-## Stato
+## Status
 
-UC è in **fase di definizione** (linguaggio 0.1). Oggi ci sono:
+UC is **being defined** (language 0.1). Today there are:
 
-- la definizione del linguaggio e la sua [ontologia](docs/07-ontology.md);
-- gli [strumenti deterministici del nucleo](tools/README.md): parser, controllo, indice, diff
-  semantico (solo Python standard);
-- un plugin per Claude Code con le skill per creare, mantenere, realizzare, evolvere ed
-  estrarre un progetto UC;
-- un esempio completo, la [Biblioteca](examples/library/uc.md), con due profili opposti.
+- the language definition and its [ontology](docs/07-ontology.md);
+- the [deterministic core tools](tools/README.md): parser, checker, index, semantic diff
+  (standard Python only);
+- a plugin for Claude Code with skills to create, maintain, realize, evolve and extract a UC
+  project;
+- a complete example, the [Library](examples/library/uc.md), with two opposite profiles.
 
-Prossimi passi: l'interpretazione congelata (`uc.lock`), l'esecutore degli esempi e il primo
-esperimento completo, cioè lo stesso programma su due stack diversi che superano gli stessi
-esempi.
+Next steps: the frozen interpretation (`uc.lock`), the example runner and the first complete
+experiment, that is, the same program on two different stacks passing the same examples.
 
-## Provalo (Claude Code)
+## Try it (Claude Code)
 
 ```
 /plugin marketplace add leolmi/uc
 /plugin install uc@uman-code
 ```
 
-Serve Python 3 (solo libreria standard). Dopo ogni scrittura di un file `.uc.md` il plugin
-esegue il controllo e riporta all'AI gli errori di quel file.
+To update it, from the terminal:
 
-| Skill | A che cosa serve |
+```
+claude plugin marketplace update uman-code
+claude plugin update uc@uman-code
+```
+
+The plugin has no version number: every commit is a new version, so an update always sees it.
+
+Python 3 is required (standard library only). Every time a `.uc.md` file is written, the plugin
+runs the checker and reports that file's errors to the AI.
+
+| Skill | What it is for |
 |---|---|
-| [uc-new](skills/uc-new/SKILL.md) | creare un progetto UC da zero, intervistando l'utente |
-| [uc](skills/uc/SKILL.md) | lavorare in un progetto UC: orientarsi, modificare, controllare, vedere il diff semantico |
-| [uc-realize](skills/uc-realize/SKILL.md) | realizzare una release: codice, test derivati dagli esempi, cartella `.uc/` |
-| [uc-evolve](skills/uc-evolve/SKILL.md) | portare in una release le modifiche al programma, in modo puntuale |
-| [uc-extraction](skills/uc-extraction/SKILL.md) | estrarre in modo ripetibile un programma UC da un software esistente |
+| [uc-new](skills/uc-new/SKILL.md) | create a UC project from scratch by interviewing the user |
+| [uc](skills/uc/SKILL.md) | work in a UC project: find your way around, edit, check, see the semantic diff |
+| [uc-realize](skills/uc-realize/SKILL.md) | build a release: code, tests derived from the examples, `.uc/` folder |
+| [uc-evolve](skills/uc-evolve/SKILL.md) | bring program changes into a release, touching only what changed |
+| [uc-extraction](skills/uc-extraction/SKILL.md) | extract a UC program from existing software in a repeatable way |
 
-## Documentazione
+## Documentation
 
-| Documento | Contenuto |
+The documentation is currently in Italian.
+
+| Document | Contents |
 |---|---|
-| [Visione e principi](docs/01-vision.md) | Che cos'è UC, perché, quali principi lo guidano |
-| [Architettura](docs/02-architecture.md) | Programma, layout, profilo, interpretazione, release e `.uc/`, equivalenza |
-| [Linguaggio (bozza 0.1)](docs/03-language.md) | Lessico, tipi, costrutti, sintassi, diagnostica |
-| [Estrazione](docs/06-extraction.md) | Da software esistente a UC: i cinque strati, il procedimento, la verifica |
-| [Ontologia](docs/07-ontology.md) | Il metamodello: classi, proprietà, vincoli, lessico |
-| [Idee, dubbi, proposte](docs/04-ideas-doubts-proposals.md) | Questioni aperte, rischi, prossimi passi |
-| [Precedenti e lezioni](docs/05-prior-art.md) | Linguaggi e approcci simili, e che cosa insegnano |
-| [Glossario](docs/glossary.md) | I termini usati nella documentazione |
+| [Vision and principles](docs/01-vision.md) | What UC is, why, and the principles that guide it |
+| [Architecture](docs/02-architecture.md) | Program, layout, profile, interpretation, release and `.uc/`, equivalence |
+| [Language (draft 0.1)](docs/03-language.md) | Lexicon, types, constructs, syntax, diagnostics |
+| [Extraction](docs/06-extraction.md) | From existing software to UC: the five layers, the procedure, verification |
+| [Ontology](docs/07-ontology.md) | The metamodel: classes, properties, constraints, lexicon |
+| [Ideas, doubts, proposals](docs/04-ideas-doubts-proposals.md) | Open questions, risks, next steps |
+| [Prior art and lessons](docs/05-prior-art.md) | Similar languages and approaches, and what they teach |
+| [Glossary](docs/glossary.md) | The terms used in the documentation |
 
-## Partecipa
+## Get involved
 
-UC è un'idea ambiziosa e ancora aperta. Le questioni da decidere, i dubbi e i rischi sono
-raccolti in [Idee, dubbi, proposte](docs/04-ideas-doubts-proposals.md), ognuno con un codice
-da citare. Critiche, casi reali e programmi d'esempio sono i contributi più preziosi.
+UC is an ambitious idea and still an open one. The decisions to make, the doubts and the risks
+are collected in [Ideas, doubts, proposals](docs/04-ideas-doubts-proposals.md), each with a code
+to cite. Criticism, real cases and example programs are the most valuable contributions.

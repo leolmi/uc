@@ -1,6 +1,6 @@
 # Profilo: Piccolo gruppo, in rete
 
-Programma: <Nome> <Versione>.
+Programma: <Nome>.
 
 Utenti:
 - al più 20 persone, da computer o telefono, ciascuna con il proprio accesso

@@ -62,11 +62,15 @@ Ogni nome del dominio (concetti, attributi, stati, azioni, attori…) è un **te
   `# Concetto: Uovo (plurale: Uova)`.
 - Due nomi che differiscono solo per la desinenza, senza essere l'uno il plurale dell'altro,
   non si distinguono (`Saluta` e `Saluto`): è un errore (ERR18), e uno dei due va cambiato.
+- I **nomi propri** (programma, moduli, azioni, interrogazioni, schermate, percorsi, procedimenti,
+  reazioni, messaggi, sistemi esterni, servizi esposti, layout, profili) si citano solo nella
+  forma dichiarata, mai al plurale: `Saluti` è il Programma Saluti, non il plurale dell'Azione
+  Saluta.
 - Dichiarazioni di **tipo diverso** possono avere lo stesso nome quando parlano della stessa
   cosa (il Concetto Socio e l'Attore Socio; il Modulo, l'Interrogazione e la Schermata
   Catalogo). Il contesto dice quale si intende (`andare a Catalogo` è una schermata,
   `eseguire Catalogo` un'interrogazione); se non basta, si premette il tipo
-  (`la Schermata Catalogo`), altrimenti è ERR09. Due dichiarazioni dello stesso tipo non
+  (`la Schermata Catalogo`, `andare alla Schermata Catalogo`), altrimenti è ERR09. Due dichiarazioni dello stesso tipo non
   hanno mai lo stesso nome nello stesso modulo.
 
 ### 2.2 Letterali
@@ -293,7 +297,19 @@ Significato:
 
 ## 5. Regole
 
-Le regole stanno nella clausola `Regole:` di un concetto o di un modulo. Tre forme:
+Le regole stanno nella clausola `Regole:` di un concetto o di un modulo. Nel modulo, prima delle
+dichiarazioni, vanno quelle che riguardano più concetti o un valore (che non ha regole proprie):
+
+```markdown
+# Modulo: Viaggi
+
+Usa: Famiglie, Allenamenti.
+
+Regole:
+- Una Corsa è aperta quando adesso è prima della Chiusura della Corsa.
+```
+
+Tre forme:
 
 | Forma | Struttura | Esempio |
 |---|---|---|
@@ -316,8 +332,8 @@ Le regole stanno nella clausola `Regole:` di un concetto o di un modulo. Tre for
   lui: la decide il sistema esterno che custodisce il concetto (§8.1). Non rende rifiutata
   un'azione: se il sistema esterno rifiuta, l'azione ha l'esito del rifiuto. Le attese
   servono alla comprensione, agli esempi e alle prove con un sistema esterno simulato.
-- Le regole di un concetto possono avere i propri **esempi**, in una sottosezione `## Esempi`
-  del concetto.
+- Le regole di un concetto o di un modulo possono avere i propri **esempi**, in una sottosezione
+  `## Esempi` del concetto o del modulo.
 
 ## 6. Comportamento
 
@@ -364,14 +380,18 @@ calcola e restituisce senza cambiare niente: è il modo in cui un attore ottiene
 Chi: un Visitatore.
 
 Richiede:
-- un Nome (testo di al più 50 caratteri), altrimenti "Scrivi il tuo nome."
+- un Nome (testo di al più 50 caratteri), altrimenti "Scrivi il tuo nome, al più 50 caratteri."
 
 Restituisce: il testo "Ciao, {Nome}!".
 ```
 
 **Messaggio di un ingresso.** Come per gli attributi (§4.1), un ingresso può dare il messaggio
-di rifiuto in fondo alla riga: vale quando l'ingresso manca o non è valido. Un testo vuoto o
+di rifiuto in fondo alla riga: vale quando l'ingresso manca o non è valido, e va scritto per
+entrambi i casi (`"Scrivi il tuo nome, al più 50 caratteri."`, non `"Scrivi il tuo nome."` che a
+chi ha scritto un nome troppo lungo non dice niente). Un testo vuoto o
 fatto solo di spazi è un ingresso mancante: non serve una precondizione `il Nome non è vuoto`.
+Un testo inserito (ingresso o attributo) vale **senza gli spazi iniziali e finali**: è così che
+si controlla, si conserva e si mostra (`"  Anna "` dà `"Ciao, Anna!"`).
 
 Semantica fissata dal linguaggio:
 
@@ -656,7 +676,7 @@ layouts/classic/
 ```markdown
 # Layout: Classico
 
-Programma: Biblioteca 1.0.
+Programma: Biblioteca.
 
 Intento: sobrio e denso per il lavoro al banco; le azioni principali sempre in vista.
 
@@ -1043,7 +1063,8 @@ Regole:
   è citato in `uc.md` (come modulo, layout o profilo, o dentro un layout) è un errore
   (ERR13), e così un modulo elencato senza file.
 - **Layout e profili si citano solo come indicazione di lettura**: sono loro a riferirsi
-  al programma (`Programma:`), non il contrario. Aggiungere un layout o un profilo non cambia
+  al programma (`Programma:`, con il solo nome: la versione la fissa la release), non il
+  contrario. Aggiungere un layout o un profilo non cambia
   il programma, anche se `uc.md` viene aggiornato per citarlo.
 - **Nomi di file e cartelle in inglese**, qualunque sia la `Lingua:` del programma: il testo
   è nella lingua di chi genera e mantiene il progetto, i nomi (`catalog.uc.md`,
@@ -1164,7 +1185,7 @@ contesto d'uso. Qui le stime ("circa") sono ammesse.
 ```markdown
 # Profilo: Biblioteca di quartiere
 
-Programma: Biblioteca 1.0.
+Programma: Biblioteca.
 
 Utenti:
 - 2 Bibliotecari, da un PC al banco, in orario di apertura

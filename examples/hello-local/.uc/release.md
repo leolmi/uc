@@ -1,7 +1,7 @@
 # Release: hello-local
 
 Progetto: ../hello
-Programma: Saluti 0.1
+Programma: Saluti 0.2 (realizzata alla 0.1, evoluta: `changes/0.1-0.2/`)
 Versione UC: 0.1
 Profilo: profiles/personal-local.profile.uc.md
 Layout: nessuno: aspetto deciso dalla release
@@ -12,18 +12,20 @@ progetto (passo 4), le lacune (passo 3) e l'aspetto (passo 9).
 
 ## Verifica
 
-- Esempi: 3 su 3 superati ("Saluto"; "Nome vuoto o di soli spazi", 2 righe)
+Alla 0.2 (2026-12-11):
+
+- Esempi: 4 su 4 superati ("Saluto"; "Nome vuoto o di soli spazi", 2 righe; "Spazi intorno
+  al nome")
 - Proprietà: 0 su 0
 - Altre prove, non derivate da esempi: 5 su 5 (lunghezza del Nome; pagina e azione dal
   servizio locale)
-- Prova dal vivo: avvio con `python app.py 8765`, pagina Benvenuto (200) e Saluta con
-  Nome "Leo" dal servizio: "Ciao, Leo!"
+- Prova dal vivo: avvio con `python app.py 8765`, pagina Benvenuto (200), Saluta con
+  Nome "  Leo " dal servizio: "Ciao, Leo!"; con "  ": rifiutata
 - Non verificato: la pagina nel browser (inserimento, pulsante, messaggio di rifiuto)
 
 ## Lacune lasciate aperte
 
-- L-01 Spazi iniziali e finali del Nome nel saluto: il programma non dice se `"  Anna "` dà
-  `"Ciao, Anna!"` o `"Ciao,   Anna !"`. Nel frattempo: il Nome si usa così come è scritto.
+Nessuna. L-01 (spazi intorno al Nome) chiusa alla 0.2.
 
 ## Testi della release
 

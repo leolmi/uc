@@ -32,7 +32,7 @@ python -I tools/tests/run.py                             test
 | Errori | ERR01 (solo i pronomi non ambigui: esso, suo e simili), ERR03 (intervalli tra numeri), ERR07, ERR08, ERR10, ERR11, ERR12, ERR13, ERR14, ERR15, ERR16, ERR17 |
 | Avvisi | WRN01, WRN02, WRN03 (stati che nessun effetto raggiunge), WRN04, WRN06, WRN07, WRN08, WRN09, WRN10 |
 | Forma (avviso) | INT01: regola o effetto che non ha nessuna delle forme dell'ontologia: l'interpretazione non saprebbe tradurlo |
-| Formato | FMT01 ordine dei tipi di dichiarazione (O-10), FMT02 ordine delle clausole (O-20, O-21, O-21b): regole della skill di estrazione, non del linguaggio |
+| Formato | FMT01 ordine dei tipi di dichiarazione (O-10), FMT02 ordine delle clausole (O-20, O-20b, O-21, O-21b): regole della skill di estrazione, non del linguaggio |
 
 Restano all'interpretazione assistita: ERR02, ERR04, ERR05, ERR09, WRN05 e gli stati da cui
 non si esce (WRN03). ERR12 deduce dal programma quando una convenzione serve (giorni,
@@ -67,7 +67,7 @@ attuale dice quali parti del codice toccare.
 Un termine si riconosce parola per parola, senza le vocali finali: `Socio` e `Soci`, `Copia` e
 `Copie` hanno la stessa chiave; si prende il termine più lungo che combacia. Gli ingressi con un
 tipo (`una Password (testo)`) e i nomi introdotti da `Sia` in un procedimento valgono solo nel
-loro elemento. Una parola con l'iniziale maiuscola a metà frase che non è un termine finisce in
+loro elemento. Un tipo premesso al nome (`la Schermata Allenamenti`) sceglie la dichiarazione di quel tipo. Una parola con l'iniziale maiuscola a metà frase che non è un termine finisce in
 `unresolved` (ERR10), solo per i file del programma; le sigle tutte maiuscole (ISBN, IBAN) no.
 
 ## Risultati attesi

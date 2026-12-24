@@ -1,6 +1,6 @@
 # Profilo: Rete nazionale delle biblioteche
 
-Programma: Biblioteca 1.0.
+Programma: Biblioteca.
 
 Utenti:
 - circa 6.000 Bibliotecari in 1.200 sedi, da PC e terminali al banco

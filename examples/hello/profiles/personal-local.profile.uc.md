@@ -1,6 +1,6 @@
 # Profilo: Personale, locale
 
-Programma: Saluti 0.1.
+Programma: Saluti.
 
 Utenti:
 - 1 persona, dal proprio computer

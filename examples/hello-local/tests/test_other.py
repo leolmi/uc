@@ -22,7 +22,7 @@ class NameLength(unittest.TestCase):
     def test_51_caratteri(self):
         with self.assertRaises(Refused) as r:
             greet("a" * 51)
-        self.assertEqual(r.exception.message, "Scrivi il tuo nome.")
+        self.assertEqual(r.exception.message, "Scrivi il tuo nome, al più 50 caratteri.")
 
 
 class Service(unittest.TestCase):
@@ -53,7 +53,7 @@ class Service(unittest.TestCase):
         self.assertEqual(self.post({"nome": "Anna"}), {"risultato": "Ciao, Anna!"})
 
     def test_nome_mancante(self):
-        self.assertEqual(self.post({}), {"rifiutata": "Scrivi il tuo nome."})
+        self.assertEqual(self.post({}), {"rifiutata": "Scrivi il tuo nome, al più 50 caratteri."})
 
 
 if __name__ == "__main__":

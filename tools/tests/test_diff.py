@@ -74,6 +74,15 @@ class DiffTest(unittest.TestCase):
         self.assertIn('## Azione **Elimina copia** — rinominato (era Dismetti copia)', md)
         self.assertIn('  - cambiato: Fuso orario: Europe/Rome → Fuso orario: Europe/Zurich', md)
 
+    def test_version_only_needs_no_review(self):
+        # Profili e layout citano il programma per nome: la versione e il loro elenco non li toccano.
+        edit(self.new, 'uc.md', 'Versione: 1.0', 'Versione: 1.1')
+        edit(self.new, 'uc.md', 'Profili noti:\n', 'Profili noti:\n- profiles/other.profile.uc.md: un altro\n')
+        d, _ = run(LIBRARY, self.new)
+        c = self.by_id(d)
+        self.assertEqual(list(c), ['Program:Biblioteca'])
+        self.assertNotIn('impact', c['Program:Biblioteca'])
+
     def test_attribute_changed_by_name(self):
         edit(self.new, 'catalog.uc.md', '- un Libro\n- uno Stato', '- un Libro, facoltativo\n- uno Stato')
         d, _ = run(LIBRARY, self.new)

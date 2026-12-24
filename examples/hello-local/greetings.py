@@ -2,7 +2,7 @@
 
 NAME_MAX_LENGTH = 50
 # Il messaggio dell'ingresso vale quando manca o non è valido (linguaggio §6.1).
-MSG_NAME = "Scrivi il tuo nome."
+MSG_NAME = "Scrivi il tuo nome, al più 50 caratteri."
 
 
 class Refused(Exception):
@@ -15,8 +15,10 @@ class Refused(Exception):
 
 def greet(name):
     """Action:Saluta. Chi: un Visitatore (Actor:Visitatore), cioè chiunque: nessun controllo di permesso."""
-    # Testo vuoto o di soli spazi = ingresso mancante (linguaggio §6.1).
-    if not isinstance(name, str) or name.strip() == "" or len(name) > NAME_MAX_LENGTH:
+    if not isinstance(name, str):
         raise Refused(MSG_NAME)
-    # L-01: il Nome si usa così come è scritto (release.md).
+    # Un testo inserito vale senza spazi iniziali e finali; vuoto = ingresso mancante (linguaggio §6.1).
+    name = name.strip()
+    if name == "" or len(name) > NAME_MAX_LENGTH:
+        raise Refused(MSG_NAME)
     return "Ciao, {}!".format(name)

@@ -595,9 +595,22 @@
      "property": "uses",
      "card": "0..*",
      "type": "→ Module"
+    },
+    {
+     "label": "Regole:",
+     "property": "rules",
+     "card": "0..*",
+     "type": "→ Rule"
     }
    ],
-   "subsections": [],
+   "subsections": [
+    {
+     "label": "## Esempi",
+     "property": "examples",
+     "card": "0..*",
+     "type": "→ Example"
+    }
+   ],
    "patterns": [],
    "phrases": []
   },
@@ -1626,7 +1639,9 @@
   "Screen": {
    "navigate": [
     "andare a",
-    "tornare a"
+    "andare alla",
+    "tornare a",
+    "tornare alla"
    ]
   },
   "ValueType": {

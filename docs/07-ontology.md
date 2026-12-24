@@ -104,6 +104,8 @@ Vincoli: ogni file `.uc.md` è citato (ERR13); le convenzioni obbligatorie ci so
 | `name` | `# Modulo:` | 1 | testo | |
 | `file` | — | 1 | nome di file | in inglese |
 | `uses` | `Usa:` | 0..* | → Module | |
+| `rules` | `Regole:` | 0..* | → Rule | regole su più concetti, o su un valore, che non ha regole proprie |
+| `examples` | `## Esempi` | 0..* | → Example | esempi delle regole |
 | `declarations` | — | 0..* | → Declaration | le dichiarazioni del file |
 
 Vincoli: le dipendenze non formano cicli (ERR14); un modulo vede solo i termini dei moduli
@@ -128,7 +130,7 @@ Layout, Window, Style; fuori dal programma Profile.
 | `text` | iniziale maiuscola | 1 | testo | anche più parole |
 | `plural` | `(plurale: …)` | 0..1 | testo | solo i plurali irregolari |
 | `aliases` | `detto anche` | 0..* | testo | |
-| `definedBy` | — | 1..* | → Declaration, Attribute, NamedCondition, State | al più una dichiarazione per tipo; con più tipi decide il contesto, altrimenti ERR09 |
+| `definedBy` | — | 1..* | → Declaration, Attribute, NamedCondition, State | al più una dichiarazione per tipo; con più tipi decide il contesto o il tipo premesso (`la Schermata Catalogo`), altrimenti ERR09 |
 
 Vincoli: ogni termine usato è definito (ERR10); un termine per concetto (ERR02).
 
@@ -312,7 +314,7 @@ nessuna azione.
 | `type` | voce di `Richiede:` / `Riceve:` | 1 | → Concept, Value, ValueType | `i dati di un Y` = gli attributi non assegnati di Y |
 | `cardinality` | come negli attributi | 1 | cardinalità | |
 | `alias` | `detto X` | 0..1 | → Term | obbligatorio con due ingressi dello stesso tipo |
-| `rejectionMessage` | `, altrimenti "…"` | 0..1 | testo | rifiuto per ingresso mancante o non valido; un testo vuoto o di soli spazi è mancante |
+| `rejectionMessage` | `, altrimenti "…"` | 0..1 | testo | rifiuto per ingresso mancante o non valido (uno solo per i due casi); un testo vale senza spazi iniziali e finali, e vuoto è mancante |
 
 | Valore | Parola chiave (it) | Note |
 |---|---|---|
@@ -421,7 +423,7 @@ cambia, una condizione diventa vera}`.
 
 | Valore | Parola chiave (it) | Note |
 |---|---|---|
-| `navigate` | `andare a`, `tornare a` | `Navigation`, seguito dalla schermata |
+| `navigate` | `andare a`, `andare alla`, `tornare a`, `tornare alla` | `Navigation`, seguito dalla schermata |
 
 `Navigation`: `andare a <Schermata>`. Vincoli: ogni attore ha una schermata iniziale e ogni
 schermata è raggiungibile (WRN08), contando anche la convenzione Comandi sempre disponibili.

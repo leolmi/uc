@@ -1,6 +1,6 @@
 # Profilo: Personale, locale
 
-Programma: <Nome> <Versione>.
+Programma: <Nome>.
 
 Utenti:
 - 1 persona, dal proprio computer

@@ -7,24 +7,41 @@
 - [ ] Flusso del primo utente (hello world): installazione → `uc-new` → `uc-realize` →
       modifica con `uc-evolve` → secondo profilo. Esempio in `examples/hello/`.
       Provati `uc-realize` (release `examples/hello-local/`) e `uc-evolve` (0.1 → 0.2, su una
-      copia). Restano: installazione, `uc-new` da zero, secondo profilo. Inciampi sotto.
+      copia) e il secondo profilo (release `examples/hello-web/`, pagina statica, non
+      pubblicata). Provato `uc-new` da zero (`examples/carpool/`, programma non ancora
+      realizzato). Resta: installazione. Inciampi sotto.
 - [x] Convenzioni obbligatorie: `uc-new` propone valori predefiniti da accettare in blocco.
 - [x] Profili pronti per iniziare (`skills/uc-realize/profiles/`: personale locale, piccolo gruppo).
 - [x] `uc-realize` senza layout: dirlo all'utente invece di chiederlo.
 
 ## Inciampi del flusso (prova su `examples/hello/`)
 
-- [ ] `Programma: Saluti 0.1` nel profilo va aggiornato a ogni versione, e la differenza lo
-      segnala come cambiato. Il profilo dovrebbe citare il programma senza versione?
-- [ ] "Saluti" (programma, modulo) e "Saluta" (azione) hanno la stessa chiave per il plurale
-      `a>i`: l'indice li fonde, e la differenza mette fra i "da rivedere" il profilo e il
-      programma. Nessun ERR18 perché `a>i` li considera singolare e plurale.
-- [ ] Il profilo pronto `small-team` chiede un accesso per persona; hello ha fuori perimetro
-      "riconoscere chi usa il programma". Il secondo profilo di hello va scelto o scritto apposta.
-- [ ] Il messaggio dell'ingresso (`, altrimenti "…"`) vale anche per il valore non valido: in
-      hello un Nome di 51 caratteri dà "Scrivi il tuo nome.". Corretto ma strano da leggere.
-- [ ] Spazi intorno al Nome nel saluto: il programma non lo dice (L-01 della release).
+- [x] Profili e layout citano il programma senza versione (`Programma: Saluti.`); la
+      differenza non mette "da rivedere" chi usa il programma se cambiano solo `Versione:`,
+      `Versione UC:`, `Layout noti:`, `Profili noti:`.
+- [x] "Saluti" (programma, modulo) e "Saluta" (azione) fusi da `a>i`: i nomi propri (azioni,
+      moduli, schermate…) si citano solo nella forma dichiarata (03 §2.1); il riferimento porta
+      la forma scritta (`as`) e l'indice ne tiene conto.
+- [x] Secondo profilo di hello scritto apposta: `profiles/public-web.profile.uc.md` (dal
+      browser, senza accesso).
+- [x] Il messaggio dell'ingresso vale per mancante e non valido: va scritto per entrambi
+      (03 §6.1); hello ora dice "Scrivi il tuo nome, al più 50 caratteri.".
+- [x] Spazi intorno al Nome (L-01): un testo inserito vale senza spazi iniziali e finali
+      (03 §6.1); esempio "Spazi intorno al nome" in hello.
+- [x] hello è ora 0.2: `examples/hello-local/` portata con `uc-evolve` (L-01 chiusa).
 - [x] File con BOM (PowerShell, editor Windows) non riconosciuti: ora si leggono con `utf-8-sig`.
+
+## Inciampi di `uc-new` (prova su `examples/carpool/`)
+
+- [x] Plugin installato rimasto indietro con la stessa versione 0.1.0: `plugin.json` non ha più
+      `version`, così ogni commit è una versione nuova (README, "Per aggiornarlo"). Da provare
+      dopo il push.
+- [x] `Regole:` (con `## Esempi`) in un modulo: ora in 07 e negli strumenti, per le regole su
+      più concetti o su un Valore.
+- [x] Schermata con il nome al plurale di un concetto (Schermata Allenamenti, Concetto
+      Allenamento): raggiungibile (WRN08), e `andare alla Schermata Allenamenti` è riconosciuto.
+- [ ] Togliere gli aggiramenti da `examples/carpool/` prima di realizzarlo: regole sulla Corsa da
+      Viaggio al modulo Viaggi, Schermata Calendario → Allenamenti (provato su una copia: 0 errori).
 
 ## Lacune del linguaggio (emerse da `examples/hello/`)
 

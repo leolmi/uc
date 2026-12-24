@@ -246,7 +246,8 @@
     {
      "term": "Sala",
      "line": 16,
-     "in": "attributes"
+     "in": "attributes",
+     "as": "Sala"
     },
     {
      "term": "Inizio",
@@ -271,7 +272,8 @@
     {
      "term": "Prenotazione",
      "line": 22,
-     "in": "rules"
+     "in": "rules",
+     "as": "Prenotazione"
     },
     {
      "term": "Fine",
@@ -286,7 +288,8 @@
     {
      "term": "Prenotazione",
      "line": 23,
-     "in": "rules"
+     "in": "rules",
+     "as": "Prenotazione"
     },
     {
      "term": "Durata",
@@ -301,7 +304,8 @@
     {
      "term": "Prenotazione",
      "line": 24,
-     "in": "rules"
+     "in": "rules",
+     "as": "Prenotazione"
     },
     {
      "term": "Inizio",
@@ -316,7 +320,8 @@
     {
      "term": "Prenotazione",
      "line": 25,
-     "in": "rules"
+     "in": "rules",
+     "as": "Prenotazione"
     },
     {
      "term": "Capienza",
@@ -326,7 +331,8 @@
     {
      "term": "Sala",
      "line": 25,
-     "in": "rules"
+     "in": "rules",
+     "as": "Sala"
     }
    ]
   },
@@ -504,7 +510,8 @@
     {
      "term": "Sala",
      "line": 37,
-     "in": "requires"
+     "in": "requires",
+     "as": "Sala"
     },
     {
      "term": "Inizio",
@@ -524,17 +531,20 @@
     {
      "term": "Prenotazione",
      "line": 43,
-     "in": "effects"
+     "in": "effects",
+     "as": "Prenotazione"
     },
     {
      "term": "Prenotazione",
      "line": 45,
-     "in": "returns"
+     "in": "returns",
+     "as": "Prenotazione"
     },
     {
      "term": "Sala",
      "line": 51,
-     "in": "example"
+     "in": "example",
+     "as": "Sala"
     },
     {
      "term": "Capienza",
@@ -554,7 +564,8 @@
     {
      "term": "Sala",
      "line": 49,
-     "in": "example"
+     "in": "example",
+     "as": "Sala"
     },
     {
      "term": "Inizio",
@@ -574,12 +585,14 @@
     {
      "term": "Prenotazione",
      "line": 54,
-     "in": "example"
+     "in": "example",
+     "as": "Prenotazione"
     },
     {
      "term": "Sala",
      "line": 54,
-     "in": "example"
+     "in": "example",
+     "as": "Sala"
     },
     {
      "term": "Impiegato",
@@ -594,7 +607,8 @@
     {
      "term": "Sala",
      "line": 56,
-     "in": "example"
+     "in": "example",
+     "as": "Sala"
     },
     {
      "term": "Inizio",
@@ -614,7 +628,8 @@
     {
      "term": "Sala",
      "line": 69,
-     "in": "example"
+     "in": "example",
+     "as": "Sala"
     },
     {
      "term": "Capienza",
@@ -634,7 +649,8 @@
     {
      "term": "Sala",
      "line": 67,
-     "in": "example"
+     "in": "example",
+     "as": "Sala"
     },
     {
      "term": "Inizio",
@@ -654,12 +670,14 @@
     {
      "term": "Prenotazione",
      "line": 72,
-     "in": "example"
+     "in": "example",
+     "as": "Prenotazione"
     },
     {
      "term": "Sala",
      "line": 72,
-     "in": "example"
+     "in": "example",
+     "as": "Sala"
     }
    ]
   },

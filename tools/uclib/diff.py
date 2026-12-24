@@ -20,6 +20,8 @@ from . import model
 KINDS = ['added', 'removed', 'renamed', 'changed']
 SIMILAR = 0.6   # due voci con questa somiglianza sono la stessa voce modificata
 RENAMED = 0.8   # un elemento tolto e uno aggiunto della stessa classe con questa somiglianza: rinominato
+# Clausole del programma che non toccano chi lo cita: versione e indicazioni di lettura (layout, profili).
+NO_IMPACT = {'version', 'ucVersion', 'knownLayouts', 'knownProfiles'}
 ORDERED = {'when', 'modules', 'steps', 'orderedBy'}  # clausole in cui l'ordine conta
 
 
@@ -203,7 +205,9 @@ def _change(kind, el, ix, old_el=None, props=None, old_ix=None):
     if old_ix and old_el is not None:
         used |= {u['element'] for u in old_ix['elements'].get(old_el['id'], {}).get('usedBy', [])}
     used = sorted(used)
-    if used and kind != 'added':
+    # Profili e layout citano il programma per nome: la versione e il loro elenco non li toccano.
+    no_impact = kind == 'changed' and props and all(p.get('property') in NO_IMPACT for p in props)
+    if used and kind != 'added' and not no_impact:
         c['impact'] = used
     return c
 

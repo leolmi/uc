@@ -18,7 +18,7 @@ Codice dello strumento, come avviso:
 
 Codici dello strumento, per la formattazione (regole di ordinamento della skill di estrazione):
 - FMT01: dichiarazioni fuori dall'ordine dei tipi (O-10);
-- FMT02: clausole fuori ordine (O-20, O-21, O-21b).
+- FMT02: clausole fuori ordine (O-20, O-20b, O-21, O-21b).
 """
 import re
 
@@ -32,6 +32,7 @@ ALWAYS = ['timeZone', 'defaultTextLength', 'textComparison']
 TYPE_ORDER = ['Module', 'Concept', 'Value', 'Actor', 'Action', 'Reaction', 'Procedure', 'Query', 'Message',
               'ExternalSystem', 'ExposedService', 'GuaranteeBlock', 'Screen', 'Path']
 CLAUSE_ORDER = {
+    'Module': ['uses', 'rules'],
     'Concept': ['specializes', 'custodian', 'attributes', 'identifiedBy', 'states', 'initialState', 'finalStates',
                 'history', 'rules', 'properties'],
     'Action': ['who', 'requires', 'when', 'effects', 'returns'],
@@ -118,7 +119,6 @@ def check(m, lex):
     r = Report()
     els = m['elements']
     prog = [e for e in els if e['area'] == 'program']
-    by_id = {e['id']: e for e in els}
     defined = {}
     for t in m['terms']:
         for d in t['definedBy']:
@@ -141,8 +141,8 @@ def check(m, lex):
     _creation(r, prog)
     _descriptions(r, prog, w)
     _assigned(r, prog)
-    _screens(r, m, prog, by_id, defined)
-    _layouts(r, els, prog, w)
+    _screens(r, m, prog)
+    _layouts(r, m, els, prog, w)
     _ordering(r, prog, w)
     return r.sorted()
 
@@ -448,43 +448,60 @@ def _descriptions(r, prog, w):
 
 def _assigned(r, prog):
     effect_refs = {ref['term'] for e in prog for ref in e.get('refs', []) if ref['in'] in ('effects', 'forEach')}
+    module_refs = {ref['term'] for e in prog if e['class'] == 'Module' for ref in e.get('refs', []) if ref['in'] == 'rules'}
     for e in prog:
         if e['class'] not in ('Concept', 'Value'):
             continue
-        rule_refs = {ref['term'] for ref in e.get('refs', []) if ref['in'] == 'rules'}
+        rule_refs = module_refs | {ref['term'] for ref in e.get('refs', []) if ref['in'] == 'rules'}
         for a in e.get('attributes', []):
             if a.get('assignedBySystem') and a['name'] not in rule_refs | effect_refs:
                 what = 'attesa' if e.get('custodian') else 'regola di assegnazione'
                 r.add('WRN07', e['file'], a['line'], '"%s" assegnato dal sistema senza %s' % (a['name'], what), e['id'])
 
 
-def _screen_refs(e, lines=None):
-    out = set()
-    for ref in e.get('refs', []):
-        if lines is None or ref['line'] in lines:
-            out.add(ref['term'])
+def _declared(m, cls):
+    """Termine -> nomi delle dichiarazioni di classe `cls`. Il termine può avere un'altra forma: con il Concetto
+    Allenamento e la Schermata Allenamenti il termine è `Allenamento`."""
+    out = {}
+    for t in m['terms']:
+        for d in t['definedBy']:
+            if d['class'] == cls:
+                out.setdefault(t['text'], set()).add(d['owner'].split(':', 1)[1])
     return out
 
 
-def _screens(r, m, prog, by_id, defined):
+def _cited(refs, declared, cls):
+    """I nomi delle dichiarazioni di classe `cls` (nomi propri) che i riferimenti citano nella forma dichiarata."""
+    out = set()
+    for ref in refs:
+        if ref.get('class', cls) != cls:
+            continue
+        written = ref.get('as')
+        out |= {n for n in declared.get(ref['term'], ()) if not written or n.lower() == written.lower()}
+    return out
+
+
+def _screens(r, m, prog):
     screens = {e['name']: e for e in prog if e['class'] == 'Screen'}
     if not screens:
         return
-    screen_names = set(screens)
+    screen_terms, action_terms = _declared(m, 'Screen'), _declared(m, 'Action')
     for n, s in screens.items():
-        allowed = {ref['term'] for ref in s.get('refs', []) if ref['in'] == 'allows'}
+        allowed = _cited([ref for ref in s.get('refs', []) if ref['in'] == 'allows'], action_terms, 'Action')
         for ref in s.get('refs', []):
-            if ref['in'] == 'shows' and ref['term'] in defined.get('Action', set()) and ref['term'] not in allowed:
-                r.add('WRN11', s['file'], ref['line'], 'mostra il risultato di %s, che la schermata non permette' % ref['term'],
+            if ref['in'] != 'shows':
+                continue
+            for name in sorted(_cited([ref], action_terms, 'Action') - allowed):
+                r.add('WRN11', s['file'], ref['line'], 'mostra il risultato di %s, che la schermata non permette' % name,
                       s['id'])
     always = set()
     prog_el = next((e for e in prog if e['class'] == 'Program'), None)
     if prog_el and m['program']:
         lines = {c['line'] for c in m['program']['conventions'] if c['kind'] == 'alwaysAvailableCommands'}
-        always = _screen_refs(prog_el, lines) & screen_names
+        always = _cited([ref for ref in prog_el.get('refs', []) if ref['line'] in lines], screen_terms, 'Screen')
     edges = {}
     for n, s in screens.items():
-        targets = {ref['term'] for ref in s.get('refs', []) if ref['in'] == 'allows'} & screen_names
+        targets = _cited([ref for ref in s.get('refs', []) if ref['in'] == 'allows'], screen_terms, 'Screen')
         edges[n] = targets | always
     actors = [e for e in prog if e['class'] == 'Actor']
     for a in actors:
@@ -508,7 +525,8 @@ def _screens(r, m, prog, by_id, defined):
                 r.add('WRN08', s['file'], s['line'], 'schermata non raggiungibile per %s' % a['name'], s['id'])
 
 
-def _layouts(r, els, prog, w):
+def _layouts(r, m, els, prog, w):
+    screen_terms = _declared(m, 'Screen')
     screens = {e['name']: e for e in prog if e['class'] == 'Screen'}
     layouts = sorted({e['layout'] for e in els if e.get('layout')})
     for lay in layouts:
@@ -521,7 +539,7 @@ def _layouts(r, els, prog, w):
                 covered |= set(screens)
             if w.about and w.about in text and any(x.lower() in low for x in w.screens_with_about):
                 covered |= {n for n, s in screens.items() if s.get('about')}
-            covered |= {ref['term'] for ref in win.get('refs', []) if ref['in'] == 'appliesTo'}
+            covered |= _cited([ref for ref in win.get('refs', []) if ref['in'] == 'appliesTo'], screen_terms, 'Screen')
         for n, s in sorted(screens.items()):
             if n not in covered:
                 r.add('WRN09', s['file'], s['line'], 'schermata in nessuna Finestra del layout %s' % lay, s['id'])

@@ -25,6 +25,18 @@ def build(path):
     return index.build(m, path, lex), lex
 
 
+HELLO = os.path.join(REPO, 'examples', 'hello')
+
+
+class ProperNamesTest(unittest.TestCase):
+    def test_plural_is_not_a_proper_name(self):
+        # Il Programma e il Modulo Saluti hanno la chiave dell'Azione Saluta: `Saluti` non la nomina.
+        ix, _ = build(HELLO)
+        self.assertEqual([u['element'] for u in ix['elements']['Profile:Personale, locale']['uses']],
+                         ['Program:Saluti'])
+        self.assertEqual([u['element'] for u in ix['elements']['Action:Saluta']['usedBy']], ['Screen:Benvenuto'])
+
+
 class IndexTest(unittest.TestCase):
     @classmethod
     def setUpClass(cls):

@@ -22,13 +22,18 @@
    "file": "profiles/personal-local.profile.uc.md",
    "area": "profile",
    "preamble": 0
+  },
+  {
+   "file": "profiles/public-web.profile.uc.md",
+   "area": "profile",
+   "preamble": 0
   }
  ],
  "program": {
   "name": "Saluti",
   "file": "uc.md",
   "line": 1,
-  "version": "0.1",
+  "version": "0.2",
   "ucVersion": "0.1",
   "language": "italiano",
   "intent": "Il primo programma UC: chi lo usa scrive il proprio nome e riceve un saluto. Serve a vedere tutto il percorso, dal programma alla release, sul caso più piccolo possibile.",
@@ -52,32 +57,33 @@
   ],
   "knownLayouts": [],
   "knownProfiles": [
-   "profiles/personal-local.profile.uc.md: personale, sul proprio computer"
+   "profiles/personal-local.profile.uc.md: personale, sul proprio computer",
+   "profiles/public-web.profile.uc.md: pubblico, dal browser, senza accesso"
   ],
   "conventions": [
    {
     "kind": "timeZone",
     "label": "Fuso orario",
     "value": "Europe/Rome",
-    "line": 30
+    "line": 31
    },
    {
     "kind": "defaultTextLength",
     "label": "Testi senza lunghezza dichiarata",
     "value": "al più 200 caratteri",
-    "line": 31
+    "line": 32
    },
    {
     "kind": "textComparison",
     "label": "Confronto testi",
     "value": "senza distinguere maiuscole e minuscole; spazi iniziali e finali ignorati",
-    "line": 32
+    "line": 33
    },
    {
     "kind": "unavailableActions",
     "label": "Azioni non eseguibili nelle schermate",
     "value": "mostrate come non disponibili",
-    "line": 33
+    "line": 34
    }
   ],
   "guarantees": []
@@ -129,7 +135,7 @@
       "items": [
        {
         "line": 14,
-        "text": "un Nome (testo di al più 50 caratteri), altrimenti \"Scrivi il tuo nome.\""
+        "text": "un Nome (testo di al più 50 caratteri), altrimenti \"Scrivi il tuo nome, al più 50 caratteri.\""
        }
       ],
       "label": "Richiede:"
@@ -180,11 +186,11 @@
       "rows": [
        [
         "\"\"",
-        "rifiutata con \"Scrivi il tuo nome.\""
+        "rifiutata con \"Scrivi il tuo nome, al più 50 caratteri.\""
        ],
        [
         "\"   \"",
-        "rifiutata con \"Scrivi il tuo nome.\""
+        "rifiutata con \"Scrivi il tuo nome, al più 50 caratteri.\""
        ]
       ]
      },
@@ -192,6 +198,19 @@
      "placeholders": [
       "Nome"
      ]
+    },
+    {
+     "name": "Spazi intorno al nome",
+     "line": 32,
+     "when": "un Visitatore esegue Saluta con Nome \"  Anna \".",
+     "executes": "Saluta",
+     "then": [
+      {
+       "line": 34,
+       "text": "restituisce \"Ciao, Anna!\"."
+      }
+     ],
+     "returned": "\"Ciao, Anna!\""
     }
    ],
    "refs": [
@@ -218,7 +237,8 @@
     {
      "term": "Saluta",
      "line": 20,
-     "in": "example"
+     "in": "example",
+     "as": "Saluta"
     },
     {
      "term": "Nome",
@@ -233,11 +253,28 @@
     {
      "term": "Saluta",
      "line": 24,
-     "in": "example"
+     "in": "example",
+     "as": "Saluta"
     },
     {
      "term": "Nome",
      "line": 24,
+     "in": "example"
+    },
+    {
+     "term": "Visitatore",
+     "line": 32,
+     "in": "example"
+    },
+    {
+     "term": "Saluta",
+     "line": 32,
+     "in": "example",
+     "as": "Saluta"
+    },
+    {
+     "term": "Nome",
+     "line": 32,
      "in": "example"
     }
    ]
@@ -267,7 +304,8 @@
     {
      "term": "Saluta",
      "line": 5,
-     "in": "uses"
+     "in": "uses",
+     "as": "Saluti"
     }
    ]
   },
@@ -345,12 +383,14 @@
     {
      "term": "Saluta",
      "line": 13,
-     "in": "shows"
+     "in": "shows",
+     "as": "Saluta"
     },
     {
      "term": "Saluta",
      "line": 16,
-     "in": "allows"
+     "in": "allows",
+     "as": "Saluta"
     }
    ]
   },
@@ -378,7 +418,7 @@
     "version": [
      {
       "line": 3,
-      "text": "0.1",
+      "text": "0.2",
       "label": "Versione:"
      }
     ],
@@ -437,6 +477,10 @@
        {
         "line": 25,
         "text": "profiles/personal-local.profile.uc.md: personale, sul proprio computer"
+       },
+       {
+        "line": 26,
+        "text": "profiles/public-web.profile.uc.md: pubblico, dal browser, senza accesso"
        }
       ],
       "label": "Profili noti:",
@@ -445,22 +489,22 @@
     ],
     "conventions": [
      {
-      "line": 29,
+      "line": 30,
       "items": [
        {
-        "line": 30,
+        "line": 31,
         "text": "Fuso orario: Europe/Rome"
        },
        {
-        "line": 31,
+        "line": 32,
         "text": "Testi senza lunghezza dichiarata: al più 200 caratteri"
        },
        {
-        "line": 32,
+        "line": 33,
         "text": "Confronto testi: senza distinguere maiuscole e minuscole; spazi iniziali e finali ignorati"
        },
        {
-        "line": 33,
+        "line": 34,
         "text": "Azioni non eseguibili nelle schermate: mostrate come non disponibili"
        }
       ],
@@ -473,7 +517,8 @@
     {
      "term": "Saluta",
      "line": 19,
-     "in": "modules"
+     "in": "modules",
+     "as": "Saluti"
     },
     {
      "term": "Interazione",
@@ -494,7 +539,7 @@
     "program": [
      {
       "line": 3,
-      "text": "Saluti 0.1.",
+      "text": "Saluti.",
       "label": "Programma:"
      }
     ],
@@ -556,7 +601,94 @@
     {
      "term": "Saluta",
      "line": 3,
-     "in": "program"
+     "in": "program",
+     "as": "Saluti"
+    }
+   ]
+  },
+  {
+   "id": "Profile:Pubblico, in rete",
+   "class": "Profile",
+   "name": "Pubblico, in rete",
+   "file": "profiles/public-web.profile.uc.md",
+   "line": 1,
+   "area": "profile",
+   "module": null,
+   "clauses": {
+    "program": [
+     {
+      "line": 3,
+      "text": "Saluti.",
+      "label": "Programma:"
+     }
+    ],
+    "users": [
+     {
+      "line": 5,
+      "items": [
+       {
+        "line": 6,
+        "text": "chiunque, dal browser di un computer o di un telefono, senza accesso"
+       }
+      ],
+      "label": "Utenti:"
+     }
+    ],
+    "data": [
+     {
+      "line": 8,
+      "text": "nessuno da conservare.",
+      "label": "Dati:"
+     }
+    ],
+    "runsOn": [
+     {
+      "line": 10,
+      "text": "in cloud, senza server da gestire.",
+      "label": "Dove gira:"
+     }
+    ],
+    "availability": [
+     {
+      "line": 12,
+      "text": "quando capita; brevi interruzioni accettabili.",
+      "label": "Disponibilità:"
+     }
+    ],
+    "constraints": [
+     {
+      "line": 14,
+      "items": [
+       {
+        "line": 15,
+        "text": "nessun costo, o il più basso possibile"
+       },
+       {
+        "line": 16,
+        "text": "nessuna app da installare: si usa dal browser"
+       },
+       {
+        "line": 17,
+        "text": "nessun account e nessun accesso"
+       }
+      ],
+      "label": "Vincoli:"
+     }
+    ],
+    "priorities": [
+     {
+      "line": 19,
+      "text": "costo, poi semplicità.",
+      "label": "Priorità:"
+     }
+    ]
+   },
+   "refs": [
+    {
+     "term": "Saluta",
+     "line": 3,
+     "in": "program",
+     "as": "Saluti"
     }
    ]
   }
@@ -603,6 +735,17 @@
      "class": "Profile",
      "owner": "Profile:Personale, locale",
      "file": "profiles/personal-local.profile.uc.md",
+     "line": 1
+    }
+   ]
+  },
+  {
+   "text": "Pubblico, in rete",
+   "definedBy": [
+    {
+     "class": "Profile",
+     "owner": "Profile:Pubblico, in rete",
+     "file": "profiles/public-web.profile.uc.md",
      "line": 1
     }
    ]

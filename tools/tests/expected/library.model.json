@@ -1720,7 +1720,8 @@
     {
      "term": "Socio",
      "line": 178,
-     "in": "who"
+     "in": "who",
+     "as": "Socio"
     },
     {
      "term": "Libro",
@@ -1795,7 +1796,8 @@
     {
      "term": "Socio",
      "line": 192,
-     "in": "example"
+     "in": "example",
+     "as": "Socio"
     },
     {
      "term": "Catalogo",
@@ -2289,7 +2291,8 @@
     {
      "term": "Socio",
      "line": 33,
-     "in": "allows"
+     "in": "allows",
+     "as": "Socio"
     },
     {
      "term": "Scheda socio",
@@ -2299,7 +2302,8 @@
     {
      "term": "Socio",
      "line": 34,
-     "in": "allows"
+     "in": "allows",
+     "as": "Socio"
     }
    ]
   },
@@ -2412,7 +2416,8 @@
     {
      "term": "Socio",
      "line": 39,
-     "in": "about"
+     "in": "about",
+     "as": "Socio"
     },
     {
      "term": "Nome",
@@ -2437,7 +2442,8 @@
     {
      "term": "Socio",
      "line": 42,
-     "in": "shows"
+     "in": "shows",
+     "as": "Socio"
     },
     {
      "term": "Prestito",
@@ -2447,7 +2453,8 @@
     {
      "term": "Socio",
      "line": 43,
-     "in": "shows"
+     "in": "shows",
+     "as": "Socio"
     },
     {
      "term": "Data di scadenza",
@@ -2457,12 +2464,14 @@
     {
      "term": "Socio",
      "line": 44,
-     "in": "shows"
+     "in": "shows",
+     "as": "Socio"
     },
     {
      "term": "Prestiti scaduti",
      "line": 44,
-     "in": "shows"
+     "in": "shows",
+     "as": "Prestito scaduto"
     },
     {
      "term": "Presta copia",
@@ -2472,7 +2481,8 @@
     {
      "term": "Socio",
      "line": 47,
-     "in": "allows"
+     "in": "allows",
+     "as": "Socio"
     },
     {
      "term": "Restituisci copia",
@@ -2482,7 +2492,8 @@
     {
      "term": "Prestito",
      "line": 48,
-     "in": "allows"
+     "in": "allows",
+     "as": "Prestito"
     },
     {
      "term": "Sospendi socio",
@@ -2592,7 +2603,8 @@
     {
      "term": "Socio",
      "line": 53,
-     "in": "for"
+     "in": "for",
+     "as": "Socio"
     },
     {
      "term": "Catalogo",
@@ -2900,12 +2912,14 @@
     {
      "term": "Socio",
      "line": 84,
-     "in": "allows"
+     "in": "allows",
+     "as": "Socio"
     },
     {
      "term": "Prestito",
      "line": 84,
-     "in": "allows"
+     "in": "allows",
+     "as": "Prestito"
     }
    ]
   },
@@ -2977,7 +2991,8 @@
     {
      "term": "Socio",
      "line": 88,
-     "in": "for"
+     "in": "for",
+     "as": "Socio"
     },
     {
      "term": "I miei prestiti",
@@ -3221,7 +3236,8 @@
     {
      "term": "Socio",
      "line": 12,
-     "in": "attributes"
+     "in": "attributes",
+     "as": "Socio"
     },
     {
      "term": "Copia",
@@ -3251,7 +3267,8 @@
     {
      "term": "Prestito",
      "line": 19,
-     "in": "rules"
+     "in": "rules",
+     "as": "Prestito"
     },
     {
      "term": "Data di inizio",
@@ -3261,7 +3278,8 @@
     {
      "term": "Prestito",
      "line": 20,
-     "in": "rules"
+     "in": "rules",
+     "as": "Prestito"
     },
     {
      "term": "Data di restituzione",
@@ -3271,7 +3289,8 @@
     {
      "term": "Prestito",
      "line": 21,
-     "in": "rules"
+     "in": "rules",
+     "as": "Prestito"
     },
     {
      "term": "Data di scadenza",
@@ -3281,7 +3300,8 @@
     {
      "term": "Socio",
      "line": 22,
-     "in": "rules"
+     "in": "rules",
+     "as": "Socio"
     },
     {
      "term": "Prestito",
@@ -3291,7 +3311,8 @@
     {
      "term": "Socio",
      "line": 24,
-     "in": "rules"
+     "in": "rules",
+     "as": "Socio"
     },
     {
      "term": "Prestito",
@@ -3316,7 +3337,8 @@
     {
      "term": "Prestito",
      "line": 29,
-     "in": "properties"
+     "in": "properties",
+     "as": "Prestito"
     },
     {
      "term": "Copia",
@@ -3326,12 +3348,14 @@
     {
      "term": "Socio",
      "line": 37,
-     "in": "example"
+     "in": "example",
+     "as": "Socio"
     },
     {
      "term": "Prestito",
      "line": 37,
-     "in": "example"
+     "in": "example",
+     "as": "Prestito"
     },
     {
      "term": "Bibliotecario",
@@ -3346,12 +3370,14 @@
     {
      "term": "Socio",
      "line": 33,
-     "in": "example"
+     "in": "example",
+     "as": "Socio"
     },
     {
      "term": "Socio",
      "line": 7,
      "in": "description",
+     "as": "Socio",
      "normative": false
     },
     {
@@ -3613,7 +3639,8 @@
     {
      "term": "Socio",
      "line": 46,
-     "in": "requires"
+     "in": "requires",
+     "as": "Socio"
     },
     {
      "term": "Copia",
@@ -3623,12 +3650,14 @@
     {
      "term": "Socio",
      "line": 50,
-     "in": "when"
+     "in": "when",
+     "as": "Socio"
     },
     {
      "term": "Socio",
      "line": 51,
-     "in": "when"
+     "in": "when",
+     "as": "Socio"
     },
     {
      "term": "Prestiti scaduti",
@@ -3643,17 +3672,20 @@
     {
      "term": "Prestito",
      "line": 55,
-     "in": "effects"
+     "in": "effects",
+     "as": "Prestito"
     },
     {
      "term": "Socio",
      "line": 55,
-     "in": "effects"
+     "in": "effects",
+     "as": "Socio"
     },
     {
      "term": "Socio",
      "line": 55,
-     "in": "effects"
+     "in": "effects",
+     "as": "Socio"
     },
     {
      "term": "Copia",
@@ -3683,12 +3715,14 @@
     {
      "term": "Prestito",
      "line": 58,
-     "in": "returns"
+     "in": "returns",
+     "as": "Prestito"
     },
     {
      "term": "Socio",
      "line": 65,
-     "in": "example"
+     "in": "example",
+     "as": "Socio"
     },
     {
      "term": "Prestito",
@@ -3718,7 +3752,8 @@
     {
      "term": "Socio",
      "line": 62,
-     "in": "example"
+     "in": "example",
+     "as": "Socio"
     },
     {
      "term": "Copia",
@@ -3728,7 +3763,8 @@
     {
      "term": "Prestito",
      "line": 69,
-     "in": "example"
+     "in": "example",
+     "as": "Prestito"
     },
     {
      "term": "Data di scadenza",
@@ -3748,7 +3784,8 @@
     {
      "term": "Socio",
      "line": 74,
-     "in": "example"
+     "in": "example",
+     "as": "Socio"
     },
     {
      "term": "Prestito",
@@ -3773,7 +3810,8 @@
     {
      "term": "Socio",
      "line": 72,
-     "in": "example"
+     "in": "example",
+     "as": "Socio"
     },
     {
      "term": "Copia",
@@ -3783,7 +3821,8 @@
     {
      "term": "Socio",
      "line": 81,
-     "in": "example"
+     "in": "example",
+     "as": "Socio"
     },
     {
      "term": "Copia",
@@ -3803,7 +3842,8 @@
     {
      "term": "Socio",
      "line": 79,
-     "in": "example"
+     "in": "example",
+     "as": "Socio"
     },
     {
      "term": "Copia",
@@ -3813,12 +3853,14 @@
     {
      "term": "Socio",
      "line": 89,
-     "in": "example"
+     "in": "example",
+     "as": "Socio"
     },
     {
      "term": "Prestito",
      "line": 89,
-     "in": "example"
+     "in": "example",
+     "as": "Prestito"
     },
     {
      "term": "Data di inizio",
@@ -3843,7 +3885,8 @@
     {
      "term": "Socio",
      "line": 86,
-     "in": "example"
+     "in": "example",
+     "as": "Socio"
     },
     {
      "term": "Copia",
@@ -3853,7 +3896,8 @@
     {
      "term": "Socio",
      "line": 96,
-     "in": "example"
+     "in": "example",
+     "as": "Socio"
     },
     {
      "term": "Prestito",
@@ -3878,7 +3922,8 @@
     {
      "term": "Socio",
      "line": 94,
-     "in": "example"
+     "in": "example",
+     "as": "Socio"
     },
     {
      "term": "Copia",
@@ -4071,12 +4116,14 @@
     {
      "term": "Prestito",
      "line": 106,
-     "in": "requires"
+     "in": "requires",
+     "as": "Prestito"
     },
     {
      "term": "Prestito",
      "line": 109,
-     "in": "when"
+     "in": "when",
+     "as": "Prestito"
     },
     {
      "term": "Data di restituzione",
@@ -4086,7 +4133,8 @@
     {
      "term": "Prestito",
      "line": 112,
-     "in": "effects"
+     "in": "effects",
+     "as": "Prestito"
     },
     {
      "term": "Multa",
@@ -4096,7 +4144,8 @@
     {
      "term": "Prestito",
      "line": 113,
-     "in": "effects"
+     "in": "effects",
+     "as": "Prestito"
     },
     {
      "term": "Calcola multa",
@@ -4106,7 +4155,8 @@
     {
      "term": "Prestito",
      "line": 113,
-     "in": "effects"
+     "in": "effects",
+     "as": "Prestito"
     },
     {
      "term": "Stato",
@@ -4121,7 +4171,8 @@
     {
      "term": "Prestito",
      "line": 114,
-     "in": "effects"
+     "in": "effects",
+     "as": "Prestito"
     },
     {
      "term": "Multa",
@@ -4131,12 +4182,14 @@
     {
      "term": "Prestito",
      "line": 116,
-     "in": "returns"
+     "in": "returns",
+     "as": "Prestito"
     },
     {
      "term": "Prestito",
      "line": 122,
-     "in": "example"
+     "in": "example",
+     "as": "Prestito"
     },
     {
      "term": "Data di inizio",
@@ -4156,7 +4209,8 @@
     {
      "term": "Prestito",
      "line": 120,
-     "in": "example"
+     "in": "example",
+     "as": "Prestito"
     },
     {
      "term": "Multa",
@@ -4166,7 +4220,8 @@
     {
      "term": "Prestito",
      "line": 126,
-     "in": "example"
+     "in": "example",
+     "as": "Prestito"
     },
     {
      "term": "Stato",
@@ -4181,7 +4236,8 @@
     {
      "term": "Prestito",
      "line": 131,
-     "in": "example"
+     "in": "example",
+     "as": "Prestito"
     },
     {
      "term": "Data di inizio",
@@ -4201,7 +4257,8 @@
     {
      "term": "Prestito",
      "line": 129,
-     "in": "example"
+     "in": "example",
+     "as": "Prestito"
     },
     {
      "term": "Multa",
@@ -4211,17 +4268,20 @@
     {
      "term": "Prestito",
      "line": 135,
-     "in": "example"
+     "in": "example",
+     "as": "Prestito"
     },
     {
      "term": "Prestito",
      "line": 136,
-     "in": "example"
+     "in": "example",
+     "as": "Prestito"
     },
     {
      "term": "Prestito",
      "line": 140,
-     "in": "example"
+     "in": "example",
+     "as": "Prestito"
     },
     {
      "term": "Data di restituzione",
@@ -4241,7 +4301,8 @@
     {
      "term": "Prestito",
      "line": 138,
-     "in": "example"
+     "in": "example",
+     "as": "Prestito"
     }
    ]
   },
@@ -4334,7 +4395,8 @@
     {
      "term": "Prestito",
      "line": 146,
-     "in": "receives"
+     "in": "receives",
+     "as": "Prestito"
     },
     {
      "term": "Ritardo",
@@ -4354,7 +4416,8 @@
     {
      "term": "Prestito",
      "line": 150,
-     "in": "steps"
+     "in": "steps",
+     "as": "Prestito"
     },
     {
      "term": "Ritardo",
@@ -4436,12 +4499,14 @@
     {
      "term": "Socio",
      "line": 171,
-     "in": "forEach"
+     "in": "forEach",
+     "as": "Socio"
     },
     {
      "term": "Prestito",
      "line": 171,
-     "in": "forEach"
+     "in": "forEach",
+     "as": "Prestito"
     },
     {
      "term": "Posta",
@@ -4456,7 +4521,8 @@
     {
      "term": "Prestito",
      "line": 178,
-     "in": "example"
+     "in": "example",
+     "as": "Prestito"
     },
     {
      "term": "Data di inizio",
@@ -4466,7 +4532,8 @@
     {
      "term": "Prestito",
      "line": 179,
-     "in": "example"
+     "in": "example",
+     "as": "Prestito"
     },
     {
      "term": "Data di inizio",
@@ -4523,7 +4590,8 @@
     {
      "term": "Socio",
      "line": 188,
-     "in": "text"
+     "in": "text",
+     "as": "Socio"
     },
     {
      "term": "Titolo",
@@ -4640,7 +4708,8 @@
     {
      "term": "Socio",
      "line": 197,
-     "in": "orderedBy"
+     "in": "orderedBy",
+     "as": "Socio"
     },
     {
      "term": "Nome",
@@ -4655,7 +4724,8 @@
     {
      "term": "Socio",
      "line": 199,
-     "in": "forEach"
+     "in": "forEach",
+     "as": "Socio"
     },
     {
      "term": "Titolo",
@@ -4747,7 +4817,8 @@
     {
      "term": "Socio",
      "line": 206,
-     "in": "who"
+     "in": "who",
+     "as": "Socio"
     },
     {
      "term": "Prestito",
@@ -4757,7 +4828,8 @@
     {
      "term": "Socio",
      "line": 208,
-     "in": "lists"
+     "in": "lists",
+     "as": "Socio"
     },
     {
      "term": "Data di scadenza",
@@ -4787,7 +4859,8 @@
     {
      "term": "Prestito",
      "line": 213,
-     "in": "forEach"
+     "in": "forEach",
+     "as": "Prestito"
     }
    ]
   },
@@ -5025,7 +5098,8 @@
     {
      "term": "Socio",
      "line": 25,
-     "in": "rules"
+     "in": "rules",
+     "as": "Socio"
     },
     {
      "term": "Data di iscrizione",
@@ -5035,7 +5109,8 @@
     {
      "term": "Socio",
      "line": 26,
-     "in": "rules"
+     "in": "rules",
+     "as": "Socio"
     }
    ]
   },
@@ -5089,7 +5164,8 @@
     {
      "term": "Socio",
      "line": 34,
-     "in": "is"
+     "in": "is",
+     "as": "Socio"
     },
     {
      "term": "Catalogo",
@@ -5269,7 +5345,8 @@
     {
      "term": "Socio",
      "line": 51,
-     "in": "when"
+     "in": "when",
+     "as": "Socio"
     },
     {
      "term": "Indirizzo email",
@@ -5279,7 +5356,8 @@
     {
      "term": "Socio",
      "line": 54,
-     "in": "effects"
+     "in": "effects",
+     "as": "Socio"
     },
     {
      "term": "Data di iscrizione",
@@ -5289,12 +5367,14 @@
     {
      "term": "Socio",
      "line": 56,
-     "in": "returns"
+     "in": "returns",
+     "as": "Socio"
     },
     {
      "term": "Socio",
      "line": 63,
-     "in": "example"
+     "in": "example",
+     "as": "Socio"
     },
     {
      "term": "Numero di tessera",
@@ -5329,7 +5409,8 @@
     {
      "term": "Socio",
      "line": 67,
-     "in": "example"
+     "in": "example",
+     "as": "Socio"
     },
     {
      "term": "Numero di tessera",
@@ -5344,7 +5425,8 @@
     {
      "term": "Socio",
      "line": 71,
-     "in": "example"
+     "in": "example",
+     "as": "Socio"
     },
     {
      "term": "Indirizzo email",
@@ -5501,12 +5583,14 @@
     {
      "term": "Socio",
      "line": 81,
-     "in": "requires"
+     "in": "requires",
+     "as": "Socio"
     },
     {
      "term": "Socio",
      "line": 84,
-     "in": "when"
+     "in": "when",
+     "as": "Socio"
     },
     {
      "term": "Stato",
@@ -5516,12 +5600,14 @@
     {
      "term": "Socio",
      "line": 87,
-     "in": "effects"
+     "in": "effects",
+     "as": "Socio"
     },
     {
      "term": "Socio",
      "line": 92,
-     "in": "example"
+     "in": "example",
+     "as": "Socio"
     },
     {
      "term": "Bibliotecario",
@@ -5536,7 +5622,8 @@
     {
      "term": "Socio",
      "line": 91,
-     "in": "example"
+     "in": "example",
+     "as": "Socio"
     },
     {
      "term": "Stato",
@@ -5546,12 +5633,14 @@
     {
      "term": "Socio",
      "line": 94,
-     "in": "example"
+     "in": "example",
+     "as": "Socio"
     },
     {
      "term": "Socio",
      "line": 97,
-     "in": "example"
+     "in": "example",
+     "as": "Socio"
     },
     {
      "term": "Bibliotecario",
@@ -5566,7 +5655,8 @@
     {
      "term": "Socio",
      "line": 96,
-     "in": "example"
+     "in": "example",
+     "as": "Socio"
     }
    ]
   },
@@ -5693,12 +5783,14 @@
     {
      "term": "Socio",
      "line": 106,
-     "in": "requires"
+     "in": "requires",
+     "as": "Socio"
     },
     {
      "term": "Socio",
      "line": 109,
-     "in": "when"
+     "in": "when",
+     "as": "Socio"
     },
     {
      "term": "Stato",
@@ -5708,12 +5800,14 @@
     {
      "term": "Socio",
      "line": 112,
-     "in": "effects"
+     "in": "effects",
+     "as": "Socio"
     },
     {
      "term": "Socio",
      "line": 117,
-     "in": "example"
+     "in": "example",
+     "as": "Socio"
     },
     {
      "term": "Bibliotecario",
@@ -5728,7 +5822,8 @@
     {
      "term": "Socio",
      "line": 116,
-     "in": "example"
+     "in": "example",
+     "as": "Socio"
     },
     {
      "term": "Stato",
@@ -5738,12 +5833,14 @@
     {
      "term": "Socio",
      "line": 119,
-     "in": "example"
+     "in": "example",
+     "as": "Socio"
     },
     {
      "term": "Socio",
      "line": 122,
-     "in": "example"
+     "in": "example",
+     "as": "Socio"
     },
     {
      "term": "Bibliotecario",
@@ -5758,7 +5855,8 @@
     {
      "term": "Socio",
      "line": 121,
-     "in": "example"
+     "in": "example",
+     "as": "Socio"
     }
    ]
   },
@@ -5891,12 +5989,14 @@
     {
      "term": "Socio",
      "line": 131,
-     "in": "requires"
+     "in": "requires",
+     "as": "Socio"
     },
     {
      "term": "Socio",
      "line": 134,
-     "in": "when"
+     "in": "when",
+     "as": "Socio"
     },
     {
      "term": "Stato",
@@ -5906,12 +6006,14 @@
     {
      "term": "Socio",
      "line": 137,
-     "in": "effects"
+     "in": "effects",
+     "as": "Socio"
     },
     {
      "term": "Socio",
      "line": 145,
-     "in": "example"
+     "in": "example",
+     "as": "Socio"
     },
     {
      "term": "Bibliotecario",
@@ -5926,7 +6028,8 @@
     {
      "term": "Socio",
      "line": 144,
-     "in": "example"
+     "in": "example",
+     "as": "Socio"
     },
     {
      "term": "Stato",
@@ -5936,12 +6039,14 @@
     {
      "term": "Socio",
      "line": 147,
-     "in": "example"
+     "in": "example",
+     "as": "Socio"
     },
     {
      "term": "Socio",
      "line": 150,
-     "in": "example"
+     "in": "example",
+     "as": "Socio"
     },
     {
      "term": "Bibliotecario",
@@ -5956,7 +6061,8 @@
     {
      "term": "Socio",
      "line": 149,
-     "in": "example"
+     "in": "example",
+     "as": "Socio"
     },
     {
      "term": "Prestito",
@@ -6363,7 +6469,8 @@
     {
      "term": "Socio",
      "line": 62,
-     "in": "guarantees"
+     "in": "guarantees",
+     "as": "Socio"
     }
    ]
   },
@@ -6380,7 +6487,7 @@
     "program": [
      {
       "line": 3,
-      "text": "Biblioteca 1.0.",
+      "text": "Biblioteca.",
       "label": "Programma:"
      }
     ],
@@ -6741,7 +6848,7 @@
     "program": [
      {
       "line": 3,
-      "text": "Biblioteca 1.0.",
+      "text": "Biblioteca.",
       "label": "Programma:"
      }
     ],
@@ -6929,7 +7036,7 @@
     "program": [
      {
       "line": 3,
-      "text": "Biblioteca 1.0.",
+      "text": "Biblioteca.",
       "label": "Programma:"
      }
     ],

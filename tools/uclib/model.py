@@ -25,9 +25,12 @@ WORD = re.compile(r"[A-Za-zÀ-ÖØ-öø-ÿ0-9]+")
 TERM_RANK = ['Concept', 'Value', 'Actor', 'Action', 'Query', 'Procedure', 'Reaction', 'Message', 'ExternalSystem',
              'Capability', 'ExposedService', 'Screen', 'Path', 'Attribute', 'NamedCondition', 'Input', 'LocalName',
              'Module', 'Program', 'Layout', 'Window', 'Style', 'Profile']
+# Nomi propri: si citano solo come sono dichiarati, mai al plurale (l'Azione Saluta non è "Saluti").
+PROPER_NAMES = {'Program', 'Module', 'Action', 'Query', 'Procedure', 'Reaction', 'Message', 'ExternalSystem',
+                'ExposedService', 'Screen', 'Path', 'Layout', 'Window', 'Style', 'Profile'}
 NOT_NORMATIVE = {'version', 'ucVersion', 'language', 'conventions', 'knownLayouts', 'knownProfiles', 'modules',
                  'capabilities'}
-_CTX = {'examples': set(), 'intent': set(), 'values': {}}
+_CTX = {'examples': set(), 'intent': set(), 'values': {}, 'kinds': {}}
 
 
 # Le forme delle frasi si compilano dal lessico (tabelle Valore dell'ontologia): qui non c'è
@@ -71,6 +74,9 @@ def use_lexicon(lex):
     """Prepara il parser per la lingua del lessico."""
     _CTX['examples'] = structure.examples_titles(lex)
     _CTX['values'] = lex.get('values', {})
+    # Le parole che dichiarano un tipo (`Schermata`, `Servizio esposto`): premesse a un nome dicono quale si intende.
+    _CTX['kinds'] = {tuple(w.lower() for w in WORD.findall(k)): v['class']
+                     for k, v in lex.get('declarations', {}).items() if v['named']}
     _CTX['intent'] = {s['label'][3:] for s in lex['classes'].get('Program', {}).get('subsections', [])
                       if s['property'] == 'intent'}
     g = lambda i: alt(words('Grammar', i))  # noqa: E731
@@ -224,8 +230,38 @@ class Terms:
             return True
         return any(d.get('scope') in (None, scope) for d in entry['definedBy'])
 
-    def find(self, text, scope=None):
-        """-> (riferimenti, non risolti): [(termine, posizione)], [(parola, posizione)]."""
+    @staticmethod
+    def _written(entry, text):
+        """La forma scritta, se esclude qualche definizione: un nome proprio dichiarato in un'altra forma."""
+        text = ' '.join(text.split())
+        for name, d in entry.get('names', []):
+            if d['class'] in PROPER_NAMES and name.lower() != text.lower():
+                return text
+        return None
+
+    def _qualified(self, text, toks, i):
+        """`Schermata Allenamenti`: un tipo premesso al nome di una sua dichiarazione -> (chiave, classe, parole
+        del tipo, parole del nome), o None. I nomi propri valgono solo nella forma dichiarata."""
+        for n in range(min(max(map(len, _CTX['kinds']), default=0), len(toks) - i - 1), 0, -1):
+            cls = _CTX['kinds'].get(tuple(t[0].lower() for t in toks[i:i + n]))
+            if not cls or not toks[i + n][0][0].isupper():
+                continue
+            for size in range(min(self.maxlen, len(toks) - i - n), 0, -1):
+                last = toks[i + n + size - 1]
+                if not re.fullmatch(r'[^.,;:()"]*', text[toks[i][1]:last[1]]):
+                    continue
+                key = tuple(word_key(t[0]) for t in toks[i + n:i + n + size])
+                name = ' '.join(t[0] for t in toks[i + n:i + n + size]).lower()
+                for own, d in self.defs.get(key, {}).get('names', []):
+                    if d['class'] == cls and (cls not in PROPER_NAMES or
+                                              ' '.join(WORD.findall(own)).lower() == name):
+                        return key, cls, n, size
+        return None
+
+    def find(self, text, scope=None, written=False):
+        """-> (riferimenti, non risolti): [(termine, posizione)], [(parola, posizione)]. Con `written` ogni
+        riferimento ha anche la forma scritta, quando conta per scegliere fra le definizioni (`_written`), e la
+        classe, se il testo la dice (`la Schermata Allenamenti`)."""
         clean = strip_literals(text)
         toks = [(m.group(0), m.start()) for m in WORD.finditer(clean)]
         refs, unresolved = [], []
@@ -235,15 +271,24 @@ class Terms:
             if not w[0].isupper():
                 i += 1
                 continue
-            hit = None
-            for size in range(min(self.maxlen, len(toks) - i), 0, -1):
+            hit, cls = None, None
+            qualified = self._qualified(text, toks, i)
+            if qualified:
+                key, cls, skip, size = qualified
+                hit = (key, size)
+                i += skip
+            for size in range(0 if hit else min(self.maxlen, len(toks) - i), 0, -1):
                 key = tuple(word_key(t[0]) for t in toks[i:i + size])
                 if self.visible(key, scope):
                     hit = (key, size)
                     break
             if hit:
                 entry = self.defs[hit[0]]
-                refs.append((entry.get('aliasOf') or entry['text'], pos))
+                if written:
+                    end = toks[i + hit[1] - 1][1] + len(toks[i + hit[1] - 1][0])
+                    refs.append((entry.get('aliasOf') or entry['text'], pos, self._written(entry, clean[toks[i][1]:end]), cls))
+                else:
+                    refs.append((entry.get('aliasOf') or entry['text'], pos))
                 i += hit[1]
                 continue
             before = clean[:pos].rstrip()
@@ -471,6 +516,10 @@ def parse_allows(item, terms):
     if nm:
         a['kind'] = 'Navigation'
         a['target'] = nm.group(1).strip()
+        kind = next((k for k, c in _CTX['kinds'].items() if c == 'Screen'), None)
+        if kind:
+            # `andare alla Schermata Allenamenti`: la destinazione è Allenamenti.
+            a['target'] = re.sub(r'^%s\s+(?=[A-ZÀ-Ý])' % r'\s+'.join('(?i:%s)' % re.escape(w) for w in kind), '', a['target'])
     refs, _ = terms.find(text)
     if refs and 'kind' not in a:
         a['targets'] = [r[0] for r in refs]
@@ -721,7 +770,7 @@ def _define_terms(elements, terms):
             for it in _all_entries(el, 'capabilities'):
                 for c in parse_capabilities(it):
                     terms.define(c['name'], 'Capability', el['id'], el['file'], c['line'])
-        if el['class'] == 'Concept':
+        if el['class'] in ('Concept', 'Module'):
             for it in _all_entries(el, 'rules'):
                 m = F['named'].match(rejection(it['text'])[0])
                 term = re.sub(r'^(?:%s|%s)\s*' % (F['def'], F['indef']), '', m.group('term')) if m else ''
@@ -767,6 +816,7 @@ def _semantics(el, d, terms):
         if 'specializes' in c:
             refs, _ = terms.find(_one(el, 'specializes').get('text', ''))
             el['specializes'] = refs[0][0] if refs else None
+    if cls in ('Concept', 'Value', 'Module'):
         rules = []
         for it in _all_entries(el, 'rules'):
             r = classify_rule(it['text'])
@@ -890,24 +940,33 @@ def _kids(i):
     return [{'text': c['text'], 'line': c['line'], 'children': _kids(c)} for c in i.get('items', [])]
 
 
+def _ref(term, line, prop, written, cls=None):
+    r = {'term': term, 'line': line, 'in': prop}
+    if written:
+        r['as'] = written
+    if cls:
+        r['class'] = cls
+    return r
+
+
 def _collect_refs(elements, terms):
     for el in elements:
         refs, unresolved = [], []
         for text, line, prop in texts_of(el):
-            r, u = terms.find(text, el['id'])
-            refs.extend({'term': t, 'line': line, 'in': prop} for t, _ in r)
+            r, u = terms.find(text, el['id'], written=True)
+            refs.extend(_ref(t, line, prop, w, c) for t, _, w, c in r)
             if el['area'] == 'program' and prop not in NOT_NORMATIVE:
                 unresolved.extend({'word': w, 'line': line, 'in': prop} for w, _ in u)
             # Segnaposto nei testi ("Ciao, {Nome}!"): ognuno nomina termini visibili lì.
             for pm in PLACEHOLDER.finditer(text):
-                pr, pu = terms.find(pm.group(1), el['id'])
-                refs.extend({'term': t, 'line': line, 'in': prop} for t, _ in pr)
+                pr, pu = terms.find(pm.group(1), el['id'], written=True)
+                refs.extend(_ref(t, line, prop, w, c) for t, _, w, c in pr)
                 if el['area'] == 'program' and (pu or not pr):
                     unresolved.append({'word': pm.group(0), 'line': line, 'in': prop})
         for text, line, prop in [(el.get('description', ''), el['line'], 'description')] + \
                 [(n['text'], n['line'], 'note') for n in el.get('notes', [])]:
-            r, _ = terms.find(text, el['id'])
-            refs.extend({'term': t, 'line': line, 'in': prop, 'normative': False} for t, _ in r)
+            r, _ = terms.find(text, el['id'], written=True)
+            refs.extend(dict(_ref(t, line, prop, w, c), normative=False) for t, _, w, c in r)
         el['refs'] = refs
         if unresolved:
             el['unresolved'] = unresolved

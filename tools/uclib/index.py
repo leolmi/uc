@@ -9,6 +9,7 @@ import os
 import re
 
 from .lexicon import read_text
+from .model import PROPER_NAMES
 
 SUMMARY = 120
 PARTS = {'Attribute', 'NamedCondition', 'Input', 'LocalName', 'Capability'}  # termini definiti dentro un elemento
@@ -79,13 +80,14 @@ def build(m, root, lex):
         named = set()
         for ref in e.get('refs', []):
             if ref['term'] in terms and ref['term'] not in parts:
-                named.update(_targets(owners.get(ref['term'], []), ref['in'], elements, e['class']))
+                named.update(_targets(_as_written(owners.get(ref['term'], []), ref, elements), ref['in'],
+                                      elements, e['class']))
         for ref in e.get('refs', []):
             if ref['term'] not in terms:
                 continue
             terms[ref['term']]['usedAt'].append({'element': e['id'], 'file': e['file'], 'line': ref['line'],
                                                  'in': ref['in']})
-            cands = owners.get(ref['term'], [])
+            cands = _as_written(owners.get(ref['term'], []), ref, elements)
             if ref['term'] in parts and len(cands) > 1:
                 # `Nome` è di più concetti: è quello di `e`, se ne ha uno; altrimenti di quelli che `e` nomina.
                 cands = [e['id']] if e['id'] in cands else ([c for c in cands if c in named] or cands)
@@ -111,6 +113,19 @@ def build(m, root, lex):
         'elements': dict(sorted(elements.items())),
         'terms': dict(sorted(terms.items(), key=lambda kv: kv[0].lower())),
     }
+
+
+def _as_written(candidates, ref, elements):
+    """Un nome proprio (azione, modulo, schermata…) si cita solo nella forma dichiarata: `Saluti` non è
+    l'Azione Saluta, anche se ne ha la chiave. Se il testo dice il tipo (`la Schermata Allenamenti`) vale quello."""
+    if ref.get('class'):
+        candidates = [c for c in candidates if c in elements and elements[c]['class'] == ref['class']] or candidates
+    w = ref.get('as')
+    if not w:
+        return candidates
+    kept = [c for c in candidates if c not in elements or elements[c]['class'] not in PROPER_NAMES
+            or elements[c]['name'].lower() == w.lower()]
+    return kept or candidates
 
 
 SCREEN_SOURCES = {'Screen', 'Path', 'Window'}

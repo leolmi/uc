@@ -11,7 +11,7 @@ Chiunque apra il programma.
 Chi: un Visitatore.
 
 Richiede:
-- un Nome (testo di al più 50 caratteri), altrimenti "Scrivi il tuo nome."
+- un Nome (testo di al più 50 caratteri), altrimenti "Scrivi il tuo nome, al più 50 caratteri."
 
 Restituisce: il testo "Ciao, {Nome}!".
 
@@ -26,5 +26,9 @@ Quando: un Visitatore esegue Saluta con Nome <Nome>.
 
 | Nome | Allora |
 |---|---|
-| "" | rifiutata con "Scrivi il tuo nome." |
-| "   " | rifiutata con "Scrivi il tuo nome." |
+| "" | rifiutata con "Scrivi il tuo nome, al più 50 caratteri." |
+| "   " | rifiutata con "Scrivi il tuo nome, al più 50 caratteri." |
+
+### Spazi intorno al nome
+Quando: un Visitatore esegue Saluta con Nome "  Anna ".
+Allora: restituisce "Ciao, Anna!".

@@ -1,6 +1,6 @@
 # Programma: Saluti
 
-Versione: 0.1
+Versione: 0.2
 Versione UC: 0.1
 Lingua: italiano
 
@@ -23,6 +23,7 @@ Interazione usa Saluti.
 
 Profili noti:
 - profiles/personal-local.profile.uc.md: personale, sul proprio computer
+- profiles/public-web.profile.uc.md: pubblico, dal browser, senza accesso
 
 ## Regole di progetto
 

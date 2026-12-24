@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 420" width="1200" height="420" role="img" aria-label="UC, Uman-Code: un programma UC genera realizzazioni su qualunque stack">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 420" width="1200" height="420" role="img" aria-label="UC, Uman-Code: one UC program generates realizations on any stack">
   <defs>
     <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
       <stop offset="0" stop-color="#0B1020"/>
@@ -27,15 +27,15 @@
   <rect width="1200" height="420" rx="20" fill="url(#bg)"/>
   <rect width="1200" height="420" rx="20" fill="url(#dots)"/>
 
-  <!-- Titolo -->
+  <!-- Title -->
   <text x="56" y="178" class="sans" font-size="120" font-weight="800" fill="url(#accent)">UC</text>
   <text x="62" y="224" class="sans" font-size="30" font-weight="600" fill="#E6E9F5">Uman-Code</text>
-  <text x="62" y="282" class="sans" font-size="20" fill="#A9B1D6">Scrivi che cosa fa il software.</text>
-  <text x="62" y="310" class="sans" font-size="20" fill="#A9B1D6">L'AI sceglie come farlo.</text>
-  <text x="62" y="362" class="sans" font-size="13" letter-spacing="2" fill="#6F7AA8">LINGUAGGIO NATURALE STRUTTURATO</text>
+  <text x="62" y="282" class="sans" font-size="20" fill="#A9B1D6">Write what the software does.</text>
+  <text x="62" y="310" class="sans" font-size="20" fill="#A9B1D6">AI chooses how to build it.</text>
+  <text x="62" y="362" class="sans" font-size="13" letter-spacing="2" fill="#6F7AA8">STRUCTURED NATURAL LANGUAGE</text>
 
-  <!-- Programma UC -->
-  <text x="440" y="52" class="sans" font-size="12" letter-spacing="2" fill="#6F7AA8">PROGRAMMA UC</text>
+  <!-- UC program -->
+  <text x="440" y="52" class="sans" font-size="12" letter-spacing="2" fill="#6F7AA8">UC PROGRAM</text>
   <rect x="440" y="70" width="370" height="280" rx="14" fill="#0E1430" stroke="#2B3570"/>
   <circle cx="462" cy="91" r="5" fill="#FF6B6B" opacity=".8"/>
   <circle cx="480" cy="91" r="5" fill="#FFD580" opacity=".8"/>
@@ -44,18 +44,18 @@
   <line x1="440" y1="112" x2="810" y2="112" stroke="#2B3570"/>
 
   <g class="mono" font-size="15">
-    <text x="462" y="145"><tspan class="kw"># Azione:</tspan><tspan class="txt"> Presta copia</tspan></text>
-    <text x="462" y="169"><tspan class="kw">Chi:</tspan><tspan class="txt"> un </tspan><tspan class="term">Bibliotecario</tspan><tspan class="txt">.</tspan></text>
-    <text x="462" y="193"><tspan class="kw">Quando:</tspan></text>
-    <text x="462" y="217"><tspan class="txt">- la </tspan><tspan class="term">Copia</tspan><tspan class="txt"> è disponibile</tspan></text>
-    <text x="462" y="241"><tspan class="kw">Effetto:</tspan></text>
-    <text x="462" y="265"><tspan class="txt">- si crea un </tspan><tspan class="term">Prestito</tspan></text>
-    <text x="462" y="289"><tspan class="txt">- lo </tspan><tspan class="term">Stato</tspan><tspan class="txt"> della </tspan><tspan class="term">Copia</tspan></text>
-    <text x="480" y="313"><tspan class="txt">diventa in prestito</tspan></text>
+    <text x="462" y="145"><tspan class="kw"># Action:</tspan><tspan class="txt"> Lend copy</tspan></text>
+    <text x="462" y="169"><tspan class="kw">Who:</tspan><tspan class="txt"> a </tspan><tspan class="term">Librarian</tspan><tspan class="txt">.</tspan></text>
+    <text x="462" y="193"><tspan class="kw">When:</tspan></text>
+    <text x="462" y="217"><tspan class="txt">- the </tspan><tspan class="term">Copy</tspan><tspan class="txt"> is available</tspan></text>
+    <text x="462" y="241"><tspan class="kw">Effect:</tspan></text>
+    <text x="462" y="265"><tspan class="txt">- a </tspan><tspan class="term">Loan</tspan><tspan class="txt"> is created</tspan></text>
+    <text x="462" y="289"><tspan class="txt">- the </tspan><tspan class="term">Status</tspan><tspan class="txt"> of the </tspan><tspan class="term">Copy</tspan></text>
+    <text x="480" y="313"><tspan class="txt">becomes on loan</tspan></text>
   </g>
-  <rect x="654" y="300" width="9" height="17" fill="#7CF2D4" class="cursor"/>
+  <rect x="622" y="300" width="9" height="17" fill="#7CF2D4" class="cursor"/>
 
-  <!-- Collegamenti -->
+  <!-- Links -->
   <circle cx="810" cy="210" r="5" fill="#7AA2FF"/>
   <path class="flow" d="M810 210 C865 210 865 85 920 85"/>
   <path class="flow" d="M810 210 C865 210 865 135 920 135"/>
@@ -64,20 +64,20 @@
   <path class="flow" d="M810 210 C865 210 865 285 920 285"/>
   <path class="flow" d="M810 210 C865 210 865 335 920 335"/>
 
-  <!-- Realizzazioni -->
-  <text x="920" y="52" class="sans" font-size="12" letter-spacing="2" fill="#6F7AA8">REALIZZAZIONI</text>
+  <!-- Realizations -->
+  <text x="920" y="52" class="sans" font-size="12" letter-spacing="2" fill="#6F7AA8">REALIZATIONS</text>
   <g class="sans" font-size="15" fill="#E6E9F5">
     <rect x="920" y="67" width="230" height="36" rx="18" fill="#121A3D" stroke="#3A4790"/>
     <circle cx="942" cy="85" r="4" fill="#7AA2FF"/><text x="956" y="90">web · cloud</text>
     <rect x="920" y="117" width="230" height="36" rx="18" fill="#121A3D" stroke="#3A4790"/>
-    <circle cx="942" cy="135" r="4" fill="#7AA2FF"/><text x="956" y="140">app per il telefono</text>
+    <circle cx="942" cy="135" r="4" fill="#7AA2FF"/><text x="956" y="140">phone app</text>
     <rect x="920" y="167" width="230" height="36" rx="18" fill="#121A3D" stroke="#3A4790"/>
     <circle cx="942" cy="185" r="4" fill="#7AA2FF"/><text x="956" y="190">desktop</text>
     <rect x="920" y="217" width="230" height="36" rx="18" fill="#121A3D" stroke="#3A4790"/>
-    <circle cx="942" cy="235" r="4" fill="#7AA2FF"/><text x="956" y="240">server del cliente</text>
+    <circle cx="942" cy="235" r="4" fill="#7AA2FF"/><text x="956" y="240">on-premises server</text>
     <rect x="920" y="267" width="230" height="36" rx="18" fill="#121A3D" stroke="#3A4790"/>
-    <circle cx="942" cy="285" r="4" fill="#7AA2FF"/><text x="956" y="290">offline sul dispositivo</text>
+    <circle cx="942" cy="285" r="4" fill="#7AA2FF"/><text x="956" y="290">offline on the device</text>
     <rect x="920" y="317" width="230" height="36" rx="18" fill="none" stroke="#7CF2D4" stroke-dasharray="5 5"/>
-    <circle cx="942" cy="335" r="4" fill="#7CF2D4"/><text x="956" y="340" fill="#7CF2D4">lo stack di domani</text>
+    <circle cx="942" cy="335" r="4" fill="#7CF2D4"/><text x="956" y="340" fill="#7CF2D4">tomorrow's stack</text>
   </g>
 </svg>

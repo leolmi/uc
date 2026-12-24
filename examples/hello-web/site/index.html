@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="version" content="Saluti 0.2">
+<title>Benvenuto</title>
+<style>
+  body { font-family: system-ui, sans-serif; max-width: 28rem; margin: 4rem auto; padding: 0 1rem; color: #222; background: #fff; }
+  label { display: block; margin-bottom: .25rem; }
+  input { font: inherit; padding: .4rem; width: 100%; box-sizing: border-box; }
+  button { font: inherit; margin-top: .75rem; padding: .4rem 1rem; }
+  #result { font-size: 1.5rem; margin-top: 1.5rem; min-height: 2rem; overflow-wrap: anywhere; }
+  #refusal { color: #b00020; margin-top: .5rem; min-height: 1.2rem; }
+  @media (max-width: 40rem) { body { margin-top: 1.5rem; } button { padding: .7rem 1.2rem; } }
+</style>
+</head>
+<body>
+<!-- Screen:Benvenuto -->
+<h1>Benvenuto</h1>
+<!-- Permette: Saluta. Il campo non ha "name": il nome non finisce mai nell'indirizzo. -->
+<form id="greet-form">
+  <label for="name">Nome</label>
+  <input id="name" autocomplete="off" aria-describedby="refusal" autofocus>
+  <div id="refusal" role="alert"></div>
+  <button type="submit">Saluta</button>
+</form>
+<!-- Mostra: il risultato di Saluta -->
+<div id="result" aria-live="polite"></div>
+<script src="greetings.js"></script>
+<script src="page.js"></script>
+</body>
+</html>

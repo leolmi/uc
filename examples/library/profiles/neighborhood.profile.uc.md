@@ -1,6 +1,6 @@
 # Profilo: Biblioteca di quartiere
 
-Programma: Biblioteca 1.0.
+Programma: Biblioteca.
 
 Utenti:
 - 2 Bibliotecari, da un PC al banco, in orario di apertura

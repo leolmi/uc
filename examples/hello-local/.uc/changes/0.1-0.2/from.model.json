@@ -1,0 +1,645 @@
+{
+ "project": "hello",
+ "language": "italiano",
+ "lexicon": "it",
+ "files": [
+  {
+   "file": "greetings.uc.md",
+   "area": "program",
+   "preamble": 0
+  },
+  {
+   "file": "interaction.uc.md",
+   "area": "program",
+   "preamble": 0
+  },
+  {
+   "file": "uc.md",
+   "area": "program",
+   "preamble": 0
+  },
+  {
+   "file": "profiles/personal-local.profile.uc.md",
+   "area": "profile",
+   "preamble": 0
+  }
+ ],
+ "program": {
+  "name": "Saluti",
+  "file": "uc.md",
+  "line": 1,
+  "version": "0.1",
+  "ucVersion": "0.1",
+  "language": "italiano",
+  "intent": "Il primo programma UC: chi lo usa scrive il proprio nome e riceve un saluto. Serve a vedere tutto il percorso, dal programma alla release, sul caso più piccolo possibile.",
+  "outOfScope": [
+   "conservare i nomi o i saluti",
+   "riconoscere chi usa il programma"
+  ],
+  "modules": [
+   {
+    "name": "Saluti",
+    "file": "greetings.uc.md",
+    "summary": "il saluto.",
+    "line": 19
+   },
+   {
+    "name": "Interazione",
+    "file": "interaction.uc.md",
+    "summary": "la schermata.",
+    "line": 20
+   }
+  ],
+  "knownLayouts": [],
+  "knownProfiles": [
+   "profiles/personal-local.profile.uc.md: personale, sul proprio computer"
+  ],
+  "conventions": [
+   {
+    "kind": "timeZone",
+    "label": "Fuso orario",
+    "value": "Europe/Rome",
+    "line": 30
+   },
+   {
+    "kind": "defaultTextLength",
+    "label": "Testi senza lunghezza dichiarata",
+    "value": "al più 200 caratteri",
+    "line": 31
+   },
+   {
+    "kind": "textComparison",
+    "label": "Confronto testi",
+    "value": "senza distinguere maiuscole e minuscole; spazi iniziali e finali ignorati",
+    "line": 32
+   },
+   {
+    "kind": "unavailableActions",
+    "label": "Azioni non eseguibili nelle schermate",
+    "value": "mostrate come non disponibili",
+    "line": 33
+   }
+  ],
+  "guarantees": []
+ },
+ "elements": [
+  {
+   "id": "Module:Saluti",
+   "class": "Module",
+   "name": "Saluti",
+   "file": "greetings.uc.md",
+   "line": 1,
+   "area": "program",
+   "module": "Saluti",
+   "description": "Il saluto a chi scrive il proprio nome.",
+   "clauses": {},
+   "refs": []
+  },
+  {
+   "id": "Actor:Visitatore",
+   "class": "Actor",
+   "name": "Visitatore",
+   "file": "greetings.uc.md",
+   "line": 5,
+   "area": "program",
+   "module": "Saluti",
+   "description": "Chiunque apra il programma.",
+   "clauses": {},
+   "refs": []
+  },
+  {
+   "id": "Action:Saluta",
+   "class": "Action",
+   "name": "Saluta",
+   "file": "greetings.uc.md",
+   "line": 9,
+   "area": "program",
+   "module": "Saluti",
+   "clauses": {
+    "who": [
+     {
+      "line": 11,
+      "text": "un Visitatore.",
+      "label": "Chi:"
+     }
+    ],
+    "requires": [
+     {
+      "line": 13,
+      "items": [
+       {
+        "line": 14,
+        "text": "un Nome (testo di al più 50 caratteri), altrimenti \"Scrivi il tuo nome.\""
+       }
+      ],
+      "label": "Richiede:"
+     }
+    ],
+    "returns": [
+     {
+      "line": 16,
+      "text": "il testo \"Ciao, {Nome}!\".",
+      "label": "Restituisce:"
+     }
+    ]
+   },
+   "who": [
+    {
+     "text": "un Visitatore.",
+     "line": 11,
+     "actor": "Visitatore"
+    }
+   ],
+   "preconditions": [],
+   "effects": [],
+   "examples": [
+    {
+     "name": "Saluto",
+     "line": 20,
+     "when": "un Visitatore esegue Saluta con Nome \"Anna\".",
+     "executes": "Saluta",
+     "then": [
+      {
+       "line": 22,
+       "text": "restituisce \"Ciao, Anna!\"."
+      }
+     ],
+     "returned": "\"Ciao, Anna!\""
+    },
+    {
+     "name": "Nome vuoto o di soli spazi",
+     "line": 24,
+     "when": "un Visitatore esegue Saluta con Nome <Nome>.",
+     "executes": "Saluta",
+     "table": {
+      "line": 27,
+      "header": [
+       "Nome",
+       "Allora"
+      ],
+      "rows": [
+       [
+        "\"\"",
+        "rifiutata con \"Scrivi il tuo nome.\""
+       ],
+       [
+        "\"   \"",
+        "rifiutata con \"Scrivi il tuo nome.\""
+       ]
+      ]
+     },
+     "tableKind": "cases",
+     "placeholders": [
+      "Nome"
+     ]
+    }
+   ],
+   "refs": [
+    {
+     "term": "Visitatore",
+     "line": 11,
+     "in": "who"
+    },
+    {
+     "term": "Nome",
+     "line": 14,
+     "in": "requires"
+    },
+    {
+     "term": "Nome",
+     "line": 16,
+     "in": "returns"
+    },
+    {
+     "term": "Visitatore",
+     "line": 20,
+     "in": "example"
+    },
+    {
+     "term": "Saluta",
+     "line": 20,
+     "in": "example"
+    },
+    {
+     "term": "Nome",
+     "line": 20,
+     "in": "example"
+    },
+    {
+     "term": "Visitatore",
+     "line": 24,
+     "in": "example"
+    },
+    {
+     "term": "Saluta",
+     "line": 24,
+     "in": "example"
+    },
+    {
+     "term": "Nome",
+     "line": 24,
+     "in": "example"
+    }
+   ]
+  },
+  {
+   "id": "Module:Interazione",
+   "class": "Module",
+   "name": "Interazione",
+   "file": "interaction.uc.md",
+   "line": 1,
+   "area": "program",
+   "module": "Interazione",
+   "description": "La schermata del programma.",
+   "clauses": {
+    "uses": [
+     {
+      "line": 5,
+      "text": "Saluti.",
+      "label": "Usa:"
+     }
+    ]
+   },
+   "uses": [
+    "Saluti"
+   ],
+   "refs": [
+    {
+     "term": "Saluta",
+     "line": 5,
+     "in": "uses"
+    }
+   ]
+  },
+  {
+   "id": "Screen:Benvenuto",
+   "class": "Screen",
+   "name": "Benvenuto",
+   "file": "interaction.uc.md",
+   "line": 7,
+   "area": "program",
+   "module": "Interazione",
+   "clauses": {
+    "for": [
+     {
+      "line": 9,
+      "text": "un Visitatore.",
+      "label": "Per:"
+     }
+    ],
+    "initial": [
+     {
+      "line": 10,
+      "text": "sì.",
+      "label": "Iniziale:"
+     }
+    ],
+    "shows": [
+     {
+      "line": 12,
+      "items": [
+       {
+        "line": 13,
+        "text": "il risultato di Saluta"
+       }
+      ],
+      "label": "Mostra:"
+     }
+    ],
+    "allows": [
+     {
+      "line": 15,
+      "items": [
+       {
+        "line": 16,
+        "text": "Saluta"
+       }
+      ],
+      "label": "Permette:"
+     }
+    ]
+   },
+   "who": [
+    {
+     "text": "un Visitatore.",
+     "line": 9,
+     "actor": "Visitatore"
+    }
+   ],
+   "allows": [
+    {
+     "line": 16,
+     "text": "Saluta",
+     "targets": [
+      "Saluta"
+     ]
+    }
+   ],
+   "initial": true,
+   "refs": [
+    {
+     "term": "Visitatore",
+     "line": 9,
+     "in": "for"
+    },
+    {
+     "term": "Saluta",
+     "line": 13,
+     "in": "shows"
+    },
+    {
+     "term": "Saluta",
+     "line": 16,
+     "in": "allows"
+    }
+   ]
+  },
+  {
+   "id": "Program:Saluti",
+   "class": "Program",
+   "name": "Saluti",
+   "file": "uc.md",
+   "line": 1,
+   "area": "program",
+   "module": null,
+   "other": [
+    {
+     "section": "Intento",
+     "line": 9,
+     "text": "Il primo programma UC: chi lo usa scrive il proprio nome e riceve un saluto. Serve a vedere tutto il percorso, dal programma alla release, sul caso più piccolo possibile."
+    },
+    {
+     "section": "Lettura",
+     "line": 22,
+     "text": "Interazione usa Saluti."
+    }
+   ],
+   "clauses": {
+    "version": [
+     {
+      "line": 3,
+      "text": "0.1",
+      "label": "Versione:"
+     }
+    ],
+    "ucVersion": [
+     {
+      "line": 4,
+      "text": "0.1",
+      "label": "Versione UC:"
+     }
+    ],
+    "language": [
+     {
+      "line": 5,
+      "text": "italiano",
+      "label": "Lingua:"
+     }
+    ],
+    "outOfScope": [
+     {
+      "line": 12,
+      "items": [
+       {
+        "line": 13,
+        "text": "conservare i nomi o i saluti"
+       },
+       {
+        "line": 14,
+        "text": "riconoscere chi usa il programma"
+       }
+      ],
+      "label": "Fuori perimetro:",
+      "section": "Intento"
+     }
+    ],
+    "modules": [
+     {
+      "line": 18,
+      "items": [
+       {
+        "line": 19,
+        "text": "Saluti (greetings.uc.md): il saluto."
+       },
+       {
+        "line": 20,
+        "text": "Interazione (interaction.uc.md): la schermata."
+       }
+      ],
+      "label": "Moduli:",
+      "section": "Lettura"
+     }
+    ],
+    "knownProfiles": [
+     {
+      "line": 24,
+      "items": [
+       {
+        "line": 25,
+        "text": "profiles/personal-local.profile.uc.md: personale, sul proprio computer"
+       }
+      ],
+      "label": "Profili noti:",
+      "section": "Lettura"
+     }
+    ],
+    "conventions": [
+     {
+      "line": 29,
+      "items": [
+       {
+        "line": 30,
+        "text": "Fuso orario: Europe/Rome"
+       },
+       {
+        "line": 31,
+        "text": "Testi senza lunghezza dichiarata: al più 200 caratteri"
+       },
+       {
+        "line": 32,
+        "text": "Confronto testi: senza distinguere maiuscole e minuscole; spazi iniziali e finali ignorati"
+       },
+       {
+        "line": 33,
+        "text": "Azioni non eseguibili nelle schermate: mostrate come non disponibili"
+       }
+      ],
+      "label": "Convenzioni:",
+      "section": "Regole di progetto"
+     }
+    ]
+   },
+   "refs": [
+    {
+     "term": "Saluta",
+     "line": 19,
+     "in": "modules"
+    },
+    {
+     "term": "Interazione",
+     "line": 20,
+     "in": "modules"
+    }
+   ]
+  },
+  {
+   "id": "Profile:Personale, locale",
+   "class": "Profile",
+   "name": "Personale, locale",
+   "file": "profiles/personal-local.profile.uc.md",
+   "line": 1,
+   "area": "profile",
+   "module": null,
+   "clauses": {
+    "program": [
+     {
+      "line": 3,
+      "text": "Saluti 0.1.",
+      "label": "Programma:"
+     }
+    ],
+    "users": [
+     {
+      "line": 5,
+      "items": [
+       {
+        "line": 6,
+        "text": "1 persona, dal proprio computer"
+       }
+      ],
+      "label": "Utenti:"
+     }
+    ],
+    "data": [
+     {
+      "line": 8,
+      "text": "quelli di una persona sola, pochi.",
+      "label": "Dati:"
+     }
+    ],
+    "runsOn": [
+     {
+      "line": 10,
+      "text": "sul computer di chi lo usa, senza server e senza collegamento a internet.",
+      "label": "Dove gira:"
+     }
+    ],
+    "constraints": [
+     {
+      "line": 12,
+      "items": [
+       {
+        "line": 13,
+        "text": "nessun costo"
+       },
+       {
+        "line": 14,
+        "text": "si avvia con un solo comando"
+       },
+       {
+        "line": 15,
+        "text": "nessun account e nessun accesso: chi usa il computer usa il programma"
+       }
+      ],
+      "label": "Vincoli:"
+     }
+    ],
+    "priorities": [
+     {
+      "line": 17,
+      "text": "semplicità, poi costo.",
+      "label": "Priorità:"
+     }
+    ]
+   },
+   "refs": [
+    {
+     "term": "Saluta",
+     "line": 3,
+     "in": "program"
+    }
+   ]
+  }
+ ],
+ "terms": [
+  {
+   "text": "Benvenuto",
+   "definedBy": [
+    {
+     "class": "Screen",
+     "owner": "Screen:Benvenuto",
+     "file": "interaction.uc.md",
+     "line": 7
+    }
+   ]
+  },
+  {
+   "text": "Interazione",
+   "definedBy": [
+    {
+     "class": "Module",
+     "owner": "Module:Interazione",
+     "file": "interaction.uc.md",
+     "line": 1
+    }
+   ]
+  },
+  {
+   "text": "Nome",
+   "definedBy": [
+    {
+     "class": "Input",
+     "owner": "Action:Saluta",
+     "file": "greetings.uc.md",
+     "line": 14,
+     "scope": "Action:Saluta"
+    }
+   ]
+  },
+  {
+   "text": "Personale, locale",
+   "definedBy": [
+    {
+     "class": "Profile",
+     "owner": "Profile:Personale, locale",
+     "file": "profiles/personal-local.profile.uc.md",
+     "line": 1
+    }
+   ]
+  },
+  {
+   "text": "Saluta",
+   "definedBy": [
+    {
+     "class": "Module",
+     "owner": "Module:Saluti",
+     "file": "greetings.uc.md",
+     "line": 1
+    },
+    {
+     "class": "Action",
+     "owner": "Action:Saluta",
+     "file": "greetings.uc.md",
+     "line": 9
+    },
+    {
+     "class": "Program",
+     "owner": "Program:Saluti",
+     "file": "uc.md",
+     "line": 1
+    }
+   ]
+  },
+  {
+   "text": "Visitatore",
+   "definedBy": [
+    {
+     "class": "Actor",
+     "owner": "Actor:Visitatore",
+     "file": "greetings.uc.md",
+     "line": 5
+    }
+   ]
+  }
+ ]
+}

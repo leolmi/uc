@@ -26,6 +26,7 @@
 - **O-20** Ordine delle clausole di un Concetto: `È un:`, `Custodito da:`, `Ha:` (o
   `Ha anche:`), `Identificato da:`, `Stati:`, `Stato iniziale:`, `Stati finali:`,
   `Storico:`, `Regole:`, `Proprietà:`, `## Esempi`.
+- **O-20b** Ordine delle clausole di un Modulo: `Usa:`, `Regole:`, `## Esempi`.
 - **O-21** Ordine delle clausole di un'Azione: `Chi:`, `Richiede:`, `Quando:`, `Effetto:`,
   `Restituisce:`, `## Esempi`. Le conferme chieste all'utente stanno nella Schermata (C-76).
 - **O-21b** Ordine delle clausole di un'Interrogazione: `Chi:`, `Riceve:`, `Elenca:`,

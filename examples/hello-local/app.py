@@ -9,7 +9,7 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
 from greetings import Refused, greet
 
-VERSION = "Saluti 0.1"
+VERSION = "Saluti 0.2"
 HERE = os.path.dirname(os.path.abspath(__file__))
 PAGE = os.path.join(HERE, "static", "index.html")
 

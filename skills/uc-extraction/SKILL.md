@@ -77,9 +77,14 @@ Cartelle: originale `<radice>` (sola lettura), programma `<radice>.uc` (vedi `do
    in `extraction/release/.uc/`. Dopo ogni strato: revisione dell'utente,
    aggiornamento di decisioni, registro, tracciabilità.
 7. **Riconciliazione** tra strati (stessa regola in interfaccia, servizio, database).
-8. **Copertura** (`extraction/coverage.md`): ogni voce degli inventari ricondotta a un
+8. **Copertura** (`extraction/coverage.md`): ogni voce di **ogni** inventario ricondotta a un
    elemento UC, oppure classificata *accidentale* con il motivo (`rules/accidental.md`),
-   oppure *da esaminare*.
+   oppure *rinviata* a una fase o a uno strato successivo, oppure *da esaminare*. Una sezione
+   per inventario: rotte, chiamate ai servizi, guardie, componenti, contratti, testi e schema
+   contano quanto i campi dei dati. Un gruppo di voci si può classificare in blocco con un
+   modello (`*`), ma la riga e il motivo vanno scritti: una voce senza riga non è coperta.
+   Lo verifica `scripts/coverage_check.py <cartella-extraction>`, che elenca le voci senza
+   riga; si esegue alla fine di ogni strato, non solo in chiusura.
 9. **Esempi** dai test esistenti, dalle prove in esecuzione e da casi costruiti per coprire
    ogni regola e ogni rifiuto.
 10. **Formattazione**: applicare le forme canoniche e l'ordinamento a tutti i file `.uc.md`.
@@ -133,7 +138,9 @@ Un lettore che non può avere un agente separato non si simula: la fase B non si
 rapporto lo dice.
 
 **Fase C — completezza.** A rilettura pulita si verifica, e si corregge ciò che manca:
-- `coverage.md` non ha voci *da esaminare*;
+- `scripts/coverage_check.py` esce con 0: nessuna voce degli inventari è senza riga in
+  `coverage.md` e nessuna è *da esaminare*. L'assenza di una riga non vale come copertura; la
+  tabella dello script (voci per inventario e per esito) va nel rapporto;
 - ogni elemento dell'indice (`uc.py index`) ha una riga in `traceability.md`;
 - ogni azione ha l'esempio del caso normale e di ogni rifiuto che ha un messaggio nel
   programma (K-08); i rifiuti senza messaggio (ingressi non validi, rifiuti del servizio) si
@@ -193,4 +200,4 @@ differenza è una regola mancante o ambigua nella skill.
 | `rules/consolidation.md` | Come si corregge ogni difetto senza chiedere all'utente |
 | `guides/*.md` | Dove trovare ogni strato in una tecnologia, e le sue insidie |
 | `templates/*.md` | Modelli dei file di `extraction/` e del diario |
-| `scripts/*.py` | Inventari deterministici (solo libreria standard di Python); `run_inventories.py` li esegue tutti. `consolidate.py` misura un passo di consolidamento e ne dà l'esito |
+| `scripts/*.py` | Inventari deterministici (solo libreria standard di Python); `run_inventories.py` li esegue tutti. `consolidate.py` misura un passo di consolidamento e ne dà l'esito. `coverage_check.py` confronta gli inventari con `coverage.md` ed elenca le voci senza riga |

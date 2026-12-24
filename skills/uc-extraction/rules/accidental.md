@@ -3,6 +3,10 @@
 Elementi dell'originale che **non** entrano nel programma. Ognuno va comunque registrato in
 `extraction/coverage.md` con il codice della regola, così la copertura resta completa.
 
+Non è mai accidentale ciò che arriva da fuori e governa quello che l'utente può vedere o fare
+(menu, permessi, elenchi di valori, configurazione letta da un servizio): vedi C-32b in
+`rules/mappings.md`.
+
 | Codice | Elemento | Motivo | Dove resta traccia |
 |---|---|---|---|
 | A-01 | Chiavi primarie tecniche, sequenze | L'identità è implicita in UC | copertura |

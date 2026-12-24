@@ -25,6 +25,13 @@ Programma, layout e profili stanno nel **progetto UC**; ogni release è un proge
 Lo sviluppatore lavora solo sul progetto UC (programma e layout): le modifiche arrivano di
 riflesso alle release che ne derivano.
 
+Il profilo sta nel progetto UC, e non nella release, perché è un ingresso e non un
+prodotto: la release è derivata e rigenerabile, e ciò che serve a rigenerarla non può
+stare dentro ciò che si rigenera. Descrive il contesto d'uso, non la soluzione: viene
+prima della release e le dà il nome. Accanto al programma, i profili si confrontano fra
+loro e con le regole che possono indebolire. La release ne conserva in `.uc/` solo la
+versione da cui deriva, e le scelte tecniche che ne discendono.
+
 ### 1. Programma UC
 Il testo scritto dagli umani. Descrive concetti, regole, azioni, interazioni, esempi.
 È l'unico artefatto che esprime il significato del software. È invariante: non cambia

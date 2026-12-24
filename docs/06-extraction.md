@@ -276,7 +276,7 @@ se l'originale cambia.
 | **Profilo "così com'è"** | Il contesto d'uso dell'originale: utenti, scala, piattaforme, sistemi esterni concreti |
 | **Registro dei comportamenti incerti** | Punti dubbi, con categoria, origine e decisione |
 | **Mappa di tracciabilità** | Per ogni elemento del programma, i punti del codice originale da cui deriva (file e righe); e viceversa |
-| **Rapporto di copertura** | Quanta parte del codice originale è stata ricondotta al programma o classificata come accidentale; ciò che resta è da esaminare |
+| **Rapporto di copertura** | Quanta parte del codice originale è stata ricondotta al programma, classificata come accidentale o rinviata a una fase o a uno strato successivo; ciò che resta è da esaminare |
 
 ## Categorie di comportamento incerto
 

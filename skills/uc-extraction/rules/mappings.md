@@ -36,6 +36,7 @@
 | C-30 | Un endpoint o un metodo di servizio che modifica dati, invocato da un'azione dell'utente | Un'**Azione**, con il nome dell'azione come la vede l'utente (pulsante, voce di menu), non quello tecnico |
 | C-31 | Più chiamate tecniche per un solo gesto dell'utente | Una sola Azione |
 | C-32 | Un endpoint di sola lettura che restituisce elenchi o dettagli | **Interrogazione**; filtri → `Riceve:`; ordinamento di default → `Ordinati per:` |
+| C-32b | Una lettura il cui risultato non si mostra come dato ma **decide che cosa l'interfaccia offre**: voci di menu, funzioni o permessi, elenchi di valori ammessi, parametri di configurazione, testi | Mai accidentale. Una capacità del **Sistema esterno** (o un'Interrogazione, se il backend è nel perimetro) con la regola che ne dipende scritta dove agisce (quali voci, quali azioni, quali valori). Se l'originale mostra ciò che arriva e il programma lo fissa (voci o valori elencati), la differenza va nel registro come attesa da verificare (K-03) |
 | C-33 | Paginazione, dimensione di pagina | Accidentale (A-06), salvo che il numero di elementi sia un requisito |
 | C-34 | Confini di transazione | Confini dell'Azione (atomicità) |
 | C-35 | Messaggio d'errore restituito all'utente | Messaggio di rifiuto `altrimenti "…"`, nella lingua del programma, con il testo **esatto** mostrato all'utente (dalle traduzioni, se ci sono) |

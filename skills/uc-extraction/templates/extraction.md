@@ -58,4 +58,15 @@ Provenienza: letto, ricostruito, osservato, osservato (simulato), dedotto.
 | Inventario | Voce | Esito | Elemento UC o regola A-… |
 |---|---|---|---|
 ```
-Esito: `ricondotta`, `accidentale`, `da esaminare`.
+Esito: `ricondotta`, `accidentale`, `rinviata`, `da esaminare`.
+
+Una sezione per ogni file di `inventories/*.json` (escluso `sources`). `Inventario` è il nome
+del file senza estensione, o `<file>.<gruppo>` (`angular.api_paths`, `schema.tables`); `Voce` è
+il nome che `scripts/coverage_check.py` stampa per la voce, oppure un modello con `*` per
+classificare in blocco un gruppo omogeneo, con il motivo nell'ultima colonna:
+
+```markdown
+| angular.api_paths | `orders/list` | ricondotta | Interrogazione Elenco ordini |
+| angular.tests | `*` | accidentale | A-08 |
+| schema | `*` | rinviata | strato del database, fase 2 |
+```

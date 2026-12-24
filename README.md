@@ -186,3 +186,7 @@ The documentation is currently in Italian.
 UC is an ambitious idea and still an open one. The decisions to make, the doubts and the risks
 are collected in [Ideas, doubts, proposals](docs/04-ideas-doubts-proposals.md), each with a code
 to cite. Criticism, real cases and example programs are the most valuable contributions.
+
+## License
+
+Copyright 2026 leolmi. Released under the [Apache License 2.0](LICENSE).

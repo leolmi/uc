@@ -3,5 +3,6 @@
   "description": "UC (Uman-Code): descrivere il software in una lingua naturale controllata, indipendente dalla tecnologia. Skill per creare, mantenere ed estrarre un progetto UC; controllo deterministico dopo ogni modifica.",
   "author": { "name": "leolmi" },
   "repository": "https://github.com/leolmi/uc",
+  "license": "Apache-2.0",
   "keywords": ["uc", "uman-code", "specification", "controlled-natural-language"]
 }

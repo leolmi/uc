@@ -59,7 +59,9 @@ tabella "che cosa decide la release e che cosa no", cartella `.uc/`: valgono tut
 1. **Preparare.** Le tre verifiche della tabella sopra, nell'ordine.
 2. **Calcolare la differenza**:
    `<uc> diff <release>/.uc/program.model.json <progetto> --md` (e senza `--md` per il JSON).
-   Nessuna differenza: non c'è niente da fare, lo si dice e ci si ferma.
+   Nessuna differenza: non c'è niente da fare, lo si dice e ci si ferma. Lo stesso se la
+   differenza dice che nessuna modifica riguarda le release (Funzionalità, Compiti, descrizione
+   del programma: `"normative": false`); fra altre modifiche, quelle voci si saltano nel piano.
    Se la release conserva dati e la differenza tocca ciò che si conserva, **ora**, con il
    codice ancora alla versione precedente, si prepara un archivio di dati di prova (vedi
    Migrazione): dopo non si potrà più.

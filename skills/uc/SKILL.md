@@ -37,6 +37,7 @@ stesso ingresso, stessa uscita.
 | `<uc> index <progetto> --md` | Per orientarsi: gruppi, elementi con file e righe, termini con definizioni e usi |
 | `<uc> index <progetto>` | Lo stesso in JSON, per cercare chi usa un elemento (`usedBy`) o dove si usa un termine (`usedAt`) |
 | `<uc> check <progetto>` | Dopo ogni insieme di modifiche: errori (ERR), avvisi (WRN, INT), formato (FMT) |
+| `<uc> map <progetto>` | Per far esplorare il programma a una persona: scrive `uc-map.html`, da aprire nel browser; si rigenera dopo le modifiche |
 | `<uc> diff <progetto> --from <revisione>` | Che cosa è cambiato rispetto a una revisione git, per elemento e per clausola |
 | `<uc> diff <vecchio> <nuovo>` | Lo stesso fra due cartelle |
 | `<uc> parse <progetto>` | Il modello completo in JSON, quando serve un dettaglio che l'indice non dà |
@@ -45,7 +46,8 @@ Con `--md` l'uscita è una pagina da leggere; senza, è JSON.
 
 ## Procedimento
 
-1. **Orientarsi.** Leggere `uc.md` (intento, moduli, convenzioni) e l'indice. Di un elemento si
+1. **Orientarsi.** Leggere `uc.md` (sintesi, intento, moduli, convenzioni), le Funzionalità se ci
+   sono (`features.uc.md`: dicono che cosa fa il sistema e quali azioni toccare) e l'indice. Di un elemento si
    leggono solo le sue righe (`file:inizio-fine` dell'indice), non tutto il file.
 2. **Capire la richiesta in termini del programma.** Quali elementi tocca? Dall'indice, chi li
    usa (`usedBy`): sono quelli che la modifica può rendere incoerenti. Se la richiesta è
@@ -56,6 +58,9 @@ Con `--md` l'uscita è una pagina da leggere; senza, è JSON.
      concetto, condizione nominata) prima di usarlo;
    - ogni precondizione ha il suo messaggio (`, altrimenti "…"`);
    - ogni azione nuova o cambiata ha esempi che coprono l'effetto e ogni rifiuto;
+   - se il programma dichiara Funzionalità, ogni azione, interrogazione o servizio esposto nuovo va
+     in quella che serve, e così una reazione a orario (WRN12); se cambia ciò che un attore
+     ottiene, si aggiorna il suo Compito. Un Compito non nomina schermate (linguaggio §11.4);
    - un file nuovo si cita in `Moduli:` di `uc.md`;
    - niente tecnologia nel programma: quella sta nei profili e nelle release.
 4. **Controllare.** Eseguire `check`. Gli **errori** si correggono tutti prima di proseguire.
@@ -67,7 +72,8 @@ Con `--md` l'uscita è una pagina da leggere; senza, è JSON.
    (ERR06), riferimenti che il contesto non risolve (ERR09), proprietà non dimostrate dagli
    esempi (WRN05), stati da cui non si esce (WRN03).
 6. **Mostrare la differenza.** `diff --from <revisione>` dà l'elenco per elemento e gli
-   elementi da rivedere: si riporta all'utente quello, non il diff delle righe.
+   elementi da rivedere: si riporta all'utente quello, non il diff delle righe. Ciò che cambia solo in
+   Funzionalità e Compiti non riguarda le release, e la differenza lo dice.
 
 ## Regole
 

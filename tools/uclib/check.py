@@ -2,9 +2,9 @@
 
 Codici del linguaggio (docs/03-language.md §12) controllati qui:
 - errori: ERR01 (pronomi non ambigui), ERR03 (intervalli numerici), ERR07, ERR08, ERR10,
-  ERR11, ERR12, ERR13, ERR14, ERR15, ERR16, ERR17, ERR18, ERR19;
+  ERR11, ERR12, ERR13, ERR14, ERR15, ERR16, ERR17, ERR18, ERR19, ERR20, ERR21;
 - avvisi: WRN01, WRN02, WRN03 (stati irraggiungibili), WRN04, WRN06, WRN07, WRN08, WRN09, WRN10,
-  WRN11.
+  WRN11, WRN12.
 
 Restano all'interpretazione assistita: ERR02, ERR04, ERR05, ERR09, WRN05 e la parte di WRN03
 sugli stati da cui non si esce.
@@ -22,7 +22,8 @@ Codici dello strumento, per la formattazione (regole di ordinamento della skill 
 """
 import re
 
-from .model import parse_attribute, rejected_message, term_key, texts_of
+from . import facts
+from .model import CITES, READING, parse_attribute, rejected_message, term_key, texts_of
 
 SEVERITY = {'ERR': 'error', 'WRN': 'warning', 'INT': 'warning', 'FMT': 'format'}
 
@@ -30,13 +31,15 @@ SEVERITY = {'ERR': 'error', 'WRN': 'warning', 'INT': 'warning', 'FMT': 'format'}
 ALWAYS = ['timeZone', 'defaultTextLength', 'textComparison']
 
 TYPE_ORDER = ['Module', 'Concept', 'Value', 'Actor', 'Action', 'Reaction', 'Procedure', 'Query', 'Message',
-              'ExternalSystem', 'ExposedService', 'GuaranteeBlock', 'Screen', 'Path']
+              'ExternalSystem', 'ExposedService', 'GuaranteeBlock', 'Screen', 'Path', 'Feature', 'Task']
 CLAUSE_ORDER = {
     'Module': ['uses', 'rules'],
     'Concept': ['specializes', 'custodian', 'attributes', 'identifiedBy', 'states', 'initialState', 'finalStates',
                 'history', 'rules', 'properties'],
     'Action': ['who', 'requires', 'when', 'effects', 'returns'],
     'Query': ['who', 'receives', 'lists', 'orderedBy', 'forEach'],
+    'Feature': ['queries', 'actions', 'reactions', 'services'],
+    'Task': ['for', 'result', 'queries', 'actions', 'reactions'],
 }
 
 
@@ -124,13 +127,15 @@ def check(m, lex):
         for d in t['definedBy']:
             defined.setdefault(d['class'], set()).add(t['text'])
     w = Words(lex)
+    # Funzionalità e Compiti non dicono niente sul comportamento: il testo di `Risultato:` è discorsivo (03 §11.4).
+    behaviour = [e for e in prog if e['class'] not in READING]
 
-    _text_rules(r, prog, w)
+    _text_rules(r, behaviour, w)
     _unresolved(r, prog)
     _clashes(r, m)
     _unknown(r, els)
     _queries(r, prog, w)
-    _conventions(r, m, prog, w)
+    _conventions(r, m, behaviour, w)
     _files(r, m, w)
     _modules(r, prog, defined, w)
     _examples(r, prog, w.then)
@@ -143,6 +148,7 @@ def check(m, lex):
     _assigned(r, prog)
     _screens(r, m, prog)
     _layouts(r, m, els, prog, w)
+    _reading(r, m, prog, w)
     _ordering(r, prog, w)
     return r.sorted()
 
@@ -543,6 +549,55 @@ def _layouts(r, m, els, prog, w):
         for n, s in sorted(screens.items()):
             if n not in covered:
                 r.add('WRN09', s['file'], s['line'], 'schermata in nessuna Finestra del layout %s' % lay, s['id'])
+
+
+def _reading(r, m, prog, w):
+    """Funzionalità e Compiti: nomi che non esistono (ERR10), dichiarazioni incomplete (ERR20), elementi in più
+    Funzionalità (ERR21) o in nessuna (WRN12)."""
+    known = {cls: {e['name']: e for e in prog if e['class'] == cls} for cls in CITES.values()}
+    actors = _declared(m, 'Actor')
+    homes = {}
+    for e in prog:
+        if e['class'] not in READING:
+            continue
+        label = lambda prop: _label(w.lex, e['class'], prop) or prop  # noqa: E731
+        for prop, cls in CITES.items():
+            for x in e.get(prop, []):
+                if x['name'] not in known[cls]:
+                    r.add('ERR10', e['file'], x['line'], '%s non definita in `%s:`: "%s"'
+                          % (w.name(cls), label(prop), x['name']) if cls != 'ExposedService' else
+                          '%s non definito in `%s:`: "%s"' % (w.name(cls), label(prop), x['name']), e['id'])
+                elif e['class'] == 'Feature':
+                    homes.setdefault((cls, x['name']), []).append((e, x['line']))
+        if not any(e.get(prop) for prop in CITES):
+            r.add('ERR20', e['file'], e['line'], '%s che non cita niente' % w.name(e['class']), e['id'])
+        if e['class'] != 'Task':
+            continue
+        for prop in ('for', 'result'):
+            if not e['clauses'].get(prop):
+                r.add('ERR20', e['file'], e['line'], 'compito senza `%s:`' % label(prop), e['id'])
+        for x in e.get('who', []):
+            if x.get('actor') not in actors:
+                r.add('ERR10', e['file'], x['line'], 'attore non definito in `%s:`: "%s"'
+                      % (label('for'), x['text'].rstrip('.')), e['id'])
+        if len(e.get('who', [])) > 1:
+            r.add('ERR20', e['file'], e['who'][1]['line'], 'compito per più di un attore', e['id'])
+    for (cls, name), at in homes.items():
+        for e, line in at[1:] if cls != 'Query' else ():
+            if e is not at[0][0]:
+                r.add('ERR21', e['file'], line, '"%s" è già nella funzionalità "%s"' % (name, at[0][0]['name']), e['id'])
+    if not any(e['class'] == 'Feature' for e in prog):
+        return
+    reactions = list(known['Reaction'].values())
+    sources = list(known['Action'].values()) + [x for x in reactions if ('Reaction', x['name']) in homes]
+    provoked = facts.provoked(reactions, set().union(*[facts.facts_of(x) for x in sources]))
+    for cls, els in known.items():
+        for name, e in els.items():
+            if (cls, name) in homes or e['id'] in provoked:
+                continue
+            if cls == 'Reaction' and not e.get('schedule') and not facts.trigger_of(e):
+                continue  # la forma non dice che cosa la provoca: potrebbe essere un'azione
+            r.add('WRN12', e['file'], e['line'], '%s in nessuna funzionalità' % w.name(cls), e['id'])
 
 
 def _ordering(r, prog, w):

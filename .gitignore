@@ -7,3 +7,6 @@ __pycache__/
 # temp
 tmp/
 .tmp/
+
+# mappa generata da `uc map`
+uc-map.html

@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mappa di %TITLE%</title>
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#fff,#0f1420);--ink:light-dark(#10192b,#e8ecf6);--soft:light-dark(#54607a,#a3aec6);
+--head:light-dark(#173a8f,#16285c);--zone:light-dark(#f0f4ff,#182036);--line:light-dark(#d3dbee,#2c3754);
+--link:light-dark(#1b49c4,#94b3ff);--no:light-dark(#b3261e,#ff9d94);--yes:light-dark(#0b6e4f,#6fdcb4);--mark:light-dark(#ffe9a8,#5b4a12);--act:light-dark(#a34a00,#ffb27a)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Segoe UI",system-ui,sans-serif;overflow-x:clip}
+header{background:var(--head);color:#fff}
+.in{max-width:1200px;margin:auto;padding-inline:max(16px,3vw)}
+header .in{display:flex;flex-wrap:wrap;gap:8px 24px;align-items:center;padding-block:10px}
+header a{color:#fff;text-decoration:none;padding:8px 0}header a:hover,header a[aria-current]{text-decoration:underline;text-underline-offset:6px}
+#nav>a:first-child{font-weight:600;font-size:18px}
+#find{margin-left:auto;position:relative;flex:0 1 280px}
+#q{width:100%;font:inherit;padding:8px 12px;border:0;border-radius:6px;background:#fff;color:#10192b}
+#hits{position:absolute;z-index:5;right:0;left:0;top:100%;margin-top:4px;background:var(--bg);border-radius:6px;box-shadow:0 8px 28px #0006;overflow:hidden}
+#hits a{display:block;color:var(--ink);padding:8px 12px}#hits a:hover,#hits a:focus{background:var(--zone)}
+main{padding-block:28px 72px}
+h1{font-size:34px;line-height:1.1;margin:0 0 12px;text-wrap:balance}h2{font-size:21px;margin:36px 0 12px}h3{font-size:16px;margin:0 0 8px}
+p{margin:0 0 12px;max-width:70ch}ul{margin:0;padding-left:20px}li{margin:3px 0}
+a{color:var(--link)}small,.soft{color:var(--soft);font-size:14px}
+:focus-visible{outline:3px solid #ff9d2e;outline-offset:2px}
+.lead{font-size:20px;line-height:1.4;max-width:60ch}.why summary{cursor:pointer;color:var(--link);margin-bottom:8px}h3+.soft{margin:0 0 6px}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:28px 40px}
+.tasks{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:12px}
+.task{display:block;background:var(--zone);border-radius:8px;padding:14px 16px;color:var(--ink);text-decoration:none}
+.task:hover{box-shadow:inset 0 0 0 2px var(--link)}.task b{display:block;color:var(--link);margin-bottom:4px}
+.task span{display:block;font-size:15px}.task small{display:block;margin-top:8px}
+.way{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:4px 0}
+.way a,.chip{border:1px solid var(--line);border-radius:6px;padding:3px 10px;text-decoration:none;background:var(--bg);font-size:15px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.step{border:1px solid var(--line);border-radius:10px;margin:0 0 22px;overflow:hidden}
+.step>header{background:var(--zone);color:var(--ink);padding:14px 18px}.step>header a{color:var(--link)}.step>header h2 a{padding:0}.step>header .way a{padding:3px 10px}
+.flow li>a:first-child{color:var(--ink);text-decoration:none}.flow li>a:first-child:hover{text-decoration:underline}
+.task span::first-letter{text-transform:uppercase}
+.step>header h2{margin:0 0 4px}.step>header h2 a{font-size:21px;text-decoration:none}
+.flow{display:grid;grid-template-columns:1fr 1.7fr 1.3fr}
+.flow>section{padding:14px 18px;border-left:1px solid var(--line)}.flow>section:first-child{border:0}
+.flow ul{list-style:none;padding:0}.flow li{padding:7px 0;border-top:1px solid var(--line);margin:0}.flow li:first-child{border:0}
+.no{color:var(--no);display:block;font-size:15px}.miss{background:var(--mark);padding:0 5px;border-radius:3px}
+.ok{color:var(--yes)}.at{font:13px Consolas,ui-monospace,monospace;white-space:nowrap}
+.foot{border-top:1px solid var(--line);padding:12px 18px}.foot summary{cursor:pointer;padding:4px 0;color:var(--link)}.foot details{margin:2px 0}
+pre{background:var(--zone);border-radius:8px;padding:14px 0;overflow-x:auto;font:14px/1.6 Consolas,ui-monospace,monospace;margin:0}
+pre div{padding:0 16px;white-space:pre-wrap;overflow-wrap:anywhere}pre div.on{background:var(--mark)}pre i{font-style:normal;color:var(--soft);display:inline-block;width:3em;user-select:none}
+.note{background:var(--mark);padding:10px 14px;border-radius:6px;max-width:none}
+main{max-width:1320px}
+.space{position:relative;display:grid;grid-template-columns:minmax(150px,1fr) minmax(220px,1.5fr) minmax(150px,1fr);gap:0 clamp(48px,9vw,130px);align-items:center;margin:16px 0 36px}
+.space.all{align-items:start;grid-template-columns:minmax(120px,.7fr) minmax(220px,1.5fr) minmax(130px,.8fr)}
+.space>svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+.col{display:grid;gap:10px;position:relative;z-index:1}.col>h2{margin:0 0 4px;font-size:16px;color:var(--soft);font-weight:600}
+.node{display:block;text-decoration:none;color:var(--ink);background:var(--bg);border:2px solid var(--c);border-radius:8px;padding:9px 13px;transition:opacity .12s}
+.node b{display:block;line-height:1.25}.node small{display:block;line-height:1.35;margin-top:2px}
+.actor{--c:var(--act)}.clock{--c:var(--act)}.feature,.action,.query,.reaction,.service{--c:var(--link)}.info{--c:var(--yes)}.out{--c:var(--soft)}
+.actor{border-radius:24px}.action,.query,.service{border-width:1px}.reaction{border-style:dashed;border-width:1px}.clock{border-style:dashed;border-radius:24px}
+a.node:hover,a.node:focus-visible{background:var(--zone)}
+.hub{background:var(--zone);border:3px solid var(--c);border-radius:12px;padding:18px 20px}.hub h1{font-size:25px;margin:2px 0 8px}.hub .col{margin-top:12px;gap:6px}.hub p{margin:0 0 8px;font-size:15px}
+.dim{opacity:.22}path{fill:none;stroke-width:2;stroke:var(--c);opacity:.6}path.auto{stroke-dasharray:3 6}path.dim{opacity:.07}path.lit{opacity:1;stroke-width:3}path.read{opacity:0}path.read.lit{opacity:1;stroke-dasharray:9 5}
+.trail{display:flex;flex-wrap:wrap;gap:4px 8px;font-size:15px}
+.key{color:var(--soft);font-size:14px;max-width:none}
+@media(prefers-reduced-motion:reduce){.node{transition:none}}
+@media(max-width:760px){.space,.space.all{grid-template-columns:1fr;gap:22px}.space>svg{display:none}}
+@media(max-width:860px){.flow{grid-template-columns:1fr}.flow>section{border-left:0;border-top:1px solid var(--line)}#find{margin:0;flex-basis:100%}}
+</style>
+</head>
+<body>
+<header><nav class="in" id="nav"></nav></header>
+<main class="in" id="main" tabindex="-1" style="outline:0"></main>
+<script type="application/json" id="data">%DATA%</script>
+<script>
+{
+const D = JSON.parse(document.getElementById('data').textContent), E = D.elements;
+const main = document.getElementById('main'), nav = document.getElementById('nav');
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
+const list = (a, f, none = '') => a.length ? '<ul>' + a.map(x => '<li>' + f(x) + '</li>').join('') + '</ul>' : none;
+const href = (id, line) => '#/e/' + encodeURIComponent(id) + (line ? '/' + line : '');
+const el = (id, cls = '') => E[id] ? `<a class="${cls}" href="${href(id)}">${esc(E[id].name)}</a>` : esc(id);
+const chip = id => `<a class="chip" href="${href(id)}">${esc(E[id].name)} <small>${esc(E[id].kind.toLowerCase())}</small></a>`;
+const chips = a => '<div class="chips">' + a.map(chip).join('') + '</div>';
+// Il punto nei sorgenti: apre l'editor se la pagina è un file locale, altrimenti è solo testo.
+const at = (file, line) => {
+  const t = esc(file + ':' + line);
+  if (location.protocol !== 'file:' || D.root == null) return `<span class="at">${t}</span>`;
+  const u = new URL((D.root + '/' + file).split('/').map(encodeURIComponent).join('/'), location.href);
+  return `<a class="at" title="Apri in VS Code" href="vscode://file${esc(u.pathname)}:${line}">${t}</a>`;
+};
+const spot = (x, text) => `<a href="${href(x.element, x.line)}">${text}</a>`;
+const count = (n, one, many) => n + ' ' + (n === 1 ? one : many);
+const scr = n => D.screens[n] ? `<a href="${href(D.screens[n].id)}">${esc(n)}</a>` : esc(n);
+const way = w => '<div class="way">' + w.way.map(scr).join('<span aria-hidden="true">→</span>') + '</div>';
+const cites = (t, id) => ['Action:', 'Query:', 'Reaction:', 'ExposedService:'].some((c, k) => id.startsWith(c) && [t.actions, t.queries, t.reactions, t.services][k].includes(E[id].name));
+const tasksOf = id => [...D.features.map((t, i) => [t, 'n/f:' + i]), ...D.tasks.map((t, i) => [t, 't/' + i])].filter(([t]) => cites(t, id));
+const taskLink = ([t, i]) => `<a href="#/${i}">${esc(t.name)}</a>`;
+
+// ---- Il grafo. Chiavi: u:attore, f:funzionalità, a:azione, q:interrogazione, r:reazione, s:servizio esposto, i:informazione, t:il tempo.
+let edges = [];
+const uniq = a => [...new Set(a)];
+const go = k => '#/n/' + encodeURIComponent(k);
+const partsOf = k => k[0] === 'f' ? [...D.features[k.slice(2)].queries.map(q => 'q:' + q), ...D.features[k.slice(2)].actions.map(a => 'a:' + a), ...D.features[k.slice(2)].reactions.map(r => 'r:' + r), ...D.features[k.slice(2)].services.map(s => 's:' + s)] : [k];
+const reaction = k => D.reactions.find(r => 'r:' + r.name === k);
+const whenOf = r => r.schedule || (r.trigger ? 'quando ' + r.trigger.replace(/\.$/, '') : '');
+const clocked = k => partsOf(k).filter(p => p[0] === 'r' && D.flows[p].cause.includes('t:'));
+const keyOf = id => id.startsWith('Actor:') ? 'u:' + id.slice(6) : 'i:' + id;
+const homeOf = k => D.features.map((_, i) => 'f:' + i).filter(f => partsOf(f).includes(k));
+const label = k => k[0] === 'f' ? D.features[k.slice(2)].name : k[0] === 'i' ? E[k.slice(2)].name : k === 't:' ? 'Il tempo' : k.slice(2);
+const kindOf = k => k[0] === 'i' && E[k.slice(2)].class === 'ExternalSystem' ? 'out' : {u: 'actor', f: 'feature', a: 'action', q: 'query', r: 'reaction', s: 'service', t: 'clock', i: 'info'}[k[0]];
+const KIND = {actor: 'attore', feature: 'funzionalità', action: 'azione', query: 'consultazione', reaction: 'reazione automatica', service: 'servizio esposto', clock: 'non è una persona', info: 'informazione', out: 'sistema esterno'};
+const known = k => k && (k[0] === 'f' ? D.features[k.slice(2)] : k[0] === 'i' ? E[k.slice(2)] : k[0] === 'u' ? D.actors.some(a => a.name === k.slice(2)) : k === 't:' ? D.reactions.some(r => r.schedule) : D.flows[k]);
+// Ingressi di un nodo: ogni informazione con le parti che la usano e il perché.
+function readsOf(k) {
+  const m = new Map();
+  for (const p of partsOf(k)) for (const x of D.flows[p].reads) {
+    if (!m.has(x.id)) m.set(x.id, {id: x.id, parts: [], why: []});
+    m.get(x.id).parts.push(p); m.get(x.id).why.push(...x.why);
+  }
+  return order(m);
+}
+// Uscite: ogni informazione con che cosa le succede. `auto` se accade solo di conseguenza.
+function writesOf(k) {
+  const m = new Map();
+  for (const p of partsOf(k)) for (const w of D.flows[p].writes) {
+    if (!m.has(w.id)) m.set(w.id, {id: w.id, parts: [], how: [], auto: true});
+    const o = m.get(w.id);
+    o.parts.push(p); o.how.push(w.how + (w.auto && k[0] !== 'r' ? ' (in automatico)' : '')); o.auto = o.auto && !!w.auto;
+  }
+  return order(m);
+}
+const order = m => [...D.concepts, ...D.external, ...D.actors.map(a => a.id)].filter(i => m.has(i)).map(i => m.get(i));
+const makers = i => D.features.map((_, n) => 'f:' + n).filter(f => writesOf(f).some(w => w.id === i));
+const users = i => D.features.map((_, n) => 'f:' + n).filter(f => readsOf(f).some(w => w.id === i));
+const node = (k, note = '', extra = '') => `<a class="node ${kindOf(k)}" data-k="${esc(k)}"${extra} href="${go(k)}"><b>${esc(label(k))}</b>${note ? `<small>${esc(note)}</small>` : ''}</a>`;
+const names = a => uniq(a.map(label)).join(', ');
+// Perché serve: le condizioni con un nome che la usano, altrimenti la prima frase che la cita.
+const why = w => { const via = uniq(w.map(x => x.via).filter(Boolean)); const direct = w.filter(x => !x.via);
+  return via.length && !direct.length ? 'per sapere se: ' + via.join(', ') : direct.length ? direct[0].text.replace(/\.$/, '') : ''; };
+
+// Un nodo vicino compare una volta sola, con tutto ciò che lo lega al centro.
+function merge(xs) {
+  const m = new Map();
+  for (const [k, note, parts] of xs) {
+    const o = m.get(k);
+    if (o) { if (note !== o[1]) o[1] += '; ' + note; if (parts) o[2] = [...(o[2] || []), ...parts]; } else m.set(k, [k, note, parts]);
+  }
+  return [...m.values()];
+}
+
+let trail = [];
+function focus(k) {
+  if (!known(k)) return home();
+  const t = kindOf(k), name = k.slice(2);
+  const at_ = trail.indexOf(k);
+  trail = at_ < 0 ? [...trail, k] : trail.slice(0, at_ + 1);
+  let left = [], right = [], text = '', inside = [], detail = '';
+  if (t === 'clock') {
+    right = D.reactions.filter(r => r.schedule).map(r => ['r:' + r.name, r.schedule]);
+    text = 'Fa partire da solo ciò che ha un orario.';
+  } else if (t === 'actor') {
+    const mine = D.features.map((f, i) => [f, 'f:' + i]).filter(([f]) => f.actors.includes(name));
+    left = mine.flatMap(([f]) => f.queries.filter(q => D.flows['q:' + q].who.includes(name)).map(q => ['q:' + q, 'gli mostra informazioni']));
+    left.push(...Object.keys(D.flows).filter(p => D.flows[p].writes.some(w => w.id === 'Actor:' + name && !(w.auto && p[0] === 'a'))).map(p => [p, 'lo avvisa']));
+    right = mine.map(([f, x]) => [x, names(partsOf(x).filter(p => p[0] === 'a' && D.flows[p].who.includes(name)))]);
+    text = D.actors.find(a => a.name === name).text;
+    const ts = D.tasks.map((x, i) => [x, i]).filter(([x]) => x.actor === name && !x.loose);
+    detail = ts.length ? '<h2>Che cosa vuole ottenere</h2>' + list(ts, ([x, i]) => `<a href="#/t/${i}">${esc(x.name)}</a> <small>${esc(x.result)}</small>`) : '';
+  } else if (t === 'info' || t === 'out') {
+    const e = E[name], ps = Object.keys(D.flows);
+    const group = (hit, note) => D.features.map((_, i) => 'f:' + i).map(f => [f, partsOf(f).filter(hit)]).filter(x => x[1].length).map(([f, x]) => [f, note(x)]);
+    const verbs = p => uniq(D.flows[p].writes.filter(w => w.id === name && !(w.auto && p[0] === 'a')).map(w => w.how + (w.auto ? ' in automatico' : ''))).join(' e ');
+    left = group(p => D.flows[p].writes.some(w => w.id === name && !(w.auto && p[0] === 'a')), x => x.map(p => label(p) + ': ' + verbs(p)).join('; '));
+    right = t === 'out' ? [] : group(p => D.flows[p].reads.some(w => w.id === name), x => names(x));
+    text = e.summary;
+    detail = body(name);
+  } else {
+    const who = t === 'feature' ? D.features[name].actors : D.flows[k].who;
+    left = [...(t === 'reaction' ? D.flows[k].cause.map(c => [c, whenOf(reaction(k))]) : []),
+      ...(t === 'feature' && clocked(k).length ? [['t:', clocked(k).map(p => label(p) + ': ' + whenOf(reaction(p)).toLowerCase()).join('; '), clocked(k)]] : []),
+      ...who.map(a => ['u:' + a, t === 'query' ? 'chiede' : 'avvia']),
+      ...readsOf(k).map(x => ['i:' + x.id, t === 'feature' ? 'serve a: ' + names(x.parts) : why(x.why), x.parts])];
+    right = writesOf(k).map(w => [keyOf(w.id), uniq(w.how).join(', '), w.parts]);
+    const qs = partsOf(k).filter(p => p[0] === 'q');
+    right.push(...uniq(qs.flatMap(q => D.flows[q].who)).map(a => ['u:' + a, 'vede: ' + names(qs.filter(q => D.flows[q].who.includes(a))), qs]));
+    if (t === 'action' || t === 'reaction') right.push(...D.reactions.map(r => 'r:' + r.name).filter(r => D.flows[r].cause.includes(k)).map(r => [r, 'la fa scattare']));
+    if (t === 'feature') {
+      text = D.features[name].result;
+      inside = partsOf(k);
+      const near = D.tasks.map((x, i) => [x, i]).filter(([x]) => !x.loose && x.actions.some(a => D.features[name].actions.includes(a)));
+      detail = near.length ? '<h2>A che cosa serve agli attori</h2>' + list(near, ([x, i]) => `<a href="#/t/${i}">${esc(x.name)}</a> <small>${esc(x.result)}</small>`) : '';
+    } else {
+      const id = {action: 'Action:', query: 'Query:', reaction: 'Reaction:', service: 'ExposedService:'}[t] + name;
+      text = E[id].summary || (t === 'service' ? 'Risponde a: ' + D.services.find(s => s.name === name).for + '.' : '');
+      detail = '<h2>Come funziona</h2>' + (t === 'action' ? action(name, waysOf(name)) : body(id));
+    }
+  }
+  left = merge(left); right = merge(right);
+  edges = [...left.map(x => ({a: x[0], b: '*', c: kindOf(x[0]), p: x[2]})), ...right.map(x => ({a: '*', b: x[0], c: t, side: 'r', p: x[2],
+    auto: x[0][0] === 'r' || /^\S+ \(in automatico\)$/.test(x[1])}))];
+  const col = (title, xs, side, none) => `<div class="col"><h2>${title}</h2>${xs.map(x => node(x[0], x[1], ` data-s="${side}"`)).join('') || `<p class="soft">${none}</p>`}</div>`;
+  const heads = {actor: ['Che cosa riceve', 'Che cosa può usare'], clock: ['', 'Che cosa fa partire'], info: ['Chi la crea o la cambia', 'A chi serve'], out: ['Chi lo usa', '']}[t] || ['Ingressi', 'Uscite'];
+  return `<nav class="trail" aria-label="Percorso fatto"><a href="#/">${esc(D.program.name)}</a>${trail.map((x, i) => '<span aria-hidden="true">›</span>' + (i === trail.length - 1 ? `<span>${esc(label(x))}</span>` : `<a href="${go(x)}">${esc(label(x))}</a>`)).join('')}</nav>
+  <div class="space">${heads[0] ? col(heads[0], left, 'l', 'Nessun ingresso.') : '<div></div>'}
+    <section class="hub ${t}" data-k="*"><small>${KIND[t]}${'aqrs'.includes(k[0]) ? homeOf(k).map(f => ` di <a href="${go(f)}">${esc(label(f))}</a>`).join('') : ''}</small><h1>${esc(label(k))}</h1>${text ? `<p>${esc(text)}</p>` : ''}
+      ${inside.length ? '<div class="col">' + inside.map(p => node(p, p[0] === 'q' ? 'consultazione' : p[0] === 'r' ? 'in automatico' : p[0] === 's' ? 'per altri sistemi' : '', ' data-in="1"')).join('') + '</div>' : ''}</section>
+    ${heads[1] ? col(heads[1], right, 'r', t === 'info' ? 'Nessuna funzionalità la usa.' : t === 'service' ? 'La risposta a chi lo chiama.' : 'Nessuna uscita.') : '<div></div>'}</div>
+  ${detail}`;
+}
+const waysOf = n => [...D.features, ...D.tasks].flatMap(t => t.steps).find(x => x.action === n)?.ways || [];
+
+// Le linee: si disegnano sulle posizioni vere dei nodi, e di nuovo quando cambiano.
+function draw() {
+  const box = main.querySelector('.space');
+  if (!box) return;
+  box.querySelector('svg')?.remove();
+  const o = box.getBoundingClientRect(), find = (k, side) => [...box.querySelectorAll('[data-k]')].find(n => n.dataset.k === k && !n.dataset.in && (!side || !n.dataset.s || n.dataset.s === side));
+  box.insertAdjacentHTML('afterbegin', '<svg aria-hidden="true">' + edges.map((e, i) => {
+    const A = find(e.a, 'l')?.getBoundingClientRect(), B = find(e.b, e.side || 'l')?.getBoundingClientRect();
+    if (!A || !B) return '';
+    const hub = (R, other) => Math.min(Math.max(other.top + other.height / 2, R.top + 22), R.bottom - 22);
+    const x1 = A.right - o.left, x2 = B.left - o.left, y1 = (e.a === '*' ? hub(A, B) : A.top + A.height / 2) - o.top, y2 = (e.b === '*' ? hub(B, A) : B.top + B.height / 2) - o.top, m = (x1 + x2) / 2;
+    return `<path class="${e.c}${e.auto ? ' auto' : ''}" data-e="${i}" d="M${x1} ${y1}C${m} ${y1} ${m} ${y2} ${x2} ${y2}"/>`;
+  }).join('') + '</svg>');
+}
+// Passando su un nodo restano accesi solo i suoi collegamenti.
+function light(n) {
+  const box = main.querySelector('.space');
+  if (!box) return;
+  const k = n?.dataset.k, inner = n?.dataset.in, near = new Set([k, '*']);
+  for (const p of box.querySelectorAll('path')) {
+    const e = edges[p.dataset.e];
+    const on = !!k && (inner ? !e.p ? e.c === 'actor' && k[0] !== 'r' : e.p.includes(k) : (e.a === k || e.b === k) && (!n.dataset.s || (e.side === 'r') === (n.dataset.s === 'r')));
+    if (on) { near.add(e.a); near.add(e.b); }
+    p.classList.toggle('lit', on); p.classList.toggle('dim', !!k && !on);
+  }
+  for (const x of box.querySelectorAll('.node')) x.classList.toggle('dim', !!k && k !== '*' && !near.has(x.dataset.k) && !(x.dataset.in && !inner));
+}
+for (const ev of ['mouseover', 'focusin']) main.addEventListener(ev, e => light(e.target.closest('.node')));
+main.addEventListener('mouseleave', () => light());
+const watch = new ResizeObserver(draw);
+
+function home() {
+  const p = D.program;
+  const intent = (p.intent || '').split(/\n\s*\n/).map(x => `<p>${esc(x)}</p>`).join('');
+  const infos = D.concepts.filter(i => makers(i).length || users(i).length).concat(D.external);
+  edges = [];
+  D.actors.forEach(a => D.features.forEach((t, i) => t.actors.includes(a.name) && edges.push({a: 'u:' + a.name, b: 'f:' + i, c: 'actor'})));
+  D.features.forEach((t, i) => {
+    if (clocked('f:' + i).length) edges.push({a: 't:', b: 'f:' + i, c: 'actor auto'});
+    for (const w of writesOf('f:' + i)) if (w.id.startsWith('Actor:')) { if (!t.actors.includes(w.id.slice(6))) edges.push({a: 'u:' + w.id.slice(6), b: 'f:' + i, c: 'actor read'}); }
+    else edges.push({a: 'f:' + i, b: 'i:' + w.id, c: 'feature' + (w.auto ? ' auto' : '')});
+    for (const x of readsOf('f:' + i)) edges.push({a: 'f:' + i, b: 'i:' + x.id, c: 'info read'});
+  });
+  return `<h1>${esc(p.name)}</h1>${D.brief ? `<p class="lead">${esc(D.brief)}</p><details class="why"><summary>Perché esiste</summary>${intent}</details>` : intent}
+  <div class="space all">
+    <div class="col"><h2>Attori</h2>${D.actors.map(a => node('u:' + a.name)).join('')}${known('t:') ? node('t:', 'fa partire ciò che ha un orario') : ''}</div>
+    <div class="col"><h2>Funzionalità</h2>${D.features.map((t, i) => node('f:' + i, t.result)).join('')}</div>
+    <div class="col"><h2>Informazioni</h2>${infos.map(i => node('i:' + i)).join('')}</div>
+  </div>
+  <p class="key">Le linee vanno da chi avvia a che cosa viene creato o cambiato; quelle punteggiate avvengono in automatico. Passa su un nodo per vedere anche le informazioni che gli servono (linee tratteggiate), cliccalo per entrarci.</p>
+  ${D.declared ? '' : '<p class="note">Il programma non dichiara funzionalità: al loro posto ci sono i moduli.</p>'}
+  <div class="two">
+    <section><h2>Che cosa non fa</h2>${list(p.outOfScope || [], esc, '<p class="soft">Nessun limite dichiarato.</p>')}</section>
+    <section><h2>Che cosa fa da solo</h2>${list(D.reactions, r => `<a href="${go('r:' + r.name)}">${esc(r.name)}</a> <small>${esc(whenOf(r))}</small>`, '<p class="soft">Niente: agisce solo su richiesta.</p>')}</section>
+    ${D.services.length ? '<section><h2>Che cosa offre ad altri sistemi</h2>' + list(D.services, s => `<a href="${go('s:' + s.name)}">${esc(s.name)}</a> <small>${esc(s.for)}</small>`) + '</section>' : ''}
+    <section><h2>Di che cosa ha bisogno</h2>
+      <p>${D.external.length ? 'Sistemi esterni:' : 'Nessun sistema esterno.'}</p>${D.external.length ? chips(D.external) : ''}
+      ${(p.knownProfiles || []).length ? '<h3>Contesti d\'uso previsti</h3>' + list(p.knownProfiles, x => esc(x.replace(/^\S+:\s*/, ''))) : ''}</section>
+    <section><h2>Schermate</h2>${list(Object.entries(D.screens), ([n, s]) => scr(n) + (s.initial ? ' <small>di partenza</small>' : '') + (s.goes.length ? ' <small>→ ' + esc(s.goes.join(', ')) + '</small>' : ''))}</section>
+  </div>`;
+}
+
+const proof = c => c.examples.length
+  ? `<small>${c.examples.map(x => spot(x, 'esempio: ' + esc(x.name))).join(', ')}</small>`
+  : '<small class="miss">nessun esempio</small>';
+const guard = c => spot(c, esc(c.text)) + (c.message ? `<span class="no">altrimenti «${esc(c.message)}»</span>${proof(c)}` : '');
+
+function action(name, ways) {
+  const a = D.actions[name], e = E[a.id];
+  const good = a.examples.filter(x => x.works);
+  const reacts = a.reactions.map(id => D.reactions.find(r => r.id === id));
+  const touched = [...new Set([...e.usedBy.map(u => u.id), ...a.reactions])];
+  const others = tasksOf(a.id);
+  return `<article class="step"><header><h2><a href="${href(a.id)}">${esc(name)}</a></h2>
+    ${e.summary ? `<p>${esc(e.summary)}</p>` : ''}
+    ${ways.length ? ways.map(way).join('') : '<span class="miss">Nessuna schermata la permette</span>'}</header>
+    <div class="flow">
+      <section><h3>Serve</h3>${list(a.inputs, guard, '<p class="soft">Nessun dato.</p>')}</section>
+      <section><h3>Si può solo se</h3>${list([...a.checks, ...a.inherited], c => guard(c) + (c.element !== a.id ? ` <small>regola di ${el(c.element)}</small>` : ''), '<p class="soft">Sempre.</p>')}</section>
+      <section><h3>Succede</h3>${list(a.effects, x => spot({element: a.id, line: x.line}, esc(x.text)))}
+        ${a.returns.length ? `<p class="soft">Restituisce ${esc(a.returns.join(' '))}</p>` : ''}
+        ${reacts.length ? '<h3>E di conseguenza</h3>' + reacts.map(r => `<p>${el(r.id)}</p>` + list(r.effects, x => spot({element: r.id, line: x.line}, esc(x.text)))).join('') : ''}</section>
+    </div>
+    <div class="foot">
+      ${a.conditions.length ? `<details><summary>Che cosa vuol dire: ${esc([...new Set(a.conditions.map(c => c.term))].join(', '))}</summary>${list(a.conditions, c => spot(c, esc(c.text)))}</details>` : ''}
+      <details><summary>${count(good.length, 'esempio riuscito', 'esempi riusciti')}</summary>${list(good, x => spot(x, esc(x.name)))}</details>
+      <details open><summary>Se la modifichi</summary><p>Si scrive in ${at(e.file, e.line)}. Da rivedere:</p>${chips(touched)}
+        ${others.length > 1 ? `<p style="margin-top:10px">Serve anche a: ${others.filter(([t]) => t !== current).map(taskLink).join(', ')}</p>` : ''}</details>
+    </div></article>`;
+}
+
+let current = null;
+function goal(i) {
+  const t = current = D.tasks[i];
+  if (!t) return home();
+  const near = D.features.map((x, k) => [x, k]).filter(([x]) => x.actions.some(a => t.actions.includes(a)) || x.queries.some(q => t.queries.includes(q)) || x.reactions.some(r => t.reactions.includes(r)));
+  return `<p><a href="#/">${esc(D.program.name)}</a> › ${t.actor ? `<a href="${go('u:' + t.actor)}">${esc(t.actor)}</a> › ` : ''}<small>compito</small></p><h1>${esc(t.name)}</h1>
+  <p class="lead">${esc(t.result)}</p>
+  <div class="two"><section><h2>Funzionalità che attraversa</h2>${list(near, ([, k]) => `<a href="${go('f:' + k)}">${esc(label('f:' + k))}</a>`)}</section>
+  ${t.reads.length ? '<section><h2>Che cosa si consulta</h2>' + list(t.reads, r => el(r.id) + ' <small>' + esc(r.text) + '</small>' + r.ways.slice(0, 1).map(way).join('')) + '</section>' : ''}
+  ${t.reactions.length ? '<section><h2>Che cosa fa il sistema per lui</h2>' + list(t.reactions, n => `<a href="${go('r:' + n)}">${esc(n)}</a> <small>${esc(whenOf(reaction('r:' + n)))}</small>`) + '</section>' : ''}</div>
+  ${t.steps.length ? '<h2>Che cosa si può fare</h2>' + t.steps.map(s => action(s.action, s.ways)).join('') : '<p class="soft">Non cambia nulla: si legge soltanto.</p>'}`;
+}
+
+function element(id, line) {
+  const e = E[id];
+  if (!e) return home();
+  const ts = tasksOf(id);
+  const k = {Action: 'a:' + e.name, Query: 'q:' + e.name, Concept: 'i:' + id, ExternalSystem: 'i:' + id, Reaction: 'r:' + e.name, ExposedService: 's:' + e.name, Actor: 'u:' + e.name, Feature: 'f:' + D.features.findIndex(f => f.id === id)}[e.class];
+  return `<p class="soft">${esc(e.kind)}${e.module && e.class !== 'Module' ? ', modulo ' + (E['Module:' + e.module] ? el('Module:' + e.module) : esc(e.module)) : ''}</p>
+  <h1>${esc(e.name)}</h1><p>${esc(e.summary)}</p>
+  ${known(k) ? `<p><a href="${go(k)}">Vedi nella mappa</a></p>` : ''}
+  ${ts.length ? `<p>Serve a: ${ts.map(taskLink).join(', ')}</p>` : ''}
+  ${body(id, line)}`;
+}
+function body(id, line) {
+  const e = E[id];
+  return `<div class="two"><section><h2>Se lo modifichi, rivedi</h2>${e.usedBy.length ? chips(e.usedBy.map(u => u.id)) : e.rules.length ? '' : '<p class="soft">Nessun altro elemento lo usa.</p>'}
+    ${e.rules.length ? '<h3 style="margin-top:16px">Per singola regola</h3>' + list(e.rules, r => spot({element: id, line: r.line}, esc(r.term)) + ': ' + r.users.map(x => el(x) + (r.users.filter(y => E[y].name === E[x].name).length > 1 ? ' <small>' + esc(E[x].kind.toLowerCase()) + '</small>' : '')).join(', ')) : ''}
+    ${e.tried.length ? `<p class="soft" style="margin-top:10px">Compare anche negli esempi di: ${e.tried.map(x => el(x)).join(', ')}</p>` : ''}</section>
+  <section><h2>Dipende da</h2>${e.uses.length ? chips(e.uses) : '<p class="soft">Da nessun altro elemento.</p>'}</section></div>
+  <h2>Testo del programma ${at(e.file, line || e.line)}</h2>
+  <pre>${e.source.map((s, k) => `<div class="${e.line + k === line ? 'on' : ''}"><i>${e.line + k}</i>${esc(s) || ' '}</div>`).join('')}</pre>`;
+}
+
+const KINDS = {compito: 'Funzionalità, compiti e azioni', schermata: 'Azioni irraggiungibili', esempio: 'Rifiuti senza esempio', controllo: 'Segnalazioni del controllo'};
+function gaps() {
+  return '<h1>Da rivedere</h1>' + (D.gaps.length ? Object.entries(KINDS).map(([k, title]) => {
+    const g = D.gaps.filter(x => x.kind === k);
+    return g.length ? `<h2>${title}</h2>` + list(g, x => (x.element && E[x.element] ? spot(x, esc(x.text)) : esc(x.text)) + ' ' + at(x.file, x.line)) : '';
+  }).join('') : '<p>Niente: ogni azione ha una funzionalità, si raggiunge da una schermata e ogni suo rifiuto ha un esempio.</p>');
+}
+
+nav.innerHTML = `<a href="#/">${esc(D.program.name)} <small style="color:inherit">${esc(D.program.version)}</small></a><a href="#/gaps">Da rivedere (${D.gaps.length})</a>
+<div id="find"><input id="q" type="search" placeholder="Cerca un elemento" aria-label="Cerca un elemento" autocomplete="off"><div id="hits"></div></div>`;
+const q = document.getElementById('q'), hits = document.getElementById('hits');
+q.oninput = () => {
+  const s = q.value.trim().toLowerCase();
+  const found = s ? [...D.features.map((t, i) => [t.name, 'funzionalità', '#/n/f:' + i]), ...D.tasks.map((t, i) => [t.name, 'compito', '#/t/' + i]), ...Object.entries(E).filter(([, e]) => !['Feature', 'Task'].includes(e.class)).map(([id, e]) => [e.name, e.kind.toLowerCase(), href(id)])]
+    .filter(x => x[0].toLowerCase().includes(s)).slice(0, 10) : [];
+  hits.innerHTML = found.map(x => `<a href="${x[2]}">${esc(x[0])} <small>${esc(x[1])}</small></a>`).join('');
+};
+q.onkeydown = ev => { if (ev.key === 'Enter' && hits.firstChild) location.hash = hits.firstChild.getAttribute('href'); if (ev.key === 'Escape') { q.value = ''; hits.innerHTML = ''; } };
+
+function show() {
+  const [, kind, id, line] = location.hash.split('/');
+  edges = []; current = null;
+  if (!kind) trail = [];
+  main.innerHTML = kind === 'n' ? focus(decodeURIComponent(id)) : kind === 't' ? goal(+id) : kind === 'e' ? element(decodeURIComponent(id), +line) : kind === 'gaps' ? gaps() : home();
+  q.value = ''; hits.innerHTML = '';
+  scrollTo(0, 0);
+  watch.disconnect();
+  const box = main.querySelector('.space');
+  if (box) watch.observe(box);
+  draw();
+  main.querySelector('pre .on')?.scrollIntoView({block: 'center'});
+}
+addEventListener('hashchange', show);
+show();
+}
+</script>
+</body>
+</html>

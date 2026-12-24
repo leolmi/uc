@@ -25,6 +25,10 @@ WORD = re.compile(r"[A-Za-zÀ-ÖØ-öø-ÿ0-9]+")
 TERM_RANK = ['Concept', 'Value', 'Actor', 'Action', 'Query', 'Procedure', 'Reaction', 'Message', 'ExternalSystem',
              'Capability', 'ExposedService', 'Screen', 'Path', 'Attribute', 'NamedCondition', 'Input', 'LocalName',
              'Module', 'Program', 'Layout', 'Window', 'Style', 'Profile']
+# Organizzano la lettura (03 §11.4): nessun valore sul comportamento, e il nome è un titolo, non un termine.
+READING = {'Feature', 'Task'}
+# Le loro clausole che citano dichiarazioni per nome, con la classe citata.
+CITES = {'queries': 'Query', 'actions': 'Action', 'reactions': 'Reaction', 'services': 'ExposedService'}
 # Nomi propri: si citano solo come sono dichiarati, mai al plurale (l'Azione Saluta non è "Saluti").
 PROPER_NAMES = {'Program', 'Module', 'Action', 'Query', 'Procedure', 'Reaction', 'Message', 'ExternalSystem',
                 'ExposedService', 'Screen', 'Path', 'Layout', 'Window', 'Style', 'Profile'}
@@ -133,8 +137,8 @@ def value_of(cls, text):
                 best, size = ident, len(stem)
     return best
 DECL_ORDER = ['Program', 'Module', 'Concept', 'Value', 'Actor', 'Action', 'Reaction', 'Procedure', 'Query',
-              'Message', 'ExternalSystem', 'ExposedService', 'Screen', 'Path', 'GuaranteeBlock', 'Layout',
-              'Window', 'Style', 'Profile']
+              'Message', 'ExternalSystem', 'ExposedService', 'Screen', 'Path', 'Feature', 'Task',
+              'GuaranteeBlock', 'Layout', 'Window', 'Style', 'Profile']
 
 
 # ---------------------------------------------------------------- termini
@@ -211,6 +215,13 @@ class Terms:
                     out.append({'names': [a, b], 'at': [{k: d[k] for k in ('class', 'file', 'line')} for d in (da, db)]})
             if out:
                 entry['clashes'] = out
+
+    def declared(self, name, cls):
+        """(termine, nome dichiarato) della dichiarazione di classe `cls` con quel nome, o None."""
+        entry = self.defs.get(term_key(name), {})
+        written = ' '.join(name.split()).lower()
+        return next(((entry['text'], own) for own, d in entry.get('names', [])
+                     if d['class'] == cls and own.lower() == written), None)
 
     def alias(self, alias, of_text):
         key = term_key(of_text)
@@ -753,7 +764,7 @@ def _all_entries(el, prop):
 
 def _define_terms(elements, terms):
     for el in elements:
-        if el['name'] and el['class'] not in (None, 'GuaranteeBlock'):
+        if el['name'] and el['class'] not in READING | {None, 'GuaranteeBlock'}:
             terms.define(el['name'], el['class'], el['id'], el['file'], el['line'])
             if el.get('plural'):
                 terms.alias(el['plural'], el['name'])
@@ -794,6 +805,18 @@ def _define_terms(elements, terms):
                 terms.define(am.group(1), 'Input', el['id'], el['file'], it['line'], scope=el['id'])
 
 
+def _cited(el, prop, terms):
+    """I nomi elencati in una clausola di READING, nella forma dichiarata se la dichiarazione c'è."""
+    out = []
+    for it in _all_entries(el, prop):
+        for part in re.split(r',\s*', it['text'].strip().rstrip('.')):
+            # `A e B` sono due nomi, salvo che esista una dichiarazione che si chiama così.
+            for name in [part] if terms.declared(part, CITES[prop]) else split_names(part):
+                hit = terms.declared(name, CITES[prop])
+                out.append({'name': hit[1] if hit else name, 'line': it['line']})
+    return out
+
+
 def _semantics(el, d, terms):
     c = el['clauses']
     cls = el['class']
@@ -830,20 +853,28 @@ def _semantics(el, d, terms):
             rules.append(r)
         if rules:
             el['rules'] = rules
-    if cls in ('Action', 'Query', 'Screen', 'Path', 'ExposedService'):
+    if cls in READING:
+        for prop in CITES:
+            if prop in c:
+                el[prop] = _cited(el, prop, terms)
+        if 'result' in c:
+            el['result'] = ' '.join(it['text'] for it in _all_entries(el, 'result'))
+    if cls in ('Action', 'Query', 'Screen', 'Path', 'ExposedService', 'Task'):
         prop = 'who' if cls in ('Action', 'Query') else 'for'
         who = []
         for it in _all_entries(el, prop):
-            refs, _ = terms.find(it['text'])
-            w = {'text': it['text'], 'line': it['line']}
-            if refs:
-                w['actor'] = refs[0][0]
-            elif F['anyone'].match(it['text'].strip()):
-                w['actor'] = '*'
-            cm = re.search(r'%s%s\s+%s\s*(.+)$' % (BL, F['with'], F['def']), it['text'].rstrip('.'))
-            if cm:
-                w['condition'] = cm.group(0)
-            who.append(w)
+            # `un Bibliotecario, un Socio`: una voce per attore.
+            for text in re.split(r',\s+(?=%s)' % F['indef'], it['text']):
+                refs, _ = terms.find(text)
+                w = {'text': text, 'line': it['line']}
+                if refs:
+                    w['actor'] = refs[0][0]
+                elif F['anyone'].match(text.strip()):
+                    w['actor'] = '*'
+                cm = re.search(r'%s%s\s+%s\s*(.+)$' % (BL, F['with'], F['def']), text.rstrip('.'))
+                if cm:
+                    w['condition'] = cm.group(0)
+                who.append(w)
         el['who'] = who
     if cls == 'Action':
         el['preconditions'] = []
@@ -952,7 +983,15 @@ def _ref(term, line, prop, written, cls=None):
 def _collect_refs(elements, terms):
     for el in elements:
         refs, unresolved = [], []
+        cited = CITES if el['class'] in READING else {}
+        for prop in cited:
+            for x in el.get(prop, []):
+                hit = terms.declared(x['name'], CITES[prop])
+                if hit:
+                    refs.append(_ref(hit[0], x['line'], prop, None, CITES[prop]))
         for text, line, prop in texts_of(el):
+            if prop in cited:
+                continue  # nomi di dichiarazioni, non frasi: quelli che non esistono li segnala il controllo
             r, u = terms.find(text, el['id'], written=True)
             refs.extend(_ref(t, line, prop, w, c) for t, _, w, c in r)
             if el['area'] == 'program' and prop not in NOT_NORMATIVE:

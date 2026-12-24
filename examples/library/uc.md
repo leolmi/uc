@@ -1,5 +1,8 @@
 # Programma: Biblioteca
 
+Una biblioteca presta libri ai propri soci e sa in ogni momento quali copie sono fuori, chi le
+ha e quando devono rientrare.
+
 Versione: 1.0
 Versione UC: 0.1
 Lingua: italiano
@@ -33,9 +36,10 @@ Moduli:
 3. Prestiti (loans.uc.md): prestiti, restituzioni, multe, promemoria. È il cuore del programma.
 4. Sistemi esterni (external.uc.md): la posta elettronica.
 5. Interazione (interaction.uc.md): le schermate di bibliotecari e soci.
+6. Funzionalità (features.uc.md): che cosa fa il sistema e che cosa ne ottiene chi lo usa.
 
 Catalogo usa Soci; Prestiti usa Soci, Catalogo e Sistemi esterni;
-Interazione usa tutti gli altri.
+Interazione usa tutti i precedenti; Funzionalità usa Soci, Catalogo e Prestiti.
 
 Layout noti:
 - layouts/classic: sobrio, denso al banco, arioso per i soci; si adatta al telefono

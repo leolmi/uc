@@ -1,8 +1,9 @@
 ---
 name: uc-new
 description: >-
-  Crea da zero un progetto UC (Uman-Code) intervistando l'utente: intento, attori, concetti,
-  regole, azioni, schermate, esempi, fino a un programma che supera il controllo. Usare quando
+  Crea da zero un progetto UC (Uman-Code) intervistando l'utente: intento, attori e
+  compiti, concetti, regole, azioni, esempi, schermate o servizi esposti, fino a un programma
+  che supera il controllo e su cui ogni compito si può svolgere. Usare quando
   si chiede di "creare un progetto UC", "iniziare un programma UC", "descrivere in UC" un
   software che ancora non esiste. Se il software esiste già e se ne hanno i sorgenti usare
   `uc-extraction`; per lavorare in un progetto UC esistente usare `uc`.
@@ -32,6 +33,8 @@ ordine delle dichiarazioni). Strumenti: `<uc>` è
    scrive in `Fuori perimetro:`.
 5. **Gli esempi sono la prova** che una regola è stata capita: si scrivono con l'utente, con
    dati veri del suo dominio.
+6. **Si parte da chi usa il software e da che cosa deve ottenere**, persona o altro software che
+   sia. I compiti dicono che cosa serve; la struttura la dà il dominio, non le schermate.
 
 ## Procedimento
 
@@ -40,9 +43,9 @@ ordine delle dichiarazioni). Strumenti: `<uc>` è
    funzionalità, schizzi, mockup)." Si accetta testo, percorsi o entrambi. I materiali si
    copiano nella cartella `draft/` del progetto (il testo dato a voce in `draft/idea.md`):
    restano come fonte dell'intento, non normativi e non controllati. Poi si leggono tutti,
-   immagini comprese, e si propone all'utente una **prima mappa**: attori, concetti,
-   schermate, azioni che i materiali mostrano; a parte ciò che riguarda l'aspetto (va a un
-   layout, non al programma) e l'elenco di ciò che i materiali non dicono (regole, rifiuti,
+   immagini comprese, e si propone all'utente una **prima mappa**: attori, compiti,
+   concetti, schermate, azioni che i materiali mostrano; a parte ciò che riguarda l'aspetto
+   (va a un layout, non al programma) e l'elenco di ciò che i materiali non dicono (regole, rifiuti,
    stati, limiti). I passi seguenti partono dalla mappa: si confermano le proposte e si
    chiede solo ciò che manca. Senza materiali si procede con l'intervista dal passo 1.
 1. **Intento.** Chi usa il software, che problema ha oggi, che cosa gli serve, che cosa resta
@@ -56,21 +59,37 @@ ordine delle dichiarazioni). Strumenti: `<uc>` è
    Una convenzione che diventa necessaria dopo (per esempio il primo importo) si propone
    allo stesso modo quando serve. Se l'utente non può rispondere, valgono i predefiniti e
    nel riepilogo si elencano come non confermati.
-3. **Attori e concetti.** Chi fa che cosa; le cose di cui il software tiene traccia, con
-   attributi, stati e regole. Si divide per area del dominio: un modulo per area, più
-   `external.uc.md` per i sistemi esterni e `interaction.uc.md` per le schermate.
-4. **Azioni e interrogazioni**, un'area per volta: chi può, che cosa serve, quando è
-   rifiutata e con quale messaggio, che cosa cambia. Per ogni azione gli esempi: il caso
-   normale e ogni rifiuto.
-5. **Sistemi esterni** (posta, pagamenti, altri software): che cosa sanno fare e con quali
+3. **Attori e compiti.** Chi usa il software (persone, altri software, nessuno in diretta) e
+   che cosa deve ottenere. Per ogni compito l'utente racconta come lo svolge: che cosa sa, che
+   cosa decide, che cosa può andare storto, senza nominare schermate. Si scrivono in
+   `draft/tasks.md`; forma e domande, diverse secondo il destinatario, in `guides/tasks.md`.
+4. **Concetti e regole.** Dai racconti, le cose di cui il software tiene traccia, con attributi,
+   stati e regole. Si divide per area del dominio, non per schermata né per compito: un modulo
+   per area, più `external.uc.md` per i sistemi esterni e `interaction.uc.md` per le
+   schermate.
+5. **Azioni e interrogazioni**, un'area per volta, quelle che i compiti chiedono:
+   chi può, che cosa serve, quando è rifiutata e con quale messaggio, che cosa cambia. Per ogni
+   azione gli esempi: il caso normale e ogni rifiuto.
+6. **Sistemi esterni** (posta, pagamenti, altri software): che cosa sanno fare e con quali
    esiti, mai quale prodotto li realizza.
-6. **Interazione**: per ogni attore la schermata iniziale, che cosa vede e che cosa può fare
-   in ogni schermata, come ci si sposta.
-7. **Controllo e rilettura**: `<uc> check <progetto>` senza errori; avvisi corretti o
+7. **Interazione**, compito per compito. Per le persone: la schermata iniziale di ogni attore,
+   che cosa vede e che cosa può fare in ogni schermata, come ci si sposta. Per gli altri
+   software: i Servizi esposti, con le risposte che devono distinguere.
+8. **Ripercorrere i compiti**: ogni compito di `draft/tasks.md` si percorre sul programma, dalla
+   schermata iniziale o dalla richiesta fino al risultato; si mostra all'utente la tabella dei
+   cammini con ciò che manca, è di troppo o si scopre tardi, e si corregge (`guides/tasks.md`,
+   "Ripercorrere i compiti"). È il momento in cui l'utente vede il flusso prima della release.
+   Poi si scrive `features.uc.md` (linguaggio §11.4), citato per ultimo in `Moduli:`: le
+   **Funzionalità**, che cosa fa il sistema, con ogni azione in una sola; e i **Compiti**, dai
+   racconti di `draft/tasks.md`, solo quelli il cui `Risultato:` dice più del nome dell'azione. Si
+   propongono nomi e raggruppamento, decide l'utente. Se il programma ha poche azioni si può
+   omettere. Sotto `# Programma:` va la sintesi: una frase che dice che cosa è il software.
+9. **Controllo e rilettura**: `<uc> check <progetto>` senza errori; avvisi corretti o
    motivati; poi la rilettura di ciò che lo strumento non vede (skill `uc`, passo 5).
-8. **Riepilogo all'utente**: `<uc> index <progetto> --md`, le decisioni rimaste aperte e che
-   cosa serve per realizzare: un profilo, anche uno di quelli pronti della skill
-   `uc-realize` (`profiles/`), e facoltativamente un layout.
+10. **Riepilogo all'utente**: la mappa da esplorare nel browser (`<uc> map <progetto>`),
+    `<uc> index <progetto> --md`, le decisioni rimaste aperte e che
+    cosa serve per realizzare: un profilo, anche uno di quelli pronti della skill
+    `uc-realize` (`profiles/`), e facoltativamente un layout.
 
 A ogni passo si mostra all'utente ciò che si è scritto e si aspetta la sua conferma prima del
 passo successivo. Se l'utente ha già dato tutte le decisioni e non può rispondere, si procede
@@ -81,6 +100,8 @@ decisione aperta, mai riempito con una scelta propria.
 
 | Che cosa | Dove |
 |---|---|
+| Compiti: racconto, domande, verifica | `guides/tasks.md` di questa skill |
+| Funzionalità e Compiti nel programma | `docs/03-language.md` §11.4 e `examples/library/features.uc.md` |
 | Attributi, regole, azioni, effetti | `skills/uc-extraction/rules/canonical-forms.md` (valgono per ogni programma, non solo per l'estrazione) |
 | Attori (`# Attore:`), schermate, percorsi | `docs/03-language.md` §7 |
 | Momenti e periodi (`dal X al Y`, `si sovrappone a`) | `docs/03-language.md` §2.2 e §2.4 |
@@ -92,7 +113,7 @@ decisione aperta, mai riempito con una scelta propria.
 
 Un controllo senza errori dice che il programma è ben formato, non che è completo: le
 condizioni restano testo libero, e lo strumento non sa se una parola come "si sovrappongono" è
-stata definita. Per questo il passo 7 comprende la rilettura.
+stata definita. Per questo il passo 9 comprende la rilettura.
 
 ## Quando una forma manca
 

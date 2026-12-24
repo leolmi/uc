@@ -1,5 +1,7 @@
 # Programma: <Nome>
 
+<La sintesi: che cosa è il software, in una frase.>
+
 Versione: 0.1
 Versione UC: 0.1
 Lingua: italiano

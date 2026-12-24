@@ -125,12 +125,12 @@ Se l'utente ha detto di procedere **senza domande né conferme**, le fermate dei
 | `program.model.json` | Il programma realizzato, come lo ha letto lo strumento: `<uc> parse <progetto> --out <release>/.uc/program.model.json`. È il termine di confronto di `uc-evolve` |
 | `decisions.md` | Una decisione per voce: scelta, alternative scartate, punto del profilo o del layout che la motiva. Modello in `templates/decisions.md` |
 | `components.md` | Per ogni finestra e regione del layout (senza layout: per ogni schermata e sua voce), il componente scelto. Le librerie grafiche compaiono qui e solo qui. Colori, spazi e caratteri scelti dalla release stanno invece in `release.md`, fra i dettagli grafici locali |
-| `trace.md` | Per ogni elemento del programma (`Classe:Nome`): i file che lo realizzano e i test che lo provano. Tutti gli elementi di `<uc> index <progetto> --md`, nel suo ordine, compresi programma e moduli; non layout e profili. Alla riga del programma vanno i file che non realizzano un elemento solo: dove è scritta la versione, il `README.md`, l'avvio. Modello in `templates/trace.md` |
+| `trace.md` | Per ogni elemento del programma (`Classe:Nome`): i file che lo realizzano e i test che lo provano. Tutti gli elementi di `<uc> index <progetto> --md`, nel suo ordine, compresi programma e moduli; non layout e profili, né Funzionalità e Compiti, che non hanno codice. Alla riga del programma vanno i file che non realizzano un elemento solo: dove è scritta la versione, il `README.md`, l'avvio. Modello in `templates/trace.md` |
 | `changes/` | La riempie `uc-evolve`, una cartella per modifica. Alla prima release non si crea |
 
 `program.model.json` si salva **dopo** la verifica, dal programma così com'è in quel momento:
 `<uc> diff <release>/.uc/program.model.json <progetto>` deve dare nessuna differenza.
-`trace.md` deve avere una riga per ogni elemento dell'indice: quelli senza codice (per
+`trace.md` deve avere una riga per ogni elemento dell'indice, con le eccezioni della tabella: quelli senza codice (per
 esempio un attore che è solo un ruolo) si scrivono lo stesso, con il motivo.
 
 ## Regole

@@ -212,6 +212,208 @@ chiave nella lingua del programma tramite un lessico, termini di dominio mai tra
 programma è scritto in una sola lingua; la mescolanza resta confinata alla forma canonica,
 dove la leggono gli strumenti.
 
+### B21 — Compiti degli utenti e invecchiamento delle schermate · `aperta`
+**Adottata in parte** (2026-12-25): la dichiarazione `# Compito:` con `Per:`, `Risultato:`,
+`Consulta:`, `Azioni:` e `Reazioni:` è nel [Linguaggio §11.4](03-language.md), insieme alle
+Funzionalità (B22). Restano aperti, perché mai provati: `Dipendenze:` nel compito, `Compiti:` nel
+profilo, il segnale di invecchiamento.
+
+Le schermate e i percorsi invecchiano prima delle regole: si dividono, si spostano parti in
+finestre dedicate, si nascondono controlli che affollano. Di solito il compito dell'utente, in
+grande, resta lo stesso; cambiano i **sottocompiti**, che si complicano e si ridistribuiscono
+quando aumentano le variabili, cambiano le correlazioni o entrano in gioco altri servizi.
+Oggi una Schermata dice che cosa mostra e permette, non a quale compito serve; `Percorso`
+(§7.7 di [Linguaggio](03-language.md)) descrive solo le sequenze guidate. Manca quindi un
+criterio scritto per dire che una schermata è diventata scomoda.
+
+Tre livelli, dal più stabile al più mutevole:
+1. **Compito**: il risultato che l'utente vuole. Si scrive nel programma.
+2. **Sottocompiti**: che cosa l'utente deve sapere, decidere o fornire, e che cosa dipende da
+   che cosa. Si ricavano in gran parte da `Richiede:`, `Quando:` e dai Sistemi esterni; si
+   scrivono solo le dipendenze che non si deducono.
+3. **Distribuzione**: in quali schermate, passi e finestre stanno. Sono le Schermate e i
+   Percorsi del programma e le Finestre del layout.
+
+Proposta: una dichiarazione `# Compito:`, che **non nomina schermate** e perciò sopravvive
+alle loro revisioni. È **divisa in due** (deciso dall'autore, 2026-12-24), secondo il criterio
+di A3: nel programma ciò che vale ovunque, nel profilo quanto spesso e in che condizioni il
+compito si svolge, che cambia da un cliente all'altro. Sintassi da validare, sull'esempio
+Biblioteca. Nel programma:
+
+```markdown
+# Compito: Prestare una copia
+
+Per: un Bibliotecario.
+Risultato: il Socio esce con la Copia e il Prestito è registrato.
+Azioni: Presta copia.
+Dipendenze:
+- la Copia si sceglie dopo aver visto se il Socio può prendere in prestito
+```
+
+Un compito può non avere azioni: chi vuole solo sapere qualcosa cita le interrogazioni con
+`Consulta:` (emerso da carpool, "Sapere come viaggia mio figlio"). `Azioni:` e `Consulta:` sono
+entrambe facoltative, ma ne serve almeno una. Il rapporto con le Funzionalità è in B22.
+
+Nel profilo "Rete nazionale delle biblioteche":
+
+```markdown
+Compiti:
+- Prestare una copia: molte volte al giorno, al banco, con il Socio davanti e altri in attesa
+```
+
+Nel profilo "Biblioteca di quartiere" la stessa voce può dire `poche decine di volte al giorno,
+al banco, di rado con altri in attesa`: stesso compito, stesse schermate, comodità diversa.
+
+Dal programma gli strumenti ricaverebbero:
+- **i sottocompiti**: due decisioni (quale Socio, quale Copia) e che cosa serve sapere per non
+  farsi rifiutare: lo Stato del Socio, i suoi Prestiti scaduti e quanti ne ha attivi, lo Stato
+  della Copia;
+- **il cammino nelle schermate di oggi**: Banco → Elenco soci → Scheda socio → Presta copia,
+  cioè due passaggi di schermata prima dell'azione. La Scheda socio mostra tutto ciò che serve
+  sul Socio; lo Stato della Copia non si vede in nessun punto del cammino;
+- **il segnale di invecchiamento**, dalla differenza fra due versioni. Se Presta copia
+  chiedesse anche una Sede di riconsegna e una verifica a un Sistema esterno: "Prestare
+  una copia passa da 2 a 3 decisioni e attende un sistema esterno; le sue schermate non sono
+  cambiate: da rivedere".
+
+Dal profilo viene il **peso**: lo stesso segnale conta di più per un compito ripetuto molte
+volte al giorno con altri in attesa che per uno annuale. Un compito che il profilo non cita ha
+peso normale. Il profilo pesa i compiti, non ne aggiunge e non ne cambia il risultato.
+
+Il segnale non dice se un'interfaccia è comoda né come rifarla: indica dove riguardare. La
+comodità si scopre con l'uso, e il motivo di una revisione andrebbe conservato ("divisa perché
+al banco si sbagliava pulsante").
+
+Domande:
+- se due profili chiedono distribuzioni diverse, basta un layout diverso? Il layout dispone ciò
+  che una Schermata contiene, ma non può dividere o unire Schermate, che stanno nel programma;
+- frequenza e condizioni d'uso, nel profilo, sono testo libero o un vocabolario chiuso, usabile dai controlli?
+- il segnale scatta a ogni aumento o oltre una soglia? Come si dice "rivista, va bene così"?
+- dove si conserva il motivo di una revisione: in una nota del programma o nel `change.md`
+  della release?
+- un'azione permessa da una schermata ma che non serve a nessun Compito merita un avviso? **No**
+  (deciso dall'autore, 2026-12-25): nelle gestioni semplici il compito ripeterebbe l'azione. La
+  copertura la controllano le Funzionalità (WRN12);
+- nell'estrazione, i Compiti si possono dedurre dal codice o si chiedono agli utenti?
+
+Collegato: il mockup generato dal programma (`TODO.md`), su cui provare i Compiti prima di
+realizzare, e la Simulazione (sezione E).
+
+### B22 — Funzionalità: che cosa fa il sistema · `decisa`
+Adottata il 2026-12-25: [Linguaggio §11.4](03-language.md), [Ontologia §3](07-ontology.md).
+
+Chi apre un programma UC trova l'intento, i moduli e poi subito azioni e concetti. Manca il
+livello di mezzo: l'elenco di ciò che il sistema fa, da cui scendere ai dettagli e capire dove
+intervenire. Il prototipo della mappa (`uc map`, su `examples/carpool/`) ha mostrato che servono
+due livelli diversi, da non confondere:
+- la **Funzionalità** dice che cosa fa il sistema: "Sottoscrizione dei guidatori";
+- il **Compito** (B21) dice che cosa ottiene un attore: "Trovare un passaggio per mio figlio".
+
+Un compito può attraversare più funzionalità, e una funzionalità può servire a più compiti.
+
+Alternative scartate:
+- *il Modulo è la funzionalità*: il modulo dice dove una cosa è scritta, e segue il dominio. In
+  carpool il modulo Viaggi, da solo, contiene quattro funzionalità su sei;
+- *si ricavano dalle azioni*: gli strumenti sanno raggruppare le azioni che toccano gli stessi
+  concetti, ma non dare al gruppo un nome e un senso.
+
+Proposta: tre cose da scrivere, il resto si ricava.
+
+**1. La sintesi**: il paragrafo di descrizione sotto `# Programma:`, una frase. Non serve un
+costrutto nuovo: ogni dichiarazione può già avere una descrizione. L'Intento resta il perché.
+
+```markdown
+# Programma: Passaggi
+
+Un gruppo di famiglie organizza da sé, settimana per settimana, i passaggi in auto dei figli
+agli allenamenti.
+
+Versione: 0.2
+```
+
+**2. Le funzionalità**: una dichiarazione `# Funzionalità:`, in un modulo proprio
+(`features.uc.md`) che usa tutti gli altri, come Interazione.
+
+```markdown
+# Funzionalità: Sottoscrizione dei guidatori
+
+Un genitore si offre di guidare in una corsa e dice quanti figli può portare. Può correggere i
+posti o ritirarsi.
+
+Azioni: Offri auto, Cambia posti, Ritira auto.
+
+# Funzionalità: Orari del giro e alternanza dei guidatori
+
+Chi guida fissa a che ora passa da ciascun figlio. Il conteggio delle corse guidate da ogni
+famiglia aiuta ad alternarsi, senza assegnare i turni.
+
+Consulta: Turni.
+Azioni: Fissa orario.
+```
+
+| Clausola | Contenuto | Quante volte |
+|---|---|---|
+| `Consulta:` | interrogazioni | una stessa interrogazione può stare in più funzionalità |
+| `Azioni:` | azioni | ogni azione sta in **una sola** funzionalità: è la risposta a "dove intervengo?" |
+| `Reazioni:` | solo quelle che nessuna azione provoca, per esempio a orario | come le azioni |
+| `Servizi:` | Servizi esposti ad altri sistemi (emerso da Biblioteca) | come le azioni |
+
+Sono tutte facoltative, ma ne serve almeno una: in Biblioteca "Consultazione del catalogo" e
+"Controllo delle scadenze" non hanno azioni.
+
+**3. I compiti**: la dichiarazione di B21, con in più `Consulta:` e `Reazioni:` (quelle che fanno
+una parte del lavoro al posto dell'attore). Stanno nello stesso modulo.
+
+**Che cosa non si scrive**, perché il programma lo dice già:
+
+| Si ricava | Da |
+|---|---|
+| gli attori di una funzionalità | `Chi:` delle sue azioni e interrogazioni |
+| gli ingressi: le informazioni che le servono | `Richiede:`, `Quando:`, `Effetto:`, le regole che possono rifiutare, le condizioni con un nome |
+| le uscite: ciò che crea, cambia o elimina, e chi avvisa | `Effetto:`, anche delle reazioni provocate |
+| le reazioni provocate da un'azione | `Quando:` della reazione |
+| le funzionalità che un compito attraversa | le azioni e le interrogazioni in comune |
+
+Scriverli vorrebbe dire dire due volte la stessa cosa, con il rischio che le due versioni
+divergano.
+
+**Valore normativo**: nessuno sul comportamento. Funzionalità e compiti organizzano la lettura:
+se si tolgono, il software è lo stesso. Spostare un'azione da una funzionalità a un'altra non
+chiede quindi di aggiornare le release. È un'eccezione alla regola del
+[Linguaggio §1.2](03-language.md) (è normativo ciò che sta in una clausola), scritta lì.
+
+**Controlli**:
+- un nome citato che non esiste è un errore, come ogni altro termine (ERR10);
+- un'azione in due funzionalità è un errore (ERR21), e così una dichiarazione che non cita niente
+  (ERR20);
+- se il programma dichiara almeno una Funzionalità, è un avviso ogni azione, interrogazione,
+  reazione o servizio esposto che non sta in nessuna (WRN12); per i Compiti nessun avviso;
+- un programma che non ne dichiara è valido: per i più piccoli basta l'elenco delle azioni, e la
+  mappa usa i moduli.
+
+Domande:
+- in un programma grande le funzionalità possono essere decine: serve un raggruppamento, o basta
+  un file di funzionalità per area?
+- una funzionalità che il perimetro esclude solo in parte ("alternanza", ma senza assegnare i
+  turni) deve rimandare alla voce di `Fuori perimetro:`?
+- nell'estrazione le funzionalità si possono proporre dal menu del software originale?
+
+**Prova su Biblioteca** (2026-12-25, ora in `examples/library/features.uc.md`): 5 funzionalità e 9 compiti
+(7 del Bibliotecario, 2 del Socio) coprono tutte le azioni, le interrogazioni e la reazione.
+- *Regge*: ogni azione sta in una sola funzionalità senza forzature; i moduli Catalogo e Prestiti si
+  dividono in due funzionalità ciascuno; la reazione a orario ha trovato posto da sé.
+- *Mancava `Servizi:`*: Disponibilità libro, che serve ad altri sistemi, non aveva dove stare.
+- *Mancava `Reazioni:` nei compiti*: "Restituire in tempo" del Socio si regge per metà sul
+  Promemoria di scadenza, che il compito non poteva citare.
+- *I compiti trovano le lacune del programma*, le funzionalità no. Scrivendo il risultato e
+  seguendo il cammino si vede che (lacune ancora da correggere nell'esempio):
+  - "Riprendere una copia": dalla Copia non si risale a chi ce l'ha, bisogna sapere già il Socio;
+  - "Sollecitare chi è in ritardo": nessuna schermata mostra Telefono o Indirizzo email del Socio;
+  - "Prestare una copia": lo Stato della Copia non si vede nel cammino (già notato in B21).
+- *Rischio*: per le gestioni semplici il compito ripete l'azione ("Iscrivere un socio" e Iscrivi
+  socio). Il valore sta nel `Risultato:`; se non aggiunge nulla, il compito è superfluo. Per questo
+  l'avviso sulle azioni scoperte vale solo per le Funzionalità.
+
 ## C. Realizzazione
 
 ### C1 — Come sceglie lo stack l'AI? · `proposta`

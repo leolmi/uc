@@ -1,6 +1,9 @@
 # Programma: Passaggi
 
-Versione: 0.1
+Un gruppo di famiglie organizza da sé, settimana per settimana, i passaggi in auto dei figli
+agli allenamenti.
+
+Versione: 0.2
 Versione UC: 0.1
 Lingua: italiano
 
@@ -29,11 +32,13 @@ Fuori perimetro:
 
 Moduli:
 1. Famiglie (families.uc.md): chi fa parte del gruppo, genitori e figli.
-2. Allenamenti (practices.uc.md): giorni, luoghi e orari, uguali ogni settimana.
+2. Allenamenti (practices.uc.md): giorni, luoghi e orari, uguali ogni settimana, e i giorni in cui saltano.
 3. Viaggi (rides.uc.md): chi guida, chi sale e a che ora. È il cuore del programma.
 4. Interazione (interaction.uc.md): le schermate dei genitori.
+5. Funzionalità (features.uc.md): che cosa fa il programma e che cosa ne ottiene un genitore.
 
-Allenamenti usa Famiglie; Viaggi usa Famiglie e Allenamenti; Interazione usa tutti gli altri.
+Allenamenti usa Famiglie; Viaggi usa Famiglie e Allenamenti; Interazione usa tutti i
+precedenti; Funzionalità usa Famiglie, Allenamenti e Viaggi.
 
 Profili noti:
 - profiles/small-team.profile.uc.md: un piccolo gruppo, in rete, ognuno con il proprio accesso

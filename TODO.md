@@ -3,6 +3,14 @@
 ## Ideazione e primo approccio
 
 - [x] `uc-new` parte dall'idea: testo o percorso dei materiali, copiati in `draft/`.
+- [x] `uc-new` parte dai compiti (`draft/tasks.md`) e li ripercorre sul programma (B21).
+- [ ] Provare il nuovo ordine di `uc-new` con un'intervista intera. Provato solo il passo 8, su
+      `examples/carpool/`: sette voci in `draft/tasks.md`, tutte risolte nella 0.2.
+- [x] Funzionalità e Compiti nel linguaggio (03 §11.4, B22 e B21) al posto di `draft/map.md`: strumenti,
+      mappa (`uc map`), skill, `features.uc.md` in `examples/carpool/` e `examples/library/`.
+- [ ] Rigenerazione automatica della mappa.
+- [ ] Lacune delle schermate di `examples/library/` trovate dai compiti (elenco in B22).
+- [ ] Resto di B21: `Dipendenze:` nel compito, `Compiti:` nel profilo, invecchiamento delle schermate.
 - [ ] Mockup generato dal programma UC, da confrontare con i materiali di `draft/`.
 - [ ] Flusso del primo utente (hello world): installazione → `uc-new` → `uc-realize` →
       modifica con `uc-evolve` → secondo profilo. Esempio in `examples/hello/`.
@@ -43,7 +51,7 @@
       Allenamento): raggiungibile (WRN08), e `andare alla Schermata Allenamenti` è riconosciuto.
 - [x] Aggiramenti tolti da `examples/carpool/`: regole sulla Corsa nel modulo Viaggi, Schermata
       Allenamenti.
-- [ ] **Da completare, sospesa il 2026-12-24:** `examples/carpool-cloud/` (profilo
+- [ ] **Da completare, sospesa il 2026-12-24:** `examples/carpool-cloud/` (realizza la 0.1; il programma è alla 0.2, da portare con `uc-evolve`; profilo
       `small-team`). Codice e prove fatti (81 su 81), non pubblicata. Restano: approvazione
       dell'aspetto; L-01 (Modifica allenamento che cambia il Giorno); prova su Cloudflare.
 

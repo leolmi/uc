@@ -12,7 +12,7 @@
 | **Layout** | Una soluzione grafica completa del programma, indipendente dai componenti; un progetto ne può avere più d'uno. |
 | **Finestra** | Nel layout, un tipo di finestra: dà l'impronta (disposizione) a tutte le schermate simili. |
 | **Materiali** | Mockup, immagini, video di un layout: di riferimento, non normativi. |
-| **Bozza** (`draft/`) | I materiali con cui l'autore ha descritto l'idea prima del programma (testi, schizzi, mockup): fonte dell'intento, non normativi. |
+| **Bozza** (`draft/`) | I materiali con cui l'autore ha descritto l'idea prima del programma (testi, schizzi, mockup) e i compiti raccontati nell'intervista (`tasks.md`): fonte dell'intento, non normativi. |
 | **Promozione** | Riportare nel layout (o nel programma) un dettaglio deciso in una release, perché valga per tutte. |
 | **Ontologia del linguaggio** | Il metamodello di UC: classi, proprietà, vincoli, con identificatori in inglese e un lessico per ogni lingua ([07-ontology.md](07-ontology.md)). |
 | **Lessico** | La corrispondenza fra le parole chiave di una lingua e gli identificatori dell'ontologia. |
@@ -29,6 +29,8 @@
 | **Regola** | Derivazione, condizione nominata, vincolo o attesa. |
 | **Vincolo** | Regola che non può mai essere violata: le azioni che la violerebbero sono rifiutate. |
 | **Proprietà** | Affermazione che deve seguire dalle regole; viene verificata, non imposta. |
+| **Funzionalità** | Che cosa fa il sistema: raccoglie sotto un nome le azioni, le interrogazioni, le reazioni e i servizi esposti che la compongono. Organizza la lettura, senza valore sul comportamento. |
+| **Compito** | Che cosa ottiene un attore usando il software, con le azioni e le interrogazioni che gli servono; non nomina schermate. Come la Funzionalità, senza valore sul comportamento. |
 | **Azione** | Operazione richiesta da un attore, con precondizioni, effetti ed esiti. |
 | **Reazione** | Operazione che il sistema compie da solo quando accade un fatto o a un'ora stabilita. |
 | **Procedimento** | Calcolo descritto a passi, senza effetti. |

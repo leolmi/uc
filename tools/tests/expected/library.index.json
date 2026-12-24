@@ -106,6 +106,31 @@
    ]
   },
   {
+   "kind": "module",
+   "name": "Funzionalità",
+   "files": [
+    "features.uc.md"
+   ],
+   "summary": "che cosa fa il sistema e che cosa ne ottiene chi lo usa.",
+   "elements": [
+    "Module:Funzionalità",
+    "Feature:Prestito e restituzione",
+    "Feature:Controllo delle scadenze",
+    "Feature:Consultazione del catalogo",
+    "Feature:Gestione dei libri e delle copie",
+    "Feature:Gestione dei soci",
+    "Task:Prestare una copia",
+    "Task:Riprendere una copia",
+    "Task:Sollecitare chi è in ritardo",
+    "Task:Iscrivere un socio",
+    "Task:Decidere chi può usare la tessera",
+    "Task:Mettere un libro a disposizione",
+    "Task:Occuparsi di una copia rovinata",
+    "Task:Trovare un libro da leggere",
+    "Task:Restituire in tempo"
+   ]
+  },
+  {
    "kind": "layout",
    "name": "classic",
    "files": [
@@ -193,12 +218,30 @@
    ],
    "usedBy": [
     {
+     "element": "Feature:Gestione dei libri e delle copie",
+     "in": [
+      "actions"
+     ],
+     "lines": [
+      34
+     ]
+    },
+    {
      "element": "Screen:Scheda libro",
      "in": [
       "allows"
      ],
      "lines": [
       73
+     ]
+    },
+    {
+     "element": "Task:Mettere un libro a disposizione",
+     "in": [
+      "actions"
+     ],
+     "lines": [
+      84
      ]
     }
    ]
@@ -265,12 +308,30 @@
    ],
    "usedBy": [
     {
+     "element": "Feature:Gestione dei libri e delle copie",
+     "in": [
+      "actions"
+     ],
+     "lines": [
+      34
+     ]
+    },
+    {
      "element": "Screen:Catalogo",
      "in": [
       "allows"
      ],
      "lines": [
       61
+     ]
+    },
+    {
+     "element": "Task:Mettere un libro a disposizione",
+     "in": [
+      "actions"
+     ],
+     "lines": [
+      84
      ]
     }
    ]
@@ -340,12 +401,30 @@
      ]
     },
     {
+     "element": "Feature:Gestione dei soci",
+     "in": [
+      "actions"
+     ],
+     "lines": [
+      42
+     ]
+    },
+    {
      "element": "Screen:Scheda socio",
      "in": [
       "allows"
      ],
      "lines": [
       49
+     ]
+    },
+    {
+     "element": "Task:Decidere chi può usare la tessera",
+     "in": [
+      "actions"
+     ],
+     "lines": [
+      77
      ]
     }
    ]
@@ -401,12 +480,30 @@
    ],
    "usedBy": [
     {
+     "element": "Feature:Gestione dei libri e delle copie",
+     "in": [
+      "actions"
+     ],
+     "lines": [
+      34
+     ]
+    },
+    {
      "element": "Screen:Scheda libro",
      "in": [
       "allows"
      ],
      "lines": [
       74
+     ]
+    },
+    {
+     "element": "Task:Occuparsi di una copia rovinata",
+     "in": [
+      "actions"
+     ],
+     "lines": [
+      91
      ]
     }
    ]
@@ -463,12 +560,30 @@
    ],
    "usedBy": [
     {
+     "element": "Feature:Gestione dei soci",
+     "in": [
+      "actions"
+     ],
+     "lines": [
+      42
+     ]
+    },
+    {
      "element": "Screen:Elenco soci",
      "in": [
       "allows"
      ],
      "lines": [
       33
+     ]
+    },
+    {
+     "element": "Task:Iscrivere un socio",
+     "in": [
+      "actions"
+     ],
+     "lines": [
+      69
      ]
     }
    ]
@@ -520,12 +635,30 @@
    ],
    "usedBy": [
     {
+     "element": "Feature:Gestione dei libri e delle copie",
+     "in": [
+      "actions"
+     ],
+     "lines": [
+      34
+     ]
+    },
+    {
      "element": "Screen:Scheda libro",
      "in": [
       "allows"
      ],
      "lines": [
       74
+     ]
+    },
+    {
+     "element": "Task:Occuparsi di una copia rovinata",
+     "in": [
+      "actions"
+     ],
+     "lines": [
+      91
      ]
     }
    ]
@@ -649,12 +782,30 @@
    ],
    "usedBy": [
     {
+     "element": "Feature:Prestito e restituzione",
+     "in": [
+      "actions"
+     ],
+     "lines": [
+      13
+     ]
+    },
+    {
      "element": "Screen:Scheda socio",
      "in": [
       "allows"
      ],
      "lines": [
       47
+     ]
+    },
+    {
+     "element": "Task:Prestare una copia",
+     "in": [
+      "actions"
+     ],
+     "lines": [
+      49
      ]
     }
    ]
@@ -735,12 +886,30 @@
    ],
    "usedBy": [
     {
+     "element": "Feature:Prestito e restituzione",
+     "in": [
+      "actions"
+     ],
+     "lines": [
+      13
+     ]
+    },
+    {
      "element": "Screen:Scheda socio",
      "in": [
       "allows"
      ],
      "lines": [
       48
+     ]
+    },
+    {
+     "element": "Task:Riprendere una copia",
+     "in": [
+      "actions"
+     ],
+     "lines": [
+      56
      ]
     }
    ]
@@ -792,12 +961,30 @@
    ],
    "usedBy": [
     {
+     "element": "Feature:Gestione dei soci",
+     "in": [
+      "actions"
+     ],
+     "lines": [
+      42
+     ]
+    },
+    {
      "element": "Screen:Scheda socio",
      "in": [
       "allows"
      ],
      "lines": [
       49
+     ]
+    },
+    {
+     "element": "Task:Decidere chi può usare la tessera",
+     "in": [
+      "actions"
+     ],
+     "lines": [
+      77
      ]
     }
    ]
@@ -849,12 +1036,30 @@
    ],
    "usedBy": [
     {
+     "element": "Feature:Gestione dei libri e delle copie",
+     "in": [
+      "actions"
+     ],
+     "lines": [
+      34
+     ]
+    },
+    {
      "element": "Screen:Scheda libro",
      "in": [
       "allows"
      ],
      "lines": [
       74
+     ]
+    },
+    {
+     "element": "Task:Occuparsi di una copia rovinata",
+     "in": [
+      "actions"
+     ],
+     "lines": [
+      91
      ]
     }
    ]
@@ -906,12 +1111,30 @@
    ],
    "usedBy": [
     {
+     "element": "Feature:Gestione dei soci",
+     "in": [
+      "actions"
+     ],
+     "lines": [
+      42
+     ]
+    },
+    {
      "element": "Screen:Scheda socio",
      "in": [
       "allows"
      ],
      "lines": [
       49
+     ]
+    },
+    {
+     "element": "Task:Decidere chi può usare la tessera",
+     "in": [
+      "actions"
+     ],
+     "lines": [
+      77
      ]
     }
    ]
@@ -1076,6 +1299,15 @@
      ]
     },
     {
+     "element": "Feature:Consultazione del catalogo",
+     "in": [
+      "description"
+     ],
+     "lines": [
+      23
+     ]
+    },
+    {
      "element": "Profile:Biblioteca di quartiere",
      "in": [
       "users"
@@ -1187,6 +1419,69 @@
      "lines": [
       14
      ]
+    },
+    {
+     "element": "Task:Decidere chi può usare la tessera",
+     "in": [
+      "for"
+     ],
+     "lines": [
+      73
+     ]
+    },
+    {
+     "element": "Task:Iscrivere un socio",
+     "in": [
+      "for"
+     ],
+     "lines": [
+      66
+     ]
+    },
+    {
+     "element": "Task:Mettere un libro a disposizione",
+     "in": [
+      "for"
+     ],
+     "lines": [
+      81
+     ]
+    },
+    {
+     "element": "Task:Occuparsi di una copia rovinata",
+     "in": [
+      "for"
+     ],
+     "lines": [
+      88
+     ]
+    },
+    {
+     "element": "Task:Prestare una copia",
+     "in": [
+      "for"
+     ],
+     "lines": [
+      46
+     ]
+    },
+    {
+     "element": "Task:Riprendere una copia",
+     "in": [
+      "for"
+     ],
+     "lines": [
+      53
+     ]
+    },
+    {
+     "element": "Task:Sollecitare chi è in ritardo",
+     "in": [
+      "for"
+     ],
+     "lines": [
+      60
+     ]
     }
    ]
   },
@@ -1266,6 +1561,24 @@
      ],
      "lines": [
       88
+     ]
+    },
+    {
+     "element": "Task:Restituire in tempo",
+     "in": [
+      "for"
+     ],
+     "lines": [
+      101
+     ]
+    },
+    {
+     "element": "Task:Trovare un libro da leggere",
+     "in": [
+      "for"
+     ],
+     "lines": [
+      95
      ]
     }
    ]
@@ -1488,7 +1801,7 @@
       "guarantees"
      ],
      "lines": [
-      61
+      65
      ]
     },
     {
@@ -1920,7 +2233,7 @@
       "guarantees"
      ],
      "lines": [
-      61
+      65
      ]
     },
     {
@@ -2176,7 +2489,7 @@
       "guarantees"
      ],
      "lines": [
-      62
+      66
      ]
     },
     {
@@ -2329,7 +2642,17 @@
      ]
     }
    ],
-   "usedBy": []
+   "usedBy": [
+    {
+     "element": "Feature:Consultazione del catalogo",
+     "in": [
+      "services"
+     ],
+     "lines": [
+      28
+     ]
+    }
+   ]
   },
   "ExternalSystem:Posta": {
    "class": "ExternalSystem",
@@ -2374,6 +2697,238 @@
      ]
     }
    ]
+  },
+  "Feature:Consultazione del catalogo": {
+   "class": "Feature",
+   "name": "Consultazione del catalogo",
+   "file": "features.uc.md",
+   "line": 23,
+   "endLine": 28,
+   "area": "program",
+   "module": "Funzionalità",
+   "summary": "Bibliotecari e soci cercano un libro per titolo o autore e vedono quante copie sono disponibili.",
+   "defines": [],
+   "uses": [
+    {
+     "element": "Actor:Bibliotecario",
+     "in": [
+      "description"
+     ],
+     "lines": [
+      23
+     ]
+    },
+    {
+     "element": "ExposedService:Disponibilità libro",
+     "in": [
+      "services"
+     ],
+     "lines": [
+      28
+     ]
+    },
+    {
+     "element": "Query:Catalogo",
+     "in": [
+      "queries"
+     ],
+     "lines": [
+      27
+     ]
+    }
+   ],
+   "usedBy": []
+  },
+  "Feature:Controllo delle scadenze": {
+   "class": "Feature",
+   "name": "Controllo delle scadenze",
+   "file": "features.uc.md",
+   "line": 15,
+   "endLine": 21,
+   "area": "program",
+   "module": "Funzionalità",
+   "summary": "Il sistema ricorda ai soci la scadenza tre giorni prima, mostra a ciascuno i propri prestiti e ai bibliotecari quelli i…",
+   "defines": [],
+   "uses": [
+    {
+     "element": "Query:I miei prestiti",
+     "in": [
+      "queries"
+     ],
+     "lines": [
+      20
+     ]
+    },
+    {
+     "element": "Query:Prestiti scaduti",
+     "in": [
+      "queries"
+     ],
+     "lines": [
+      20
+     ]
+    },
+    {
+     "element": "Reaction:Promemoria di scadenza",
+     "in": [
+      "reactions"
+     ],
+     "lines": [
+      21
+     ]
+    }
+   ],
+   "usedBy": []
+  },
+  "Feature:Gestione dei libri e delle copie": {
+   "class": "Feature",
+   "name": "Gestione dei libri e delle copie",
+   "file": "features.uc.md",
+   "line": 30,
+   "endLine": 35,
+   "area": "program",
+   "module": "Funzionalità",
+   "summary": "I libri in catalogo e la vita di ogni loro copia: l'arrivo, la riparazione, la dismissione.",
+   "defines": [],
+   "uses": [
+    {
+     "element": "Action:Aggiungi copia",
+     "in": [
+      "actions"
+     ],
+     "lines": [
+      34
+     ]
+    },
+    {
+     "element": "Action:Aggiungi libro",
+     "in": [
+      "actions"
+     ],
+     "lines": [
+      34
+     ]
+    },
+    {
+     "element": "Action:Dismetti copia",
+     "in": [
+      "actions"
+     ],
+     "lines": [
+      34
+     ]
+    },
+    {
+     "element": "Action:Manda in riparazione",
+     "in": [
+      "actions"
+     ],
+     "lines": [
+      34
+     ]
+    },
+    {
+     "element": "Action:Rientro da riparazione",
+     "in": [
+      "actions"
+     ],
+     "lines": [
+      34
+     ]
+    }
+   ],
+   "usedBy": []
+  },
+  "Feature:Gestione dei soci": {
+   "class": "Feature",
+   "name": "Gestione dei soci",
+   "file": "features.uc.md",
+   "line": 37,
+   "endLine": 42,
+   "area": "program",
+   "module": "Funzionalità",
+   "summary": "Le iscrizioni e lo stato di ogni tessera, che decide chi può prendere in prestito.",
+   "defines": [],
+   "uses": [
+    {
+     "element": "Action:Cessa socio",
+     "in": [
+      "actions"
+     ],
+     "lines": [
+      42
+     ]
+    },
+    {
+     "element": "Action:Iscrivi socio",
+     "in": [
+      "actions"
+     ],
+     "lines": [
+      42
+     ]
+    },
+    {
+     "element": "Action:Riattiva socio",
+     "in": [
+      "actions"
+     ],
+     "lines": [
+      42
+     ]
+    },
+    {
+     "element": "Action:Sospendi socio",
+     "in": [
+      "actions"
+     ],
+     "lines": [
+      42
+     ]
+    },
+    {
+     "element": "Query:Elenco soci",
+     "in": [
+      "queries"
+     ],
+     "lines": [
+      41
+     ]
+    }
+   ],
+   "usedBy": []
+  },
+  "Feature:Prestito e restituzione": {
+   "class": "Feature",
+   "name": "Prestito e restituzione",
+   "file": "features.uc.md",
+   "line": 7,
+   "endLine": 13,
+   "area": "program",
+   "module": "Funzionalità",
+   "summary": "Un socio porta a casa una copia per 30 giorni, entro il limite di prestiti e solo se è in regola.",
+   "defines": [],
+   "uses": [
+    {
+     "element": "Action:Presta copia",
+     "in": [
+      "actions"
+     ],
+     "lines": [
+      13
+     ]
+    },
+    {
+     "element": "Action:Restituisci copia",
+     "in": [
+      "actions"
+     ],
+     "lines": [
+      13
+     ]
+    }
+   ],
+   "usedBy": []
   },
   "Layout:Classico": {
    "class": "Layout",
@@ -2492,6 +3047,15 @@
    ],
    "usedBy": [
     {
+     "element": "Module:Funzionalità",
+     "in": [
+      "uses"
+     ],
+     "lines": [
+      5
+     ]
+    },
+    {
      "element": "Module:Interazione",
      "in": [
       "uses"
@@ -2515,7 +3079,60 @@
       "modules"
      ],
      "lines": [
-      32
+      35
+     ]
+    }
+   ]
+  },
+  "Module:Funzionalità": {
+   "class": "Module",
+   "name": "Funzionalità",
+   "file": "features.uc.md",
+   "line": 1,
+   "endLine": 5,
+   "area": "program",
+   "module": "Funzionalità",
+   "summary": "Che cosa fa il sistema e che cosa ne ottengono bibliotecari e soci.",
+   "defines": [
+    "Funzionalità"
+   ],
+   "uses": [
+    {
+     "element": "Module:Catalogo",
+     "in": [
+      "uses"
+     ],
+     "lines": [
+      5
+     ]
+    },
+    {
+     "element": "Module:Prestiti",
+     "in": [
+      "uses"
+     ],
+     "lines": [
+      5
+     ]
+    },
+    {
+     "element": "Module:Soci",
+     "in": [
+      "uses"
+     ],
+     "lines": [
+      5
+     ]
+    }
+   ],
+   "usedBy": [
+    {
+     "element": "Program:Biblioteca",
+     "in": [
+      "modules"
+     ],
+     "lines": [
+      39
      ]
     }
    ]
@@ -2568,7 +3185,7 @@
       "modules"
      ],
      "lines": [
-      35
+      38
      ]
     }
    ]
@@ -2625,6 +3242,15 @@
    ],
    "usedBy": [
     {
+     "element": "Module:Funzionalità",
+     "in": [
+      "uses"
+     ],
+     "lines": [
+      5
+     ]
+    },
+    {
      "element": "Module:Interazione",
      "in": [
       "uses"
@@ -2639,7 +3265,7 @@
       "modules"
      ],
      "lines": [
-      33
+      36
      ]
     }
    ]
@@ -2673,7 +3299,7 @@
       "modules"
      ],
      "lines": [
-      34
+      37
      ]
     }
    ]
@@ -2694,6 +3320,15 @@
    "usedBy": [
     {
      "element": "Module:Catalogo",
+     "in": [
+      "uses"
+     ],
+     "lines": [
+      5
+     ]
+    },
+    {
+     "element": "Module:Funzionalità",
      "in": [
       "uses"
      ],
@@ -2725,7 +3360,7 @@
       "modules"
      ],
      "lines": [
-      31
+      34
      ]
     }
    ]
@@ -2929,10 +3564,10 @@
    "name": "Biblioteca",
    "file": "uc.md",
    "line": 1,
-   "endLine": 62,
+   "endLine": 66,
    "area": "program",
    "module": null,
-   "summary": "",
+   "summary": "Una biblioteca presta libri ai propri soci e sa in ogni momento quali copie sono fuori, chi le ha e quando devono rient…",
    "defines": [
     "Biblioteca"
    ],
@@ -2943,7 +3578,7 @@
       "guarantees"
      ],
      "lines": [
-      61
+      65
      ]
     },
     {
@@ -2952,7 +3587,7 @@
       "guarantees"
      ],
      "lines": [
-      61
+      65
      ]
     },
     {
@@ -2961,7 +3596,7 @@
       "guarantees"
      ],
      "lines": [
-      62
+      66
      ]
     },
     {
@@ -2970,7 +3605,16 @@
       "modules"
      ],
      "lines": [
-      32
+      35
+     ]
+    },
+    {
+     "element": "Module:Funzionalità",
+     "in": [
+      "modules"
+     ],
+     "lines": [
+      39
      ]
     },
     {
@@ -2979,7 +3623,7 @@
       "modules"
      ],
      "lines": [
-      35
+      38
      ]
     },
     {
@@ -2988,7 +3632,7 @@
       "modules"
      ],
      "lines": [
-      33
+      36
      ]
     },
     {
@@ -2997,7 +3641,7 @@
       "modules"
      ],
      "lines": [
-      34
+      37
      ]
     },
     {
@@ -3006,7 +3650,7 @@
       "modules"
      ],
      "lines": [
-      31
+      34
      ]
     }
    ],
@@ -3123,6 +3767,15 @@
      ]
     },
     {
+     "element": "Feature:Consultazione del catalogo",
+     "in": [
+      "queries"
+     ],
+     "lines": [
+      27
+     ]
+    },
+    {
      "element": "Screen:Banco",
      "in": [
       "allows"
@@ -3149,6 +3802,33 @@
      ],
      "lines": [
       95
+     ]
+    },
+    {
+     "element": "Task:Mettere un libro a disposizione",
+     "in": [
+      "queries"
+     ],
+     "lines": [
+      83
+     ]
+    },
+    {
+     "element": "Task:Occuparsi di una copia rovinata",
+     "in": [
+      "queries"
+     ],
+     "lines": [
+      90
+     ]
+    },
+    {
+     "element": "Task:Trovare un libro da leggere",
+     "in": [
+      "queries"
+     ],
+     "lines": [
+      97
      ]
     }
    ]
@@ -3193,6 +3873,15 @@
    ],
    "usedBy": [
     {
+     "element": "Feature:Gestione dei soci",
+     "in": [
+      "queries"
+     ],
+     "lines": [
+      41
+     ]
+    },
+    {
      "element": "Screen:Banco",
      "in": [
       "allows"
@@ -3210,6 +3899,42 @@
      "lines": [
       29,
       32
+     ]
+    },
+    {
+     "element": "Task:Decidere chi può usare la tessera",
+     "in": [
+      "queries"
+     ],
+     "lines": [
+      76
+     ]
+    },
+    {
+     "element": "Task:Iscrivere un socio",
+     "in": [
+      "queries"
+     ],
+     "lines": [
+      68
+     ]
+    },
+    {
+     "element": "Task:Prestare una copia",
+     "in": [
+      "queries"
+     ],
+     "lines": [
+      48
+     ]
+    },
+    {
+     "element": "Task:Riprendere una copia",
+     "in": [
+      "queries"
+     ],
+     "lines": [
+      55
      ]
     }
    ]
@@ -3280,12 +4005,30 @@
    ],
    "usedBy": [
     {
+     "element": "Feature:Controllo delle scadenze",
+     "in": [
+      "queries"
+     ],
+     "lines": [
+      20
+     ]
+    },
+    {
      "element": "Screen:I miei prestiti",
      "in": [
       "shows"
      ],
      "lines": [
       92
+     ]
+    },
+    {
+     "element": "Task:Restituire in tempo",
+     "in": [
+      "queries"
+     ],
+     "lines": [
+      103
      ]
     }
    ]
@@ -3364,6 +4107,15 @@
      ]
     },
     {
+     "element": "Feature:Controllo delle scadenze",
+     "in": [
+      "queries"
+     ],
+     "lines": [
+      20
+     ]
+    },
+    {
      "element": "Screen:Banco",
      "in": [
       "allows",
@@ -3390,6 +4142,15 @@
      ],
      "lines": [
       44
+     ]
+    },
+    {
+     "element": "Task:Sollecitare chi è in ritardo",
+     "in": [
+      "queries"
+     ],
+     "lines": [
+      62
      ]
     },
     {
@@ -3459,7 +4220,26 @@
      ]
     }
    ],
-   "usedBy": []
+   "usedBy": [
+    {
+     "element": "Feature:Controllo delle scadenze",
+     "in": [
+      "reactions"
+     ],
+     "lines": [
+      21
+     ]
+    },
+    {
+     "element": "Task:Restituire in tempo",
+     "in": [
+      "reactions"
+     ],
+     "lines": [
+      104
+     ]
+    }
+   ]
   },
   "Screen:Banco": {
    "class": "Screen",
@@ -4160,6 +4940,402 @@
    "usedBy": [],
    "layout": "classic"
   },
+  "Task:Decidere chi può usare la tessera": {
+   "class": "Task",
+   "name": "Decidere chi può usare la tessera",
+   "file": "features.uc.md",
+   "line": 71,
+   "endLine": 77,
+   "area": "program",
+   "module": "Funzionalità",
+   "summary": "",
+   "defines": [],
+   "uses": [
+    {
+     "element": "Action:Cessa socio",
+     "in": [
+      "actions"
+     ],
+     "lines": [
+      77
+     ]
+    },
+    {
+     "element": "Action:Riattiva socio",
+     "in": [
+      "actions"
+     ],
+     "lines": [
+      77
+     ]
+    },
+    {
+     "element": "Action:Sospendi socio",
+     "in": [
+      "actions"
+     ],
+     "lines": [
+      77
+     ]
+    },
+    {
+     "element": "Actor:Bibliotecario",
+     "in": [
+      "for"
+     ],
+     "lines": [
+      73
+     ]
+    },
+    {
+     "element": "Query:Elenco soci",
+     "in": [
+      "queries"
+     ],
+     "lines": [
+      76
+     ]
+    }
+   ],
+   "usedBy": []
+  },
+  "Task:Iscrivere un socio": {
+   "class": "Task",
+   "name": "Iscrivere un socio",
+   "file": "features.uc.md",
+   "line": 64,
+   "endLine": 69,
+   "area": "program",
+   "module": "Funzionalità",
+   "summary": "",
+   "defines": [],
+   "uses": [
+    {
+     "element": "Action:Iscrivi socio",
+     "in": [
+      "actions"
+     ],
+     "lines": [
+      69
+     ]
+    },
+    {
+     "element": "Actor:Bibliotecario",
+     "in": [
+      "for"
+     ],
+     "lines": [
+      66
+     ]
+    },
+    {
+     "element": "Query:Elenco soci",
+     "in": [
+      "queries"
+     ],
+     "lines": [
+      68
+     ]
+    }
+   ],
+   "usedBy": []
+  },
+  "Task:Mettere un libro a disposizione": {
+   "class": "Task",
+   "name": "Mettere un libro a disposizione",
+   "file": "features.uc.md",
+   "line": 79,
+   "endLine": 84,
+   "area": "program",
+   "module": "Funzionalità",
+   "summary": "",
+   "defines": [],
+   "uses": [
+    {
+     "element": "Action:Aggiungi copia",
+     "in": [
+      "actions"
+     ],
+     "lines": [
+      84
+     ]
+    },
+    {
+     "element": "Action:Aggiungi libro",
+     "in": [
+      "actions"
+     ],
+     "lines": [
+      84
+     ]
+    },
+    {
+     "element": "Actor:Bibliotecario",
+     "in": [
+      "for"
+     ],
+     "lines": [
+      81
+     ]
+    },
+    {
+     "element": "Query:Catalogo",
+     "in": [
+      "queries"
+     ],
+     "lines": [
+      83
+     ]
+    }
+   ],
+   "usedBy": []
+  },
+  "Task:Occuparsi di una copia rovinata": {
+   "class": "Task",
+   "name": "Occuparsi di una copia rovinata",
+   "file": "features.uc.md",
+   "line": 86,
+   "endLine": 91,
+   "area": "program",
+   "module": "Funzionalità",
+   "summary": "",
+   "defines": [],
+   "uses": [
+    {
+     "element": "Action:Dismetti copia",
+     "in": [
+      "actions"
+     ],
+     "lines": [
+      91
+     ]
+    },
+    {
+     "element": "Action:Manda in riparazione",
+     "in": [
+      "actions"
+     ],
+     "lines": [
+      91
+     ]
+    },
+    {
+     "element": "Action:Rientro da riparazione",
+     "in": [
+      "actions"
+     ],
+     "lines": [
+      91
+     ]
+    },
+    {
+     "element": "Actor:Bibliotecario",
+     "in": [
+      "for"
+     ],
+     "lines": [
+      88
+     ]
+    },
+    {
+     "element": "Query:Catalogo",
+     "in": [
+      "queries"
+     ],
+     "lines": [
+      90
+     ]
+    }
+   ],
+   "usedBy": []
+  },
+  "Task:Prestare una copia": {
+   "class": "Task",
+   "name": "Prestare una copia",
+   "file": "features.uc.md",
+   "line": 44,
+   "endLine": 49,
+   "area": "program",
+   "module": "Funzionalità",
+   "summary": "",
+   "defines": [],
+   "uses": [
+    {
+     "element": "Action:Presta copia",
+     "in": [
+      "actions"
+     ],
+     "lines": [
+      49
+     ]
+    },
+    {
+     "element": "Actor:Bibliotecario",
+     "in": [
+      "for"
+     ],
+     "lines": [
+      46
+     ]
+    },
+    {
+     "element": "Query:Elenco soci",
+     "in": [
+      "queries"
+     ],
+     "lines": [
+      48
+     ]
+    }
+   ],
+   "usedBy": []
+  },
+  "Task:Restituire in tempo": {
+   "class": "Task",
+   "name": "Restituire in tempo",
+   "file": "features.uc.md",
+   "line": 99,
+   "endLine": 104,
+   "area": "program",
+   "module": "Funzionalità",
+   "summary": "",
+   "defines": [],
+   "uses": [
+    {
+     "element": "Actor:Socio",
+     "in": [
+      "for"
+     ],
+     "lines": [
+      101
+     ]
+    },
+    {
+     "element": "Query:I miei prestiti",
+     "in": [
+      "queries"
+     ],
+     "lines": [
+      103
+     ]
+    },
+    {
+     "element": "Reaction:Promemoria di scadenza",
+     "in": [
+      "reactions"
+     ],
+     "lines": [
+      104
+     ]
+    }
+   ],
+   "usedBy": []
+  },
+  "Task:Riprendere una copia": {
+   "class": "Task",
+   "name": "Riprendere una copia",
+   "file": "features.uc.md",
+   "line": 51,
+   "endLine": 56,
+   "area": "program",
+   "module": "Funzionalità",
+   "summary": "",
+   "defines": [],
+   "uses": [
+    {
+     "element": "Action:Restituisci copia",
+     "in": [
+      "actions"
+     ],
+     "lines": [
+      56
+     ]
+    },
+    {
+     "element": "Actor:Bibliotecario",
+     "in": [
+      "for"
+     ],
+     "lines": [
+      53
+     ]
+    },
+    {
+     "element": "Query:Elenco soci",
+     "in": [
+      "queries"
+     ],
+     "lines": [
+      55
+     ]
+    }
+   ],
+   "usedBy": []
+  },
+  "Task:Sollecitare chi è in ritardo": {
+   "class": "Task",
+   "name": "Sollecitare chi è in ritardo",
+   "file": "features.uc.md",
+   "line": 58,
+   "endLine": 62,
+   "area": "program",
+   "module": "Funzionalità",
+   "summary": "",
+   "defines": [],
+   "uses": [
+    {
+     "element": "Actor:Bibliotecario",
+     "in": [
+      "for"
+     ],
+     "lines": [
+      60
+     ]
+    },
+    {
+     "element": "Query:Prestiti scaduti",
+     "in": [
+      "queries"
+     ],
+     "lines": [
+      62
+     ]
+    }
+   ],
+   "usedBy": []
+  },
+  "Task:Trovare un libro da leggere": {
+   "class": "Task",
+   "name": "Trovare un libro da leggere",
+   "file": "features.uc.md",
+   "line": 93,
+   "endLine": 97,
+   "area": "program",
+   "module": "Funzionalità",
+   "summary": "",
+   "defines": [],
+   "uses": [
+    {
+     "element": "Actor:Socio",
+     "in": [
+      "for"
+     ],
+     "lines": [
+      95
+     ]
+    },
+    {
+     "element": "Query:Catalogo",
+     "in": [
+      "queries"
+     ],
+     "lines": [
+      97
+     ]
+    }
+   ],
+   "usedBy": []
+  },
   "Window:Banco": {
    "class": "Window",
    "name": "Banco",
@@ -4320,6 +5496,18 @@
      "in": "example"
     },
     {
+     "element": "Feature:Gestione dei libri e delle copie",
+     "file": "features.uc.md",
+     "line": 34,
+     "in": "actions"
+    },
+    {
+     "element": "Task:Mettere un libro a disposizione",
+     "file": "features.uc.md",
+     "line": 84,
+     "in": "actions"
+    },
+    {
      "element": "Screen:Scheda libro",
      "file": "interaction.uc.md",
      "line": 73,
@@ -4348,6 +5536,18 @@
      "file": "catalog.uc.md",
      "line": 69,
      "in": "example"
+    },
+    {
+     "element": "Feature:Gestione dei libri e delle copie",
+     "file": "features.uc.md",
+     "line": 34,
+     "in": "actions"
+    },
+    {
+     "element": "Task:Mettere un libro a disposizione",
+     "file": "features.uc.md",
+     "line": 84,
+     "in": "actions"
     },
     {
      "element": "Screen:Catalogo",
@@ -4617,6 +5817,54 @@
      "file": "catalog.uc.md",
      "line": 178,
      "in": "who"
+    },
+    {
+     "element": "Feature:Consultazione del catalogo",
+     "file": "features.uc.md",
+     "line": 23,
+     "in": "description"
+    },
+    {
+     "element": "Task:Prestare una copia",
+     "file": "features.uc.md",
+     "line": 46,
+     "in": "for"
+    },
+    {
+     "element": "Task:Riprendere una copia",
+     "file": "features.uc.md",
+     "line": 53,
+     "in": "for"
+    },
+    {
+     "element": "Task:Sollecitare chi è in ritardo",
+     "file": "features.uc.md",
+     "line": 60,
+     "in": "for"
+    },
+    {
+     "element": "Task:Iscrivere un socio",
+     "file": "features.uc.md",
+     "line": 66,
+     "in": "for"
+    },
+    {
+     "element": "Task:Decidere chi può usare la tessera",
+     "file": "features.uc.md",
+     "line": 73,
+     "in": "for"
+    },
+    {
+     "element": "Task:Mettere un libro a disposizione",
+     "file": "features.uc.md",
+     "line": 81,
+     "in": "for"
+    },
+    {
+     "element": "Task:Occuparsi di una copia rovinata",
+     "file": "features.uc.md",
+     "line": 88,
+     "in": "for"
     },
     {
      "element": "Screen:Banco",
@@ -4889,6 +6137,36 @@
      "in": "example"
     },
     {
+     "element": "Module:Funzionalità",
+     "file": "features.uc.md",
+     "line": 5,
+     "in": "uses"
+    },
+    {
+     "element": "Feature:Consultazione del catalogo",
+     "file": "features.uc.md",
+     "line": 27,
+     "in": "queries"
+    },
+    {
+     "element": "Task:Mettere un libro a disposizione",
+     "file": "features.uc.md",
+     "line": 83,
+     "in": "queries"
+    },
+    {
+     "element": "Task:Occuparsi di una copia rovinata",
+     "file": "features.uc.md",
+     "line": 90,
+     "in": "queries"
+    },
+    {
+     "element": "Task:Trovare un libro da leggere",
+     "file": "features.uc.md",
+     "line": 97,
+     "in": "queries"
+    },
+    {
      "element": "Module:Interazione",
      "file": "interaction.uc.md",
      "line": 7,
@@ -4939,7 +6217,7 @@
     {
      "element": "Program:Biblioteca",
      "file": "uc.md",
-     "line": 32,
+     "line": 35,
      "in": "modules"
     }
    ]
@@ -4954,6 +6232,18 @@
     }
    ],
    "usedAt": [
+    {
+     "element": "Feature:Gestione dei soci",
+     "file": "features.uc.md",
+     "line": 42,
+     "in": "actions"
+    },
+    {
+     "element": "Task:Decidere chi può usare la tessera",
+     "file": "features.uc.md",
+     "line": 77,
+     "in": "actions"
+    },
     {
      "element": "Screen:Scheda socio",
      "file": "interaction.uc.md",
@@ -5208,7 +6498,7 @@
     {
      "element": "Program:Biblioteca",
      "file": "uc.md",
-     "line": 62,
+     "line": 66,
      "in": "guarantees"
     }
    ]
@@ -5676,7 +6966,7 @@
     {
      "element": "Program:Biblioteca",
      "file": "uc.md",
-     "line": 61,
+     "line": 65,
      "in": "guarantees"
     }
    ]
@@ -5938,6 +7228,18 @@
      "in": "example"
     },
     {
+     "element": "Feature:Gestione dei libri e delle copie",
+     "file": "features.uc.md",
+     "line": 34,
+     "in": "actions"
+    },
+    {
+     "element": "Task:Occuparsi di una copia rovinata",
+     "file": "features.uc.md",
+     "line": 91,
+     "in": "actions"
+    },
+    {
      "element": "Screen:Scheda libro",
      "file": "interaction.uc.md",
      "line": 74,
@@ -5966,6 +7268,12 @@
      "file": "catalog.uc.md",
      "line": 218,
      "in": "example"
+    },
+    {
+     "element": "Feature:Consultazione del catalogo",
+     "file": "features.uc.md",
+     "line": 28,
+     "in": "services"
     }
    ]
   },
@@ -5997,6 +7305,36 @@
    ],
    "usedAt": [
     {
+     "element": "Feature:Gestione dei soci",
+     "file": "features.uc.md",
+     "line": 41,
+     "in": "queries"
+    },
+    {
+     "element": "Task:Prestare una copia",
+     "file": "features.uc.md",
+     "line": 48,
+     "in": "queries"
+    },
+    {
+     "element": "Task:Riprendere una copia",
+     "file": "features.uc.md",
+     "line": 55,
+     "in": "queries"
+    },
+    {
+     "element": "Task:Iscrivere un socio",
+     "file": "features.uc.md",
+     "line": 68,
+     "in": "queries"
+    },
+    {
+     "element": "Task:Decidere chi può usare la tessera",
+     "file": "features.uc.md",
+     "line": 76,
+     "in": "queries"
+    },
+    {
      "element": "Screen:Banco",
      "file": "interaction.uc.md",
      "line": 20,
@@ -6019,6 +7357,24 @@
      "file": "layouts/classic/windows.uc.md",
      "line": 3,
      "in": "appliesTo"
+    }
+   ]
+  },
+  "Funzionalità": {
+   "definedBy": [
+    {
+     "class": "Module",
+     "element": "Module:Funzionalità",
+     "file": "features.uc.md",
+     "line": 1
+    }
+   ],
+   "usedAt": [
+    {
+     "element": "Program:Biblioteca",
+     "file": "uc.md",
+     "line": 39,
+     "in": "modules"
     }
    ]
   },
@@ -6080,6 +7436,18 @@
     }
    ],
    "usedAt": [
+    {
+     "element": "Feature:Controllo delle scadenze",
+     "file": "features.uc.md",
+     "line": 20,
+     "in": "queries"
+    },
+    {
+     "element": "Task:Restituire in tempo",
+     "file": "features.uc.md",
+     "line": 103,
+     "in": "queries"
+    },
     {
      "element": "Screen:I miei prestiti",
      "file": "interaction.uc.md",
@@ -6143,7 +7511,7 @@
     {
      "element": "Program:Biblioteca",
      "file": "uc.md",
-     "line": 62,
+     "line": 66,
      "in": "guarantees"
     }
    ]
@@ -6161,7 +7529,7 @@
     {
      "element": "Program:Biblioteca",
      "file": "uc.md",
-     "line": 35,
+     "line": 38,
      "in": "modules"
     }
    ]
@@ -6194,6 +7562,18 @@
     }
    ],
    "usedAt": [
+    {
+     "element": "Feature:Gestione dei soci",
+     "file": "features.uc.md",
+     "line": 42,
+     "in": "actions"
+    },
+    {
+     "element": "Task:Iscrivere un socio",
+     "file": "features.uc.md",
+     "line": 69,
+     "in": "actions"
+    },
     {
      "element": "Screen:Elenco soci",
      "file": "interaction.uc.md",
@@ -6471,6 +7851,18 @@
      "in": "example"
     },
     {
+     "element": "Feature:Gestione dei libri e delle copie",
+     "file": "features.uc.md",
+     "line": 34,
+     "in": "actions"
+    },
+    {
+     "element": "Task:Occuparsi di una copia rovinata",
+     "file": "features.uc.md",
+     "line": 91,
+     "in": "actions"
+    },
+    {
      "element": "Screen:Scheda libro",
      "file": "interaction.uc.md",
      "line": 74,
@@ -6593,7 +7985,7 @@
     {
      "element": "Program:Biblioteca",
      "file": "uc.md",
-     "line": 62,
+     "line": 66,
      "in": "guarantees"
     }
    ]
@@ -6710,6 +8102,18 @@
    ],
    "usedAt": [
     {
+     "element": "Feature:Prestito e restituzione",
+     "file": "features.uc.md",
+     "line": 13,
+     "in": "actions"
+    },
+    {
+     "element": "Task:Prestare una copia",
+     "file": "features.uc.md",
+     "line": 49,
+     "in": "actions"
+    },
+    {
      "element": "Screen:Scheda socio",
      "file": "interaction.uc.md",
      "line": 47,
@@ -6763,6 +8167,18 @@
     }
    ],
    "usedAt": [
+    {
+     "element": "Feature:Controllo delle scadenze",
+     "file": "features.uc.md",
+     "line": 20,
+     "in": "queries"
+    },
+    {
+     "element": "Task:Sollecitare chi è in ritardo",
+     "file": "features.uc.md",
+     "line": 62,
+     "in": "queries"
+    },
     {
      "element": "Screen:Banco",
      "file": "interaction.uc.md",
@@ -6829,6 +8245,12 @@
     }
    ],
    "usedAt": [
+    {
+     "element": "Module:Funzionalità",
+     "file": "features.uc.md",
+     "line": 5,
+     "in": "uses"
+    },
     {
      "element": "Module:Interazione",
      "file": "interaction.uc.md",
@@ -7120,13 +8542,13 @@
     {
      "element": "Program:Biblioteca",
      "file": "uc.md",
-     "line": 33,
+     "line": 36,
      "in": "modules"
     },
     {
      "element": "Program:Biblioteca",
      "file": "uc.md",
-     "line": 61,
+     "line": 65,
      "in": "guarantees"
     }
    ]
@@ -7140,7 +8562,20 @@
      "line": 166
     }
    ],
-   "usedAt": []
+   "usedAt": [
+    {
+     "element": "Feature:Controllo delle scadenze",
+     "file": "features.uc.md",
+     "line": 21,
+     "in": "reactions"
+    },
+    {
+     "element": "Task:Restituire in tempo",
+     "file": "features.uc.md",
+     "line": 104,
+     "in": "reactions"
+    }
+   ]
   },
   "Promemoria scadenza": {
    "definedBy": [
@@ -7176,6 +8611,18 @@
     }
    ],
    "usedAt": [
+    {
+     "element": "Feature:Prestito e restituzione",
+     "file": "features.uc.md",
+     "line": 13,
+     "in": "actions"
+    },
+    {
+     "element": "Task:Riprendere una copia",
+     "file": "features.uc.md",
+     "line": 56,
+     "in": "actions"
+    },
     {
      "element": "Screen:Scheda socio",
      "file": "interaction.uc.md",
@@ -7224,6 +8671,18 @@
    ],
    "usedAt": [
     {
+     "element": "Feature:Gestione dei soci",
+     "file": "features.uc.md",
+     "line": 42,
+     "in": "actions"
+    },
+    {
+     "element": "Task:Decidere chi può usare la tessera",
+     "file": "features.uc.md",
+     "line": 77,
+     "in": "actions"
+    },
+    {
      "element": "Screen:Scheda socio",
      "file": "interaction.uc.md",
      "line": 49,
@@ -7264,6 +8723,18 @@
      "file": "catalog.uc.md",
      "line": 140,
      "in": "example"
+    },
+    {
+     "element": "Feature:Gestione dei libri e delle copie",
+     "file": "features.uc.md",
+     "line": 34,
+     "in": "actions"
+    },
+    {
+     "element": "Task:Occuparsi di una copia rovinata",
+     "file": "features.uc.md",
+     "line": 91,
+     "in": "actions"
     },
     {
      "element": "Screen:Scheda libro",
@@ -7399,7 +8870,7 @@
     {
      "element": "Program:Biblioteca",
      "file": "uc.md",
-     "line": 34,
+     "line": 37,
      "in": "modules"
     }
    ]
@@ -7449,6 +8920,24 @@
      "file": "catalog.uc.md",
      "line": 192,
      "in": "example"
+    },
+    {
+     "element": "Module:Funzionalità",
+     "file": "features.uc.md",
+     "line": 5,
+     "in": "uses"
+    },
+    {
+     "element": "Task:Trovare un libro da leggere",
+     "file": "features.uc.md",
+     "line": 95,
+     "in": "for"
+    },
+    {
+     "element": "Task:Restituire in tempo",
+     "file": "features.uc.md",
+     "line": 101,
+     "in": "for"
     },
     {
      "element": "Module:Interazione",
@@ -7939,13 +9428,13 @@
     {
      "element": "Program:Biblioteca",
      "file": "uc.md",
-     "line": 31,
+     "line": 34,
      "in": "modules"
     },
     {
      "element": "Program:Biblioteca",
      "file": "uc.md",
-     "line": 62,
+     "line": 66,
      "in": "guarantees"
     }
    ]
@@ -7960,6 +9449,18 @@
     }
    ],
    "usedAt": [
+    {
+     "element": "Feature:Gestione dei soci",
+     "file": "features.uc.md",
+     "line": 42,
+     "in": "actions"
+    },
+    {
+     "element": "Task:Decidere chi può usare la tessera",
+     "file": "features.uc.md",
+     "line": 77,
+     "in": "actions"
+    },
     {
      "element": "Screen:Scheda socio",
      "file": "interaction.uc.md",
@@ -8161,7 +9662,7 @@
     {
      "element": "Program:Biblioteca",
      "file": "uc.md",
-     "line": 62,
+     "line": 66,
      "in": "guarantees"
     }
    ]

@@ -177,8 +177,9 @@ progetti/
 │   │                             azioni, interrogazioni, esempi
 │   ├── external.uc.md            sistemi esterni usati da più aree
 │   ├── interaction.uc.md         schermate e percorsi: che cosa si vede e si può fare
+│   ├── features.uc.md            funzionalità e compiti: la chiave di lettura del programma
 │   ├── contracts/                contratti vincolati allegati (OpenAPI, tracciati…)
-│   ├── draft/                    l'idea di partenza: testi, schizzi, mockup (non normativi)
+│   ├── draft/                    l'idea di partenza: testi, schizzi, mockup, compiti (non normativi)
 │   ├── layouts/                  soluzioni grafiche, una cartella ciascuna
 │   │   └── <nome>/
 │   │       ├── layout.uc.md      intento, dispositivi, rimandi

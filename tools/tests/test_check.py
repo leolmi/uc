@@ -86,6 +86,121 @@ Permette:
 '''
 
 
+FEATURES_MAIN = '''# Modulo: Prova
+
+# Concetto: Nota
+
+Ha:
+- un Titolo (testo)
+
+# Attore: Autore
+
+# Azione: Scrivi nota
+
+Chi: un Autore.
+
+Richiede:
+- un Titolo (testo)
+
+Effetto:
+- si crea una Nota con il Titolo
+
+# Azione: Cancella nota
+
+Chi: un Autore.
+
+Richiede:
+- una Nota
+
+Effetto:
+- si elimina la Nota
+
+# Reazione: Nota scritta
+
+Quando: si crea una Nota.
+
+Effetto:
+- si registra la Nota
+
+# Reazione: Pulizia
+
+Ogni giorno alle 08:00.
+
+Effetto:
+- si registra la Nota
+
+# Interrogazione: Note
+
+Chi: un Autore.
+Elenca: le Note.
+Ordinati per: Titolo.
+%s'''
+
+
+class FeaturesTest(unittest.TestCase):
+    """Funzionalità e Compiti: ERR10, ERR20, ERR21, WRN12."""
+
+    def found(self, text):
+        import tempfile
+        with tempfile.TemporaryDirectory() as tmp:
+            for name, body in (('uc.md', RESULTS_UC), ('main.uc.md', FEATURES_MAIN % text)):
+                with open(os.path.join(tmp, name), 'w', encoding='utf-8') as f:
+                    f.write(body)
+            return [(f['code'], f['element'], f['message']) for f in run(tmp)
+                    if f['code'] in ('ERR01', 'ERR07', 'ERR10', 'ERR11', 'ERR20', 'ERR21', 'WRN12', 'FMT01', 'FMT02')
+                    or 'calendar' in f['message']]
+
+    def test_none_declared(self):
+        self.assertEqual(self.found(''), [])
+
+    def test_complete(self):
+        # `Nota scritta` la provoca Scrivi nota: non va citata. Nessun avviso per ciò che nessun compito cita.
+        self.assertEqual(self.found('''
+# Funzionalità: Scrittura
+
+Consulta: Note.
+Azioni: Scrivi nota e Cancella nota.
+Reazioni: Pulizia.
+
+# Compito: Ritrovare le idee
+
+Per: un Autore.
+Risultato: ritrova spesso le sue idee, anche dopo giorni.
+Consulta: Note.
+'''), [])
+
+    def test_defects(self):
+        got = self.found('''
+# Funzionalità: Scrittura
+
+Azioni: Scrivi nota, Riscrivi nota.
+
+# Funzionalità: Revisione
+
+Azioni: Scrivi nota.
+Consulta: Nota.
+
+# Funzionalità: Vuota
+
+Non cita niente.
+
+# Compito: Senza niente
+
+# Compito: Per nessuno
+
+Per: un Lettore.
+Risultato: legge.
+Consulta: Note.
+''')
+        self.assertEqual({(c, e) for c, e, _ in got}, {
+            ('ERR10', 'Feature:Scrittura'), ('ERR10', 'Feature:Revisione'), ('ERR21', 'Feature:Revisione'),
+            ('FMT02', 'Feature:Revisione'), ('ERR20', 'Feature:Vuota'), ('ERR20', 'Task:Senza niente'),
+            ('ERR10', 'Task:Per nessuno'), ('WRN12', 'Action:Cancella nota'), ('WRN12', 'Query:Note'),
+            ('WRN12', 'Reaction:Pulizia')})
+        self.assertEqual(len([1 for c, e, _ in got if e == 'Task:Senza niente']), 3)
+        self.assertIn('interrogazione non definita in `Consulta:`: "Nota"', [m for _, _, m in got])
+
+
 class ResultsTest(unittest.TestCase):
     """Azioni che restituiscono: ERR19, segnaposto (ERR10), messaggi degli ingressi (WRN10), WRN11."""
 

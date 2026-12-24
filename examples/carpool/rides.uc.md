@@ -7,9 +7,11 @@ Usa: Famiglie, Allenamenti.
 Regole:
 - La Chiusura di una Corsa è, nella Data della Corsa, l'Inizio dell'Allenamento se il Verso è andata, la Fine dell'Allenamento se il Verso è ritorno.
 - Una Corsa è aperta quando adesso è prima della Chiusura della Corsa.
-- Un Figlio è da portare in una Corsa quando non ha un Esonero per la Corsa.
+- Una Corsa è annullata quando esiste un Annullamento dell'Allenamento della Corsa con Data la Data della Corsa.
+- Un Figlio è da portare in una Corsa quando la Corsa non è annullata e il Figlio non ha un Esonero per la Corsa.
 - Un Figlio è senza passaggio in una Corsa quando è da portare nella Corsa e non ha una Fermata in un Viaggio della Corsa.
 - Una Corsa è coperta quando la somma dei Numeri di posti dei Viaggi della Corsa è almeno il numero dei Figli da portare nella Corsa.
+- Il Numero di turni di una Famiglia è il numero dei Viaggi il cui Autista è un Genitore della Famiglia e la cui Corsa ha la Data nel periodo dal 28° giorno prima di oggi a oggi.
 
 # Concetto: Viaggio
 
@@ -30,6 +32,7 @@ Regole:
 
 Proprietà:
 - Il numero delle Fermate di un Viaggio non supera mai il Numero di posti del Viaggio.
+- Una Corsa annullata non ha mai Viaggi.
 
 ## Esempi
 
@@ -91,6 +94,7 @@ Richiede:
 
 Quando:
 - il giorno della settimana della Data della Corsa è il Giorno dell'Allenamento, altrimenti "In questa data l'allenamento non c'è."
+- la Corsa non è annullata, altrimenti "L'allenamento di questo giorno è annullato."
 - la Corsa è aperta, altrimenti "Questa corsa è già chiusa."
 - la Data della Corsa è al più 28 giorni dopo oggi, altrimenti "Si organizzano solo le prossime 4 settimane."
 - la Corsa non è coperta, altrimenti "I posti bastano già per tutti."
@@ -138,11 +142,59 @@ Dato: come in "Primo genitore che si offre", e inoltre:
 Quando: il Genitore "Carla" esegue Offri auto con Corsa l'andata del 2027-01-12 di "Palestra Nord" e Numero di posti 1.
 Allora: rifiutata con "I posti devono bastare almeno per i tuoi figli."
 
+### Offerta per un allenamento annullato
+Dato: come in "Primo genitore che si offre", e inoltre:
+- un Annullamento di "Palestra Nord" con Data 2027-01-12
+Quando: il Genitore "Carla" esegue Offri auto con Corsa l'andata del 2027-01-12 di "Palestra Nord" e Numero di posti 3.
+Allora: rifiutata con "L'allenamento di questo giorno è annullato."
+
 ### Due auto dello stesso genitore
 Dato: come in "Primo genitore che si offre", e inoltre:
 - un Viaggio per l'andata del 2027-01-12 con Autista "Carla", Numero di posti 3 e una Fermata del Figlio "Luca"
 Quando: il Genitore "Carla" esegue Offri auto con Corsa l'andata del 2027-01-12 di "Palestra Nord" e Numero di posti 1.
 Allora: rifiutata con "Guidi già in questa corsa."
+
+# Azione: Cambia posti
+
+Chi guida corregge i posti offerti senza lasciare a piedi chi è già a bordo.
+
+Chi: un Genitore.
+
+Richiede:
+- un Viaggio
+- un Numero di posti (numero intero da 1 a 8), altrimenti "Indica quanti figli puoi portare, da 1 a 8."
+
+Quando:
+- l'Autista del Viaggio è il Genitore che esegue, altrimenti "Puoi cambiare solo la tua auto."
+- la Corsa del Viaggio è aperta, altrimenti "Questa corsa è già chiusa."
+- il Numero di posti è almeno il numero delle Fermate del Viaggio, altrimenti "Ci sono già più figli a bordo."
+
+Effetto:
+- il Numero di posti del Viaggio diventa il Numero di posti
+
+## Esempi
+
+### Posti corretti
+Dato: come in "Auto piena".
+Quando: il Genitore "Carla" esegue Cambia posti con il Viaggio di "Carla" e Numero di posti <Posti>.
+
+| Posti | Allora |
+|---:|---|
+| 3 | la Disponibilità del Viaggio di "Carla" è 1 |
+| 2 | la Disponibilità del Viaggio di "Carla" è 0 |
+| 1 | rifiutata con "Ci sono già più figli a bordo." |
+| 0 | rifiutata con "Indica quanti figli puoi portare, da 1 a 8." |
+
+### Posti dell'auto di un altro
+Dato: come in "Auto piena".
+Quando: il Genitore "Dario" esegue Cambia posti con il Viaggio di "Carla" e Numero di posti 3.
+Allora: rifiutata con "Puoi cambiare solo la tua auto."
+
+### Posti cambiati a corsa chiusa
+Dato: come in "Auto piena", e inoltre:
+- adesso è 2027-01-12 17:30
+Quando: il Genitore "Carla" esegue Cambia posti con il Viaggio di "Carla" e Numero di posti 3.
+Allora: rifiutata con "Questa corsa è già chiusa."
 
 # Azione: Ritira auto
 
@@ -338,6 +390,7 @@ Richiede:
 Quando:
 - la Famiglia del Figlio è la Famiglia del Genitore che esegue, altrimenti "Puoi decidere solo per i tuoi figli."
 - il giorno della settimana della Data della Corsa è il Giorno dell'Allenamento, altrimenti "In questa data l'allenamento non c'è."
+- la Corsa non è annullata, altrimenti "L'allenamento di questo giorno è annullato."
 - la Corsa è aperta, altrimenti "Questa corsa è già chiusa."
 - la Data della Corsa è al più 28 giorni dopo oggi, altrimenti "Si organizzano solo le prossime 4 settimane."
 
@@ -370,6 +423,11 @@ Dato: come in "Primo genitore che si offre", e inoltre:
 - un Esonero del Figlio "Luca" per l'andata del 2027-01-12
 Quando: il Genitore "Carla" esegue Rinuncia al passaggio con Figlio "Luca" e Corsa l'andata del 2027-01-12 di "Palestra Nord".
 Allora: rifiutata con "Hai già indicato che il passaggio non serve."
+
+### Rinuncia per un allenamento annullato
+Dato: come in "Offerta per un allenamento annullato".
+Quando: il Genitore "Carla" esegue Rinuncia al passaggio con Figlio "Luca" e Corsa l'andata del 2027-01-12 di "Palestra Nord".
+Allora: rifiutata con "L'allenamento di questo giorno è annullato."
 
 # Azione: Richiedi passaggio
 
@@ -439,6 +497,27 @@ Dato: come in "Primo genitore che si offre", e inoltre:
 Quando: il Genitore "Carla" esegue Elimina allenamento con Allenamento "Palestra Nord".
 Allora: non esiste nessun Viaggio
 
+# Reazione: Allenamento annullato
+
+Le auto già offerte per quel giorno si tolgono. Le rinunce restano: valgono se l'allenamento si
+ripristina.
+
+Quando: si crea un Annullamento.
+
+Effetto:
+- per ogni Fermata di un Viaggio di una Corsa dell'Allenamento dell'Annullamento con Data la Data dell'Annullamento si elimina la Fermata
+- per ogni Viaggio di una Corsa dell'Allenamento dell'Annullamento con Data la Data dell'Annullamento si elimina il Viaggio
+
+## Esempi
+
+### Le auto di un giorno annullato si tolgono
+Dato: come in "Auto piena", e inoltre:
+- un Viaggio per l'andata del 2027-01-19 con Autista "Dario" e Numero di posti 3
+Quando: il Genitore "Elena" esegue Annulla allenamento con Allenamento "Palestra Nord" e Data 2027-01-12.
+Allora:
+- non esiste un Viaggio con Autista "Carla"
+- esiste un Viaggio con Autista "Dario"
+
 # Interrogazione: Settimana
 
 Chi: un Genitore.
@@ -449,6 +528,7 @@ Ordinati per: Data, dal meno recente; poi Inizio dell'Allenamento, dal meno rece
 Per ognuno:
 - la Data, il Verso
 - il Luogo, l'Inizio e la Fine dell'Allenamento
+- "annullato" se la Corsa è annullata
 - il numero dei Viaggi della Corsa
 - i Viaggi della Corsa: Autista, Disponibilità, Fermate con il Figlio e l'Orario
 - i Figli senza passaggio nella Corsa
@@ -465,3 +545,48 @@ Allora:
 |---|---|---:|---|
 | 2027-01-12 | andata | 1 | "Pietro", "Marta" |
 | 2027-01-12 | ritorno | 0 | "Luca", "Sara", "Pietro", "Marta" |
+
+### Una settimana con l'allenamento annullato
+Dato: come in "Offerta per un allenamento annullato".
+Quando: il Genitore "Elena" esegue Settimana con Lunedì 2027-01-11.
+Allora:
+
+| Data | Verso | Annullato | Numero dei Viaggi | Figli senza passaggio |
+|---|---|---|---:|---|
+| 2027-01-12 | andata | annullato | 0 | |
+| 2027-01-12 | ritorno | annullato | 0 | |
+
+# Interrogazione: Turni
+
+Quante corse ha guidato ogni famiglia nelle ultime 4 settimane, oggi escluso. Informa soltanto:
+nessuno è obbligato a guidare.
+
+Chi: un Genitore.
+
+Elenca: le Famiglie.
+Ordinati per: Numero di turni, dal minore; poi Nome, alfabetico.
+Per ognuno:
+- il Nome della Famiglia
+- il Numero di turni della Famiglia
+
+## Esempi
+
+### Turni delle ultime 4 settimane
+Contano le corse di tutti i genitori della famiglia, non quelle future né le più vecchie.
+
+Dato: come in "Primo genitore che si offre", e inoltre:
+- un Genitore "Enrico" della Famiglia "Rossi"
+- un Viaggio per l'andata del 2027-01-05 con Autista "Carla" e Numero di posti 3
+- un Viaggio per il ritorno del 2026-12-15 con Autista "Enrico" e Numero di posti 3
+- un Viaggio per l'andata del 2026-12-15 con Autista "Elena" e Numero di posti 3
+- un Viaggio per l'andata del 2026-12-08 con Autista "Dario" e Numero di posti 3
+- un Viaggio per il ritorno del 2027-01-12 con Autista "Dario" e Numero di posti 3
+Quando: il Genitore "Fabio" esegue Turni.
+Allora:
+
+| Nome | Numero di turni |
+|---|---:|
+| "Bianchi" | 0 |
+| "Neri" | 0 |
+| "Verdi" | 1 |
+| "Rossi" | 2 |

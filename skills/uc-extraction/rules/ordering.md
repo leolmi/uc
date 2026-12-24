@@ -15,7 +15,8 @@
 ## Dichiarazioni dentro un modulo
 
 - **O-10** Ordine dei tipi: Concetti, Valori, Attori, Azioni, Reazioni, Procedimenti, Interrogazioni,
-  Messaggi, Servizi esposti; nel modulo `Interazione`: Schermate, Percorsi.
+  Messaggi, Servizi esposti; nel modulo `Interazione`: Schermate, Percorsi; nel modulo
+  `Funzionalità`, se c'è: Funzionalità, Compiti.
 - **O-11** Concetti in ordine di dipendenza (chi è riferito prima di chi riferisce); a parità,
   nell'ordine del menu.
 - **O-12** Azioni nell'ordine del ciclo di vita: creazione, modifica, cambi di stato
@@ -34,6 +35,8 @@
   scrive `Per ognuno: come <Interrogazione>.` Le colonne (`Per ognuno:`) fanno parte dello strato 4:
   se l'interfaccia le genera da metadati, si scrivono quando lo strato 4 legge i metadati, e
   fino ad allora si omettono.
+- **O-21c** Ordine delle clausole di una Funzionalità: `Consulta:`, `Azioni:`, `Reazioni:`,
+  `Servizi:`; di un Compito: `Per:`, `Risultato:`, `Consulta:`, `Azioni:`, `Reazioni:`.
 - **O-22** Attributi in `Ha:` nell'ordine del modulo di dettaglio dell'interfaccia; se non c'è,
   nell'ordine delle colonne del database. Un modulo su più colonne si legge una colonna alla
   volta, da sinistra a destra; le schede a linguette nell'ordine delle linguette; i campi non

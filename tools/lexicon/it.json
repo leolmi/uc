@@ -10,12 +10,20 @@
    "class": "Action",
    "named": true
   },
+  "Compito": {
+   "class": "Task",
+   "named": true
+  },
   "Concetto": {
    "class": "Concept",
    "named": true
   },
   "Finestra": {
    "class": "Window",
+   "named": true
+  },
+  "Funzionalità": {
+   "class": "Feature",
    "named": true
   },
   "Garanzie": {
@@ -479,6 +487,37 @@
      "regex": "^Se\\ (.+?):$"
     }
    ],
+   "phrases": []
+  },
+  "Feature": {
+   "clauses": [
+    {
+     "label": "Consulta:",
+     "property": "queries",
+     "card": "0..*",
+     "type": "→ Query"
+    },
+    {
+     "label": "Azioni:",
+     "property": "actions",
+     "card": "0..*",
+     "type": "→ Action"
+    },
+    {
+     "label": "Reazioni:",
+     "property": "reactions",
+     "card": "0..*",
+     "type": "→ Reaction"
+    },
+    {
+     "label": "Servizi:",
+     "property": "services",
+     "card": "0..*",
+     "type": "→ ExposedService"
+    }
+   ],
+   "subsections": [],
+   "patterns": [],
    "phrases": []
   },
   "Guarantee": {
@@ -1172,6 +1211,43 @@
    "patterns": [],
    "phrases": []
   },
+  "Task": {
+   "clauses": [
+    {
+     "label": "Per:",
+     "property": "for",
+     "card": "1",
+     "type": "→ Actor"
+    },
+    {
+     "label": "Risultato:",
+     "property": "result",
+     "card": "1",
+     "type": "testo"
+    },
+    {
+     "label": "Consulta:",
+     "property": "queries",
+     "card": "0..*",
+     "type": "→ Query"
+    },
+    {
+     "label": "Azioni:",
+     "property": "actions",
+     "card": "0..*",
+     "type": "→ Action"
+    },
+    {
+     "label": "Reazioni:",
+     "property": "reactions",
+     "card": "0..*",
+     "type": "→ Reaction"
+    }
+   ],
+   "subsections": [],
+   "patterns": [],
+   "phrases": []
+  },
   "Term": {
    "clauses": [],
    "subsections": [],
@@ -1716,6 +1792,7 @@
   "Example": "esempio",
   "ExposedService": "servizio esposto",
   "ExternalSystem": "sistema esterno",
+  "Feature": "funzionalità",
   "Grammar": "parole di raccordo",
   "Guarantee": "garanzia",
   "History": "storico",
@@ -1737,6 +1814,7 @@
   "Screen": "schermata",
   "State": "stato",
   "Style": "stile",
+  "Task": "compito",
   "Term": "termine definito",
   "Value": "valore",
   "ValueType": "tipo di valore",

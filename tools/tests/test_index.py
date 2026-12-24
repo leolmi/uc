@@ -54,7 +54,7 @@ class IndexTest(unittest.TestCase):
         self.assertEqual([(g['kind'], g['name']) for g in self.ix['groups']],
                          [('program', 'Biblioteca'), ('module', 'Soci'), ('module', 'Catalogo'),
                           ('module', 'Prestiti'), ('module', 'Sistemi esterni'), ('module', 'Interazione'),
-                          ('layout', 'classic'), ('profiles', 'profiles')])
+                          ('module', 'Funzionalità'), ('layout', 'classic'), ('profiles', 'profiles')])
 
     def test_element_span_and_definitions(self):
         copia = self.ix['elements']['Concept:Copia']

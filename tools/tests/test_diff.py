@@ -83,6 +83,34 @@ class DiffTest(unittest.TestCase):
         self.assertEqual(list(c), ['Program:Biblioteca'])
         self.assertNotIn('impact', c['Program:Biblioteca'])
 
+    def test_features_do_not_touch_releases(self):
+        edit(self.new, 'features.uc.md', 'Azioni: Presta copia, Restituisci copia.', 'Azioni: Presta copia.')
+        edit(self.new, 'features.uc.md', 'Azioni: Iscrivi socio, Sospendi', 'Azioni: Restituisci copia, Iscrivi socio, Sospendi')
+        edit(self.new, 'uc.md', 'che cosa fa il sistema e', 'che cosa fa la biblioteca e')
+        d, lex = run(LIBRARY, self.new)
+        c = self.by_id(d)
+        self.assertEqual(set(c), {'Program:Biblioteca', 'Feature:Prestito e restituzione', 'Feature:Gestione dei soci'})
+        self.assertEqual(c['Feature:Gestione dei soci']['properties'], [{'property': 'actions', 'added': ['Restituisci copia']}])
+        self.assertTrue(all(x['normative'] is False and 'impact' not in x for x in c.values()))
+        self.assertIn('Nessuna modifica riguarda le release', diff.as_markdown(d, lex))
+
+    def test_features_are_not_to_review(self):
+        edit(self.new, 'loans.uc.md', 'La copia non è disponibile.', 'La copia non si può prestare.', 2)
+        d, lex = run(LIBRARY, self.new)
+        c = self.by_id(d)['Action:Presta copia']
+        self.assertNotIn('normative', c)
+        self.assertEqual([i for i in c['impact'] if i.startswith(('Feature:', 'Task:'))], [])
+        self.assertNotIn('Nessuna modifica riguarda', diff.as_markdown(d, lex))
+
+    def test_adopting_features(self):
+        # Un programma che dichiara per la prima volta le funzionalità non chiede niente alle release.
+        old = os.path.join(self.tmp.name, 'old')
+        shutil.copytree(LIBRARY, old, ignore=shutil.ignore_patterns('features.uc.md'))
+        edit(old, 'uc.md', '6. Funzionalità (features.uc.md): che cosa fa il sistema e che cosa ne ottiene chi lo usa.\n', '')
+        d, _ = run(old, LIBRARY)
+        self.assertEqual([c['element'] for c in d['changes'] if c.get('normative') is not False], [])
+        self.assertIn('Module:Funzionalità', self.by_id(d))
+
     def test_attribute_changed_by_name(self):
         edit(self.new, 'catalog.uc.md', '- un Libro\n- uno Stato', '- un Libro, facoltativo\n- uno Stato')
         d, _ = run(LIBRARY, self.new)

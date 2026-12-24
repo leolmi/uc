@@ -35,6 +35,10 @@ Regola fondamentale di UC:
 Questo permette di scrivere in modo discorsivo senza che il discorso diventi specifica
 per sbaglio.
 
+Un'eccezione: le clausole di **Funzionalità** e **Compiti** (§11.4) non hanno nessun valore sul
+comportamento. Organizzano la lettura del programma: se si tolgono, il software è lo stesso. Il
+controllo ne verifica i nomi citati, ma nessuna release va aggiornata quando cambiano.
+
 ```markdown
 # Concetto: Prestito
 
@@ -982,7 +986,7 @@ UC, e gli strumenti ne trovano la radice risalendo le cartelle fino a `uc.md`.
 
 | Parte | Forma | Contenuto |
 |---|---|---|
-| **Identità** | `# Programma: Nome` + clausole `Versione:`, `Versione UC:`, `Lingua:` | Chi è il programma |
+| **Identità** | `# Programma: Nome`, la sintesi in una frase (descrizione) + clausole `Versione:`, `Versione UC:`, `Lingua:` | Chi è il programma |
 | **Intento** | `## Intento`: prosa + clausola `Fuori perimetro:` | La radice dell'idea: quale problema risolve, per chi; che cosa non fa |
 | **Lettura** | `## Lettura`: clausole `Moduli:`, `Layout noti:`, `Profili noti:` | I moduli nell'ordine di lettura, ciascuno con il suo file e una riga di spiegazione; i rimandi |
 | **Regole di progetto** | `## Regole di progetto`: clausole `Convenzioni:`, `Garanzie:` | Ciò che vale in tutto il programma |
@@ -991,6 +995,9 @@ L'`uc.md` dell'esempio Biblioteca ([examples/library/uc.md](../examples/library/
 
 ```markdown
 # Programma: Biblioteca
+
+Una biblioteca presta libri ai propri soci e sa in ogni momento quali copie sono fuori, chi le ha
+e quando devono rientrare.
 
 Versione: 1.0
 Versione UC: 0.1
@@ -1025,9 +1032,10 @@ Moduli:
 3. Prestiti (loans.uc.md): prestiti, restituzioni, multe, promemoria. È il cuore del programma.
 4. Sistemi esterni (external.uc.md): la posta elettronica.
 5. Interazione (interaction.uc.md): le schermate di bibliotecari e soci.
+6. Funzionalità (features.uc.md): che cosa fa il sistema e che cosa ne ottiene chi lo usa.
 
 Catalogo usa Soci; Prestiti usa Soci, Catalogo e Sistemi esterni;
-Interazione usa tutti gli altri.
+Interazione usa tutti i precedenti; Funzionalità usa Soci, Catalogo e Prestiti.
 
 Layout noti:
 - layouts/classic: sobrio, denso al banco, arioso per i soci; si adatta al telefono
@@ -1056,6 +1064,8 @@ Garanzie:
 
 Regole:
 
+- **La sintesi**, sotto `# Programma:`, dice in una frase che cosa è il software; l'Intento dice
+  perché esiste. È una descrizione: non normativa, e facoltativa.
 - **L'intento è descrizione**, quindi non normativo: orienta chi legge e aiuta l'AI a
   capire il contesto, ma non determina il comportamento. Fa eccezione `Fuori perimetro:`,
   che è normativo: la realizzazione non deve aggiungere ciò che vi è elencato.
@@ -1122,9 +1132,9 @@ stesso nome; in caso di conflitto si qualifica: `Copia (Catalogo)`.
 - **per area del dominio** (Soci, Catalogo, Prestiti): ogni file contiene concetti, regole,
   azioni ed esempi di un'area; è il modo più leggibile per un esperto di dominio ed è
   quello consigliato;
-- **per tipo**, solo per le parti trasversali: i sistemi esterni usati da più aree e le
-  schermate, che attraversano tutte le aree, stanno bene in moduli propri
-  (`Sistemi esterni`, `Interazione`).
+- **per tipo**, solo per le parti trasversali: i sistemi esterni usati da più aree, le
+  schermate, che attraversano tutte le aree, e le funzionalità (§11.4) stanno bene in moduli
+  propri (`Sistemi esterni`, `Interazione`, `Funzionalità`).
 
 ### 11.3 Lingua
 
@@ -1134,6 +1144,75 @@ in quella lingua: parole chiave e termini. Ogni parola chiave corrisponde a un i
 in inglese dell'[Ontologia](07-ontology.md) attraverso il lessico della lingua; i termini di
 dominio non si traducono mai. Due programmi in lingue
 diverse sono equivalenti se hanno la stessa interpretazione canonica.
+
+### 11.4 Funzionalità e compiti
+
+I moduli dicono dove una cosa è scritta. Per capire **che cosa fa il sistema**, e dove
+intervenire, il programma può dichiarare due livelli di lettura, da non confondere:
+
+- la **Funzionalità** dice che cosa fa il sistema: "Controllo delle scadenze";
+- il **Compito** dice che cosa ottiene un attore: "Restituire in tempo".
+
+Un compito può attraversare più funzionalità, e una funzionalità può servire a più compiti.
+Stanno insieme in un modulo proprio, `features.uc.md`, che usa i moduli di ciò che cita.
+Non hanno valore sul comportamento (§1.2).
+
+```markdown
+# Funzionalità: Controllo delle scadenze
+
+Il sistema ricorda ai soci la scadenza tre giorni prima, mostra a ciascuno i propri prestiti e
+ai bibliotecari quelli in ritardo.
+
+Consulta: Prestiti scaduti, I miei prestiti.
+Reazioni: Promemoria di scadenza.
+
+# Compito: Restituire in tempo
+
+Per: un Socio.
+Risultato: sa che cosa deve riportare ed entro quando, senza doverselo ricordare da sé.
+Consulta: I miei prestiti.
+Reazioni: Promemoria di scadenza.
+```
+
+Clausole di una Funzionalità, tutte facoltative, ma almeno una ci deve essere (ERR20):
+
+| Clausola | Contenuto | Quante volte |
+|---|---|---|
+| `Consulta:` | interrogazioni | la stessa può stare in più funzionalità |
+| `Azioni:` | azioni | ognuna in **una sola** funzionalità (ERR21): è la risposta a "dove intervengo?" |
+| `Reazioni:` | le reazioni che nessuna azione provoca, per esempio a orario | come le azioni |
+| `Servizi:` | Servizi esposti | come le azioni |
+
+Clausole di un Compito:
+
+| Clausola | Contenuto |
+|---|---|
+| `Per:` | l'attore che lo svolge: uno solo |
+| `Risultato:` | che cosa è vero per lui quando ha finito |
+| `Consulta:`, `Azioni:` | le interrogazioni e le azioni che gli servono |
+| `Reazioni:` | quelle che fanno una parte del lavoro al posto suo |
+
+`Per:` e `Risultato:` sono obbligatorie, e così almeno una delle altre (ERR20).
+
+Regole:
+
+- **Si citano dichiarazioni, per nome**, nella forma dichiarata e separate da virgole; un nome
+  che non esiste è un errore (ERR10).
+- **Un compito non nomina schermate**: le schermate cambiano, il risultato che l'attore vuole
+  resta. Il cammino nelle schermate si ricava dal programma.
+- **Il `Risultato:` si scrive in modo discorsivo**, dal punto di vista dell'attore: non vi si
+  applicano le regole contro l'ambiguità ERR01, ERR03 e ERR07.
+- **I nomi di funzionalità e compiti sono titoli**, non termini: nessun'altra parte del programma
+  li cita.
+- **Se il programma dichiara almeno una Funzionalità**, un'azione, un'interrogazione, un servizio
+  esposto o una reazione che non sta in nessuna è un avviso (WRN12). Una reazione provocata da
+  un'azione sta già nella funzionalità di quell'azione. Per i Compiti non c'è un avviso uguale:
+  nelle gestioni semplici il compito ripeterebbe soltanto l'azione.
+- **Un programma che non ne dichiara è valido**: per i più piccoli basta l'elenco delle azioni.
+
+**Ciò che il programma dice già non si scrive**, perché le due versioni potrebbero divergere: gli
+attori di una funzionalità (`Chi:` di ciò che cita), le informazioni che le servono e quelle che
+cambia, le reazioni provocate dalle sue azioni, le funzionalità che un compito attraversa.
 
 ## 12. Regole contro l'ambiguità
 
@@ -1160,6 +1239,8 @@ Il controllo del programma tratta come **errori**:
 | ERR17 | **Attore usato come dato** senza un concetto: l'attributo o l'ingresso nomina un attore che non ha `È:`. |
 | ERR18 | **Nomi troppo simili**: due nomi che differiscono solo per la desinenza senza essere l'uno il plurale dell'altro (`Saluta` e `Saluto`) sarebbero lo stesso termine. |
 | ERR19 | **Azione senza effetti né risultato**, o esempio che verifica un risultato (`restituisce …`) di un'azione senza `Restituisce:`. |
+| ERR20 | **Funzionalità o Compito incompleto**: una Funzionalità che non cita niente; un Compito senza `Per:` (un solo attore) o `Risultato:`, o che non cita niente. |
+| ERR21 | **In più Funzionalità**: un'azione, una reazione o un servizio esposto citato da più di una. |
 
 E come **avvisi**:
 
@@ -1176,6 +1257,7 @@ E come **avvisi**:
 | WRN09 | Schermata che non ricade in nessuna Finestra di un layout. |
 | WRN10 | Rifiuto che nessun esempio mostra: il messaggio di una precondizione o di un ingresso dell'azione non compare in nessun `rifiutata con "…"` dei suoi esempi. |
 | WRN11 | Schermata che mostra il risultato di un'azione che non permette. |
+| WRN12 | Azione, interrogazione, reazione che nessuna azione provoca o servizio esposto che non sta in nessuna Funzionalità, se il programma ne dichiara. |
 
 ## 13. Profilo di realizzazione
 

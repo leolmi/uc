@@ -4,6 +4,7 @@ Uso:
   python -I tools/uc.py parse <progetto> [--out <file>]   modello dell'ontologia in JSON
   python -I tools/uc.py check <progetto> [--json]          errori, avvisi e formato (ERR, WRN, INT, FMT)
   python -I tools/uc.py index <progetto> [--md]            indice: elementi, termini, usi (JSON o Markdown)
+  python -I tools/uc.py map <progetto> [--out <file>]      mappa da esplorare nel browser (uc-map.html)
   python -I tools/uc.py diff <vecchio> <nuovo> [--md]       diff semantico fra due cartelle
                                                            (o modelli salvati con `parse --out`)
   python -I tools/uc.py diff <progetto> --from <rev> [--to <rev>] [--md]   ... fra revisioni git
@@ -17,7 +18,7 @@ import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
-from uclib import check, diff, index, lexicon, model  # noqa: E402
+from uclib import check, diff, index, lexicon, map as ucmap, model  # noqa: E402
 from uclib.lexicon import read_text, write_text  # noqa: E402
 
 
@@ -94,6 +95,17 @@ def main(argv):
             _emit(index.as_markdown(ix, lex), out)
         else:
             _emit(json.dumps(ix, ensure_ascii=False, indent=1) + '\n', out)
+        return 0
+    if cmd == 'map':
+        if len(args) != 1:
+            print('uso: uc.py map <progetto> [--out <file>]')
+            return 2
+        m = model.parse_project(args[0])
+        out = out or os.path.join(args[0], 'uc-map.html')
+        data = ucmap.build(m, args[0], lexicon.load(m['language']))
+        write_text(out, ucmap.as_html(data, args[0], out))
+        print('scritto %s: %d compiti, %d azioni, %d punti da rivedere'
+              % (out, sum(1 for t in data['tasks'] if not t.get('loose')), len(data['actions']), len(data['gaps'])))
         return 0
     if cmd == 'diff':
         md = '--md' in args

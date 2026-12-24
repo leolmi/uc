@@ -62,7 +62,8 @@ Parole chiave delle dichiarazioni (lessico italiano):
 | `Procedure` | `# Procedimento:` | `GuaranteeBlock` | `# Garanzie` (senza nome) |
 | `Query` | `# Interrogazione:` | `Layout` | `# Layout:` |
 | `Profile` | `# Profilo:` | `Window` | `# Finestra:` |
-| | | `Style` | `# Stile:` |
+| `Feature` | `# Funzionalità:` | `Style` | `# Stile:` |
+| `Task` | `# Compito:` | | |
 
 ## 3. Progetto e programma
 
@@ -84,6 +85,7 @@ identifica `uc.md`.
 | Proprietà | Parola chiave (it) | Card. | Tipo | Note |
 |---|---|---|---|---|
 | `name` | `# Programma:` | 1 | testo | |
+| `description` | prosa sotto `# Programma:` | 0..1 | descrizione | la sintesi, in una frase; non normativa |
 | `version` | `Versione:` | 1 | testo | |
 | `ucVersion` | `Versione UC:` | 1 | testo | |
 | `language` | `Lingua:` | 1 | testo | sceglie il lessico |
@@ -111,15 +113,45 @@ Vincoli: ogni file `.uc.md` è citato (ERR13); le convenzioni obbligatorie ci so
 Vincoli: le dipendenze non formano cicli (ERR14); un modulo vede solo i termini dei moduli
 che usa.
 
-### Declaration — dichiarazione (astratta)
+### Feature — funzionalità
 
-Ogni `# Tipo: Nome`. Sottoclassi: Concept, Value, Action, Reaction, Procedure, Query,
-Actor, Screen, Path, ExposedService, Message, ExternalSystem, GuaranteeBlock; nei layout
-Layout, Window, Style; fuori dal programma Profile.
+Che cosa fa il sistema (03 §11.4). Organizza la lettura: nessun valore sul comportamento.
 
 | Proprietà | Parola chiave (it) | Card. | Tipo | Note |
 |---|---|---|---|---|
-| `name` | il `Nome` dopo `# Tipo:` | 0..1 | → Term | assente solo in `# Garanzie` |
+| `queries` | `Consulta:` | 0..* | → Query | la stessa può stare in più Feature |
+| `actions` | `Azioni:` | 0..* | → Action | in una sola Feature (ERR21) |
+| `reactions` | `Reazioni:` | 0..* | → Reaction | in una sola Feature (ERR21); quelle che nessuna azione provoca |
+| `services` | `Servizi:` | 0..* | → ExposedService | in una sola Feature (ERR21) |
+
+Vincoli: cita almeno un elemento (ERR20), e solo elementi dichiarati (ERR10). Se il programma ha
+almeno una Feature, ogni azione, interrogazione, servizio esposto e reazione che nessuna azione
+provoca sta in una (WRN12).
+
+### Task — compito
+
+Che cosa ottiene un attore (03 §11.4). Come Feature, nessun valore sul comportamento.
+
+| Proprietà | Parola chiave (it) | Card. | Tipo | Note |
+|---|---|---|---|---|
+| `for` | `Per:` | 1 | → Actor | |
+| `result` | `Risultato:` | 1 | testo | che cosa è vero quando ha finito |
+| `queries` | `Consulta:` | 0..* | → Query | |
+| `actions` | `Azioni:` | 0..* | → Action | |
+| `reactions` | `Reazioni:` | 0..* | → Reaction | fanno una parte del lavoro al posto dell'attore |
+
+Vincoli: ha `for` e `result` e cita almeno un elemento (ERR20), e solo elementi dichiarati
+(ERR10). Non cita schermate.
+
+### Declaration — dichiarazione (astratta)
+
+Ogni `# Tipo: Nome`. Sottoclassi: Concept, Value, Action, Reaction, Procedure, Query,
+Actor, Screen, Path, ExposedService, Message, ExternalSystem, GuaranteeBlock, Feature, Task; nei
+layout Layout, Window, Style; fuori dal programma Profile.
+
+| Proprietà | Parola chiave (it) | Card. | Tipo | Note |
+|---|---|---|---|---|
+| `name` | il `Nome` dopo `# Tipo:` | 0..1 | → Term | assente solo in `# Garanzie`; in Feature e Task è un titolo, non un termine |
 | `description` | prosa senza etichetta | 0..1 | descrizione | non normativa (WRN06 se sembra una regola) |
 | `notes` | `> Nota:` | 0..* | descrizione | non normativa |
 

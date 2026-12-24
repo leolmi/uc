@@ -97,9 +97,10 @@ class LibraryTest(unittest.TestCase):
         p = self.m['program']
         self.assertEqual((p['name'], p['version'], p['language']), ('Biblioteca', '1.0', 'italiano'))
         self.assertEqual([x['file'] for x in p['modules']],
-                         ['members.uc.md', 'catalog.uc.md', 'loans.uc.md', 'external.uc.md', 'interaction.uc.md'])
+                         ['members.uc.md', 'catalog.uc.md', 'loans.uc.md', 'external.uc.md', 'interaction.uc.md',
+                          'features.uc.md'])
         self.assertTrue(p['intent'].startswith('Una biblioteca presta libri'))
-        self.assertIn({'kind': 'currency', 'label': 'Valuta', 'value': 'euro', 'line': 51}, p['conventions'])
+        self.assertIn({'kind': 'currency', 'label': 'Valuta', 'value': 'euro', 'line': 55}, p['conventions'])
 
     def test_concept(self):
         c = self.e['Concept:Copia']
@@ -115,6 +116,10 @@ class LibraryTest(unittest.TestCase):
         self.assertEqual(kinds, ['Derivation', 'NamedCondition', 'NamedCondition', 'Constraint', 'Constraint'])
         self.assertEqual(self.e['Concept:Prestito']['rules'][3]['rejectionMessage'],
                          'Il socio ha raggiunto il limite di prestiti.')
+
+    def test_more_actors(self):
+        for i in ('Query:Catalogo', 'Screen:Catalogo'):
+            self.assertEqual([w['actor'] for w in self.e[i]['who']], ['Bibliotecario', 'Socio'])
 
     def test_action(self):
         a = self.e['Action:Presta copia']
@@ -141,6 +146,16 @@ class LibraryTest(unittest.TestCase):
         self.assertEqual([x['target'] for x in s['allows']], ['Elenco soci', 'Catalogo', 'Prestiti scaduti'])
         p = self.e['ExternalSystem:Posta']
         self.assertEqual(p['capabilities'][0]['outcomes'], ['inviato', 'non recapitabile'])
+
+    def test_features_and_tasks(self):
+        f = self.e['Feature:Consultazione del catalogo']
+        self.assertEqual([x['name'] for x in f['queries'] + f['services']], ['Catalogo', 'Disponibilità libro'])
+        # `Catalogo` è anche un modulo e una schermata: la clausola dice che è l'interrogazione.
+        self.assertEqual([r['class'] for r in f['refs'] if r['in'] == 'queries'], ['Query'])
+        t = self.e['Task:Restituire in tempo']
+        self.assertEqual((t['who'][0]['actor'], t['result'][:7]), ('Socio', 'sa che '))
+        # Il nome è un titolo, non un termine.
+        self.assertNotIn('Restituire in tempo', {x['text'] for x in self.m['terms']})
 
     def test_calculation_table(self):
         ex = self.e['Procedure:Calcola multa']['examples'][0]

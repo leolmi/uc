@@ -92,7 +92,7 @@ class IndexTest(unittest.TestCase):
 
     def test_markdown(self):
         md = index.as_markdown(self.ix, self.lex)
-        self.assertTrue(md.startswith('# Indice: Biblioteca 1.0\n'))
+        self.assertTrue(md.startswith('# Indice: Biblioteca 1.1\n'))
         self.assertIn('## Modulo: Catalogo — [catalog.uc.md](catalog.uc.md)', md)
         self.assertIn('- Concetto **Copia** — [catalog.uc.md:24-40](catalog.uc.md#L24)', md)
         self.assertIn('| Titolo | attributo o relazione [catalog.uc.md:13](catalog.uc.md#L13) |', md)

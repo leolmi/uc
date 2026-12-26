@@ -1,5 +1,5 @@
 {
-  "description": "Dopo ogni scrittura di un file .uc.md esegue il controllo UC e restituisce gli errori del file.",
+  "description": "Dopo ogni scrittura di un file .uc.md esegue il controllo UC e restituisce gli errori del file; se c'è la mappa, la rigenera.",
   "hooks": {
     "PostToolUse": [
       {

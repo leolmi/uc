@@ -8,8 +8,9 @@ Usa: Soci, Catalogo, Prestiti.
 
 Un socio porta a casa una copia per 30 giorni, entro il limite di prestiti e solo se è in
 regola. Alla restituzione il sistema calcola la multa per il ritardo; l'incasso avviene al
-banco.
+banco. Di ogni copia si vede se è disponibile o chi ce l'ha.
 
+Consulta: Cerca copia.
 Azioni: Presta copia, Restituisci copia.
 
 # Funzionalità: Controllo delle scadenze
@@ -45,20 +46,20 @@ Azioni: Iscrivi socio, Sospendi socio, Riattiva socio, Cessa socio.
 
 Per: un Bibliotecario.
 Risultato: il socio esce con la copia e il prestito è registrato.
-Consulta: Elenco soci.
+Consulta: Elenco soci, Cerca copia.
 Azioni: Presta copia.
 
 # Compito: Riprendere una copia
 
 Per: un Bibliotecario.
 Risultato: la copia è di nuovo disponibile e il socio sa se deve una multa.
-Consulta: Elenco soci.
+Consulta: Cerca copia.
 Azioni: Restituisci copia.
 
 # Compito: Sollecitare chi è in ritardo
 
 Per: un Bibliotecario.
-Risultato: sa chi non ha restituito che cosa, e da quanti giorni.
+Risultato: sa chi non ha restituito che cosa, da quanti giorni, e come contattarlo.
 Consulta: Prestiti scaduti.
 
 # Compito: Iscrivere un socio

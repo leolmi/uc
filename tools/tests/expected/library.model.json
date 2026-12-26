@@ -68,7 +68,7 @@
   "name": "Biblioteca",
   "file": "uc.md",
   "line": 1,
-  "version": "1.0",
+  "version": "1.1",
   "ucVersion": "0.1",
   "language": "italiano",
   "intent": "Una biblioteca presta libri ai propri soci. Oggi tiene traccia dei prestiti su un registro: non sa con certezza quali copie siano fuori, scopre i ritardi solo quando qualcuno li cerca, e i soci dimenticano le scadenze.\n\nIl software serve ai bibliotecari per sapere in ogni momento quali copie sono disponibili, chi ha in prestito che cosa e da quando, e per applicare in modo uniforme le regole su limiti, scadenze e multe. Ai soci serve per consultare il catalogo, vedere i propri prestiti e ricevere un promemoria prima della scadenza.",
@@ -2092,36 +2092,55 @@
    "line": 7,
    "area": "program",
    "module": "Funzionalità",
-   "description": "Un socio porta a casa una copia per 30 giorni, entro il limite di prestiti e solo se è in regola. Alla restituzione il sistema calcola la multa per il ritardo; l'incasso avviene al banco.",
+   "description": "Un socio porta a casa una copia per 30 giorni, entro il limite di prestiti e solo se è in regola. Alla restituzione il sistema calcola la multa per il ritardo; l'incasso avviene al banco. Di ogni copia si vede se è disponibile o chi ce l'ha.",
    "clauses": {
-    "actions": [
+    "queries": [
      {
       "line": 13,
+      "text": "Cerca copia.",
+      "label": "Consulta:"
+     }
+    ],
+    "actions": [
+     {
+      "line": 14,
       "text": "Presta copia, Restituisci copia.",
       "label": "Azioni:"
      }
     ]
    },
+   "queries": [
+    {
+     "name": "Cerca copia",
+     "line": 13
+    }
+   ],
    "actions": [
     {
      "name": "Presta copia",
-     "line": 13
+     "line": 14
     },
     {
      "name": "Restituisci copia",
-     "line": 13
+     "line": 14
     }
    ],
    "refs": [
     {
-     "term": "Presta copia",
+     "term": "Cerca copia",
      "line": 13,
+     "in": "queries",
+     "class": "Query"
+    },
+    {
+     "term": "Presta copia",
+     "line": 14,
      "in": "actions",
      "class": "Action"
     },
     {
      "term": "Restituisci copia",
-     "line": 13,
+     "line": 14,
      "in": "actions",
      "class": "Action"
     }
@@ -2132,21 +2151,21 @@
    "class": "Feature",
    "name": "Controllo delle scadenze",
    "file": "features.uc.md",
-   "line": 15,
+   "line": 16,
    "area": "program",
    "module": "Funzionalità",
    "description": "Il sistema ricorda ai soci la scadenza tre giorni prima, mostra a ciascuno i propri prestiti e ai bibliotecari quelli in ritardo.",
    "clauses": {
     "queries": [
      {
-      "line": 20,
+      "line": 21,
       "text": "Prestiti scaduti, I miei prestiti.",
       "label": "Consulta:"
      }
     ],
     "reactions": [
      {
-      "line": 21,
+      "line": 22,
       "text": "Promemoria di scadenza.",
       "label": "Reazioni:"
      }
@@ -2155,35 +2174,35 @@
    "queries": [
     {
      "name": "Prestiti scaduti",
-     "line": 20
+     "line": 21
     },
     {
      "name": "I miei prestiti",
-     "line": 20
+     "line": 21
     }
    ],
    "reactions": [
     {
      "name": "Promemoria di scadenza",
-     "line": 21
+     "line": 22
     }
    ],
    "refs": [
     {
      "term": "Prestiti scaduti",
-     "line": 20,
+     "line": 21,
      "in": "queries",
      "class": "Query"
     },
     {
      "term": "I miei prestiti",
-     "line": 20,
+     "line": 21,
      "in": "queries",
      "class": "Query"
     },
     {
      "term": "Promemoria di scadenza",
-     "line": 21,
+     "line": 22,
      "in": "reactions",
      "class": "Reaction"
     }
@@ -2194,21 +2213,21 @@
    "class": "Feature",
    "name": "Consultazione del catalogo",
    "file": "features.uc.md",
-   "line": 23,
+   "line": 24,
    "area": "program",
    "module": "Funzionalità",
    "description": "Bibliotecari e soci cercano un libro per titolo o autore e vedono quante copie sono disponibili.",
    "clauses": {
     "queries": [
      {
-      "line": 27,
+      "line": 28,
       "text": "Catalogo.",
       "label": "Consulta:"
      }
     ],
     "services": [
      {
-      "line": 28,
+      "line": 29,
       "text": "Disponibilità libro.",
       "label": "Servizi:"
      }
@@ -2217,31 +2236,31 @@
    "queries": [
     {
      "name": "Catalogo",
-     "line": 27
+     "line": 28
     }
    ],
    "services": [
     {
      "name": "Disponibilità libro",
-     "line": 28
+     "line": 29
     }
    ],
    "refs": [
     {
      "term": "Catalogo",
-     "line": 27,
+     "line": 28,
      "in": "queries",
      "class": "Query"
     },
     {
      "term": "Disponibilità libro",
-     "line": 28,
+     "line": 29,
      "in": "services",
      "class": "ExposedService"
     },
     {
      "term": "Bibliotecario",
-     "line": 23,
+     "line": 24,
      "in": "description",
      "normative": false
     }
@@ -2252,14 +2271,14 @@
    "class": "Feature",
    "name": "Gestione dei libri e delle copie",
    "file": "features.uc.md",
-   "line": 30,
+   "line": 31,
    "area": "program",
    "module": "Funzionalità",
    "description": "I libri in catalogo e la vita di ogni loro copia: l'arrivo, la riparazione, la dismissione.",
    "clauses": {
     "actions": [
      {
-      "line": 34,
+      "line": 35,
       "text": "Aggiungi libro, Aggiungi copia, Manda in riparazione, Rientro da riparazione, Dismetti copia.",
       "label": "Azioni:"
      }
@@ -2268,53 +2287,53 @@
    "actions": [
     {
      "name": "Aggiungi libro",
-     "line": 34
+     "line": 35
     },
     {
      "name": "Aggiungi copia",
-     "line": 34
+     "line": 35
     },
     {
      "name": "Manda in riparazione",
-     "line": 34
+     "line": 35
     },
     {
      "name": "Rientro da riparazione",
-     "line": 34
+     "line": 35
     },
     {
      "name": "Dismetti copia",
-     "line": 34
+     "line": 35
     }
    ],
    "refs": [
     {
      "term": "Aggiungi libro",
-     "line": 34,
+     "line": 35,
      "in": "actions",
      "class": "Action"
     },
     {
      "term": "Aggiungi copia",
-     "line": 34,
+     "line": 35,
      "in": "actions",
      "class": "Action"
     },
     {
      "term": "Manda in riparazione",
-     "line": 34,
+     "line": 35,
      "in": "actions",
      "class": "Action"
     },
     {
      "term": "Rientro da riparazione",
-     "line": 34,
+     "line": 35,
      "in": "actions",
      "class": "Action"
     },
     {
      "term": "Dismetti copia",
-     "line": 34,
+     "line": 35,
      "in": "actions",
      "class": "Action"
     }
@@ -2325,21 +2344,21 @@
    "class": "Feature",
    "name": "Gestione dei soci",
    "file": "features.uc.md",
-   "line": 37,
+   "line": 38,
    "area": "program",
    "module": "Funzionalità",
    "description": "Le iscrizioni e lo stato di ogni tessera, che decide chi può prendere in prestito.",
    "clauses": {
     "queries": [
      {
-      "line": 41,
+      "line": 42,
       "text": "Elenco soci.",
       "label": "Consulta:"
      }
     ],
     "actions": [
      {
-      "line": 42,
+      "line": 43,
       "text": "Iscrivi socio, Sospendi socio, Riattiva socio, Cessa socio.",
       "label": "Azioni:"
      }
@@ -2348,55 +2367,55 @@
    "queries": [
     {
      "name": "Elenco soci",
-     "line": 41
+     "line": 42
     }
    ],
    "actions": [
     {
      "name": "Iscrivi socio",
-     "line": 42
+     "line": 43
     },
     {
      "name": "Sospendi socio",
-     "line": 42
+     "line": 43
     },
     {
      "name": "Riattiva socio",
-     "line": 42
+     "line": 43
     },
     {
      "name": "Cessa socio",
-     "line": 42
+     "line": 43
     }
    ],
    "refs": [
     {
      "term": "Elenco soci",
-     "line": 41,
+     "line": 42,
      "in": "queries",
      "class": "Query"
     },
     {
      "term": "Iscrivi socio",
-     "line": 42,
+     "line": 43,
      "in": "actions",
      "class": "Action"
     },
     {
      "term": "Sospendi socio",
-     "line": 42,
+     "line": 43,
      "in": "actions",
      "class": "Action"
     },
     {
      "term": "Riattiva socio",
-     "line": 42,
+     "line": 43,
      "in": "actions",
      "class": "Action"
     },
     {
      "term": "Cessa socio",
-     "line": 42,
+     "line": 43,
      "in": "actions",
      "class": "Action"
     }
@@ -2407,34 +2426,34 @@
    "class": "Task",
    "name": "Prestare una copia",
    "file": "features.uc.md",
-   "line": 44,
+   "line": 45,
    "area": "program",
    "module": "Funzionalità",
    "clauses": {
     "for": [
      {
-      "line": 46,
+      "line": 47,
       "text": "un Bibliotecario.",
       "label": "Per:"
      }
     ],
     "result": [
      {
-      "line": 47,
+      "line": 48,
       "text": "il socio esce con la copia e il prestito è registrato.",
       "label": "Risultato:"
      }
     ],
     "queries": [
      {
-      "line": 48,
-      "text": "Elenco soci.",
+      "line": 49,
+      "text": "Elenco soci, Cerca copia.",
       "label": "Consulta:"
      }
     ],
     "actions": [
      {
-      "line": 49,
+      "line": 50,
       "text": "Presta copia.",
       "label": "Azioni:"
      }
@@ -2443,39 +2462,49 @@
    "queries": [
     {
      "name": "Elenco soci",
-     "line": 48
+     "line": 49
+    },
+    {
+     "name": "Cerca copia",
+     "line": 49
     }
    ],
    "actions": [
     {
      "name": "Presta copia",
-     "line": 49
+     "line": 50
     }
    ],
    "result": "il socio esce con la copia e il prestito è registrato.",
    "who": [
     {
      "text": "un Bibliotecario.",
-     "line": 46,
+     "line": 47,
      "actor": "Bibliotecario"
     }
    ],
    "refs": [
     {
      "term": "Elenco soci",
-     "line": 48,
+     "line": 49,
+     "in": "queries",
+     "class": "Query"
+    },
+    {
+     "term": "Cerca copia",
+     "line": 49,
      "in": "queries",
      "class": "Query"
     },
     {
      "term": "Presta copia",
-     "line": 49,
+     "line": 50,
      "in": "actions",
      "class": "Action"
     },
     {
      "term": "Bibliotecario",
-     "line": 46,
+     "line": 47,
      "in": "for"
     }
    ]
@@ -2485,34 +2514,34 @@
    "class": "Task",
    "name": "Riprendere una copia",
    "file": "features.uc.md",
-   "line": 51,
+   "line": 52,
    "area": "program",
    "module": "Funzionalità",
    "clauses": {
     "for": [
      {
-      "line": 53,
+      "line": 54,
       "text": "un Bibliotecario.",
       "label": "Per:"
      }
     ],
     "result": [
      {
-      "line": 54,
+      "line": 55,
       "text": "la copia è di nuovo disponibile e il socio sa se deve una multa.",
       "label": "Risultato:"
      }
     ],
     "queries": [
      {
-      "line": 55,
-      "text": "Elenco soci.",
+      "line": 56,
+      "text": "Cerca copia.",
       "label": "Consulta:"
      }
     ],
     "actions": [
      {
-      "line": 56,
+      "line": 57,
       "text": "Restituisci copia.",
       "label": "Azioni:"
      }
@@ -2520,40 +2549,40 @@
    },
    "queries": [
     {
-     "name": "Elenco soci",
-     "line": 55
+     "name": "Cerca copia",
+     "line": 56
     }
    ],
    "actions": [
     {
      "name": "Restituisci copia",
-     "line": 56
+     "line": 57
     }
    ],
    "result": "la copia è di nuovo disponibile e il socio sa se deve una multa.",
    "who": [
     {
      "text": "un Bibliotecario.",
-     "line": 53,
+     "line": 54,
      "actor": "Bibliotecario"
     }
    ],
    "refs": [
     {
-     "term": "Elenco soci",
-     "line": 55,
+     "term": "Cerca copia",
+     "line": 56,
      "in": "queries",
      "class": "Query"
     },
     {
      "term": "Restituisci copia",
-     "line": 56,
+     "line": 57,
      "in": "actions",
      "class": "Action"
     },
     {
      "term": "Bibliotecario",
-     "line": 53,
+     "line": 54,
      "in": "for"
     }
    ]
@@ -2563,27 +2592,27 @@
    "class": "Task",
    "name": "Sollecitare chi è in ritardo",
    "file": "features.uc.md",
-   "line": 58,
+   "line": 59,
    "area": "program",
    "module": "Funzionalità",
    "clauses": {
     "for": [
      {
-      "line": 60,
+      "line": 61,
       "text": "un Bibliotecario.",
       "label": "Per:"
      }
     ],
     "result": [
      {
-      "line": 61,
-      "text": "sa chi non ha restituito che cosa, e da quanti giorni.",
+      "line": 62,
+      "text": "sa chi non ha restituito che cosa, da quanti giorni, e come contattarlo.",
       "label": "Risultato:"
      }
     ],
     "queries": [
      {
-      "line": 62,
+      "line": 63,
       "text": "Prestiti scaduti.",
       "label": "Consulta:"
      }
@@ -2592,27 +2621,27 @@
    "queries": [
     {
      "name": "Prestiti scaduti",
-     "line": 62
+     "line": 63
     }
    ],
-   "result": "sa chi non ha restituito che cosa, e da quanti giorni.",
+   "result": "sa chi non ha restituito che cosa, da quanti giorni, e come contattarlo.",
    "who": [
     {
      "text": "un Bibliotecario.",
-     "line": 60,
+     "line": 61,
      "actor": "Bibliotecario"
     }
    ],
    "refs": [
     {
      "term": "Prestiti scaduti",
-     "line": 62,
+     "line": 63,
      "in": "queries",
      "class": "Query"
     },
     {
      "term": "Bibliotecario",
-     "line": 60,
+     "line": 61,
      "in": "for"
     }
    ]
@@ -2622,34 +2651,34 @@
    "class": "Task",
    "name": "Iscrivere un socio",
    "file": "features.uc.md",
-   "line": 64,
+   "line": 65,
    "area": "program",
    "module": "Funzionalità",
    "clauses": {
     "for": [
      {
-      "line": 66,
+      "line": 67,
       "text": "un Bibliotecario.",
       "label": "Per:"
      }
     ],
     "result": [
      {
-      "line": 67,
+      "line": 68,
       "text": "la persona ha una tessera e può prendere in prestito.",
       "label": "Risultato:"
      }
     ],
     "queries": [
      {
-      "line": 68,
+      "line": 69,
       "text": "Elenco soci.",
       "label": "Consulta:"
      }
     ],
     "actions": [
      {
-      "line": 69,
+      "line": 70,
       "text": "Iscrivi socio.",
       "label": "Azioni:"
      }
@@ -2658,39 +2687,39 @@
    "queries": [
     {
      "name": "Elenco soci",
-     "line": 68
+     "line": 69
     }
    ],
    "actions": [
     {
      "name": "Iscrivi socio",
-     "line": 69
+     "line": 70
     }
    ],
    "result": "la persona ha una tessera e può prendere in prestito.",
    "who": [
     {
      "text": "un Bibliotecario.",
-     "line": 66,
+     "line": 67,
      "actor": "Bibliotecario"
     }
    ],
    "refs": [
     {
      "term": "Elenco soci",
-     "line": 68,
+     "line": 69,
      "in": "queries",
      "class": "Query"
     },
     {
      "term": "Iscrivi socio",
-     "line": 69,
+     "line": 70,
      "in": "actions",
      "class": "Action"
     },
     {
      "term": "Bibliotecario",
-     "line": 66,
+     "line": 67,
      "in": "for"
     }
    ]
@@ -2700,34 +2729,34 @@
    "class": "Task",
    "name": "Decidere chi può usare la tessera",
    "file": "features.uc.md",
-   "line": 71,
+   "line": 72,
    "area": "program",
    "module": "Funzionalità",
    "clauses": {
     "for": [
      {
-      "line": 73,
+      "line": 74,
       "text": "un Bibliotecario.",
       "label": "Per:"
      }
     ],
     "result": [
      {
-      "line": 74,
+      "line": 75,
       "text": "chi non deve prendere libri in prestito non può farlo, e chi torna in regola può di nuovo.",
       "label": "Risultato:"
      }
     ],
     "queries": [
      {
-      "line": 76,
+      "line": 77,
       "text": "Elenco soci.",
       "label": "Consulta:"
      }
     ],
     "actions": [
      {
-      "line": 77,
+      "line": 78,
       "text": "Sospendi socio, Riattiva socio, Cessa socio.",
       "label": "Azioni:"
      }
@@ -2736,59 +2765,59 @@
    "queries": [
     {
      "name": "Elenco soci",
-     "line": 76
+     "line": 77
     }
    ],
    "actions": [
     {
      "name": "Sospendi socio",
-     "line": 77
+     "line": 78
     },
     {
      "name": "Riattiva socio",
-     "line": 77
+     "line": 78
     },
     {
      "name": "Cessa socio",
-     "line": 77
+     "line": 78
     }
    ],
    "result": "chi non deve prendere libri in prestito non può farlo, e chi torna in regola può di nuovo.",
    "who": [
     {
      "text": "un Bibliotecario.",
-     "line": 73,
+     "line": 74,
      "actor": "Bibliotecario"
     }
    ],
    "refs": [
     {
      "term": "Elenco soci",
-     "line": 76,
+     "line": 77,
      "in": "queries",
      "class": "Query"
     },
     {
      "term": "Sospendi socio",
-     "line": 77,
+     "line": 78,
      "in": "actions",
      "class": "Action"
     },
     {
      "term": "Riattiva socio",
-     "line": 77,
+     "line": 78,
      "in": "actions",
      "class": "Action"
     },
     {
      "term": "Cessa socio",
-     "line": 77,
+     "line": 78,
      "in": "actions",
      "class": "Action"
     },
     {
      "term": "Bibliotecario",
-     "line": 73,
+     "line": 74,
      "in": "for"
     }
    ]
@@ -2798,34 +2827,34 @@
    "class": "Task",
    "name": "Mettere un libro a disposizione",
    "file": "features.uc.md",
-   "line": 79,
+   "line": 80,
    "area": "program",
    "module": "Funzionalità",
    "clauses": {
     "for": [
      {
-      "line": 81,
+      "line": 82,
       "text": "un Bibliotecario.",
       "label": "Per:"
      }
     ],
     "result": [
      {
-      "line": 82,
+      "line": 83,
       "text": "il libro si trova in catalogo e le sue copie si possono prestare.",
       "label": "Risultato:"
      }
     ],
     "queries": [
      {
-      "line": 83,
+      "line": 84,
       "text": "Catalogo.",
       "label": "Consulta:"
      }
     ],
     "actions": [
      {
-      "line": 84,
+      "line": 85,
       "text": "Aggiungi libro, Aggiungi copia.",
       "label": "Azioni:"
      }
@@ -2834,49 +2863,49 @@
    "queries": [
     {
      "name": "Catalogo",
-     "line": 83
+     "line": 84
     }
    ],
    "actions": [
     {
      "name": "Aggiungi libro",
-     "line": 84
+     "line": 85
     },
     {
      "name": "Aggiungi copia",
-     "line": 84
+     "line": 85
     }
    ],
    "result": "il libro si trova in catalogo e le sue copie si possono prestare.",
    "who": [
     {
      "text": "un Bibliotecario.",
-     "line": 81,
+     "line": 82,
      "actor": "Bibliotecario"
     }
    ],
    "refs": [
     {
      "term": "Catalogo",
-     "line": 83,
+     "line": 84,
      "in": "queries",
      "class": "Query"
     },
     {
      "term": "Aggiungi libro",
-     "line": 84,
+     "line": 85,
      "in": "actions",
      "class": "Action"
     },
     {
      "term": "Aggiungi copia",
-     "line": 84,
+     "line": 85,
      "in": "actions",
      "class": "Action"
     },
     {
      "term": "Bibliotecario",
-     "line": 81,
+     "line": 82,
      "in": "for"
     }
    ]
@@ -2886,34 +2915,34 @@
    "class": "Task",
    "name": "Occuparsi di una copia rovinata",
    "file": "features.uc.md",
-   "line": 86,
+   "line": 87,
    "area": "program",
    "module": "Funzionalità",
    "clauses": {
     "for": [
      {
-      "line": 88,
+      "line": 89,
       "text": "un Bibliotecario.",
       "label": "Per:"
      }
     ],
     "result": [
      {
-      "line": 89,
+      "line": 90,
       "text": "la copia non si presta finché non è riparata, o esce per sempre dal prestito.",
       "label": "Risultato:"
      }
     ],
     "queries": [
      {
-      "line": 90,
+      "line": 91,
       "text": "Catalogo.",
       "label": "Consulta:"
      }
     ],
     "actions": [
      {
-      "line": 91,
+      "line": 92,
       "text": "Manda in riparazione, Rientro da riparazione, Dismetti copia.",
       "label": "Azioni:"
      }
@@ -2922,59 +2951,59 @@
    "queries": [
     {
      "name": "Catalogo",
-     "line": 90
+     "line": 91
     }
    ],
    "actions": [
     {
      "name": "Manda in riparazione",
-     "line": 91
+     "line": 92
     },
     {
      "name": "Rientro da riparazione",
-     "line": 91
+     "line": 92
     },
     {
      "name": "Dismetti copia",
-     "line": 91
+     "line": 92
     }
    ],
    "result": "la copia non si presta finché non è riparata, o esce per sempre dal prestito.",
    "who": [
     {
      "text": "un Bibliotecario.",
-     "line": 88,
+     "line": 89,
      "actor": "Bibliotecario"
     }
    ],
    "refs": [
     {
      "term": "Catalogo",
-     "line": 90,
+     "line": 91,
      "in": "queries",
      "class": "Query"
     },
     {
      "term": "Manda in riparazione",
-     "line": 91,
+     "line": 92,
      "in": "actions",
      "class": "Action"
     },
     {
      "term": "Rientro da riparazione",
-     "line": 91,
+     "line": 92,
      "in": "actions",
      "class": "Action"
     },
     {
      "term": "Dismetti copia",
-     "line": 91,
+     "line": 92,
      "in": "actions",
      "class": "Action"
     },
     {
      "term": "Bibliotecario",
-     "line": 88,
+     "line": 89,
      "in": "for"
     }
    ]
@@ -2984,27 +3013,27 @@
    "class": "Task",
    "name": "Trovare un libro da leggere",
    "file": "features.uc.md",
-   "line": 93,
+   "line": 94,
    "area": "program",
    "module": "Funzionalità",
    "clauses": {
     "for": [
      {
-      "line": 95,
+      "line": 96,
       "text": "un Socio.",
       "label": "Per:"
      }
     ],
     "result": [
      {
-      "line": 96,
+      "line": 97,
       "text": "sa se la biblioteca ha il libro e se ne trova una copia disponibile.",
       "label": "Risultato:"
      }
     ],
     "queries": [
      {
-      "line": 97,
+      "line": 98,
       "text": "Catalogo.",
       "label": "Consulta:"
      }
@@ -3013,27 +3042,27 @@
    "queries": [
     {
      "name": "Catalogo",
-     "line": 97
+     "line": 98
     }
    ],
    "result": "sa se la biblioteca ha il libro e se ne trova una copia disponibile.",
    "who": [
     {
      "text": "un Socio.",
-     "line": 95,
+     "line": 96,
      "actor": "Socio"
     }
    ],
    "refs": [
     {
      "term": "Catalogo",
-     "line": 97,
+     "line": 98,
      "in": "queries",
      "class": "Query"
     },
     {
      "term": "Socio",
-     "line": 95,
+     "line": 96,
      "in": "for",
      "as": "Socio"
     }
@@ -3044,34 +3073,34 @@
    "class": "Task",
    "name": "Restituire in tempo",
    "file": "features.uc.md",
-   "line": 99,
+   "line": 100,
    "area": "program",
    "module": "Funzionalità",
    "clauses": {
     "for": [
      {
-      "line": 101,
+      "line": 102,
       "text": "un Socio.",
       "label": "Per:"
      }
     ],
     "result": [
      {
-      "line": 102,
+      "line": 103,
       "text": "sa che cosa deve riportare ed entro quando, senza doverselo ricordare da sé.",
       "label": "Risultato:"
      }
     ],
     "queries": [
      {
-      "line": 103,
+      "line": 104,
       "text": "I miei prestiti.",
       "label": "Consulta:"
      }
     ],
     "reactions": [
      {
-      "line": 104,
+      "line": 105,
       "text": "Promemoria di scadenza.",
       "label": "Reazioni:"
      }
@@ -3080,39 +3109,39 @@
    "queries": [
     {
      "name": "I miei prestiti",
-     "line": 103
+     "line": 104
     }
    ],
    "reactions": [
     {
      "name": "Promemoria di scadenza",
-     "line": 104
+     "line": 105
     }
    ],
    "result": "sa che cosa deve riportare ed entro quando, senza doverselo ricordare da sé.",
    "who": [
     {
      "text": "un Socio.",
-     "line": 101,
+     "line": 102,
      "actor": "Socio"
     }
    ],
    "refs": [
     {
      "term": "I miei prestiti",
-     "line": 103,
+     "line": 104,
      "in": "queries",
      "class": "Query"
     },
     {
      "term": "Promemoria di scadenza",
-     "line": 104,
+     "line": 105,
      "in": "reactions",
      "class": "Reaction"
     },
     {
      "term": "Socio",
-     "line": 101,
+     "line": 102,
      "in": "for",
      "as": "Socio"
     }
@@ -3209,6 +3238,10 @@
        },
        {
         "line": 22,
+        "text": "andare a Restituzione"
+       },
+       {
+        "line": 23,
         "text": "andare a Prestiti scaduti"
        }
       ],
@@ -3238,6 +3271,12 @@
     },
     {
      "line": 22,
+     "text": "andare a Restituzione",
+     "kind": "Navigation",
+     "target": "Restituzione"
+    },
+    {
+     "line": 23,
      "text": "andare a Prestiti scaduti",
      "kind": "Navigation",
      "target": "Prestiti scaduti"
@@ -3266,8 +3305,13 @@
      "in": "allows"
     },
     {
-     "term": "Prestiti scaduti",
+     "term": "Restituzione",
      "line": 22,
+     "in": "allows"
+    },
+    {
+     "term": "Prestiti scaduti",
+     "line": 23,
      "in": "allows"
     }
    ]
@@ -3277,23 +3321,23 @@
    "class": "Screen",
    "name": "Elenco soci",
    "file": "interaction.uc.md",
-   "line": 24,
+   "line": 25,
    "area": "program",
    "module": "Interazione",
    "clauses": {
     "for": [
      {
-      "line": 26,
+      "line": 27,
       "text": "un Bibliotecario.",
       "label": "Per:"
      }
     ],
     "shows": [
      {
-      "line": 28,
+      "line": 29,
       "items": [
        {
-        "line": 29,
+        "line": 30,
         "text": "il risultato dell'interrogazione Elenco soci"
        }
       ],
@@ -3302,18 +3346,18 @@
     ],
     "allows": [
      {
-      "line": 31,
+      "line": 32,
       "items": [
        {
-        "line": 32,
+        "line": 33,
         "text": "cercare, cioè eseguire Elenco soci con un testo di ricerca"
        },
        {
-        "line": 33,
+        "line": 34,
         "text": "Iscrivi socio, poi andare a Scheda socio del Socio creato"
        },
        {
-        "line": 34,
+        "line": 35,
         "text": "andare a Scheda socio, per ciascun Socio"
        }
       ],
@@ -3324,20 +3368,20 @@
    "who": [
     {
      "text": "un Bibliotecario.",
-     "line": 26,
+     "line": 27,
      "actor": "Bibliotecario"
     }
    ],
    "allows": [
     {
-     "line": 32,
+     "line": 33,
      "text": "cercare, cioè eseguire Elenco soci con un testo di ricerca",
      "targets": [
       "Elenco soci"
      ]
     },
     {
-     "line": 33,
+     "line": 34,
      "text": "Iscrivi socio, poi andare a Scheda socio del Socio creato",
      "targets": [
       "Iscrivi socio",
@@ -3346,7 +3390,7 @@
      ]
     },
     {
-     "line": 34,
+     "line": 35,
      "text": "andare a Scheda socio, per ciascun Socio",
      "kind": "Navigation",
      "target": "Scheda socio"
@@ -3356,43 +3400,43 @@
    "refs": [
     {
      "term": "Bibliotecario",
-     "line": 26,
+     "line": 27,
      "in": "for"
     },
     {
      "term": "Elenco soci",
-     "line": 29,
+     "line": 30,
      "in": "shows"
     },
     {
      "term": "Elenco soci",
-     "line": 32,
+     "line": 33,
      "in": "allows"
     },
     {
      "term": "Iscrivi socio",
-     "line": 33,
+     "line": 34,
      "in": "allows"
     },
     {
      "term": "Scheda socio",
-     "line": 33,
+     "line": 34,
      "in": "allows"
     },
     {
      "term": "Socio",
-     "line": 33,
+     "line": 34,
      "in": "allows",
      "as": "Socio"
     },
     {
      "term": "Scheda socio",
-     "line": 34,
+     "line": 35,
      "in": "allows"
     },
     {
      "term": "Socio",
-     "line": 34,
+     "line": 35,
      "in": "allows",
      "as": "Socio"
     }
@@ -3403,39 +3447,47 @@
    "class": "Screen",
    "name": "Scheda socio",
    "file": "interaction.uc.md",
-   "line": 36,
+   "line": 37,
    "area": "program",
    "module": "Interazione",
    "clauses": {
     "for": [
      {
-      "line": 38,
+      "line": 39,
       "text": "un Bibliotecario.",
       "label": "Per:"
      }
     ],
     "about": [
      {
-      "line": 39,
+      "line": 40,
       "text": "un Socio.",
       "label": "Riguarda:"
      }
     ],
     "shows": [
      {
-      "line": 41,
+      "line": 42,
       "items": [
        {
-        "line": 42,
-        "text": "Nome, Cognome, Numero di tessera, Stato del Socio"
-       },
-       {
         "line": 43,
-        "text": "i Prestiti attivi del Socio, ordinati per Data di scadenza"
+        "text": "Nome, Cognome, Numero di tessera, Stato, Indirizzo email, Telefono del Socio"
        },
        {
         "line": 44,
+        "text": "i Prestiti attivi del Socio, ordinati per Data di scadenza"
+       },
+       {
+        "line": 45,
         "text": "un avviso \"Prestiti scaduti\" se il Socio ha almeno un Prestito scaduto"
+       },
+       {
+        "line": 46,
+        "text": "il risultato dell'interrogazione Cerca copia"
+       },
+       {
+        "line": 47,
+        "text": "il risultato di Restituisci copia"
        }
       ],
       "label": "Mostra:"
@@ -3443,18 +3495,22 @@
     ],
     "allows": [
      {
-      "line": 46,
+      "line": 49,
       "items": [
        {
-        "line": 47,
-        "text": "Presta copia, con il Socio già scelto"
+        "line": 50,
+        "text": "cercare, cioè eseguire Cerca copia con un testo di ricerca"
        },
        {
-        "line": 48,
+        "line": 51,
+        "text": "Presta copia, con il Socio già scelto, per ciascuna Copia del risultato di Cerca copia"
+       },
+       {
+        "line": 52,
         "text": "Restituisci copia, per ciascun Prestito attivo"
        },
        {
-        "line": 49,
+        "line": 53,
         "text": "Sospendi socio, Riattiva socio, Cessa socio"
        }
       ],
@@ -3465,21 +3521,30 @@
    "who": [
     {
      "text": "un Bibliotecario.",
-     "line": 38,
+     "line": 39,
      "actor": "Bibliotecario"
     }
    ],
    "allows": [
     {
-     "line": 47,
-     "text": "Presta copia, con il Socio già scelto",
+     "line": 50,
+     "text": "cercare, cioè eseguire Cerca copia con un testo di ricerca",
      "targets": [
-      "Presta copia",
-      "Socio"
+      "Cerca copia"
      ]
     },
     {
-     "line": 48,
+     "line": 51,
+     "text": "Presta copia, con il Socio già scelto, per ciascuna Copia del risultato di Cerca copia",
+     "targets": [
+      "Presta copia",
+      "Socio",
+      "Copia",
+      "Cerca copia"
+     ]
+    },
+    {
+     "line": 52,
      "text": "Restituisci copia, per ciascun Prestito attivo",
      "targets": [
       "Restituisci copia",
@@ -3487,7 +3552,7 @@
      ]
     },
     {
-     "line": 49,
+     "line": 53,
      "text": "Sospendi socio, Riattiva socio, Cessa socio",
      "targets": [
       "Sospendi socio",
@@ -3501,104 +3566,286 @@
    "refs": [
     {
      "term": "Bibliotecario",
-     "line": 38,
+     "line": 39,
      "in": "for"
     },
     {
      "term": "Socio",
-     "line": 39,
+     "line": 40,
      "in": "about",
      "as": "Socio"
     },
     {
      "term": "Nome",
-     "line": 42,
+     "line": 43,
      "in": "shows"
     },
     {
      "term": "Cognome",
-     "line": 42,
+     "line": 43,
      "in": "shows"
     },
     {
      "term": "Numero di tessera",
-     "line": 42,
+     "line": 43,
      "in": "shows"
     },
     {
      "term": "Stato",
-     "line": 42,
+     "line": 43,
+     "in": "shows"
+    },
+    {
+     "term": "Indirizzo email",
+     "line": 43,
+     "in": "shows"
+    },
+    {
+     "term": "Telefono",
+     "line": 43,
      "in": "shows"
     },
     {
      "term": "Socio",
-     "line": 42,
+     "line": 43,
      "in": "shows",
      "as": "Socio"
     },
     {
      "term": "Prestito",
-     "line": 43,
+     "line": 44,
      "in": "shows"
     },
     {
      "term": "Socio",
-     "line": 43,
+     "line": 44,
      "in": "shows",
      "as": "Socio"
     },
     {
      "term": "Data di scadenza",
-     "line": 43,
+     "line": 44,
      "in": "shows"
     },
     {
      "term": "Socio",
-     "line": 44,
+     "line": 45,
      "in": "shows",
      "as": "Socio"
     },
     {
      "term": "Prestiti scaduti",
-     "line": 44,
+     "line": 45,
      "in": "shows",
      "as": "Prestito scaduto"
     },
     {
-     "term": "Presta copia",
+     "term": "Cerca copia",
+     "line": 46,
+     "in": "shows"
+    },
+    {
+     "term": "Restituisci copia",
      "line": 47,
+     "in": "shows"
+    },
+    {
+     "term": "Cerca copia",
+     "line": 50,
+     "in": "allows"
+    },
+    {
+     "term": "Presta copia",
+     "line": 51,
      "in": "allows"
     },
     {
      "term": "Socio",
-     "line": 47,
+     "line": 51,
      "in": "allows",
      "as": "Socio"
     },
     {
+     "term": "Copia",
+     "line": 51,
+     "in": "allows"
+    },
+    {
+     "term": "Cerca copia",
+     "line": 51,
+     "in": "allows"
+    },
+    {
      "term": "Restituisci copia",
-     "line": 48,
+     "line": 52,
      "in": "allows"
     },
     {
      "term": "Prestito",
-     "line": 48,
+     "line": 52,
      "in": "allows",
      "as": "Prestito"
     },
     {
      "term": "Sospendi socio",
-     "line": 49,
+     "line": 53,
      "in": "allows"
     },
     {
      "term": "Riattiva socio",
-     "line": 49,
+     "line": 53,
      "in": "allows"
     },
     {
      "term": "Cessa socio",
-     "line": 49,
+     "line": 53,
+     "in": "allows"
+    }
+   ]
+  },
+  {
+   "id": "Screen:Restituzione",
+   "class": "Screen",
+   "name": "Restituzione",
+   "file": "interaction.uc.md",
+   "line": 55,
+   "area": "program",
+   "module": "Interazione",
+   "description": "Dalla copia che si ha in mano si risale a chi l'ha presa in prestito.",
+   "clauses": {
+    "for": [
+     {
+      "line": 59,
+      "text": "un Bibliotecario.",
+      "label": "Per:"
+     }
+    ],
+    "shows": [
+     {
+      "line": 61,
+      "items": [
+       {
+        "line": 62,
+        "text": "il risultato dell'interrogazione Cerca copia"
+       },
+       {
+        "line": 63,
+        "text": "il risultato di Restituisci copia"
+       }
+      ],
+      "label": "Mostra:"
+     }
+    ],
+    "allows": [
+     {
+      "line": 65,
+      "items": [
+       {
+        "line": 66,
+        "text": "cercare, cioè eseguire Cerca copia con un testo di ricerca"
+       },
+       {
+        "line": 67,
+        "text": "Restituisci copia, per il Prestito attivo di ciascuna Copia"
+       },
+       {
+        "line": 68,
+        "text": "andare a Scheda socio del Socio del Prestito attivo di ciascuna Copia"
+       }
+      ],
+      "label": "Permette:"
+     }
+    ]
+   },
+   "who": [
+    {
+     "text": "un Bibliotecario.",
+     "line": 59,
+     "actor": "Bibliotecario"
+    }
+   ],
+   "allows": [
+    {
+     "line": 66,
+     "text": "cercare, cioè eseguire Cerca copia con un testo di ricerca",
+     "targets": [
+      "Cerca copia"
+     ]
+    },
+    {
+     "line": 67,
+     "text": "Restituisci copia, per il Prestito attivo di ciascuna Copia",
+     "targets": [
+      "Restituisci copia",
+      "Prestito",
+      "Copia"
+     ]
+    },
+    {
+     "line": 68,
+     "text": "andare a Scheda socio del Socio del Prestito attivo di ciascuna Copia",
+     "kind": "Navigation",
+     "target": "Scheda socio del Socio del Prestito attivo di ciascuna Copia"
+    }
+   ],
+   "initial": false,
+   "refs": [
+    {
+     "term": "Bibliotecario",
+     "line": 59,
+     "in": "for"
+    },
+    {
+     "term": "Cerca copia",
+     "line": 62,
+     "in": "shows"
+    },
+    {
+     "term": "Restituisci copia",
+     "line": 63,
+     "in": "shows"
+    },
+    {
+     "term": "Cerca copia",
+     "line": 66,
+     "in": "allows"
+    },
+    {
+     "term": "Restituisci copia",
+     "line": 67,
+     "in": "allows"
+    },
+    {
+     "term": "Prestito",
+     "line": 67,
+     "in": "allows",
+     "as": "Prestito"
+    },
+    {
+     "term": "Copia",
+     "line": 67,
+     "in": "allows"
+    },
+    {
+     "term": "Scheda socio",
+     "line": 68,
+     "in": "allows"
+    },
+    {
+     "term": "Socio",
+     "line": 68,
+     "in": "allows",
+     "as": "Socio"
+    },
+    {
+     "term": "Prestito",
+     "line": 68,
+     "in": "allows",
+     "as": "Prestito"
+    },
+    {
+     "term": "Copia",
+     "line": 68,
      "in": "allows"
     }
    ]
@@ -3608,23 +3855,23 @@
    "class": "Screen",
    "name": "Catalogo",
    "file": "interaction.uc.md",
-   "line": 51,
+   "line": 70,
    "area": "program",
    "module": "Interazione",
    "clauses": {
     "for": [
      {
-      "line": 53,
+      "line": 72,
       "text": "un Bibliotecario, un Socio.",
       "label": "Per:"
      }
     ],
     "shows": [
      {
-      "line": 55,
+      "line": 74,
       "items": [
        {
-        "line": 56,
+        "line": 75,
         "text": "il risultato dell'interrogazione Catalogo"
        }
       ],
@@ -3633,18 +3880,18 @@
     ],
     "allows": [
      {
-      "line": 58,
+      "line": 77,
       "items": [
        {
-        "line": 59,
+        "line": 78,
         "text": "cercare, cioè eseguire Catalogo con un testo di ricerca"
        },
        {
-        "line": 60,
+        "line": 79,
         "text": "andare a Scheda libro, per ciascun Libro (solo un Bibliotecario)"
        },
        {
-        "line": 61,
+        "line": 80,
         "text": "Aggiungi libro, poi andare a Scheda libro del Libro creato (solo un Bibliotecario)"
        }
       ],
@@ -3655,31 +3902,31 @@
    "who": [
     {
      "text": "un Bibliotecario",
-     "line": 53,
+     "line": 72,
      "actor": "Bibliotecario"
     },
     {
      "text": "un Socio.",
-     "line": 53,
+     "line": 72,
      "actor": "Socio"
     }
    ],
    "allows": [
     {
-     "line": 59,
+     "line": 78,
      "text": "cercare, cioè eseguire Catalogo con un testo di ricerca",
      "targets": [
       "Catalogo"
      ]
     },
     {
-     "line": 60,
+     "line": 79,
      "text": "andare a Scheda libro, per ciascun Libro (solo un Bibliotecario)",
      "kind": "Navigation",
      "target": "Scheda libro"
     },
     {
-     "line": 61,
+     "line": 80,
      "text": "Aggiungi libro, poi andare a Scheda libro del Libro creato (solo un Bibliotecario)",
      "targets": [
       "Aggiungi libro",
@@ -3693,58 +3940,58 @@
    "refs": [
     {
      "term": "Bibliotecario",
-     "line": 53,
+     "line": 72,
      "in": "for"
     },
     {
      "term": "Socio",
-     "line": 53,
+     "line": 72,
      "in": "for",
      "as": "Socio"
     },
     {
      "term": "Catalogo",
-     "line": 56,
+     "line": 75,
      "in": "shows"
     },
     {
      "term": "Catalogo",
-     "line": 59,
+     "line": 78,
      "in": "allows"
     },
     {
      "term": "Scheda libro",
-     "line": 60,
+     "line": 79,
      "in": "allows"
     },
     {
      "term": "Libro",
-     "line": 60,
+     "line": 79,
      "in": "allows"
     },
     {
      "term": "Bibliotecario",
-     "line": 60,
+     "line": 79,
      "in": "allows"
     },
     {
      "term": "Aggiungi libro",
-     "line": 61,
+     "line": 80,
      "in": "allows"
     },
     {
      "term": "Scheda libro",
-     "line": 61,
+     "line": 80,
      "in": "allows"
     },
     {
      "term": "Libro",
-     "line": 61,
+     "line": 80,
      "in": "allows"
     },
     {
      "term": "Bibliotecario",
-     "line": 61,
+     "line": 80,
      "in": "allows"
     }
    ]
@@ -3754,34 +4001,34 @@
    "class": "Screen",
    "name": "Scheda libro",
    "file": "interaction.uc.md",
-   "line": 63,
+   "line": 82,
    "area": "program",
    "module": "Interazione",
    "clauses": {
     "for": [
      {
-      "line": 65,
+      "line": 84,
       "text": "un Bibliotecario.",
       "label": "Per:"
      }
     ],
     "about": [
      {
-      "line": 66,
+      "line": 85,
       "text": "un Libro.",
       "label": "Riguarda:"
      }
     ],
     "shows": [
      {
-      "line": 68,
+      "line": 87,
       "items": [
        {
-        "line": 69,
+        "line": 88,
         "text": "Titolo, Autori, Anno di pubblicazione, Genere, Codice ISBN del Libro"
        },
        {
-        "line": 70,
+        "line": 89,
         "text": "le Copie del Libro, ordinate per Codice inventario; per ognuna Codice inventario e Stato"
        }
       ],
@@ -3790,14 +4037,14 @@
     ],
     "allows": [
      {
-      "line": 72,
+      "line": 91,
       "items": [
        {
-        "line": 73,
+        "line": 92,
         "text": "Aggiungi copia, con il Libro già scelto"
        },
        {
-        "line": 74,
+        "line": 93,
         "text": "Manda in riparazione, Rientro da riparazione, Dismetti copia, per ciascuna Copia"
        }
       ],
@@ -3808,13 +4055,13 @@
    "who": [
     {
      "text": "un Bibliotecario.",
-     "line": 65,
+     "line": 84,
      "actor": "Bibliotecario"
     }
    ],
    "allows": [
     {
-     "line": 73,
+     "line": 92,
      "text": "Aggiungi copia, con il Libro già scelto",
      "targets": [
       "Aggiungi copia",
@@ -3822,7 +4069,7 @@
      ]
     },
     {
-     "line": 74,
+     "line": 93,
      "text": "Manda in riparazione, Rientro da riparazione, Dismetti copia, per ciascuna Copia",
      "targets": [
       "Manda in riparazione",
@@ -3837,97 +4084,97 @@
    "refs": [
     {
      "term": "Bibliotecario",
-     "line": 65,
+     "line": 84,
      "in": "for"
     },
     {
      "term": "Libro",
-     "line": 66,
+     "line": 85,
      "in": "about"
     },
     {
      "term": "Titolo",
-     "line": 69,
+     "line": 88,
      "in": "shows"
     },
     {
      "term": "Autori",
-     "line": 69,
+     "line": 88,
      "in": "shows"
     },
     {
      "term": "Anno di pubblicazione",
-     "line": 69,
+     "line": 88,
      "in": "shows"
     },
     {
      "term": "Genere",
-     "line": 69,
+     "line": 88,
      "in": "shows"
     },
     {
      "term": "Codice ISBN",
-     "line": 69,
+     "line": 88,
      "in": "shows"
     },
     {
      "term": "Libro",
-     "line": 69,
+     "line": 88,
      "in": "shows"
     },
     {
      "term": "Copia",
-     "line": 70,
+     "line": 89,
      "in": "shows"
     },
     {
      "term": "Libro",
-     "line": 70,
+     "line": 89,
      "in": "shows"
     },
     {
      "term": "Codice inventario",
-     "line": 70,
+     "line": 89,
      "in": "shows"
     },
     {
      "term": "Codice inventario",
-     "line": 70,
+     "line": 89,
      "in": "shows"
     },
     {
      "term": "Stato",
-     "line": 70,
+     "line": 89,
      "in": "shows"
     },
     {
      "term": "Aggiungi copia",
-     "line": 73,
+     "line": 92,
      "in": "allows"
     },
     {
      "term": "Libro",
-     "line": 73,
+     "line": 92,
      "in": "allows"
     },
     {
      "term": "Manda in riparazione",
-     "line": 74,
+     "line": 93,
      "in": "allows"
     },
     {
      "term": "Rientro da riparazione",
-     "line": 74,
+     "line": 93,
      "in": "allows"
     },
     {
      "term": "Dismetti copia",
-     "line": 74,
+     "line": 93,
      "in": "allows"
     },
     {
      "term": "Copia",
-     "line": 74,
+     "line": 93,
      "in": "allows"
     }
    ]
@@ -3937,23 +4184,23 @@
    "class": "Screen",
    "name": "Prestiti scaduti",
    "file": "interaction.uc.md",
-   "line": 76,
+   "line": 95,
    "area": "program",
    "module": "Interazione",
    "clauses": {
     "for": [
      {
-      "line": 78,
+      "line": 97,
       "text": "un Bibliotecario.",
       "label": "Per:"
      }
     ],
     "shows": [
      {
-      "line": 80,
+      "line": 99,
       "items": [
        {
-        "line": 81,
+        "line": 100,
         "text": "il risultato dell'interrogazione Prestiti scaduti"
        }
       ],
@@ -3962,10 +4209,10 @@
     ],
     "allows": [
      {
-      "line": 83,
+      "line": 102,
       "items": [
        {
-        "line": 84,
+        "line": 103,
         "text": "andare a Scheda socio del Socio di ciascun Prestito"
        }
       ],
@@ -3976,13 +4223,13 @@
    "who": [
     {
      "text": "un Bibliotecario.",
-     "line": 78,
+     "line": 97,
      "actor": "Bibliotecario"
     }
    ],
    "allows": [
     {
-     "line": 84,
+     "line": 103,
      "text": "andare a Scheda socio del Socio di ciascun Prestito",
      "kind": "Navigation",
      "target": "Scheda socio del Socio di ciascun Prestito"
@@ -3992,28 +4239,28 @@
    "refs": [
     {
      "term": "Bibliotecario",
-     "line": 78,
+     "line": 97,
      "in": "for"
     },
     {
      "term": "Prestiti scaduti",
-     "line": 81,
+     "line": 100,
      "in": "shows"
     },
     {
      "term": "Scheda socio",
-     "line": 84,
+     "line": 103,
      "in": "allows"
     },
     {
      "term": "Socio",
-     "line": 84,
+     "line": 103,
      "in": "allows",
      "as": "Socio"
     },
     {
      "term": "Prestito",
-     "line": 84,
+     "line": 103,
      "in": "allows",
      "as": "Prestito"
     }
@@ -4024,30 +4271,30 @@
    "class": "Screen",
    "name": "I miei prestiti",
    "file": "interaction.uc.md",
-   "line": 86,
+   "line": 105,
    "area": "program",
    "module": "Interazione",
    "clauses": {
     "for": [
      {
-      "line": 88,
+      "line": 107,
       "text": "un Socio.",
       "label": "Per:"
      }
     ],
     "initial": [
      {
-      "line": 89,
+      "line": 108,
       "text": "sì.",
       "label": "Iniziale:"
      }
     ],
     "shows": [
      {
-      "line": 91,
+      "line": 110,
       "items": [
        {
-        "line": 92,
+        "line": 111,
         "text": "il risultato dell'interrogazione I miei prestiti"
        }
       ],
@@ -4056,10 +4303,10 @@
     ],
     "allows": [
      {
-      "line": 94,
+      "line": 113,
       "items": [
        {
-        "line": 95,
+        "line": 114,
         "text": "andare a Catalogo"
        }
       ],
@@ -4070,13 +4317,13 @@
    "who": [
     {
      "text": "un Socio.",
-     "line": 88,
+     "line": 107,
      "actor": "Socio"
     }
    ],
    "allows": [
     {
-     "line": 95,
+     "line": 114,
      "text": "andare a Catalogo",
      "kind": "Navigation",
      "target": "Catalogo"
@@ -4086,18 +4333,18 @@
    "refs": [
     {
      "term": "Socio",
-     "line": 88,
+     "line": 107,
      "in": "for",
      "as": "Socio"
     },
     {
      "term": "I miei prestiti",
-     "line": 92,
+     "line": 111,
      "in": "shows"
     },
     {
      "term": "Catalogo",
-     "line": 95,
+     "line": 114,
      "in": "allows"
     }
    ]
@@ -5649,24 +5896,310 @@
    ]
   },
   {
-   "id": "Message:Promemoria scadenza",
-   "class": "Message",
-   "name": "Promemoria scadenza",
+   "id": "Query:Cerca copia",
+   "class": "Query",
+   "name": "Cerca copia",
    "file": "loans.uc.md",
    "line": 185,
    "area": "program",
    "module": "Prestiti",
    "clauses": {
-    "subject": [
+    "who": [
      {
       "line": 187,
+      "text": "un Bibliotecario.",
+      "label": "Chi:"
+     }
+    ],
+    "receives": [
+     {
+      "line": 189,
+      "text": "un testo di ricerca.",
+      "label": "Riceve:"
+     }
+    ],
+    "lists": [
+     {
+      "line": 191,
+      "text": "le Copie non dismesse il cui Codice inventario, o il Titolo del Libro, contiene il testo di ricerca.",
+      "label": "Elenca:"
+     }
+    ],
+    "orderedBy": [
+     {
+      "line": 192,
+      "text": "Codice inventario.",
+      "label": "Ordinati per:"
+     }
+    ],
+    "forEach": [
+     {
+      "line": 193,
+      "items": [
+       {
+        "line": 194,
+        "text": "il Codice inventario"
+       },
+       {
+        "line": 195,
+        "text": "il Titolo del Libro"
+       },
+       {
+        "line": 196,
+        "text": "lo Stato"
+       },
+       {
+        "line": 197,
+        "text": "il Nome e il Cognome del Socio e la Data di scadenza del Prestito attivo della Copia, se esiste"
+       }
+      ],
+      "label": "Per ognuno:"
+     }
+    ]
+   },
+   "who": [
+    {
+     "text": "un Bibliotecario.",
+     "line": 187,
+     "actor": "Bibliotecario"
+    }
+   ],
+   "orderedBy": "Codice inventario.",
+   "forEach": [
+    "il Codice inventario",
+    "il Titolo del Libro",
+    "lo Stato",
+    "il Nome e il Cognome del Socio e la Data di scadenza del Prestito attivo della Copia, se esiste"
+   ],
+   "examples": [
+    {
+     "name": "Chi ha la copia",
+     "line": 201,
+     "given": [
+      {
+       "line": 203,
+       "text": "una Copia \"C-001\" del Libro \"Il nome della rosa\""
+      },
+      {
+       "line": 204,
+       "text": "una Copia \"C-002\" disponibile del Libro \"Il nome della rosa\""
+      },
+      {
+       "line": 205,
+       "text": "una Copia \"C-003\" dismessa del Libro \"Il nome della rosa\""
+      },
+      {
+       "line": 206,
+       "text": "una Copia \"C-004\" disponibile del Libro \"Se questo è un uomo\""
+      },
+      {
+       "line": 207,
+       "text": "un Prestito attivo di \"Mario Rossi\" per \"C-001\" con Data di inizio 2026-03-10"
+      }
+     ],
+     "when": "un Bibliotecario esegue Cerca copia con testo di ricerca \"rosa\".",
+     "executes": "Cerca copia",
+     "then": [
+      {
+       "line": 209,
+       "text": "il risultato è"
+      }
+     ],
+     "table": {
+      "line": 211,
+      "header": [
+       "Codice inventario",
+       "Titolo",
+       "Stato",
+       "Socio",
+       "Data di scadenza"
+      ],
+      "rows": [
+       [
+        "C-001",
+        "Il nome della rosa",
+        "in prestito",
+        "Mario Rossi",
+        "2026-04-09"
+       ],
+       [
+        "C-002",
+        "Il nome della rosa",
+        "disponibile",
+        "",
+        ""
+       ]
+      ]
+     },
+     "tableKind": "result",
+     "placeholders": []
+    }
+   ],
+   "refs": [
+    {
+     "term": "Bibliotecario",
+     "line": 187,
+     "in": "who"
+    },
+    {
+     "term": "Copia",
+     "line": 191,
+     "in": "lists"
+    },
+    {
+     "term": "Codice inventario",
+     "line": 191,
+     "in": "lists"
+    },
+    {
+     "term": "Titolo",
+     "line": 191,
+     "in": "lists"
+    },
+    {
+     "term": "Libro",
+     "line": 191,
+     "in": "lists"
+    },
+    {
+     "term": "Codice inventario",
+     "line": 192,
+     "in": "orderedBy"
+    },
+    {
+     "term": "Codice inventario",
+     "line": 194,
+     "in": "forEach"
+    },
+    {
+     "term": "Titolo",
+     "line": 195,
+     "in": "forEach"
+    },
+    {
+     "term": "Libro",
+     "line": 195,
+     "in": "forEach"
+    },
+    {
+     "term": "Stato",
+     "line": 196,
+     "in": "forEach"
+    },
+    {
+     "term": "Nome",
+     "line": 197,
+     "in": "forEach"
+    },
+    {
+     "term": "Cognome",
+     "line": 197,
+     "in": "forEach"
+    },
+    {
+     "term": "Socio",
+     "line": 197,
+     "in": "forEach",
+     "as": "Socio"
+    },
+    {
+     "term": "Data di scadenza",
+     "line": 197,
+     "in": "forEach"
+    },
+    {
+     "term": "Prestito",
+     "line": 197,
+     "in": "forEach",
+     "as": "Prestito"
+    },
+    {
+     "term": "Copia",
+     "line": 197,
+     "in": "forEach"
+    },
+    {
+     "term": "Copia",
+     "line": 203,
+     "in": "example"
+    },
+    {
+     "term": "Libro",
+     "line": 203,
+     "in": "example"
+    },
+    {
+     "term": "Copia",
+     "line": 204,
+     "in": "example"
+    },
+    {
+     "term": "Libro",
+     "line": 204,
+     "in": "example"
+    },
+    {
+     "term": "Copia",
+     "line": 205,
+     "in": "example"
+    },
+    {
+     "term": "Libro",
+     "line": 205,
+     "in": "example"
+    },
+    {
+     "term": "Copia",
+     "line": 206,
+     "in": "example"
+    },
+    {
+     "term": "Libro",
+     "line": 206,
+     "in": "example"
+    },
+    {
+     "term": "Prestito",
+     "line": 207,
+     "in": "example",
+     "as": "Prestito"
+    },
+    {
+     "term": "Data di inizio",
+     "line": 207,
+     "in": "example"
+    },
+    {
+     "term": "Bibliotecario",
+     "line": 201,
+     "in": "example"
+    },
+    {
+     "term": "Cerca copia",
+     "line": 201,
+     "in": "example"
+    }
+   ]
+  },
+  {
+   "id": "Message:Promemoria scadenza",
+   "class": "Message",
+   "name": "Promemoria scadenza",
+   "file": "loans.uc.md",
+   "line": 216,
+   "area": "program",
+   "module": "Prestiti",
+   "clauses": {
+    "subject": [
+     {
+      "line": 218,
       "text": "\"Il tuo prestito scade il {Data di scadenza}\"",
       "label": "Oggetto:"
      }
     ],
     "text": [
      {
-      "line": 188,
+      "line": 219,
       "text": "\"Ciao {Nome del Socio}, ti ricordiamo di restituire «{Titolo del Libro della Copia}» entro il {Data di scadenza}.\"",
       "label": "Testo:"
      }
@@ -5675,38 +6208,38 @@
    "refs": [
     {
      "term": "Data di scadenza",
-     "line": 187,
+     "line": 218,
      "in": "subject"
     },
     {
      "term": "Nome",
-     "line": 188,
+     "line": 219,
      "in": "text"
     },
     {
      "term": "Socio",
-     "line": 188,
+     "line": 219,
      "in": "text",
      "as": "Socio"
     },
     {
      "term": "Titolo",
-     "line": 188,
+     "line": 219,
      "in": "text"
     },
     {
      "term": "Libro",
-     "line": 188,
+     "line": 219,
      "in": "text"
     },
     {
      "term": "Copia",
-     "line": 188,
+     "line": 219,
      "in": "text"
     },
     {
      "term": "Data di scadenza",
-     "line": 188,
+     "line": 219,
      "in": "text"
     }
    ]
@@ -5716,49 +6249,49 @@
    "class": "Query",
    "name": "Prestiti scaduti",
    "file": "loans.uc.md",
-   "line": 192,
+   "line": 223,
    "area": "program",
    "module": "Prestiti",
    "clauses": {
     "who": [
      {
-      "line": 194,
+      "line": 225,
       "text": "un Bibliotecario.",
       "label": "Chi:"
      }
     ],
     "lists": [
      {
-      "line": 196,
+      "line": 227,
       "text": "i Prestiti scaduti.",
       "label": "Elenca:"
      }
     ],
     "orderedBy": [
      {
-      "line": 197,
+      "line": 228,
       "text": "Data di scadenza, dal meno recente; poi Cognome del Socio, alfabetico.",
       "label": "Ordinati per:"
      }
     ],
     "forEach": [
      {
-      "line": 198,
+      "line": 229,
       "items": [
        {
-        "line": 199,
+        "line": 230,
         "text": "il Nome e il Cognome del Socio"
        },
        {
-        "line": 200,
+        "line": 231,
         "text": "il Titolo del Libro della Copia"
        },
        {
-        "line": 201,
+        "line": 232,
         "text": "la Data di scadenza"
        },
        {
-        "line": 202,
+        "line": 233,
         "text": "i giorni di ritardo"
        }
       ],
@@ -5769,7 +6302,7 @@
    "who": [
     {
      "text": "un Bibliotecario.",
-     "line": 194,
+     "line": 225,
      "actor": "Bibliotecario"
     }
    ],
@@ -5783,64 +6316,64 @@
    "refs": [
     {
      "term": "Bibliotecario",
-     "line": 194,
+     "line": 225,
      "in": "who"
     },
     {
      "term": "Prestiti scaduti",
-     "line": 196,
+     "line": 227,
      "in": "lists"
     },
     {
      "term": "Data di scadenza",
-     "line": 197,
+     "line": 228,
      "in": "orderedBy"
     },
     {
      "term": "Cognome",
-     "line": 197,
+     "line": 228,
      "in": "orderedBy"
     },
     {
      "term": "Socio",
-     "line": 197,
+     "line": 228,
      "in": "orderedBy",
      "as": "Socio"
     },
     {
      "term": "Nome",
-     "line": 199,
+     "line": 230,
      "in": "forEach"
     },
     {
      "term": "Cognome",
-     "line": 199,
+     "line": 230,
      "in": "forEach"
     },
     {
      "term": "Socio",
-     "line": 199,
+     "line": 230,
      "in": "forEach",
      "as": "Socio"
     },
     {
      "term": "Titolo",
-     "line": 200,
+     "line": 231,
      "in": "forEach"
     },
     {
      "term": "Libro",
-     "line": 200,
+     "line": 231,
      "in": "forEach"
     },
     {
      "term": "Copia",
-     "line": 200,
+     "line": 231,
      "in": "forEach"
     },
     {
      "term": "Data di scadenza",
-     "line": 201,
+     "line": 232,
      "in": "forEach"
     }
    ]
@@ -5850,45 +6383,45 @@
    "class": "Query",
    "name": "I miei prestiti",
    "file": "loans.uc.md",
-   "line": 204,
+   "line": 235,
    "area": "program",
    "module": "Prestiti",
    "clauses": {
     "who": [
      {
-      "line": 206,
+      "line": 237,
       "text": "un Socio.",
       "label": "Chi:"
      }
     ],
     "lists": [
      {
-      "line": 208,
+      "line": 239,
       "text": "i Prestiti attivi del Socio che esegue l'interrogazione.",
       "label": "Elenca:"
      }
     ],
     "orderedBy": [
      {
-      "line": 209,
+      "line": 240,
       "text": "Data di scadenza, dal meno recente.",
       "label": "Ordinati per:"
      }
     ],
     "forEach": [
      {
-      "line": 210,
+      "line": 241,
       "items": [
        {
-        "line": 211,
+        "line": 242,
         "text": "il Titolo del Libro della Copia"
        },
        {
-        "line": 212,
+        "line": 243,
         "text": "la Data di scadenza"
        },
        {
-        "line": 213,
+        "line": 244,
         "text": "\"scaduto\" se il Prestito è scaduto"
        }
       ],
@@ -5899,7 +6432,7 @@
    "who": [
     {
      "text": "un Socio.",
-     "line": 206,
+     "line": 237,
      "actor": "Socio"
     }
    ],
@@ -5912,49 +6445,49 @@
    "refs": [
     {
      "term": "Socio",
-     "line": 206,
+     "line": 237,
      "in": "who",
      "as": "Socio"
     },
     {
      "term": "Prestito",
-     "line": 208,
+     "line": 239,
      "in": "lists"
     },
     {
      "term": "Socio",
-     "line": 208,
+     "line": 239,
      "in": "lists",
      "as": "Socio"
     },
     {
      "term": "Data di scadenza",
-     "line": 209,
+     "line": 240,
      "in": "orderedBy"
     },
     {
      "term": "Titolo",
-     "line": 211,
+     "line": 242,
      "in": "forEach"
     },
     {
      "term": "Libro",
-     "line": 211,
+     "line": 242,
      "in": "forEach"
     },
     {
      "term": "Copia",
-     "line": 211,
+     "line": 242,
      "in": "forEach"
     },
     {
      "term": "Data di scadenza",
-     "line": 212,
+     "line": 243,
      "in": "forEach"
     },
     {
      "term": "Prestito",
-     "line": 213,
+     "line": 244,
      "in": "forEach",
      "as": "Prestito"
     }
@@ -7338,7 +7871,7 @@
     "version": [
      {
       "line": 6,
-      "text": "1.0",
+      "text": "1.1",
       "label": "Versione:"
      }
     ],
@@ -7751,7 +8284,7 @@
     "appliesTo": [
      {
       "line": 3,
-      "text": "Elenco soci, Catalogo, Prestiti scaduti, I miei prestiti.",
+      "text": "Elenco soci, Catalogo, Restituzione, Prestiti scaduti, I miei prestiti.",
       "label": "Vale per:"
      }
     ],
@@ -7784,6 +8317,11 @@
     },
     {
      "term": "Catalogo",
+     "line": 3,
+     "in": "appliesTo"
+    },
+    {
+     "term": "Restituzione",
      "line": 3,
      "in": "appliesTo"
     },
@@ -8399,7 +8937,18 @@
      "class": "Screen",
      "owner": "Screen:Catalogo",
      "file": "interaction.uc.md",
-     "line": 51
+     "line": 70
+    }
+   ]
+  },
+  {
+   "text": "Cerca copia",
+   "definedBy": [
+    {
+     "class": "Query",
+     "owner": "Query:Cerca copia",
+     "file": "loans.uc.md",
+     "line": 185
     }
    ]
   },
@@ -8586,7 +9135,7 @@
      "class": "Screen",
      "owner": "Screen:Elenco soci",
      "file": "interaction.uc.md",
-     "line": 24
+     "line": 25
     },
     {
      "class": "Query",
@@ -8625,13 +9174,13 @@
      "class": "Screen",
      "owner": "Screen:I miei prestiti",
      "file": "interaction.uc.md",
-     "line": 86
+     "line": 105
     },
     {
      "class": "Query",
      "owner": "Query:I miei prestiti",
      "file": "loans.uc.md",
-     "line": 204
+     "line": 235
     }
    ]
   },
@@ -8788,13 +9337,13 @@
      "class": "Screen",
      "owner": "Screen:Prestiti scaduti",
      "file": "interaction.uc.md",
-     "line": 76
+     "line": 95
     },
     {
      "class": "Query",
      "owner": "Query:Prestiti scaduti",
      "file": "loans.uc.md",
-     "line": 192
+     "line": 223
     }
    ]
   },
@@ -8833,7 +9382,7 @@
      "class": "Message",
      "owner": "Message:Promemoria scadenza",
      "file": "loans.uc.md",
-     "line": 185
+     "line": 216
     }
    ]
   },
@@ -8845,6 +9394,17 @@
      "owner": "Action:Restituisci copia",
      "file": "loans.uc.md",
      "line": 101
+    }
+   ]
+  },
+  {
+   "text": "Restituzione",
+   "definedBy": [
+    {
+     "class": "Screen",
+     "owner": "Screen:Restituzione",
+     "file": "interaction.uc.md",
+     "line": 55
     }
    ]
   },
@@ -8911,7 +9471,7 @@
      "class": "Screen",
      "owner": "Screen:Scheda libro",
      "file": "interaction.uc.md",
-     "line": 63
+     "line": 82
     }
    ]
   },
@@ -8922,7 +9482,7 @@
      "class": "Screen",
      "owner": "Screen:Scheda socio",
      "file": "interaction.uc.md",
-     "line": 36
+     "line": 37
     }
    ]
   },

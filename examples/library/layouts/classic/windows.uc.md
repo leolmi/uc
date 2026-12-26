@@ -1,6 +1,6 @@
 # Finestra: Elenco
 
-Vale per: Elenco soci, Catalogo, Prestiti scaduti, I miei prestiti.
+Vale per: Elenco soci, Catalogo, Restituzione, Prestiti scaduti, I miei prestiti.
 
 Disposizione:
 - barra degli strumenti: la ricerca, se la schermata la permette; poi le azioni di

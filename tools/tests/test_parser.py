@@ -95,7 +95,7 @@ class LibraryTest(unittest.TestCase):
 
     def test_program(self):
         p = self.m['program']
-        self.assertEqual((p['name'], p['version'], p['language']), ('Biblioteca', '1.0', 'italiano'))
+        self.assertEqual((p['name'], p['version'], p['language']), ('Biblioteca', '1.1', 'italiano'))
         self.assertEqual([x['file'] for x in p['modules']],
                          ['members.uc.md', 'catalog.uc.md', 'loans.uc.md', 'external.uc.md', 'interaction.uc.md',
                           'features.uc.md'])
@@ -143,7 +143,7 @@ class LibraryTest(unittest.TestCase):
     def test_screen_and_external(self):
         s = self.e['Screen:Banco']
         self.assertTrue(s['initial'])
-        self.assertEqual([x['target'] for x in s['allows']], ['Elenco soci', 'Catalogo', 'Prestiti scaduti'])
+        self.assertEqual([x['target'] for x in s['allows']], ['Elenco soci', 'Catalogo', 'Restituzione', 'Prestiti scaduti'])
         p = self.e['ExternalSystem:Posta']
         self.assertEqual(p['capabilities'][0]['outcomes'], ['inviato', 'non recapitabile'])
 

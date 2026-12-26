@@ -3,7 +3,7 @@
  "language": "italiano",
  "program": {
   "name": "Biblioteca",
-  "version": "1.0"
+  "version": "1.1"
  },
  "groups": [
   {
@@ -70,6 +70,7 @@
     "Action:Restituisci copia",
     "Procedure:Calcola multa",
     "Reaction:Promemoria di scadenza",
+    "Query:Cerca copia",
     "Message:Promemoria scadenza",
     "Query:Prestiti scaduti",
     "Query:I miei prestiti"
@@ -99,6 +100,7 @@
     "Screen:Banco",
     "Screen:Elenco soci",
     "Screen:Scheda socio",
+    "Screen:Restituzione",
     "Screen:Catalogo",
     "Screen:Scheda libro",
     "Screen:Prestiti scaduti",
@@ -223,7 +225,7 @@
       "actions"
      ],
      "lines": [
-      34
+      35
      ]
     },
     {
@@ -232,7 +234,7 @@
       "allows"
      ],
      "lines": [
-      73
+      92
      ]
     },
     {
@@ -241,7 +243,7 @@
       "actions"
      ],
      "lines": [
-      84
+      85
      ]
     }
    ]
@@ -313,7 +315,7 @@
       "actions"
      ],
      "lines": [
-      34
+      35
      ]
     },
     {
@@ -322,7 +324,7 @@
       "allows"
      ],
      "lines": [
-      61
+      80
      ]
     },
     {
@@ -331,7 +333,7 @@
       "actions"
      ],
      "lines": [
-      84
+      85
      ]
     }
    ]
@@ -406,7 +408,7 @@
       "actions"
      ],
      "lines": [
-      42
+      43
      ]
     },
     {
@@ -415,7 +417,7 @@
       "allows"
      ],
      "lines": [
-      49
+      53
      ]
     },
     {
@@ -424,7 +426,7 @@
       "actions"
      ],
      "lines": [
-      77
+      78
      ]
     }
    ]
@@ -485,7 +487,7 @@
       "actions"
      ],
      "lines": [
-      34
+      35
      ]
     },
     {
@@ -494,7 +496,7 @@
       "allows"
      ],
      "lines": [
-      74
+      93
      ]
     },
     {
@@ -503,7 +505,7 @@
       "actions"
      ],
      "lines": [
-      91
+      92
      ]
     }
    ]
@@ -565,7 +567,7 @@
       "actions"
      ],
      "lines": [
-      42
+      43
      ]
     },
     {
@@ -574,7 +576,7 @@
       "allows"
      ],
      "lines": [
-      33
+      34
      ]
     },
     {
@@ -583,7 +585,7 @@
       "actions"
      ],
      "lines": [
-      69
+      70
      ]
     }
    ]
@@ -640,7 +642,7 @@
       "actions"
      ],
      "lines": [
-      34
+      35
      ]
     },
     {
@@ -649,7 +651,7 @@
       "allows"
      ],
      "lines": [
-      74
+      93
      ]
     },
     {
@@ -658,7 +660,7 @@
       "actions"
      ],
      "lines": [
-      91
+      92
      ]
     }
    ]
@@ -787,7 +789,7 @@
       "actions"
      ],
      "lines": [
-      13
+      14
      ]
     },
     {
@@ -796,7 +798,7 @@
       "allows"
      ],
      "lines": [
-      47
+      51
      ]
     },
     {
@@ -805,7 +807,7 @@
       "actions"
      ],
      "lines": [
-      49
+      50
      ]
     }
    ]
@@ -891,16 +893,29 @@
       "actions"
      ],
      "lines": [
-      13
+      14
+     ]
+    },
+    {
+     "element": "Screen:Restituzione",
+     "in": [
+      "allows",
+      "shows"
+     ],
+     "lines": [
+      63,
+      67
      ]
     },
     {
      "element": "Screen:Scheda socio",
      "in": [
-      "allows"
+      "allows",
+      "shows"
      ],
      "lines": [
-      48
+      47,
+      52
      ]
     },
     {
@@ -909,7 +924,7 @@
       "actions"
      ],
      "lines": [
-      56
+      57
      ]
     }
    ]
@@ -966,7 +981,7 @@
       "actions"
      ],
      "lines": [
-      42
+      43
      ]
     },
     {
@@ -975,7 +990,7 @@
       "allows"
      ],
      "lines": [
-      49
+      53
      ]
     },
     {
@@ -984,7 +999,7 @@
       "actions"
      ],
      "lines": [
-      77
+      78
      ]
     }
    ]
@@ -1041,7 +1056,7 @@
       "actions"
      ],
      "lines": [
-      34
+      35
      ]
     },
     {
@@ -1050,7 +1065,7 @@
       "allows"
      ],
      "lines": [
-      74
+      93
      ]
     },
     {
@@ -1059,7 +1074,7 @@
       "actions"
      ],
      "lines": [
-      91
+      92
      ]
     }
    ]
@@ -1116,7 +1131,7 @@
       "actions"
      ],
      "lines": [
-      42
+      43
      ]
     },
     {
@@ -1125,7 +1140,7 @@
       "allows"
      ],
      "lines": [
-      49
+      53
      ]
     },
     {
@@ -1134,7 +1149,7 @@
       "actions"
      ],
      "lines": [
-      77
+      78
      ]
     }
    ]
@@ -1304,7 +1319,7 @@
       "description"
      ],
      "lines": [
-      23
+      24
      ]
     },
     {
@@ -1337,6 +1352,17 @@
      ]
     },
     {
+     "element": "Query:Cerca copia",
+     "in": [
+      "example",
+      "who"
+     ],
+     "lines": [
+      187,
+      201
+     ]
+    },
+    {
      "element": "Query:Elenco soci",
      "in": [
       "who"
@@ -1351,7 +1377,7 @@
       "who"
      ],
      "lines": [
-      194
+      225
      ]
     },
     {
@@ -1370,9 +1396,9 @@
       "for"
      ],
      "lines": [
-      53,
-      60,
-      61
+      72,
+      79,
+      80
      ]
     },
     {
@@ -1381,7 +1407,7 @@
       "for"
      ],
      "lines": [
-      26
+      27
      ]
     },
     {
@@ -1390,7 +1416,16 @@
       "for"
      ],
      "lines": [
-      78
+      97
+     ]
+    },
+    {
+     "element": "Screen:Restituzione",
+     "in": [
+      "for"
+     ],
+     "lines": [
+      59
      ]
     },
     {
@@ -1399,7 +1434,7 @@
       "for"
      ],
      "lines": [
-      65
+      84
      ]
     },
     {
@@ -1408,7 +1443,7 @@
       "for"
      ],
      "lines": [
-      38
+      39
      ]
     },
     {
@@ -1426,7 +1461,7 @@
       "for"
      ],
      "lines": [
-      73
+      74
      ]
     },
     {
@@ -1435,7 +1470,7 @@
       "for"
      ],
      "lines": [
-      66
+      67
      ]
     },
     {
@@ -1444,7 +1479,7 @@
       "for"
      ],
      "lines": [
-      81
+      82
      ]
     },
     {
@@ -1453,7 +1488,7 @@
       "for"
      ],
      "lines": [
-      88
+      89
      ]
     },
     {
@@ -1462,7 +1497,7 @@
       "for"
      ],
      "lines": [
-      46
+      47
      ]
     },
     {
@@ -1471,7 +1506,7 @@
       "for"
      ],
      "lines": [
-      53
+      54
      ]
     },
     {
@@ -1480,7 +1515,7 @@
       "for"
      ],
      "lines": [
-      60
+      61
      ]
     }
    ]
@@ -1542,7 +1577,7 @@
       "who"
      ],
      "lines": [
-      206
+      237
      ]
     },
     {
@@ -1551,7 +1586,7 @@
       "for"
      ],
      "lines": [
-      53
+      72
      ]
     },
     {
@@ -1560,7 +1595,7 @@
       "for"
      ],
      "lines": [
-      88
+      107
      ]
     },
     {
@@ -1569,7 +1604,7 @@
       "for"
      ],
      "lines": [
-      101
+      102
      ]
     },
     {
@@ -1578,7 +1613,7 @@
       "for"
      ],
      "lines": [
-      95
+      96
      ]
     }
    ]
@@ -1774,7 +1809,7 @@
       "text"
      ],
      "lines": [
-      188
+      219
      ]
     },
     {
@@ -1818,12 +1853,32 @@
      ]
     },
     {
+     "element": "Query:Cerca copia",
+     "in": [
+      "example",
+      "forEach",
+      "lists",
+      "orderedBy"
+     ],
+     "lines": [
+      191,
+      192,
+      194,
+      196,
+      197,
+      203,
+      204,
+      205,
+      206
+     ]
+    },
+    {
      "element": "Query:I miei prestiti",
      "in": [
       "forEach"
      ],
      "lines": [
-      211
+      242
      ]
     },
     {
@@ -1832,7 +1887,17 @@
       "forEach"
      ],
      "lines": [
-      200
+      231
+     ]
+    },
+    {
+     "element": "Screen:Restituzione",
+     "in": [
+      "allows"
+     ],
+     "lines": [
+      67,
+      68
      ]
     },
     {
@@ -1842,8 +1907,19 @@
       "shows"
      ],
      "lines": [
-      70,
-      74
+      89,
+      93
+     ]
+    },
+    {
+     "element": "Screen:Scheda socio",
+     "in": [
+      "allows",
+      "shows"
+     ],
+     "lines": [
+      43,
+      51
      ]
     },
     {
@@ -1972,7 +2048,7 @@
       "text"
      ],
      "lines": [
-      188
+      219
      ]
     },
     {
@@ -2003,12 +2079,28 @@
      ]
     },
     {
+     "element": "Query:Cerca copia",
+     "in": [
+      "example",
+      "forEach",
+      "lists"
+     ],
+     "lines": [
+      191,
+      195,
+      203,
+      204,
+      205,
+      206
+     ]
+    },
+    {
      "element": "Query:I miei prestiti",
      "in": [
       "forEach"
      ],
      "lines": [
-      211
+      242
      ]
     },
     {
@@ -2017,7 +2109,7 @@
       "forEach"
      ],
      "lines": [
-      200
+      231
      ]
     },
     {
@@ -2026,8 +2118,8 @@
       "allows"
      ],
      "lines": [
-      60,
-      61
+      79,
+      80
      ]
     },
     {
@@ -2038,10 +2130,10 @@
       "shows"
      ],
      "lines": [
-      66,
-      69,
-      70,
-      73
+      85,
+      88,
+      89,
+      92
      ]
     }
    ]
@@ -2185,8 +2277,8 @@
       "text"
      ],
      "lines": [
-      187,
-      188
+      218,
+      219
      ]
     },
     {
@@ -2237,6 +2329,17 @@
      ]
     },
     {
+     "element": "Query:Cerca copia",
+     "in": [
+      "example",
+      "forEach"
+     ],
+     "lines": [
+      197,
+      207
+     ]
+    },
+    {
      "element": "Query:I miei prestiti",
      "in": [
       "forEach",
@@ -2244,10 +2347,10 @@
       "orderedBy"
      ],
      "lines": [
-      208,
-      209,
-      212,
-      213
+      239,
+      240,
+      243,
+      244
      ]
     },
     {
@@ -2257,8 +2360,8 @@
       "orderedBy"
      ],
      "lines": [
-      197,
-      201
+      228,
+      232
      ]
     },
     {
@@ -2280,7 +2383,17 @@
       "allows"
      ],
      "lines": [
-      84
+      103
+     ]
+    },
+    {
+     "element": "Screen:Restituzione",
+     "in": [
+      "allows"
+     ],
+     "lines": [
+      67,
+      68
      ]
     },
     {
@@ -2290,8 +2403,8 @@
       "shows"
      ],
      "lines": [
-      43,
-      48
+      44,
+      52
      ]
     }
    ]
@@ -2457,7 +2570,7 @@
       "text"
      ],
      "lines": [
-      188
+      219
      ]
     },
     {
@@ -2502,6 +2615,16 @@
      ]
     },
     {
+     "element": "Query:Cerca copia",
+     "in": [
+      "forEach"
+     ],
+     "lines": [
+      196,
+      197
+     ]
+    },
+    {
      "element": "Query:Elenco soci",
      "in": [
       "forEach",
@@ -2522,7 +2645,7 @@
       "lists"
      ],
      "lines": [
-      208
+      239
      ]
     },
     {
@@ -2532,8 +2655,8 @@
       "orderedBy"
      ],
      "lines": [
-      197,
-      199
+      228,
+      230
      ]
     },
     {
@@ -2551,8 +2674,8 @@
       "allows"
      ],
      "lines": [
-      33,
-      34
+      34,
+      35
      ]
     },
     {
@@ -2561,7 +2684,16 @@
       "allows"
      ],
      "lines": [
-      84
+      103
+     ]
+    },
+    {
+     "element": "Screen:Restituzione",
+     "in": [
+      "allows"
+     ],
+     "lines": [
+      68
      ]
     },
     {
@@ -2572,11 +2704,11 @@
       "shows"
      ],
      "lines": [
-      39,
-      42,
+      40,
       43,
       44,
-      47
+      45,
+      51
      ]
     },
     {
@@ -2649,7 +2781,7 @@
       "services"
      ],
      "lines": [
-      28
+      29
      ]
     }
    ]
@@ -2702,8 +2834,8 @@
    "class": "Feature",
    "name": "Consultazione del catalogo",
    "file": "features.uc.md",
-   "line": 23,
-   "endLine": 28,
+   "line": 24,
+   "endLine": 29,
    "area": "program",
    "module": "Funzionalità",
    "summary": "Bibliotecari e soci cercano un libro per titolo o autore e vedono quante copie sono disponibili.",
@@ -2715,7 +2847,7 @@
       "description"
      ],
      "lines": [
-      23
+      24
      ]
     },
     {
@@ -2724,7 +2856,7 @@
       "services"
      ],
      "lines": [
-      28
+      29
      ]
     },
     {
@@ -2733,7 +2865,7 @@
       "queries"
      ],
      "lines": [
-      27
+      28
      ]
     }
    ],
@@ -2743,8 +2875,8 @@
    "class": "Feature",
    "name": "Controllo delle scadenze",
    "file": "features.uc.md",
-   "line": 15,
-   "endLine": 21,
+   "line": 16,
+   "endLine": 22,
    "area": "program",
    "module": "Funzionalità",
    "summary": "Il sistema ricorda ai soci la scadenza tre giorni prima, mostra a ciascuno i propri prestiti e ai bibliotecari quelli i…",
@@ -2756,7 +2888,7 @@
       "queries"
      ],
      "lines": [
-      20
+      21
      ]
     },
     {
@@ -2765,7 +2897,7 @@
       "queries"
      ],
      "lines": [
-      20
+      21
      ]
     },
     {
@@ -2774,7 +2906,7 @@
       "reactions"
      ],
      "lines": [
-      21
+      22
      ]
     }
    ],
@@ -2784,8 +2916,8 @@
    "class": "Feature",
    "name": "Gestione dei libri e delle copie",
    "file": "features.uc.md",
-   "line": 30,
-   "endLine": 35,
+   "line": 31,
+   "endLine": 36,
    "area": "program",
    "module": "Funzionalità",
    "summary": "I libri in catalogo e la vita di ogni loro copia: l'arrivo, la riparazione, la dismissione.",
@@ -2797,7 +2929,7 @@
       "actions"
      ],
      "lines": [
-      34
+      35
      ]
     },
     {
@@ -2806,7 +2938,7 @@
       "actions"
      ],
      "lines": [
-      34
+      35
      ]
     },
     {
@@ -2815,7 +2947,7 @@
       "actions"
      ],
      "lines": [
-      34
+      35
      ]
     },
     {
@@ -2824,7 +2956,7 @@
       "actions"
      ],
      "lines": [
-      34
+      35
      ]
     },
     {
@@ -2833,7 +2965,7 @@
       "actions"
      ],
      "lines": [
-      34
+      35
      ]
     }
    ],
@@ -2843,8 +2975,8 @@
    "class": "Feature",
    "name": "Gestione dei soci",
    "file": "features.uc.md",
-   "line": 37,
-   "endLine": 42,
+   "line": 38,
+   "endLine": 43,
    "area": "program",
    "module": "Funzionalità",
    "summary": "Le iscrizioni e lo stato di ogni tessera, che decide chi può prendere in prestito.",
@@ -2856,7 +2988,7 @@
       "actions"
      ],
      "lines": [
-      42
+      43
      ]
     },
     {
@@ -2865,7 +2997,7 @@
       "actions"
      ],
      "lines": [
-      42
+      43
      ]
     },
     {
@@ -2874,7 +3006,7 @@
       "actions"
      ],
      "lines": [
-      42
+      43
      ]
     },
     {
@@ -2883,7 +3015,7 @@
       "actions"
      ],
      "lines": [
-      42
+      43
      ]
     },
     {
@@ -2892,7 +3024,7 @@
       "queries"
      ],
      "lines": [
-      41
+      42
      ]
     }
    ],
@@ -2903,7 +3035,7 @@
    "name": "Prestito e restituzione",
    "file": "features.uc.md",
    "line": 7,
-   "endLine": 13,
+   "endLine": 14,
    "area": "program",
    "module": "Funzionalità",
    "summary": "Un socio porta a casa una copia per 30 giorni, entro il limite di prestiti e solo se è in regola.",
@@ -2915,13 +3047,22 @@
       "actions"
      ],
      "lines": [
-      13
+      14
      ]
     },
     {
      "element": "Action:Restituisci copia",
      "in": [
       "actions"
+     ],
+     "lines": [
+      14
+     ]
+    },
+    {
+     "element": "Query:Cerca copia",
+     "in": [
+      "queries"
      ],
      "lines": [
       13
@@ -2960,8 +3101,8 @@
    "class": "Message",
    "name": "Promemoria scadenza",
    "file": "loans.uc.md",
-   "line": 185,
-   "endLine": 190,
+   "line": 216,
+   "endLine": 221,
    "area": "program",
    "module": "Prestiti",
    "summary": "",
@@ -2975,7 +3116,7 @@
       "text"
      ],
      "lines": [
-      188
+      219
      ]
     },
     {
@@ -2984,7 +3125,7 @@
       "text"
      ],
      "lines": [
-      188
+      219
      ]
     },
     {
@@ -2994,8 +3135,8 @@
       "text"
      ],
      "lines": [
-      187,
-      188
+      218,
+      219
      ]
     },
     {
@@ -3004,7 +3145,7 @@
       "text"
      ],
      "lines": [
-      188
+      219
      ]
     }
    ],
@@ -3772,7 +3913,7 @@
       "queries"
      ],
      "lines": [
-      27
+      28
      ]
     },
     {
@@ -3791,8 +3932,8 @@
       "shows"
      ],
      "lines": [
-      56,
-      59
+      75,
+      78
      ]
     },
     {
@@ -3801,7 +3942,7 @@
       "allows"
      ],
      "lines": [
-      95
+      114
      ]
     },
     {
@@ -3810,7 +3951,7 @@
       "queries"
      ],
      "lines": [
-      83
+      84
      ]
     },
     {
@@ -3819,7 +3960,7 @@
       "queries"
      ],
      "lines": [
-      90
+      91
      ]
     },
     {
@@ -3828,7 +3969,142 @@
       "queries"
      ],
      "lines": [
-      97
+      98
+     ]
+    }
+   ]
+  },
+  "Query:Cerca copia": {
+   "class": "Query",
+   "name": "Cerca copia",
+   "file": "loans.uc.md",
+   "line": 185,
+   "endLine": 214,
+   "area": "program",
+   "module": "Prestiti",
+   "summary": "",
+   "defines": [
+    "Cerca copia"
+   ],
+   "uses": [
+    {
+     "element": "Actor:Bibliotecario",
+     "in": [
+      "example",
+      "who"
+     ],
+     "lines": [
+      187,
+      201
+     ]
+    },
+    {
+     "element": "Concept:Copia",
+     "in": [
+      "example",
+      "forEach",
+      "lists",
+      "orderedBy"
+     ],
+     "lines": [
+      191,
+      192,
+      194,
+      196,
+      197,
+      203,
+      204,
+      205,
+      206
+     ]
+    },
+    {
+     "element": "Concept:Libro",
+     "in": [
+      "example",
+      "forEach",
+      "lists"
+     ],
+     "lines": [
+      191,
+      195,
+      203,
+      204,
+      205,
+      206
+     ]
+    },
+    {
+     "element": "Concept:Prestito",
+     "in": [
+      "example",
+      "forEach"
+     ],
+     "lines": [
+      197,
+      207
+     ]
+    },
+    {
+     "element": "Concept:Socio",
+     "in": [
+      "forEach"
+     ],
+     "lines": [
+      196,
+      197
+     ]
+    }
+   ],
+   "usedBy": [
+    {
+     "element": "Feature:Prestito e restituzione",
+     "in": [
+      "queries"
+     ],
+     "lines": [
+      13
+     ]
+    },
+    {
+     "element": "Screen:Restituzione",
+     "in": [
+      "allows",
+      "shows"
+     ],
+     "lines": [
+      62,
+      66
+     ]
+    },
+    {
+     "element": "Screen:Scheda socio",
+     "in": [
+      "allows",
+      "shows"
+     ],
+     "lines": [
+      46,
+      50,
+      51
+     ]
+    },
+    {
+     "element": "Task:Prestare una copia",
+     "in": [
+      "queries"
+     ],
+     "lines": [
+      49
+     ]
+    },
+    {
+     "element": "Task:Riprendere una copia",
+     "in": [
+      "queries"
+     ],
+     "lines": [
+      56
      ]
     }
    ]
@@ -3878,7 +4154,7 @@
       "queries"
      ],
      "lines": [
-      41
+      42
      ]
     },
     {
@@ -3897,8 +4173,8 @@
       "shows"
      ],
      "lines": [
-      29,
-      32
+      30,
+      33
      ]
     },
     {
@@ -3907,7 +4183,7 @@
       "queries"
      ],
      "lines": [
-      76
+      77
      ]
     },
     {
@@ -3916,7 +4192,7 @@
       "queries"
      ],
      "lines": [
-      68
+      69
      ]
     },
     {
@@ -3925,16 +4201,7 @@
       "queries"
      ],
      "lines": [
-      48
-     ]
-    },
-    {
-     "element": "Task:Riprendere una copia",
-     "in": [
-      "queries"
-     ],
-     "lines": [
-      55
+      49
      ]
     }
    ]
@@ -3943,8 +4210,8 @@
    "class": "Query",
    "name": "I miei prestiti",
    "file": "loans.uc.md",
-   "line": 204,
-   "endLine": 213,
+   "line": 235,
+   "endLine": 244,
    "area": "program",
    "module": "Prestiti",
    "summary": "",
@@ -3958,7 +4225,7 @@
       "who"
      ],
      "lines": [
-      206
+      237
      ]
     },
     {
@@ -3967,7 +4234,7 @@
       "forEach"
      ],
      "lines": [
-      211
+      242
      ]
     },
     {
@@ -3976,7 +4243,7 @@
       "forEach"
      ],
      "lines": [
-      211
+      242
      ]
     },
     {
@@ -3987,10 +4254,10 @@
       "orderedBy"
      ],
      "lines": [
-      208,
-      209,
-      212,
-      213
+      239,
+      240,
+      243,
+      244
      ]
     },
     {
@@ -3999,7 +4266,7 @@
       "lists"
      ],
      "lines": [
-      208
+      239
      ]
     }
    ],
@@ -4010,7 +4277,7 @@
       "queries"
      ],
      "lines": [
-      20
+      21
      ]
     },
     {
@@ -4019,7 +4286,7 @@
       "shows"
      ],
      "lines": [
-      92
+      111
      ]
     },
     {
@@ -4028,7 +4295,7 @@
       "queries"
      ],
      "lines": [
-      103
+      104
      ]
     }
    ]
@@ -4037,8 +4304,8 @@
    "class": "Query",
    "name": "Prestiti scaduti",
    "file": "loans.uc.md",
-   "line": 192,
-   "endLine": 202,
+   "line": 223,
+   "endLine": 233,
    "area": "program",
    "module": "Prestiti",
    "summary": "",
@@ -4052,7 +4319,7 @@
       "who"
      ],
      "lines": [
-      194
+      225
      ]
     },
     {
@@ -4061,7 +4328,7 @@
       "forEach"
      ],
      "lines": [
-      200
+      231
      ]
     },
     {
@@ -4070,7 +4337,7 @@
       "forEach"
      ],
      "lines": [
-      200
+      231
      ]
     },
     {
@@ -4080,8 +4347,8 @@
       "orderedBy"
      ],
      "lines": [
-      197,
-      201
+      228,
+      232
      ]
     },
     {
@@ -4091,8 +4358,8 @@
       "orderedBy"
      ],
      "lines": [
-      197,
-      199
+      228,
+      230
      ]
     }
    ],
@@ -4112,7 +4379,7 @@
       "queries"
      ],
      "lines": [
-      20
+      21
      ]
     },
     {
@@ -4123,7 +4390,7 @@
      ],
      "lines": [
       17,
-      22
+      23
      ]
     },
     {
@@ -4132,7 +4399,7 @@
       "shows"
      ],
      "lines": [
-      81
+      100
      ]
     },
     {
@@ -4141,7 +4408,7 @@
       "shows"
      ],
      "lines": [
-      44
+      45
      ]
     },
     {
@@ -4150,7 +4417,7 @@
       "queries"
      ],
      "lines": [
-      62
+      63
      ]
     },
     {
@@ -4227,7 +4494,7 @@
       "reactions"
      ],
      "lines": [
-      21
+      22
      ]
     },
     {
@@ -4236,7 +4503,7 @@
       "reactions"
      ],
      "lines": [
-      104
+      105
      ]
     }
    ]
@@ -4246,7 +4513,7 @@
    "name": "Banco",
    "file": "interaction.uc.md",
    "line": 9,
-   "endLine": 22,
+   "endLine": 23,
    "area": "program",
    "module": "Interazione",
    "summary": "La schermata da cui parte il lavoro del bibliotecario.",
@@ -4289,7 +4556,7 @@
      ],
      "lines": [
       17,
-      22
+      23
      ]
     },
     {
@@ -4316,6 +4583,15 @@
       "allows"
      ],
      "lines": [
+      23
+     ]
+    },
+    {
+     "element": "Screen:Restituzione",
+     "in": [
+      "allows"
+     ],
+     "lines": [
       22
      ]
     }
@@ -4336,8 +4612,8 @@
    "class": "Screen",
    "name": "Catalogo",
    "file": "interaction.uc.md",
-   "line": 51,
-   "endLine": 61,
+   "line": 70,
+   "endLine": 80,
    "area": "program",
    "module": "Interazione",
    "summary": "",
@@ -4351,7 +4627,7 @@
       "allows"
      ],
      "lines": [
-      61
+      80
      ]
     },
     {
@@ -4361,9 +4637,9 @@
       "for"
      ],
      "lines": [
-      53,
-      60,
-      61
+      72,
+      79,
+      80
      ]
     },
     {
@@ -4372,7 +4648,7 @@
       "for"
      ],
      "lines": [
-      53
+      72
      ]
     },
     {
@@ -4381,8 +4657,8 @@
       "allows"
      ],
      "lines": [
-      60,
-      61
+      79,
+      80
      ]
     },
     {
@@ -4392,8 +4668,8 @@
       "shows"
      ],
      "lines": [
-      56,
-      59
+      75,
+      78
      ]
     },
     {
@@ -4402,8 +4678,8 @@
       "allows"
      ],
      "lines": [
-      60,
-      61
+      79,
+      80
      ]
     }
    ],
@@ -4423,7 +4699,7 @@
       "allows"
      ],
      "lines": [
-      95
+      114
      ]
     },
     {
@@ -4441,8 +4717,8 @@
    "class": "Screen",
    "name": "Elenco soci",
    "file": "interaction.uc.md",
-   "line": 24,
-   "endLine": 34,
+   "line": 25,
+   "endLine": 35,
    "area": "program",
    "module": "Interazione",
    "summary": "",
@@ -4456,7 +4732,7 @@
       "allows"
      ],
      "lines": [
-      33
+      34
      ]
     },
     {
@@ -4465,7 +4741,7 @@
       "for"
      ],
      "lines": [
-      26
+      27
      ]
     },
     {
@@ -4474,8 +4750,8 @@
       "allows"
      ],
      "lines": [
-      33,
-      34
+      34,
+      35
      ]
     },
     {
@@ -4485,8 +4761,8 @@
       "shows"
      ],
      "lines": [
-      29,
-      32
+      30,
+      33
      ]
     },
     {
@@ -4495,8 +4771,8 @@
       "allows"
      ],
      "lines": [
-      33,
-      34
+      34,
+      35
      ]
     }
    ],
@@ -4525,8 +4801,8 @@
    "class": "Screen",
    "name": "I miei prestiti",
    "file": "interaction.uc.md",
-   "line": 86,
-   "endLine": 95,
+   "line": 105,
+   "endLine": 114,
    "area": "program",
    "module": "Interazione",
    "summary": "",
@@ -4540,7 +4816,7 @@
       "for"
      ],
      "lines": [
-      88
+      107
      ]
     },
     {
@@ -4549,7 +4825,7 @@
       "allows"
      ],
      "lines": [
-      95
+      114
      ]
     },
     {
@@ -4558,7 +4834,7 @@
       "shows"
      ],
      "lines": [
-      92
+      111
      ]
     },
     {
@@ -4567,7 +4843,7 @@
       "allows"
      ],
      "lines": [
-      95
+      114
      ]
     }
    ],
@@ -4587,8 +4863,8 @@
    "class": "Screen",
    "name": "Prestiti scaduti",
    "file": "interaction.uc.md",
-   "line": 76,
-   "endLine": 84,
+   "line": 95,
+   "endLine": 103,
    "area": "program",
    "module": "Interazione",
    "summary": "",
@@ -4602,7 +4878,7 @@
       "for"
      ],
      "lines": [
-      78
+      97
      ]
     },
     {
@@ -4611,7 +4887,7 @@
       "allows"
      ],
      "lines": [
-      84
+      103
      ]
     },
     {
@@ -4620,7 +4896,7 @@
       "allows"
      ],
      "lines": [
-      84
+      103
      ]
     },
     {
@@ -4629,7 +4905,7 @@
       "shows"
      ],
      "lines": [
-      81
+      100
      ]
     },
     {
@@ -4638,7 +4914,111 @@
       "allows"
      ],
      "lines": [
-      84
+      103
+     ]
+    }
+   ],
+   "usedBy": [
+    {
+     "element": "Screen:Banco",
+     "in": [
+      "allows"
+     ],
+     "lines": [
+      23
+     ]
+    },
+    {
+     "element": "Window:Elenco",
+     "in": [
+      "appliesTo"
+     ],
+     "lines": [
+      3
+     ]
+    }
+   ]
+  },
+  "Screen:Restituzione": {
+   "class": "Screen",
+   "name": "Restituzione",
+   "file": "interaction.uc.md",
+   "line": 55,
+   "endLine": 68,
+   "area": "program",
+   "module": "Interazione",
+   "summary": "Dalla copia che si ha in mano si risale a chi l'ha presa in prestito.",
+   "defines": [
+    "Restituzione"
+   ],
+   "uses": [
+    {
+     "element": "Action:Restituisci copia",
+     "in": [
+      "allows",
+      "shows"
+     ],
+     "lines": [
+      63,
+      67
+     ]
+    },
+    {
+     "element": "Actor:Bibliotecario",
+     "in": [
+      "for"
+     ],
+     "lines": [
+      59
+     ]
+    },
+    {
+     "element": "Concept:Copia",
+     "in": [
+      "allows"
+     ],
+     "lines": [
+      67,
+      68
+     ]
+    },
+    {
+     "element": "Concept:Prestito",
+     "in": [
+      "allows"
+     ],
+     "lines": [
+      67,
+      68
+     ]
+    },
+    {
+     "element": "Concept:Socio",
+     "in": [
+      "allows"
+     ],
+     "lines": [
+      68
+     ]
+    },
+    {
+     "element": "Query:Cerca copia",
+     "in": [
+      "allows",
+      "shows"
+     ],
+     "lines": [
+      62,
+      66
+     ]
+    },
+    {
+     "element": "Screen:Scheda socio",
+     "in": [
+      "allows"
+     ],
+     "lines": [
+      68
      ]
     }
    ],
@@ -4667,8 +5047,8 @@
    "class": "Screen",
    "name": "Scheda libro",
    "file": "interaction.uc.md",
-   "line": 63,
-   "endLine": 74,
+   "line": 82,
+   "endLine": 93,
    "area": "program",
    "module": "Interazione",
    "summary": "",
@@ -4682,7 +5062,7 @@
       "allows"
      ],
      "lines": [
-      73
+      92
      ]
     },
     {
@@ -4691,7 +5071,7 @@
       "allows"
      ],
      "lines": [
-      74
+      93
      ]
     },
     {
@@ -4700,7 +5080,7 @@
       "allows"
      ],
      "lines": [
-      74
+      93
      ]
     },
     {
@@ -4709,7 +5089,7 @@
       "allows"
      ],
      "lines": [
-      74
+      93
      ]
     },
     {
@@ -4718,7 +5098,7 @@
       "for"
      ],
      "lines": [
-      65
+      84
      ]
     },
     {
@@ -4728,8 +5108,8 @@
       "shows"
      ],
      "lines": [
-      70,
-      74
+      89,
+      93
      ]
     },
     {
@@ -4740,10 +5120,10 @@
       "shows"
      ],
      "lines": [
-      66,
-      69,
-      70,
-      73
+      85,
+      88,
+      89,
+      92
      ]
     }
    ],
@@ -4754,8 +5134,8 @@
       "allows"
      ],
      "lines": [
-      60,
-      61
+      79,
+      80
      ]
     },
     {
@@ -4773,8 +5153,8 @@
    "class": "Screen",
    "name": "Scheda socio",
    "file": "interaction.uc.md",
-   "line": 36,
-   "endLine": 49,
+   "line": 37,
+   "endLine": 53,
    "area": "program",
    "module": "Interazione",
    "summary": "",
@@ -4788,7 +5168,7 @@
       "allows"
      ],
      "lines": [
-      49
+      53
      ]
     },
     {
@@ -4797,16 +5177,18 @@
       "allows"
      ],
      "lines": [
-      47
+      51
      ]
     },
     {
      "element": "Action:Restituisci copia",
      "in": [
-      "allows"
+      "allows",
+      "shows"
      ],
      "lines": [
-      48
+      47,
+      52
      ]
     },
     {
@@ -4815,7 +5197,7 @@
       "allows"
      ],
      "lines": [
-      49
+      53
      ]
     },
     {
@@ -4824,7 +5206,7 @@
       "allows"
      ],
      "lines": [
-      49
+      53
      ]
     },
     {
@@ -4833,7 +5215,18 @@
       "for"
      ],
      "lines": [
-      38
+      39
+     ]
+    },
+    {
+     "element": "Concept:Copia",
+     "in": [
+      "allows",
+      "shows"
+     ],
+     "lines": [
+      43,
+      51
      ]
     },
     {
@@ -4843,8 +5236,8 @@
       "shows"
      ],
      "lines": [
-      43,
-      48
+      44,
+      52
      ]
     },
     {
@@ -4855,11 +5248,23 @@
       "shows"
      ],
      "lines": [
-      39,
-      42,
+      40,
       43,
       44,
-      47
+      45,
+      51
+     ]
+    },
+    {
+     "element": "Query:Cerca copia",
+     "in": [
+      "allows",
+      "shows"
+     ],
+     "lines": [
+      46,
+      50,
+      51
      ]
     },
     {
@@ -4868,7 +5273,7 @@
       "shows"
      ],
      "lines": [
-      44
+      45
      ]
     }
    ],
@@ -4879,8 +5284,8 @@
       "allows"
      ],
      "lines": [
-      33,
-      34
+      34,
+      35
      ]
     },
     {
@@ -4889,7 +5294,16 @@
       "allows"
      ],
      "lines": [
-      84
+      103
+     ]
+    },
+    {
+     "element": "Screen:Restituzione",
+     "in": [
+      "allows"
+     ],
+     "lines": [
+      68
      ]
     },
     {
@@ -4944,8 +5358,8 @@
    "class": "Task",
    "name": "Decidere chi può usare la tessera",
    "file": "features.uc.md",
-   "line": 71,
-   "endLine": 77,
+   "line": 72,
+   "endLine": 78,
    "area": "program",
    "module": "Funzionalità",
    "summary": "",
@@ -4957,7 +5371,7 @@
       "actions"
      ],
      "lines": [
-      77
+      78
      ]
     },
     {
@@ -4966,7 +5380,7 @@
       "actions"
      ],
      "lines": [
-      77
+      78
      ]
     },
     {
@@ -4975,7 +5389,7 @@
       "actions"
      ],
      "lines": [
-      77
+      78
      ]
     },
     {
@@ -4984,7 +5398,7 @@
       "for"
      ],
      "lines": [
-      73
+      74
      ]
     },
     {
@@ -4993,7 +5407,7 @@
       "queries"
      ],
      "lines": [
-      76
+      77
      ]
     }
    ],
@@ -5003,8 +5417,8 @@
    "class": "Task",
    "name": "Iscrivere un socio",
    "file": "features.uc.md",
-   "line": 64,
-   "endLine": 69,
+   "line": 65,
+   "endLine": 70,
    "area": "program",
    "module": "Funzionalità",
    "summary": "",
@@ -5016,7 +5430,7 @@
       "actions"
      ],
      "lines": [
-      69
+      70
      ]
     },
     {
@@ -5025,7 +5439,7 @@
       "for"
      ],
      "lines": [
-      66
+      67
      ]
     },
     {
@@ -5034,7 +5448,7 @@
       "queries"
      ],
      "lines": [
-      68
+      69
      ]
     }
    ],
@@ -5044,8 +5458,8 @@
    "class": "Task",
    "name": "Mettere un libro a disposizione",
    "file": "features.uc.md",
-   "line": 79,
-   "endLine": 84,
+   "line": 80,
+   "endLine": 85,
    "area": "program",
    "module": "Funzionalità",
    "summary": "",
@@ -5057,7 +5471,7 @@
       "actions"
      ],
      "lines": [
-      84
+      85
      ]
     },
     {
@@ -5066,7 +5480,7 @@
       "actions"
      ],
      "lines": [
-      84
+      85
      ]
     },
     {
@@ -5075,7 +5489,7 @@
       "for"
      ],
      "lines": [
-      81
+      82
      ]
     },
     {
@@ -5084,7 +5498,7 @@
       "queries"
      ],
      "lines": [
-      83
+      84
      ]
     }
    ],
@@ -5094,8 +5508,8 @@
    "class": "Task",
    "name": "Occuparsi di una copia rovinata",
    "file": "features.uc.md",
-   "line": 86,
-   "endLine": 91,
+   "line": 87,
+   "endLine": 92,
    "area": "program",
    "module": "Funzionalità",
    "summary": "",
@@ -5107,7 +5521,7 @@
       "actions"
      ],
      "lines": [
-      91
+      92
      ]
     },
     {
@@ -5116,7 +5530,7 @@
       "actions"
      ],
      "lines": [
-      91
+      92
      ]
     },
     {
@@ -5125,7 +5539,7 @@
       "actions"
      ],
      "lines": [
-      91
+      92
      ]
     },
     {
@@ -5134,7 +5548,7 @@
       "for"
      ],
      "lines": [
-      88
+      89
      ]
     },
     {
@@ -5143,7 +5557,7 @@
       "queries"
      ],
      "lines": [
-      90
+      91
      ]
     }
    ],
@@ -5153,8 +5567,8 @@
    "class": "Task",
    "name": "Prestare una copia",
    "file": "features.uc.md",
-   "line": 44,
-   "endLine": 49,
+   "line": 45,
+   "endLine": 50,
    "area": "program",
    "module": "Funzionalità",
    "summary": "",
@@ -5166,7 +5580,7 @@
       "actions"
      ],
      "lines": [
-      49
+      50
      ]
     },
     {
@@ -5175,7 +5589,16 @@
       "for"
      ],
      "lines": [
-      46
+      47
+     ]
+    },
+    {
+     "element": "Query:Cerca copia",
+     "in": [
+      "queries"
+     ],
+     "lines": [
+      49
      ]
     },
     {
@@ -5184,7 +5607,7 @@
       "queries"
      ],
      "lines": [
-      48
+      49
      ]
     }
    ],
@@ -5194,8 +5617,8 @@
    "class": "Task",
    "name": "Restituire in tempo",
    "file": "features.uc.md",
-   "line": 99,
-   "endLine": 104,
+   "line": 100,
+   "endLine": 105,
    "area": "program",
    "module": "Funzionalità",
    "summary": "",
@@ -5207,7 +5630,7 @@
       "for"
      ],
      "lines": [
-      101
+      102
      ]
     },
     {
@@ -5216,7 +5639,7 @@
       "queries"
      ],
      "lines": [
-      103
+      104
      ]
     },
     {
@@ -5225,7 +5648,7 @@
       "reactions"
      ],
      "lines": [
-      104
+      105
      ]
     }
    ],
@@ -5235,8 +5658,8 @@
    "class": "Task",
    "name": "Riprendere una copia",
    "file": "features.uc.md",
-   "line": 51,
-   "endLine": 56,
+   "line": 52,
+   "endLine": 57,
    "area": "program",
    "module": "Funzionalità",
    "summary": "",
@@ -5248,7 +5671,7 @@
       "actions"
      ],
      "lines": [
-      56
+      57
      ]
     },
     {
@@ -5257,16 +5680,16 @@
       "for"
      ],
      "lines": [
-      53
+      54
      ]
     },
     {
-     "element": "Query:Elenco soci",
+     "element": "Query:Cerca copia",
      "in": [
       "queries"
      ],
      "lines": [
-      55
+      56
      ]
     }
    ],
@@ -5276,8 +5699,8 @@
    "class": "Task",
    "name": "Sollecitare chi è in ritardo",
    "file": "features.uc.md",
-   "line": 58,
-   "endLine": 62,
+   "line": 59,
+   "endLine": 63,
    "area": "program",
    "module": "Funzionalità",
    "summary": "",
@@ -5289,7 +5712,7 @@
       "for"
      ],
      "lines": [
-      60
+      61
      ]
     },
     {
@@ -5298,7 +5721,7 @@
       "queries"
      ],
      "lines": [
-      62
+      63
      ]
     }
    ],
@@ -5308,8 +5731,8 @@
    "class": "Task",
    "name": "Trovare un libro da leggere",
    "file": "features.uc.md",
-   "line": 93,
-   "endLine": 97,
+   "line": 94,
+   "endLine": 98,
    "area": "program",
    "module": "Funzionalità",
    "summary": "",
@@ -5321,7 +5744,7 @@
       "for"
      ],
      "lines": [
-      95
+      96
      ]
     },
     {
@@ -5330,7 +5753,7 @@
       "queries"
      ],
      "lines": [
-      97
+      98
      ]
     }
    ],
@@ -5419,6 +5842,15 @@
      "lines": [
       3
      ]
+    },
+    {
+     "element": "Screen:Restituzione",
+     "in": [
+      "appliesTo"
+     ],
+     "lines": [
+      3
+     ]
     }
    ],
    "usedBy": [],
@@ -5498,19 +5930,19 @@
     {
      "element": "Feature:Gestione dei libri e delle copie",
      "file": "features.uc.md",
-     "line": 34,
+     "line": 35,
      "in": "actions"
     },
     {
      "element": "Task:Mettere un libro a disposizione",
      "file": "features.uc.md",
-     "line": 84,
+     "line": 85,
      "in": "actions"
     },
     {
      "element": "Screen:Scheda libro",
      "file": "interaction.uc.md",
-     "line": 73,
+     "line": 92,
      "in": "allows"
     }
    ]
@@ -5540,19 +5972,19 @@
     {
      "element": "Feature:Gestione dei libri e delle copie",
      "file": "features.uc.md",
-     "line": 34,
+     "line": 35,
      "in": "actions"
     },
     {
      "element": "Task:Mettere un libro a disposizione",
      "file": "features.uc.md",
-     "line": 84,
+     "line": 85,
      "in": "actions"
     },
     {
      "element": "Screen:Catalogo",
      "file": "interaction.uc.md",
-     "line": 61,
+     "line": 80,
      "in": "allows"
     }
    ]
@@ -5588,7 +6020,7 @@
     {
      "element": "Screen:Scheda libro",
      "file": "interaction.uc.md",
-     "line": 69,
+     "line": 88,
      "in": "shows"
     }
    ]
@@ -5642,7 +6074,7 @@
     {
      "element": "Screen:Scheda libro",
      "file": "interaction.uc.md",
-     "line": 69,
+     "line": 88,
      "in": "shows"
     }
    ]
@@ -5821,49 +6253,49 @@
     {
      "element": "Feature:Consultazione del catalogo",
      "file": "features.uc.md",
-     "line": 23,
+     "line": 24,
      "in": "description"
     },
     {
      "element": "Task:Prestare una copia",
      "file": "features.uc.md",
-     "line": 46,
+     "line": 47,
      "in": "for"
     },
     {
      "element": "Task:Riprendere una copia",
      "file": "features.uc.md",
-     "line": 53,
+     "line": 54,
      "in": "for"
     },
     {
      "element": "Task:Sollecitare chi è in ritardo",
      "file": "features.uc.md",
-     "line": 60,
+     "line": 61,
      "in": "for"
     },
     {
      "element": "Task:Iscrivere un socio",
      "file": "features.uc.md",
-     "line": 66,
+     "line": 67,
      "in": "for"
     },
     {
      "element": "Task:Decidere chi può usare la tessera",
      "file": "features.uc.md",
-     "line": 73,
+     "line": 74,
      "in": "for"
     },
     {
      "element": "Task:Mettere un libro a disposizione",
      "file": "features.uc.md",
-     "line": 81,
+     "line": 82,
      "in": "for"
     },
     {
      "element": "Task:Occuparsi di una copia rovinata",
      "file": "features.uc.md",
-     "line": 88,
+     "line": 89,
      "in": "for"
     },
     {
@@ -5875,43 +6307,49 @@
     {
      "element": "Screen:Elenco soci",
      "file": "interaction.uc.md",
-     "line": 26,
+     "line": 27,
      "in": "for"
     },
     {
      "element": "Screen:Scheda socio",
      "file": "interaction.uc.md",
-     "line": 38,
+     "line": 39,
+     "in": "for"
+    },
+    {
+     "element": "Screen:Restituzione",
+     "file": "interaction.uc.md",
+     "line": 59,
      "in": "for"
     },
     {
      "element": "Screen:Catalogo",
      "file": "interaction.uc.md",
-     "line": 53,
+     "line": 72,
      "in": "for"
     },
     {
      "element": "Screen:Catalogo",
      "file": "interaction.uc.md",
-     "line": 60,
+     "line": 79,
      "in": "allows"
     },
     {
      "element": "Screen:Catalogo",
      "file": "interaction.uc.md",
-     "line": 61,
+     "line": 80,
      "in": "allows"
     },
     {
      "element": "Screen:Scheda libro",
      "file": "interaction.uc.md",
-     "line": 65,
+     "line": 84,
      "in": "for"
     },
     {
      "element": "Screen:Prestiti scaduti",
      "file": "interaction.uc.md",
-     "line": 78,
+     "line": 97,
      "in": "for"
     },
     {
@@ -5987,9 +6425,21 @@
      "in": "example"
     },
     {
+     "element": "Query:Cerca copia",
+     "file": "loans.uc.md",
+     "line": 187,
+     "in": "who"
+    },
+    {
+     "element": "Query:Cerca copia",
+     "file": "loans.uc.md",
+     "line": 201,
+     "in": "example"
+    },
+    {
      "element": "Query:Prestiti scaduti",
      "file": "loans.uc.md",
-     "line": 194,
+     "line": 225,
      "in": "who"
     },
     {
@@ -6126,7 +6576,7 @@
      "class": "Screen",
      "element": "Screen:Catalogo",
      "file": "interaction.uc.md",
-     "line": 51
+     "line": 70
     }
    ],
    "usedAt": [
@@ -6145,25 +6595,25 @@
     {
      "element": "Feature:Consultazione del catalogo",
      "file": "features.uc.md",
-     "line": 27,
+     "line": 28,
      "in": "queries"
     },
     {
      "element": "Task:Mettere un libro a disposizione",
      "file": "features.uc.md",
-     "line": 83,
+     "line": 84,
      "in": "queries"
     },
     {
      "element": "Task:Occuparsi di una copia rovinata",
      "file": "features.uc.md",
-     "line": 90,
+     "line": 91,
      "in": "queries"
     },
     {
      "element": "Task:Trovare un libro da leggere",
      "file": "features.uc.md",
-     "line": 97,
+     "line": 98,
      "in": "queries"
     },
     {
@@ -6181,19 +6631,19 @@
     {
      "element": "Screen:Catalogo",
      "file": "interaction.uc.md",
-     "line": 56,
+     "line": 75,
      "in": "shows"
     },
     {
      "element": "Screen:Catalogo",
      "file": "interaction.uc.md",
-     "line": 59,
+     "line": 78,
      "in": "allows"
     },
     {
      "element": "Screen:I miei prestiti",
      "file": "interaction.uc.md",
-     "line": 95,
+     "line": 114,
      "in": "allows"
     },
     {
@@ -6222,6 +6672,72 @@
     }
    ]
   },
+  "Cerca copia": {
+   "definedBy": [
+    {
+     "class": "Query",
+     "element": "Query:Cerca copia",
+     "file": "loans.uc.md",
+     "line": 185
+    }
+   ],
+   "usedAt": [
+    {
+     "element": "Feature:Prestito e restituzione",
+     "file": "features.uc.md",
+     "line": 13,
+     "in": "queries"
+    },
+    {
+     "element": "Task:Prestare una copia",
+     "file": "features.uc.md",
+     "line": 49,
+     "in": "queries"
+    },
+    {
+     "element": "Task:Riprendere una copia",
+     "file": "features.uc.md",
+     "line": 56,
+     "in": "queries"
+    },
+    {
+     "element": "Screen:Scheda socio",
+     "file": "interaction.uc.md",
+     "line": 46,
+     "in": "shows"
+    },
+    {
+     "element": "Screen:Scheda socio",
+     "file": "interaction.uc.md",
+     "line": 50,
+     "in": "allows"
+    },
+    {
+     "element": "Screen:Scheda socio",
+     "file": "interaction.uc.md",
+     "line": 51,
+     "in": "allows"
+    },
+    {
+     "element": "Screen:Restituzione",
+     "file": "interaction.uc.md",
+     "line": 62,
+     "in": "shows"
+    },
+    {
+     "element": "Screen:Restituzione",
+     "file": "interaction.uc.md",
+     "line": 66,
+     "in": "allows"
+    },
+    {
+     "element": "Query:Cerca copia",
+     "file": "loans.uc.md",
+     "line": 201,
+     "in": "example"
+    }
+   ]
+  },
   "Cessa socio": {
    "definedBy": [
     {
@@ -6235,19 +6751,19 @@
     {
      "element": "Feature:Gestione dei soci",
      "file": "features.uc.md",
-     "line": 42,
+     "line": 43,
      "in": "actions"
     },
     {
      "element": "Task:Decidere chi può usare la tessera",
      "file": "features.uc.md",
-     "line": 77,
+     "line": 78,
      "in": "actions"
     },
     {
      "element": "Screen:Scheda socio",
      "file": "interaction.uc.md",
-     "line": 49,
+     "line": 53,
      "in": "allows"
     },
     {
@@ -6324,14 +6840,32 @@
     {
      "element": "Screen:Scheda libro",
      "file": "interaction.uc.md",
-     "line": 70,
+     "line": 89,
      "in": "shows"
     },
     {
      "element": "Screen:Scheda libro",
      "file": "interaction.uc.md",
-     "line": 70,
+     "line": 89,
      "in": "shows"
+    },
+    {
+     "element": "Query:Cerca copia",
+     "file": "loans.uc.md",
+     "line": 191,
+     "in": "lists"
+    },
+    {
+     "element": "Query:Cerca copia",
+     "file": "loans.uc.md",
+     "line": 192,
+     "in": "orderedBy"
+    },
+    {
+     "element": "Query:Cerca copia",
+     "file": "loans.uc.md",
+     "line": 194,
+     "in": "forEach"
     }
    ]
   },
@@ -6414,7 +6948,7 @@
     {
      "element": "Screen:Scheda libro",
      "file": "interaction.uc.md",
-     "line": 69,
+     "line": 88,
      "in": "shows"
     }
    ]
@@ -6432,19 +6966,25 @@
     {
      "element": "Screen:Scheda socio",
      "file": "interaction.uc.md",
-     "line": 42,
+     "line": 43,
      "in": "shows"
+    },
+    {
+     "element": "Query:Cerca copia",
+     "file": "loans.uc.md",
+     "line": 197,
+     "in": "forEach"
     },
     {
      "element": "Query:Prestiti scaduti",
      "file": "loans.uc.md",
-     "line": 197,
+     "line": 228,
      "in": "orderedBy"
     },
     {
      "element": "Query:Prestiti scaduti",
      "file": "loans.uc.md",
-     "line": 199,
+     "line": 230,
      "in": "forEach"
     },
     {
@@ -6784,15 +7324,33 @@
      "in": "example"
     },
     {
+     "element": "Screen:Scheda socio",
+     "file": "interaction.uc.md",
+     "line": 51,
+     "in": "allows"
+    },
+    {
+     "element": "Screen:Restituzione",
+     "file": "interaction.uc.md",
+     "line": 67,
+     "in": "allows"
+    },
+    {
+     "element": "Screen:Restituzione",
+     "file": "interaction.uc.md",
+     "line": 68,
+     "in": "allows"
+    },
+    {
      "element": "Screen:Scheda libro",
      "file": "interaction.uc.md",
-     "line": 70,
+     "line": 89,
      "in": "shows"
     },
     {
      "element": "Screen:Scheda libro",
      "file": "interaction.uc.md",
-     "line": 74,
+     "line": 93,
      "in": "allows"
     },
     {
@@ -6934,21 +7492,57 @@
      "in": "example"
     },
     {
+     "element": "Query:Cerca copia",
+     "file": "loans.uc.md",
+     "line": 191,
+     "in": "lists"
+    },
+    {
+     "element": "Query:Cerca copia",
+     "file": "loans.uc.md",
+     "line": 197,
+     "in": "forEach"
+    },
+    {
+     "element": "Query:Cerca copia",
+     "file": "loans.uc.md",
+     "line": 203,
+     "in": "example"
+    },
+    {
+     "element": "Query:Cerca copia",
+     "file": "loans.uc.md",
+     "line": 204,
+     "in": "example"
+    },
+    {
+     "element": "Query:Cerca copia",
+     "file": "loans.uc.md",
+     "line": 205,
+     "in": "example"
+    },
+    {
+     "element": "Query:Cerca copia",
+     "file": "loans.uc.md",
+     "line": 206,
+     "in": "example"
+    },
+    {
      "element": "Message:Promemoria scadenza",
      "file": "loans.uc.md",
-     "line": 188,
+     "line": 219,
      "in": "text"
     },
     {
      "element": "Query:Prestiti scaduti",
      "file": "loans.uc.md",
-     "line": 200,
+     "line": 231,
      "in": "forEach"
     },
     {
      "element": "Query:I miei prestiti",
      "file": "loans.uc.md",
-     "line": 211,
+     "line": 242,
      "in": "forEach"
     },
     {
@@ -7027,6 +7621,12 @@
      "element": "Reaction:Promemoria di scadenza",
      "file": "loans.uc.md",
      "line": 179,
+     "in": "example"
+    },
+    {
+     "element": "Query:Cerca copia",
+     "file": "loans.uc.md",
+     "line": 207,
      "in": "example"
     }
    ]
@@ -7128,7 +7728,7 @@
     {
      "element": "Screen:Scheda socio",
      "file": "interaction.uc.md",
-     "line": 43,
+     "line": 44,
      "in": "shows"
     },
     {
@@ -7162,39 +7762,45 @@
      "in": "example"
     },
     {
+     "element": "Query:Cerca copia",
+     "file": "loans.uc.md",
+     "line": 197,
+     "in": "forEach"
+    },
+    {
      "element": "Message:Promemoria scadenza",
      "file": "loans.uc.md",
-     "line": 187,
+     "line": 218,
      "in": "subject"
     },
     {
      "element": "Message:Promemoria scadenza",
      "file": "loans.uc.md",
-     "line": 188,
+     "line": 219,
      "in": "text"
     },
     {
      "element": "Query:Prestiti scaduti",
      "file": "loans.uc.md",
-     "line": 197,
+     "line": 228,
      "in": "orderedBy"
     },
     {
      "element": "Query:Prestiti scaduti",
      "file": "loans.uc.md",
-     "line": 201,
+     "line": 232,
      "in": "forEach"
     },
     {
      "element": "Query:I miei prestiti",
      "file": "loans.uc.md",
-     "line": 209,
+     "line": 240,
      "in": "orderedBy"
     },
     {
      "element": "Query:I miei prestiti",
      "file": "loans.uc.md",
-     "line": 212,
+     "line": 243,
      "in": "forEach"
     }
    ]
@@ -7230,19 +7836,19 @@
     {
      "element": "Feature:Gestione dei libri e delle copie",
      "file": "features.uc.md",
-     "line": 34,
+     "line": 35,
      "in": "actions"
     },
     {
      "element": "Task:Occuparsi di una copia rovinata",
      "file": "features.uc.md",
-     "line": 91,
+     "line": 92,
      "in": "actions"
     },
     {
      "element": "Screen:Scheda libro",
      "file": "interaction.uc.md",
-     "line": 74,
+     "line": 93,
      "in": "allows"
     }
    ]
@@ -7272,7 +7878,7 @@
     {
      "element": "Feature:Consultazione del catalogo",
      "file": "features.uc.md",
-     "line": 28,
+     "line": 29,
      "in": "services"
     }
    ]
@@ -7294,7 +7900,7 @@
      "class": "Screen",
      "element": "Screen:Elenco soci",
      "file": "interaction.uc.md",
-     "line": 24
+     "line": 25
     },
     {
      "class": "Query",
@@ -7307,31 +7913,25 @@
     {
      "element": "Feature:Gestione dei soci",
      "file": "features.uc.md",
-     "line": 41,
+     "line": 42,
      "in": "queries"
     },
     {
      "element": "Task:Prestare una copia",
      "file": "features.uc.md",
-     "line": 48,
-     "in": "queries"
-    },
-    {
-     "element": "Task:Riprendere una copia",
-     "file": "features.uc.md",
-     "line": 55,
+     "line": 49,
      "in": "queries"
     },
     {
      "element": "Task:Iscrivere un socio",
      "file": "features.uc.md",
-     "line": 68,
+     "line": 69,
      "in": "queries"
     },
     {
      "element": "Task:Decidere chi può usare la tessera",
      "file": "features.uc.md",
-     "line": 76,
+     "line": 77,
      "in": "queries"
     },
     {
@@ -7343,13 +7943,13 @@
     {
      "element": "Screen:Elenco soci",
      "file": "interaction.uc.md",
-     "line": 29,
+     "line": 30,
      "in": "shows"
     },
     {
      "element": "Screen:Elenco soci",
      "file": "interaction.uc.md",
-     "line": 32,
+     "line": 33,
      "in": "allows"
     },
     {
@@ -7415,7 +8015,7 @@
     {
      "element": "Screen:Scheda libro",
      "file": "interaction.uc.md",
-     "line": 69,
+     "line": 88,
      "in": "shows"
     }
    ]
@@ -7426,32 +8026,32 @@
      "class": "Screen",
      "element": "Screen:I miei prestiti",
      "file": "interaction.uc.md",
-     "line": 86
+     "line": 105
     },
     {
      "class": "Query",
      "element": "Query:I miei prestiti",
      "file": "loans.uc.md",
-     "line": 204
+     "line": 235
     }
    ],
    "usedAt": [
     {
      "element": "Feature:Controllo delle scadenze",
      "file": "features.uc.md",
-     "line": 20,
+     "line": 21,
      "in": "queries"
     },
     {
      "element": "Task:Restituire in tempo",
      "file": "features.uc.md",
-     "line": 103,
+     "line": 104,
      "in": "queries"
     },
     {
      "element": "Screen:I miei prestiti",
      "file": "interaction.uc.md",
-     "line": 92,
+     "line": 111,
      "in": "shows"
     },
     {
@@ -7472,6 +8072,12 @@
     }
    ],
    "usedAt": [
+    {
+     "element": "Screen:Scheda socio",
+     "file": "interaction.uc.md",
+     "line": 43,
+     "in": "shows"
+    },
     {
      "element": "Concept:Socio",
      "file": "members.uc.md",
@@ -7565,19 +8171,19 @@
     {
      "element": "Feature:Gestione dei soci",
      "file": "features.uc.md",
-     "line": 42,
+     "line": 43,
      "in": "actions"
     },
     {
      "element": "Task:Iscrivere un socio",
      "file": "features.uc.md",
-     "line": 69,
+     "line": 70,
      "in": "actions"
     },
     {
      "element": "Screen:Elenco soci",
      "file": "interaction.uc.md",
-     "line": 33,
+     "line": 34,
      "in": "allows"
     },
     {
@@ -7763,37 +8369,37 @@
     {
      "element": "Screen:Catalogo",
      "file": "interaction.uc.md",
-     "line": 60,
+     "line": 79,
      "in": "allows"
     },
     {
      "element": "Screen:Catalogo",
      "file": "interaction.uc.md",
-     "line": 61,
+     "line": 80,
      "in": "allows"
     },
     {
      "element": "Screen:Scheda libro",
      "file": "interaction.uc.md",
-     "line": 66,
+     "line": 85,
      "in": "about"
     },
     {
      "element": "Screen:Scheda libro",
      "file": "interaction.uc.md",
-     "line": 69,
+     "line": 88,
      "in": "shows"
     },
     {
      "element": "Screen:Scheda libro",
      "file": "interaction.uc.md",
-     "line": 70,
+     "line": 89,
      "in": "shows"
     },
     {
      "element": "Screen:Scheda libro",
      "file": "interaction.uc.md",
-     "line": 73,
+     "line": 92,
      "in": "allows"
     },
     {
@@ -7803,21 +8409,57 @@
      "in": "example"
     },
     {
+     "element": "Query:Cerca copia",
+     "file": "loans.uc.md",
+     "line": 191,
+     "in": "lists"
+    },
+    {
+     "element": "Query:Cerca copia",
+     "file": "loans.uc.md",
+     "line": 195,
+     "in": "forEach"
+    },
+    {
+     "element": "Query:Cerca copia",
+     "file": "loans.uc.md",
+     "line": 203,
+     "in": "example"
+    },
+    {
+     "element": "Query:Cerca copia",
+     "file": "loans.uc.md",
+     "line": 204,
+     "in": "example"
+    },
+    {
+     "element": "Query:Cerca copia",
+     "file": "loans.uc.md",
+     "line": 205,
+     "in": "example"
+    },
+    {
+     "element": "Query:Cerca copia",
+     "file": "loans.uc.md",
+     "line": 206,
+     "in": "example"
+    },
+    {
      "element": "Message:Promemoria scadenza",
      "file": "loans.uc.md",
-     "line": 188,
+     "line": 219,
      "in": "text"
     },
     {
      "element": "Query:Prestiti scaduti",
      "file": "loans.uc.md",
-     "line": 200,
+     "line": 231,
      "in": "forEach"
     },
     {
      "element": "Query:I miei prestiti",
      "file": "loans.uc.md",
-     "line": 211,
+     "line": 242,
      "in": "forEach"
     },
     {
@@ -7853,19 +8495,19 @@
     {
      "element": "Feature:Gestione dei libri e delle copie",
      "file": "features.uc.md",
-     "line": 34,
+     "line": 35,
      "in": "actions"
     },
     {
      "element": "Task:Occuparsi di una copia rovinata",
      "file": "features.uc.md",
-     "line": 91,
+     "line": 92,
      "in": "actions"
     },
     {
      "element": "Screen:Scheda libro",
      "file": "interaction.uc.md",
-     "line": 74,
+     "line": 93,
      "in": "allows"
     }
    ]
@@ -7925,19 +8567,25 @@
     {
      "element": "Screen:Scheda socio",
      "file": "interaction.uc.md",
-     "line": 42,
+     "line": 43,
      "in": "shows"
+    },
+    {
+     "element": "Query:Cerca copia",
+     "file": "loans.uc.md",
+     "line": 197,
+     "in": "forEach"
     },
     {
      "element": "Message:Promemoria scadenza",
      "file": "loans.uc.md",
-     "line": 188,
+     "line": 219,
      "in": "text"
     },
     {
      "element": "Query:Prestiti scaduti",
      "file": "loans.uc.md",
-     "line": 199,
+     "line": 230,
      "in": "forEach"
     },
     {
@@ -8020,7 +8668,7 @@
     {
      "element": "Screen:Scheda socio",
      "file": "interaction.uc.md",
-     "line": 42,
+     "line": 43,
      "in": "shows"
     },
     {
@@ -8104,19 +8752,19 @@
     {
      "element": "Feature:Prestito e restituzione",
      "file": "features.uc.md",
-     "line": 13,
+     "line": 14,
      "in": "actions"
     },
     {
      "element": "Task:Prestare una copia",
      "file": "features.uc.md",
-     "line": 49,
+     "line": 50,
      "in": "actions"
     },
     {
      "element": "Screen:Scheda socio",
      "file": "interaction.uc.md",
-     "line": 47,
+     "line": 51,
      "in": "allows"
     },
     {
@@ -8157,26 +8805,26 @@
      "class": "Screen",
      "element": "Screen:Prestiti scaduti",
      "file": "interaction.uc.md",
-     "line": 76
+     "line": 95
     },
     {
      "class": "Query",
      "element": "Query:Prestiti scaduti",
      "file": "loans.uc.md",
-     "line": 192
+     "line": 223
     }
    ],
    "usedAt": [
     {
      "element": "Feature:Controllo delle scadenze",
      "file": "features.uc.md",
-     "line": 20,
+     "line": 21,
      "in": "queries"
     },
     {
      "element": "Task:Sollecitare chi è in ritardo",
      "file": "features.uc.md",
-     "line": 62,
+     "line": 63,
      "in": "queries"
     },
     {
@@ -8188,19 +8836,19 @@
     {
      "element": "Screen:Banco",
      "file": "interaction.uc.md",
-     "line": 22,
+     "line": 23,
      "in": "allows"
     },
     {
      "element": "Screen:Scheda socio",
      "file": "interaction.uc.md",
-     "line": 44,
+     "line": 45,
      "in": "shows"
     },
     {
      "element": "Screen:Prestiti scaduti",
      "file": "interaction.uc.md",
-     "line": 81,
+     "line": 100,
      "in": "shows"
     },
     {
@@ -8224,7 +8872,7 @@
     {
      "element": "Query:Prestiti scaduti",
      "file": "loans.uc.md",
-     "line": 196,
+     "line": 227,
      "in": "lists"
     }
    ]
@@ -8260,19 +8908,31 @@
     {
      "element": "Screen:Scheda socio",
      "file": "interaction.uc.md",
-     "line": 43,
+     "line": 44,
      "in": "shows"
     },
     {
      "element": "Screen:Scheda socio",
      "file": "interaction.uc.md",
-     "line": 48,
+     "line": 52,
+     "in": "allows"
+    },
+    {
+     "element": "Screen:Restituzione",
+     "file": "interaction.uc.md",
+     "line": 67,
+     "in": "allows"
+    },
+    {
+     "element": "Screen:Restituzione",
+     "file": "interaction.uc.md",
+     "line": 68,
      "in": "allows"
     },
     {
      "element": "Screen:Prestiti scaduti",
      "file": "interaction.uc.md",
-     "line": 84,
+     "line": 103,
      "in": "allows"
     },
     {
@@ -8498,15 +9158,27 @@
      "in": "example"
     },
     {
+     "element": "Query:Cerca copia",
+     "file": "loans.uc.md",
+     "line": 197,
+     "in": "forEach"
+    },
+    {
+     "element": "Query:Cerca copia",
+     "file": "loans.uc.md",
+     "line": 207,
+     "in": "example"
+    },
+    {
      "element": "Query:I miei prestiti",
      "file": "loans.uc.md",
-     "line": 208,
+     "line": 239,
      "in": "lists"
     },
     {
      "element": "Query:I miei prestiti",
      "file": "loans.uc.md",
-     "line": 213,
+     "line": 244,
      "in": "forEach"
     },
     {
@@ -8566,13 +9238,13 @@
     {
      "element": "Feature:Controllo delle scadenze",
      "file": "features.uc.md",
-     "line": 21,
+     "line": 22,
      "in": "reactions"
     },
     {
      "element": "Task:Restituire in tempo",
      "file": "features.uc.md",
-     "line": 104,
+     "line": 105,
      "in": "reactions"
     }
    ]
@@ -8583,7 +9255,7 @@
      "class": "Message",
      "element": "Message:Promemoria scadenza",
      "file": "loans.uc.md",
-     "line": 185
+     "line": 216
     }
    ],
    "usedAt": [
@@ -8614,19 +9286,37 @@
     {
      "element": "Feature:Prestito e restituzione",
      "file": "features.uc.md",
-     "line": 13,
+     "line": 14,
      "in": "actions"
     },
     {
      "element": "Task:Riprendere una copia",
      "file": "features.uc.md",
-     "line": 56,
+     "line": 57,
      "in": "actions"
     },
     {
      "element": "Screen:Scheda socio",
      "file": "interaction.uc.md",
-     "line": 48,
+     "line": 47,
+     "in": "shows"
+    },
+    {
+     "element": "Screen:Scheda socio",
+     "file": "interaction.uc.md",
+     "line": 52,
+     "in": "allows"
+    },
+    {
+     "element": "Screen:Restituzione",
+     "file": "interaction.uc.md",
+     "line": 63,
+     "in": "shows"
+    },
+    {
+     "element": "Screen:Restituzione",
+     "file": "interaction.uc.md",
+     "line": 67,
      "in": "allows"
     },
     {
@@ -8646,6 +9336,30 @@
      "file": "loans.uc.md",
      "line": 138,
      "in": "example"
+    }
+   ]
+  },
+  "Restituzione": {
+   "definedBy": [
+    {
+     "class": "Screen",
+     "element": "Screen:Restituzione",
+     "file": "interaction.uc.md",
+     "line": 55
+    }
+   ],
+   "usedAt": [
+    {
+     "element": "Screen:Banco",
+     "file": "interaction.uc.md",
+     "line": 22,
+     "in": "allows"
+    },
+    {
+     "element": "Window:Elenco",
+     "file": "layouts/classic/windows.uc.md",
+     "line": 3,
+     "in": "appliesTo"
     }
    ]
   },
@@ -8673,19 +9387,19 @@
     {
      "element": "Feature:Gestione dei soci",
      "file": "features.uc.md",
-     "line": 42,
+     "line": 43,
      "in": "actions"
     },
     {
      "element": "Task:Decidere chi può usare la tessera",
      "file": "features.uc.md",
-     "line": 77,
+     "line": 78,
      "in": "actions"
     },
     {
      "element": "Screen:Scheda socio",
      "file": "interaction.uc.md",
-     "line": 49,
+     "line": 53,
      "in": "allows"
     },
     {
@@ -8727,19 +9441,19 @@
     {
      "element": "Feature:Gestione dei libri e delle copie",
      "file": "features.uc.md",
-     "line": 34,
+     "line": 35,
      "in": "actions"
     },
     {
      "element": "Task:Occuparsi di una copia rovinata",
      "file": "features.uc.md",
-     "line": 91,
+     "line": 92,
      "in": "actions"
     },
     {
      "element": "Screen:Scheda libro",
      "file": "interaction.uc.md",
-     "line": 74,
+     "line": 93,
      "in": "allows"
     }
    ]
@@ -8791,20 +9505,20 @@
      "class": "Screen",
      "element": "Screen:Scheda libro",
      "file": "interaction.uc.md",
-     "line": 63
+     "line": 82
     }
    ],
    "usedAt": [
     {
      "element": "Screen:Catalogo",
      "file": "interaction.uc.md",
-     "line": 60,
+     "line": 79,
      "in": "allows"
     },
     {
      "element": "Screen:Catalogo",
      "file": "interaction.uc.md",
-     "line": 61,
+     "line": 80,
      "in": "allows"
     },
     {
@@ -8821,16 +9535,10 @@
      "class": "Screen",
      "element": "Screen:Scheda socio",
      "file": "interaction.uc.md",
-     "line": 36
+     "line": 37
     }
    ],
    "usedAt": [
-    {
-     "element": "Screen:Elenco soci",
-     "file": "interaction.uc.md",
-     "line": 33,
-     "in": "allows"
-    },
     {
      "element": "Screen:Elenco soci",
      "file": "interaction.uc.md",
@@ -8838,9 +9546,21 @@
      "in": "allows"
     },
     {
+     "element": "Screen:Elenco soci",
+     "file": "interaction.uc.md",
+     "line": 35,
+     "in": "allows"
+    },
+    {
+     "element": "Screen:Restituzione",
+     "file": "interaction.uc.md",
+     "line": 68,
+     "in": "allows"
+    },
+    {
      "element": "Screen:Prestiti scaduti",
      "file": "interaction.uc.md",
-     "line": 84,
+     "line": 103,
      "in": "allows"
     },
     {
@@ -8930,13 +9650,13 @@
     {
      "element": "Task:Trovare un libro da leggere",
      "file": "features.uc.md",
-     "line": 95,
+     "line": 96,
      "in": "for"
     },
     {
      "element": "Task:Restituire in tempo",
      "file": "features.uc.md",
-     "line": 101,
+     "line": 102,
      "in": "for"
     },
     {
@@ -8948,26 +9668,20 @@
     {
      "element": "Screen:Elenco soci",
      "file": "interaction.uc.md",
-     "line": 33,
+     "line": 34,
      "in": "allows"
     },
     {
      "element": "Screen:Elenco soci",
      "file": "interaction.uc.md",
-     "line": 34,
+     "line": 35,
      "in": "allows"
     },
     {
      "element": "Screen:Scheda socio",
      "file": "interaction.uc.md",
-     "line": 39,
+     "line": 40,
      "in": "about"
-    },
-    {
-     "element": "Screen:Scheda socio",
-     "file": "interaction.uc.md",
-     "line": 42,
-     "in": "shows"
     },
     {
      "element": "Screen:Scheda socio",
@@ -8984,25 +9698,37 @@
     {
      "element": "Screen:Scheda socio",
      "file": "interaction.uc.md",
-     "line": 47,
+     "line": 45,
+     "in": "shows"
+    },
+    {
+     "element": "Screen:Scheda socio",
+     "file": "interaction.uc.md",
+     "line": 51,
+     "in": "allows"
+    },
+    {
+     "element": "Screen:Restituzione",
+     "file": "interaction.uc.md",
+     "line": 68,
      "in": "allows"
     },
     {
      "element": "Screen:Catalogo",
      "file": "interaction.uc.md",
-     "line": 53,
+     "line": 72,
      "in": "for"
     },
     {
      "element": "Screen:Prestiti scaduti",
      "file": "interaction.uc.md",
-     "line": 84,
+     "line": 103,
      "in": "allows"
     },
     {
      "element": "Screen:I miei prestiti",
      "file": "interaction.uc.md",
-     "line": 88,
+     "line": 107,
      "in": "for"
     },
     {
@@ -9156,33 +9882,39 @@
      "in": "forEach"
     },
     {
+     "element": "Query:Cerca copia",
+     "file": "loans.uc.md",
+     "line": 197,
+     "in": "forEach"
+    },
+    {
      "element": "Message:Promemoria scadenza",
      "file": "loans.uc.md",
-     "line": 188,
+     "line": 219,
      "in": "text"
     },
     {
      "element": "Query:Prestiti scaduti",
      "file": "loans.uc.md",
-     "line": 197,
+     "line": 228,
      "in": "orderedBy"
     },
     {
      "element": "Query:Prestiti scaduti",
      "file": "loans.uc.md",
-     "line": 199,
+     "line": 230,
      "in": "forEach"
     },
     {
      "element": "Query:I miei prestiti",
      "file": "loans.uc.md",
-     "line": 206,
+     "line": 237,
      "in": "who"
     },
     {
      "element": "Query:I miei prestiti",
      "file": "loans.uc.md",
-     "line": 208,
+     "line": 239,
      "in": "lists"
     },
     {
@@ -9452,19 +10184,19 @@
     {
      "element": "Feature:Gestione dei soci",
      "file": "features.uc.md",
-     "line": 42,
+     "line": 43,
      "in": "actions"
     },
     {
      "element": "Task:Decidere chi può usare la tessera",
      "file": "features.uc.md",
-     "line": 77,
+     "line": 78,
      "in": "actions"
     },
     {
      "element": "Screen:Scheda socio",
      "file": "interaction.uc.md",
-     "line": 49,
+     "line": 53,
      "in": "allows"
     },
     {
@@ -9548,13 +10280,13 @@
     {
      "element": "Screen:Scheda socio",
      "file": "interaction.uc.md",
-     "line": 42,
+     "line": 43,
      "in": "shows"
     },
     {
      "element": "Screen:Scheda libro",
      "file": "interaction.uc.md",
-     "line": 70,
+     "line": 89,
      "in": "shows"
     },
     {
@@ -9586,6 +10318,12 @@
      "file": "loans.uc.md",
      "line": 127,
      "in": "example"
+    },
+    {
+     "element": "Query:Cerca copia",
+     "file": "loans.uc.md",
+     "line": 196,
+     "in": "forEach"
     },
     {
      "element": "Concept:Socio",
@@ -9647,6 +10385,12 @@
     }
    ],
    "usedAt": [
+    {
+     "element": "Screen:Scheda socio",
+     "file": "interaction.uc.md",
+     "line": 43,
+     "in": "shows"
+    },
     {
      "element": "Concept:Socio",
      "file": "members.uc.md",
@@ -9728,25 +10472,37 @@
     {
      "element": "Screen:Scheda libro",
      "file": "interaction.uc.md",
-     "line": 69,
+     "line": 88,
      "in": "shows"
+    },
+    {
+     "element": "Query:Cerca copia",
+     "file": "loans.uc.md",
+     "line": 191,
+     "in": "lists"
+    },
+    {
+     "element": "Query:Cerca copia",
+     "file": "loans.uc.md",
+     "line": 195,
+     "in": "forEach"
     },
     {
      "element": "Message:Promemoria scadenza",
      "file": "loans.uc.md",
-     "line": 188,
+     "line": 219,
      "in": "text"
     },
     {
      "element": "Query:Prestiti scaduti",
      "file": "loans.uc.md",
-     "line": 200,
+     "line": 231,
      "in": "forEach"
     },
     {
      "element": "Query:I miei prestiti",
      "file": "loans.uc.md",
-     "line": 211,
+     "line": 242,
      "in": "forEach"
     }
    ]

@@ -268,7 +268,7 @@ Dal programma gli strumenti ricaverebbero:
 - **i sottocompiti**: due decisioni (quale Socio, quale Copia) e che cosa serve sapere per non
   farsi rifiutare: lo Stato del Socio, i suoi Prestiti scaduti e quanti ne ha attivi, lo Stato
   della Copia;
-- **il cammino nelle schermate di oggi**: Banco → Elenco soci → Scheda socio → Presta copia,
+- **il cammino nelle schermate** (di Biblioteca 1.0): Banco → Elenco soci → Scheda socio → Presta copia,
   cioè due passaggi di schermata prima dell'azione. La Scheda socio mostra tutto ciò che serve
   sul Socio; lo Stato della Copia non si vede in nessun punto del cammino;
 - **il segnale di invecchiamento**, dalla differenza fra due versioni. Se Presta copia
@@ -406,10 +406,15 @@ Domande:
 - *Mancava `Reazioni:` nei compiti*: "Restituire in tempo" del Socio si regge per metà sul
   Promemoria di scadenza, che il compito non poteva citare.
 - *I compiti trovano le lacune del programma*, le funzionalità no. Scrivendo il risultato e
-  seguendo il cammino si vede che (lacune ancora da correggere nell'esempio):
-  - "Riprendere una copia": dalla Copia non si risale a chi ce l'ha, bisogna sapere già il Socio;
-  - "Sollecitare chi è in ritardo": nessuna schermata mostra Telefono o Indirizzo email del Socio;
-  - "Prestare una copia": lo Stato della Copia non si vede nel cammino (già notato in B21).
+  seguendo il cammino si vedeva che (lacune corrette nella versione 1.1 dell'esempio):
+  - "Riprendere una copia": dalla Copia non si risaliva a chi ce l'ha, bisognava sapere già il
+    Socio. Ora c'è la Schermata Restituzione, con l'interrogazione Cerca copia;
+  - "Sollecitare chi è in ritardo": nessuna schermata mostrava Telefono o Indirizzo email del
+    Socio. Ora li mostra la Scheda socio;
+  - "Prestare una copia": lo Stato della Copia non si vedeva nel cammino (già notato in B21). Ora
+    la Scheda socio usa Cerca copia;
+  - "Riprendere una copia", di nuovo: nessuna schermata mostrava la Multa. Ora la mostrano
+    Restituzione e Scheda socio.
 - *Rischio*: per le gestioni semplici il compito ripete l'azione ("Iscrivere un socio" e Iscrivi
   socio). Il valore sta nel `Risultato:`; se non aggiunge nulla, il compito è superfluo. Per questo
   l'avviso sulle azioni scoperte vale solo per le Funzionalità.

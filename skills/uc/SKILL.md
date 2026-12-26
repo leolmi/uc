@@ -37,7 +37,7 @@ stesso ingresso, stessa uscita.
 | `<uc> index <progetto> --md` | Per orientarsi: gruppi, elementi con file e righe, termini con definizioni e usi |
 | `<uc> index <progetto>` | Lo stesso in JSON, per cercare chi usa un elemento (`usedBy`) o dove si usa un termine (`usedAt`) |
 | `<uc> check <progetto>` | Dopo ogni insieme di modifiche: errori (ERR), avvisi (WRN, INT), formato (FMT) |
-| `<uc> map <progetto>` | Per far esplorare il programma a una persona: scrive `uc-map.html`, da aprire nel browser; si rigenera dopo le modifiche |
+| `<uc> map <progetto>` | Per far esplorare il programma a una persona: scrive `uc-map.html`, da aprire nel browser. Se c'è già, il plugin la rigenera dopo ogni scrittura; va rilanciato solo dopo modifiche a mano o da terminale |
 | `<uc> diff <progetto> --from <revisione>` | Che cosa è cambiato rispetto a una revisione git, per elemento e per clausola |
 | `<uc> diff <vecchio> <nuovo>` | Lo stesso fra due cartelle |
 | `<uc> parse <progetto>` | Il modello completo in JSON, quando serve un dettaglio che l'indice non dà |

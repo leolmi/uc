@@ -19,6 +19,7 @@ Mostra:
 Permette:
 - andare a Elenco soci
 - andare a Catalogo
+- andare a Restituzione
 - andare a Prestiti scaduti
 
 # Schermata: Elenco soci
@@ -39,14 +40,32 @@ Per: un Bibliotecario.
 Riguarda: un Socio.
 
 Mostra:
-- Nome, Cognome, Numero di tessera, Stato del Socio
+- Nome, Cognome, Numero di tessera, Stato, Indirizzo email, Telefono del Socio
 - i Prestiti attivi del Socio, ordinati per Data di scadenza
 - un avviso "Prestiti scaduti" se il Socio ha almeno un Prestito scaduto
+- il risultato dell'interrogazione Cerca copia
+- il risultato di Restituisci copia
 
 Permette:
-- Presta copia, con il Socio già scelto
+- cercare, cioè eseguire Cerca copia con un testo di ricerca
+- Presta copia, con il Socio già scelto, per ciascuna Copia del risultato di Cerca copia
 - Restituisci copia, per ciascun Prestito attivo
 - Sospendi socio, Riattiva socio, Cessa socio
+
+# Schermata: Restituzione
+
+Dalla copia che si ha in mano si risale a chi l'ha presa in prestito.
+
+Per: un Bibliotecario.
+
+Mostra:
+- il risultato dell'interrogazione Cerca copia
+- il risultato di Restituisci copia
+
+Permette:
+- cercare, cioè eseguire Cerca copia con un testo di ricerca
+- Restituisci copia, per il Prestito attivo di ciascuna Copia
+- andare a Scheda socio del Socio del Prestito attivo di ciascuna Copia
 
 # Schermata: Catalogo
 

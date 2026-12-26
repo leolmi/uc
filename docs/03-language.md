@@ -999,7 +999,7 @@ L'`uc.md` dell'esempio Biblioteca ([examples/library/uc.md](../examples/library/
 Una biblioteca presta libri ai propri soci e sa in ogni momento quali copie sono fuori, chi le ha
 e quando devono rientrare.
 
-Versione: 1.0
+Versione: 1.1
 Versione UC: 0.1
 Lingua: italiano
 

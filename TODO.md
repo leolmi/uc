@@ -8,8 +8,8 @@
       `examples/carpool/`: sette voci in `draft/tasks.md`, tutte risolte nella 0.2.
 - [x] Funzionalità e Compiti nel linguaggio (03 §11.4, B22 e B21) al posto di `draft/map.md`: strumenti,
       mappa (`uc map`), skill, `features.uc.md` in `examples/carpool/` e `examples/library/`.
-- [ ] Rigenerazione automatica della mappa.
-- [ ] Lacune delle schermate di `examples/library/` trovate dai compiti (elenco in B22).
+- [x] Rigenerazione automatica della mappa: la fa l'hook, se `uc-map.html` esiste.
+- [x] Lacune delle schermate di `examples/library/` trovate dai compiti (elenco in B22): Biblioteca 1.1.
 - [ ] Resto di B21: `Dipendenze:` nel compito, `Compiti:` nel profilo, invecchiamento delle schermate.
 - [ ] Mockup generato dal programma UC, da confrontare con i materiali di `draft/`.
 - [ ] Flusso del primo utente (hello world): installazione → `uc-new` → `uc-realize` →

@@ -76,7 +76,7 @@ class DiffTest(unittest.TestCase):
 
     def test_version_only_needs_no_review(self):
         # Profili e layout citano il programma per nome: la versione e il loro elenco non li toccano.
-        edit(self.new, 'uc.md', 'Versione: 1.0', 'Versione: 1.1')
+        edit(self.new, 'uc.md', 'Versione: 1.1', 'Versione: 1.2')
         edit(self.new, 'uc.md', 'Profili noti:\n', 'Profili noti:\n- profiles/other.profile.uc.md: un altro\n')
         d, _ = run(LIBRARY, self.new)
         c = self.by_id(d)

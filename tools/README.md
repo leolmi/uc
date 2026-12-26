@@ -72,6 +72,10 @@ dettaglio con file e riga e gli elementi da rivedere se lo si cambia.
 La sintesi in apertura è la descrizione sotto `# Programma:`; Funzionalità e Compiti sono quelli
 del programma (linguaggio §11.4). Se non ne dichiara, al posto delle funzionalità ci sono i moduli. Codice in `uclib/map.py`, pagina in `uclib/map.html`.
 
+Se `uc-map.html` esiste già, l'hook del plugin (`hooks/check_uc.py`) la rigenera ogni volta che
+l'AI scrive un file del programma con gli strumenti di scrittura; la pagina aperta va ricaricata.
+Dopo modifiche a mano o da terminale si rilancia `uc map`. Per smettere basta cancellarla.
+
 ## Diff
 
 Non sono modifiche: spazi, righe vuote, a capo, il punto finale di una voce, lo spostamento di

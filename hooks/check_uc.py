@@ -4,6 +4,8 @@ controllo e restituisce all'AI gli errori del file appena scritto.
 Legge da stdin il JSON dell'evento (`tool_input.file_path`). Non blocca mai la scrittura: gli
 errori tornano come contesto, perché l'AI li corregga nel passo successivo. Gli avvisi si
 contano soltanto; l'elenco completo lo dà `uc.py check`.
+
+Se nel progetto c'è già la mappa (`uc-map.html`), la rigenera; non la crea mai.
 """
 import json
 import os
@@ -27,6 +29,20 @@ def project_of(path):
         d = parent
 
 
+def refresh_map(m, root, lex):
+    """Riscrive la mappa, se c'è. Se non ci riesce resta quella di prima: il controllo conta di più."""
+    out = os.path.join(root, 'uc-map.html')
+    if not os.path.exists(out):
+        return
+    try:
+        from uclib import map as ucmap
+        from uclib.lexicon import write_text
+        html = ucmap.as_html(ucmap.build(m, root, lex), root, out)
+        write_text(out, html)
+    except Exception:
+        pass
+
+
 def main():
     try:
         event = json.load(sys.stdin)
@@ -40,7 +56,9 @@ def main():
         return 0
     from uclib import check, lexicon, model
     m = model.parse_project(root)
-    found = check.check(m, lexicon.load(m['language']))
+    lex = lexicon.load(m['language'])
+    found = check.check(m, lex)
+    refresh_map(m, root, lex)
     rel = os.path.relpath(os.path.abspath(path), root).replace(os.sep, '/')
     errors = [f for f in found if f['severity'] == 'error' and f['file'] == rel]
     others = [f for f in found if f['severity'] == 'error' and f['file'] != rel]

@@ -182,6 +182,37 @@ Allora:
 - si invia a "Mario Rossi" il messaggio Promemoria scadenza, con Data di scadenza 2026-04-09
 - non si invia nulla ad "Anna Bianchi"
 
+# Interrogazione: Cerca copia
+
+Chi: un Bibliotecario.
+
+Riceve: un testo di ricerca.
+
+Elenca: le Copie non dismesse il cui Codice inventario, o il Titolo del Libro, contiene il testo di ricerca.
+Ordinati per: Codice inventario.
+Per ognuno:
+- il Codice inventario
+- il Titolo del Libro
+- lo Stato
+- il Nome e il Cognome del Socio e la Data di scadenza del Prestito attivo della Copia, se esiste
+
+## Esempi
+
+### Chi ha la copia
+Dato:
+- una Copia "C-001" del Libro "Il nome della rosa"
+- una Copia "C-002" disponibile del Libro "Il nome della rosa"
+- una Copia "C-003" dismessa del Libro "Il nome della rosa"
+- una Copia "C-004" disponibile del Libro "Se questo è un uomo"
+- un Prestito attivo di "Mario Rossi" per "C-001" con Data di inizio 2026-03-10
+Quando: un Bibliotecario esegue Cerca copia con testo di ricerca "rosa".
+Allora: il risultato è
+
+| Codice inventario | Titolo             | Stato       | Socio       | Data di scadenza |
+|-------------------|--------------------|-------------|-------------|------------------|
+| C-001             | Il nome della rosa | in prestito | Mario Rossi | 2026-04-09       |
+| C-002             | Il nome della rosa | disponibile |             |                  |
+
 # Messaggio: Promemoria scadenza
 
 Oggetto: "Il tuo prestito scade il {Data di scadenza}"
